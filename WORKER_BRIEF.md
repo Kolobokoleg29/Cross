@@ -1,132 +1,87 @@
-# Активное задание T-205 — Crossword progress repository, resume, transactions
+# Активное задание T-206A — Runtime for four clue modes and embedded tutorial
 
-**Статус:** 📌 assigned (R-015). T-201/T-202/T-203/T-204 accepted. Worker реализует только локальное сохранение/восстановление попытки и транзакционный слой; T-206+ не начинать.
+**Статус:** 📌 assigned (R-017). T-201…T-205 accepted; T-205 интегрирован как R-016. Worker реализует только runtime четырёх режимов, embedded tutorial, first-use mode cards и явный dev-доступ к fixtures. T-206B/T-207+ не начинать.
 
 ## Обязательный старт
 
-1. Fast-forward `arena/b13eadef-cross` на новый control HEAD, содержащий R-014/R-015 и T-204 merge `d77426febead5295ab0f106e410bac57d5c5e7f6`. Force-push запрещён.
-2. Убедиться, что worker implementation `b04ed92392cc10b955f0975475cac0c0c1fe68cb` и report `2c67709fbbf458a8eedb6312c08ea71ee01690f3` уже являются ancestors. T-204 принят; новой реализации T-204 не требуется.
+1. Fast-forward `arena/b13eadef-cross` на новый control HEAD, содержащий R-016/R-017 и T-205 merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. Force-push запрещён.
+2. Убедиться, что `QuotePuzzleModel.js`, `crossword-content.json`, validator и T-205 save/economy semantics остаются принятыми. Если обнаружен их дефект — остановиться и сообщить контролёру, не исправлять внутри T-206A.
 3. Реализация — новым обычным commit от control HEAD. Локальные старые документы, `.gitignore`, dist и несвязанные изменения не включать.
 
 ## Главное ограничение
 
-**Не придумывать сканворды, перекрёстные сетки, пересечения слов, новые правила, production-контент, награды за рекламу или unlock-политику.** Источник истины для состояния попытки — accepted `QuotePuzzleModel`; для прогресса/экономики — один локальный cross-save документ.
-
-`QuotePuzzleModel.js` остаётся frozen. UI не должен вычислять completion/reward самостоятельно. Если обнаружен model defect, остановиться и сообщить контролёру; исправлять его внутри T-205 нельзя.
+**Не придумывать сканворды, пересечения, новые правила ввода, production-пазлы или progression.** Четыре режима меняют presentation/loader, но используют один accepted `QuotePuzzleModel`. Неизвестную механику не додумывать: задать вопрос контролёру.
 
 ## Цель
 
-- Добавить `CrosswordProgressRepository` и `EconomyService` с `schemaVersion`, platform namespace, safe defaults, atomic document writes, quota handling и idempotent transactions.
-- Автоматически сохранять точную попытку tutorial и восстанавливать её после refresh/back/re-entry через `model.serialize()`/`model.restore()`.
-- Завершение фиксировать транзакционно: первый проход даёт награду ровно один раз, replay — без повторной награды; restart очищает только attempt.
-- Сохранить accepted T-204 UI: никаких новых игровых кнопок/счётчиков, Fact/Win, hint/review/50-50 controls или production progression.
+- Runtime loader/normalizer для `definition`, `synonym`, `antonym`, `compose`; `unknown`/`standard` безопасно нормализуются в `definition` с dev log.
+- Точный embedded `tutorial_ru` остаётся production default.
+- Type-specific clue presentation и first-use cards используют тексты референса; карточка показывается один раз на режим и не блокирует игру навсегда.
+- Все 10 dev fixtures доступны только по явному dev flag, проходимы через существующий model/UI и не попадают в production progression/bundle.
+- Compose использует обычную ЙЦУКЕН-клавиатуру, не drag-and-drop.
 
-## Единый источник истины
+## 1. Runtime loader/normalizer
 
-Ключ:
+- Добавить чистый runtime loader, например `src/data/crossword-runtime-content.js` или эквивалент.
+- Production path: `getPuzzleById('tutorial_ru')`; не копировать ответы/цитату в код сцены.
+- Нормализовать `mode` пазла и `type` ответов: `standard` и неизвестные значения → `definition`, dev warning/log один раз на значение. Не мутировать исходный JSON. Сохранить `composeGroups`, `locks`, `quoteCells.line` и другой presentation metadata.
+- Проверять загружаемый пазл существующим `QuoteContentValidator`; не ослаблять production validation. Для dev fixture передавать `allowDevFixtures: true` только под `import.meta.env.DEV`.
+- Явный dev flag: например `?devPuzzle=dev-compose-01`. Точный формат worker документирует. В production query игнорируется, dev JSON/answers не должны попадать в production bundle/progression.
+- Неизвестный/недоступный dev id: безопасный fallback на `tutorial_ru` с dev warning, без white screen. Dev attempts/saves keyed by puzzleId через T-205 repository; tutorial state не затирать.
 
-```text
-<platform>:cross:save:v1
-```
+## 2. Type-specific presentation
 
-`<platform>` — текущий namespace из `storageKeys.js`: `web`, `vk`, `ok` или `yandex`. Запись выполняется через существующий `StorageAdapter`, а не напрямую из сцены. `platform.saveData()`/cloud не использовать: это legacy cloud model. Cross-cloud sync не объявлять работающим.
+- `CluePanel`/view-model:
+  - `definition`/`synonym`/`antonym` → `Вопрос:`;
+  - `compose` → `Загадка:` и видимые `composeGroups`;
+  - `standard`/unknown после нормализации выглядят как definition, без fallback-warning на каждом render.
+- Добавить mode title/hint card view model без expected answer. Тексты брать из `reference/apk/localization-relevant.tsv`, не сочинять новые:
 
-Ориентировочная schema (поля можно расширять только безопасными storage/metadata полями):
+| Mode | Ключи |
+|---|---|
+| definition | `regular_title`, `regular_tip_1`, `regular_tip_2` |
+| synonym | `synonyms_title`, `synonyms_tip_1`, `synonyms_tip_2` |
+| antonym | `antonyms_title`, `antonyms_tip_1`, `antonyms_tip_2` |
+| compose | `compose_3_title` / `compose_4_title`, `compose_4_tip_1`, `compose_3_tip_2` / `compose_4_tip_2` |
 
-```js
-{
-  schemaVersion: 1,
-  coins: 0,
-  inventory: { hints: 3, reviews: 1, fiftyFifty: 0 },
-  unlocked: {},
-  completed: {},
-  currentPuzzleByTopic: {},
-  attempts: {},
-  lives: { count: 3, updatedAt: 0, mode: 'off' },
-  daily: { lastClaimDate: null, streak: 0, claimedDates: [], freeHintAt: null },
-  stats: { solvedWords: 0, mistakes: 0, hintsUsed: 0, reviewsUsed: 0, levelsCompleted: 0, totalTimeMs: 0 },
-  settings: { sound: true, music: true, locale: 'ru', oneHand: false, fontSize: 'normal', reducedMotion: false },
-  processedOperations: {}
-}
-```
+- Для compose 3+3 использовать `compose_3_title` и `compose_3_tip_2`; для 4+4 — `compose_4_title` и `compose_4_tip_2`. Для иной формы групп не выдумывать пример: показать `compose_4_tip_1`, heading `Загадка:` и сами groups.
+- HTML `<b>` из локализации не выводить буквально: допустим plain text или styled spans. Слова/примеры не переписывать. Не добавлять внешние URL.
+- Long clue expand/collapse, responsive layout и отсутствие expected answers в DOM/accessibility/save сохранить.
 
-- Новый профиль: **0 coins, 3 hints, 1 review, 0 fiftyFifty**. Наличие `game_economy=100` не переносится и не изменяется.
-- Legacy `game_economy`, `game_progress`, daily/settings/purchases/Yandex saves не читать как cross state, не перезаписывать и не удалять.
-- Attempt хранит полный JSON-safe результат accepted `QuotePuzzleModel.serialize()` (допустимо поле `snapshot` внутри `attempts[puzzleId]`) и `updatedAt`. Expected/unrevealed answers в save не попадают.
-- `completed[puzzleId]` хранит как минимум `completedAt`, `bestMistakes`, `bestTimeMs`, `rewardClaimed`.
-- `processedOperations` — ограниченный журнал idempotency keys. Нельзя evict запись, если после eviction та же бизнес-операция снова станет возможной; policy и лимит задокументировать.
-- Настройки/lives/daily в T-205 только сохраняются как поля. Их UI, regen, расписание и reward flows не реализовывать.
+## 3. First-use tutorial cards
 
-## Repository / Economy contract
-
-Точные имена методов можно уточнить, но поведение должно быть явным и тестируемым:
-
-- `load()` / `getProfile()` — безопасная загрузка, defaults и migration/validation `schemaVersion`.
-- `saveAttempt(puzzleId, snapshot, metadata?)` — сохранение одной попытки; debounce выполняет caller/service, а не model.
-- `getAttempt(puzzleId)` / `clearAttempt(puzzleId)`.
-- `restartAttempt(puzzleId)` — удаляет только attempt, сохраняя coins/inventory/unlocked/completed.
-- `completePuzzle(...)` / `completeAttempt(...)` — одна атомарная операция: completion, best results, reward/idempotency, удаление attempt, stats.
-- `flush()` — синхронно зафиксировать pending changes; `getSaveStatus()` или эквивалент — `saved/pending/memory-only/error` без падения UI.
-- `EconomyService`: `reward`, `spend`, `buy`, `refund` и/или одна общая `transact`. Операции обязаны быть атомарными и принимать `operationId`.
-- Повтор того же `operationId` возвращает прежний результат и не меняет баланс/инвентарь. Недостаток средств/ресурса не даёт отрицательный баланс и не требует записи.
-- Награда и запись `rewardClaimed` выполняются в той же transaction, что completion. Double tap/повторный `levelComplete`/refresh/replay не дублируют награду.
-
-### Storage failure policy
-
-- Один логический commit = один сериализованный документ; не оставлять частично записанные multi-key состояния.
-- Corrupt JSON/hash mismatch → сохранить bounded raw backup в отдельном namespaced ключе, загрузить safe default, продолжить offline без белого экрана.
-- `QuotaExceededError`/`SecurityError` → продолжить с in-memory state, вернуть `memory-only`/warning, не бросать исключение в scene.
-- Two-tab policy должна быть явной. Минимум: валидный JSON не повреждается, `storage` event обрабатывается/документируется, политика last-write-wins/merge честно описана и покрыта тестом. Не обещать cloud/CRDT.
-
-## T-204 UI integration
-
-В `CrosswordGameScene`:
-
-1. `create()` создаёт model как раньше, затем пытается загрузить attempt для `tutorial_ru`:
-   - подходящий незавершённый snapshot → `model.restore(snapshot)`;
-   - completed replay или отсутствующий attempt → чистая новая попытка;
-   - invalid snapshot → quarantine/clear этого attempt, safe fresh start, dev warning без expected answers.
-2. Первый `renderFromModel()` уже показывает восстановленные entries/quote/selection/caret/mistakes/locks/50-50.
-3. После model operations планировать autosave с debounce **200–500 ms**. Selection тоже сохранять, чтобы restore был точным. Не сохранять expected answers или клонировать model rules в UI.
-4. `flush()` на Back, `pagehide`, `visibilitychange` (hidden) и shutdown. Listeners снимать при shutdown; повторные переходы не должны создавать duplicate saves/listeners.
-5. При `levelComplete` выполнить completion transaction один раз и удалить/закрыть attempt. Повторный render не создаёт повторную награду. Не переходить в Fact/Win и не показывать fake Next/Claim.
-6. Back остаётся рабочим даже при quota/corrupt storage. `notifyReadyCount = 1`, одна active scene.
-
-Допустимо добавить DEV-only diagnostics статуса сохранения без expected answers. Не добавлять DOM text, fake counters, визуальные reward/hint/review/50-50 buttons или restart UI.
+- При первом входе в режим показывать карточку с title/tips из таблицы. Это mode-specific first-use, не новый onboarding с выдуманными шагами.
+- У карточки есть явная кнопка `Понятно`. Пока она открыта, активен только её close; Back остаётся рабочим. После close обычный input сразу доступен. Нельзя оставлять постоянную блокировку ввода.
+- Факт закрытия сохранять в cross profile, не в `QuotePuzzleModel` и не через прямой `localStorage`. Допустимо обратносуместимое поле вроде `modeTutorials: { definition: true, ... }` и методы repository.
+- Закрытие одного режима не помечает остальные. Refresh/re-entry после close не показывает карточку повторно; refresh до close может показать её снова.
+- Tutorial completion/replay T-205 не ломать: reward/attempt/completion остаются прежними. Dev fixtures не должны менять production tutorial completion или production progression.
 
 ## Разрешённые изменения
 
-- `src/repositories/CrosswordProgressRepository.js` и при необходимости небольшие чистые helpers.
-- `src/game/EconomyService.js` и чистые progress/economy helpers.
-- `src/repositories/StorageAdapter.js` — только обратносуместимое расширение для corruption/quota status/raw backup; legacy repositories не ломать.
-- `src/scenes/CrosswordGameScene.js` — только persistence/resume integration.
-- При необходимости `src/platform/index.js` exports без изменения SDK/cloud behavior.
-- Новые Vitest tests, T-205 report/evidence docs.
+- Новый runtime loader/normalizer и его тесты.
+- `src/data/crossword-content.js` — только безопасные exports/loader integration без изменения embedded tutorial.
+- `CrosswordGameScene`, `CluePanel`, `crosswordUiViewModels` и новые UI/card components.
+- `CrosswordProgressRepository` — только обратносуместимое хранение first-use flags; существующие T-205 contracts/idempotency не ослаблять.
+- Новые tests и T-206A report/evidence docs.
 
 ## Запрещено
 
-- Менять `QuotePuzzleModel.js`, content, validator, licenses или accepted T-204 rules.
-- Storage/network/analytics/economy UI в model; `platform.saveData()` для cross state; cloud sync imitation.
-- Читать/мигрировать/изменять legacy `game_economy` как cross coins; любые legacy writes.
-- Hint/review/50-50 UI/acquisition, shop/inventory UI, rewarded/IAP, lives/daily logic, settings UI.
-- Fact/Win, Next/unlock flow, production content pack, runtime loader четырёх modes, first-use tutorial cards.
-- Legacy scenes/WordWheel/VictoryModal/старые repositories как источник нового профиля.
-- Fake buttons/counters, expected answers в DOM/accessibility/save для unrevealed cells, новые scanword/intersection rules.
+- Менять `QuotePuzzleModel.js`, model rules, `crossword-content.json`, validator rules, licenses, accepted T-203/T-204/T-205 behavior.
+- Production puzzles, progression/unlock/Fact/Win/Next, hint/review/50-50 UI/acquisition, shop/IAP/rewarded, lives/daily/settings UI.
+- Dev fixtures в production progression, per-level hardcode ответов, runtime-generated content, network loaders, external URLs.
+- Scanword grids/intersections/new compose drag-and-drop rules.
+- `oncePerPuzzle()`.
 
 ## Обязательные тесты
 
-1. Defaults: новый профиль 0/3/1/0; `game_economy=100` остаётся нетронутым, cross coins = 0.
-2. Platform isolation: `web`, `vk`, `ok`, `yandex` используют разные `<platform>:cross:save:v1`; `platform.saveData()` не вызывается.
-3. Save schema/attempt: JSON-safe `serialize()` snapshot не содержит expected answers; restore через model восстанавливает entries, quote, selection/caret, mistakes, locks, hints/reviews/50-50, completion.
-4. Resume integration: scene до первого render восстанавливает attempt; completed replay стартует clean; invalid snapshot безопасно сбрасывается без white screen.
-5. Autosave lifecycle: debounce 200–500 ms, Back/pagehide/visibility/shutdown flush; 5+ переходов не накапливают listeners/saves.
-6. Completion/economy: первый проход начисляет reward ровно один раз; refresh/replay/double complete/double operation id не дублируют; `rewardClaimed` и best results сохраняются.
-7. Restart: attempt очищается, coins/inventory/unlocked/completed сохраняются.
-8. Transactions: reward/spend/buy/refund, insufficient funds/items, idempotency, no negative balance, processedOperations retention policy.
-9. Corrupt JSON/hash mismatch: backup + safe default; quota/security exception: memory-only continuation, no throw.
-10. Two tabs: documented policy, valid JSON, storage event/last-write-wins (или выбранный merge) test.
-11. Static/import boundary: model по-прежнему без imports; scene не импортирует `localStorage`, legacy repos, SDK/cloud/analytics; T-204 model operations не дублируются.
-12. Existing T-201…T-204 tests, validator, high-DPI, repeated navigation остаются зелёными.
+1. Loader: все 4 modes; `standard` и unknown → definition с log; source object не мутируется; invalid/unknown id safe fallback.
+2. Все 10 valid dev fixtures проходят validator с `allowDevFixtures` только в DEV; model autoplay завершает каждый. Production `getOrderedPuzzles()`/`getContentStats()` их не включает.
+3. Dev flag: разрешённый fixture открывается по документированному query; production build не содержит dev fixture ids/answer payload и игнорирует query.
+4. Clue view models: labels `Вопрос:`/`Загадка:`, compose groups, exact mode card source mapping, long clue expansion, unknown fallback.
+5. First-use: card once per mode; close enables input; refresh after close не повторяет; per-mode independence; persistence через repository.
+6. Tutorial: exact `tutorial_ru`, save/resume/completion/replay T-205 unchanged; dev fixture не затирает tutorial attempt/completion.
+7. Static boundaries: model import-free; no expected answers in UI/save before reveal; no direct localStorage/SDK/cloud/network in scene/card.
+8. Existing 92 tests, validator, builds, high-DPI and repeated navigation remain green.
 
 ## Команды worker
 
@@ -138,33 +93,27 @@ npm run build:all
 git diff --check
 ```
 
+Дополнительно production build проверить на отсутствие dev fixture ids/answers. Не повторять полную T-204 video matrix без необходимости.
+
 ## Browser evidence
 
-- `npm run dev -- --host 0.0.0.0` на порту 3000 без console errors.
-- Реальный Chromium touch/mouse на 390×844 DPR2:
-  1. Home → Game, сделать mid-word ход; дождаться debounce, refresh; Home → Game; восстановить точные entries/quote/selection/mistakes/inventory.
-  2. Ввести ход и сразу Back до debounce; повторный вход восстанавливает ход.
-  3. Ввести ход и сразу `page.reload()`; `pagehide` flush восстанавливает ход.
-  4. Завершить tutorial; completion/rewardClaimed записаны, attempt закрыт; refresh/replay не даёт вторую награду и не восстанавливает незавершённую попытку.
-  5. Legacy sentinel `game_economy=100` остаётся неизменным; cross profile не получает эти монеты.
-  6. Пять Home → Game → Home циклов без duplicate listeners/saves; `notifyReadyCount = 1`, одна active scene.
-- Desktop physical keyboard + save/restore smoke.
-- Responsive regression screenshots минимум 360×640, 390×844, 596×1280 и desktop; layout T-204 не изменился.
-- Console/network log: 0 page/console errors, 0 SEVEREX/external runtime calls.
-- Page text/accessibility tree и raw save не содержат unrevealed expected answers/полную закрытую цитату.
-- Screenshots/video и machine-readable JSON приложить в `docs/review/t205/evidence/`.
+- Dev server без page/console errors и external/SEVEREX requests.
+- Production tutorial: definition card first-use → close → input works → refresh no repeat; save/resume/completion T-205 not regressed.
+- Каждый из 4 режимов открыть по documented dev flag, показать соответствующую card/clue/compose groups и пройти fixture через UI/model-backed flow до `levelComplete`.
+- Screenshots минимум 390×844 для 4 modes, 360×640 и desktop для card/layout; один короткий WebM first-use/close/replay persistence достаточно.
+- Page text/accessibility/raw save не содержат unrevealed expected answers. Evidence и machine-readable JSON приложить в `docs/review/t206a/evidence/`.
 
 ## Отчёт worker
 
-Task T-205, base/worker SHA, changed files, schema/API, transaction/idempotency semantics, corrupt/quota/two-tab policy, список model/repository operations, число tests и фактические результаты команд, fixtures, known gaps. Отдельно подтвердить:
+Task T-206A, base/worker SHA, changed files, loader/normalization design, exact dev flag, mode card source keys and persistence, список model operations, tests/commands results, fixtures, known gaps. Отдельно подтвердить:
 
-- T-204 model/UI rules не изменены, `QuotePuzzleModel.js` не менялся;
-- legacy saves не читаются/не изменяются как cross state, cloud sync не имитируется;
-- hint/review/50-50/Fact/Win/shop/daily/T-206+ не начаты;
-- `oncePerPuzzle()` отсутствует, scanword/intersection mechanics не добавлены;
-- storage/economy остаются отделёнными от model/UI; expected answers не сохраняются;
-- report/evidence docs, screenshots/video и console/network evidence приложены.
+- `QuotePuzzleModel.js`, content и validator не изменены;
+- production tutorial точен, dev fixtures не попадают в production bundle/progression;
+- first-use cards не блокируют игру после close и сохраняются через repository;
+- compose использует keyboard, новых правил нет;
+- T-206B/T-207+/production progression не начаты;
+- report/evidence приложены.
 
 ## Контролёрская приёмка
 
-Контролёр независимо проверит ancestry/full diff, clean install/tests/validator/builds, schema/defaults/platform isolation, model boundary, transaction idempotency, corrupt/quota behavior, legacy sentinel, resume через реальный refresh/back/pagehide, completion/replay/restart, repeated navigation, storage/page text/accessibility и console/network. Только после `accepted` назначается T-206A.
+Контролёр независимо проверит ancestry/full diff, tests/validator/builds, loader/normalization, dev-only isolation, all four mode flows, first-use persistence, tutorial save/resume regression, compose input, page/save privacy and console/network. Полная T-204 responsive/video matrix повторно не требуется без изменений UI layout. Только после `accepted` назначается следующая задача.

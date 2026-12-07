@@ -24,9 +24,10 @@
 - **T-202 — ✅ accepted (R-009).** Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. High-DPI и restart-safe navigation независимо подтверждены.
 - **T-203 — ✅ accepted (R-012).** Worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`, R-011 correction `fc02cb253170b501aa2a4479ce24754b35b3fb56`; интегрирован в control merge `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`. Чистая модель + 23 model tests, полный suite 63/63. Evidence: `docs/review/t203-controller-r012.json`.
 - **T-204 — ✅ accepted (R-014).** Worker implementation `b04ed92392cc10b955f0975475cac0c0c1fe68cb`, report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`; интегрирован в control merge `d77426febead5295ab0f106e410bac57d5c5e7f6`. QuoteView, AnswerRowsView, CluePanel и CyrillicKeyboard; independent browser touch/mouse tutorial, 76/76 tests. Evidence: `docs/review/t204-controller-r014.json`.
-- **T-205 — 📌 assigned (R-015).** Crossword progress repository, resume и idempotent economy transactions поверх accepted T-204. Задание: `WORKER_BRIEF.md`; архив T-204: `WORKER_BRIEF_T-204.md`.
+- **T-205 — ✅ accepted (R-016).** Worker implementation/evidence `59e1716148b695b46db51485f975281c02951fe2`, report/HEAD `b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3`; интегрирован в control merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. CrosswordProgressRepository, EconomyService, точный resume, lifecycle flush, completion/restart и corrupt/quota/two-tab policy независимо подтверждены; 92/92 tests. Evidence: `docs/review/t205-controller-r016.json`.
+- **T-206A — 📌 assigned (R-017).** Runtime для definition/synonym/antonym/compose, embedded tutorial, first-use mode cards и явный dev-only доступ к fixtures. Задание: `WORKER_BRIEF.md`; архив T-205: `WORKER_BRIEF_T-205.md`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
-- T-204 закрыт. Worker начинает T-205 только после fast-forward на control HEAD, содержащий R-014/R-015, без force-push. T-206+ остаётся запрещён до accepted T-205.
+- T-205 закрыт. Worker начинает T-206A только после fast-forward на control HEAD, содержащий R-016/R-017, без force-push. T-206B/T-207+ остаются запрещены до accepted T-206A.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
@@ -153,7 +154,7 @@
 
 ## T-205 — Crossword progress repository, resume, transactions
 
-**Зависимости:** accepted T-203/T-204. **Приоритет:** P0. **Статус:** 📌 assigned (R-015). Worker стартует с control HEAD, содержащего R-014/R-015 и T-204 merge `d77426f`; реализация новым обычным commit, без force-push. Активное задание: `WORKER_BRIEF.md`; архив T-204: `WORKER_BRIEF_T-204.md`.
+**Зависимости:** accepted T-203/T-204. **Приоритет:** P0. **Статус:** ✅ accepted (R-016). Worker implementation/evidence `59e1716148b695b46db51485f975281c02951fe2`, report/HEAD `b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3`; control merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. Активное задание следующего этапа: `WORKER_BRIEF.md`; архив T-205: `WORKER_BRIEF_T-205.md`. Evidence: `docs/review/t205-controller-r016.json`.
 
 Сделать:
 
@@ -180,7 +181,7 @@
 
 ## T-206A — Runtime for four clue modes and embedded tutorial
 
-**Зависимости:** accepted T-201/T-204. **Приоритет:** P0.
+**Зависимости:** accepted T-201/T-204/T-205. **Приоритет:** P0. **Статус:** 📌 assigned (R-017). Активное задание: `WORKER_BRIEF.md`; архив T-205: `WORKER_BRIEF_T-205.md`.
 
 Сделать:
 

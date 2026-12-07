@@ -4,6 +4,35 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-017 — T-206A assigned
+
+**Решение:** `T-206A = ASSIGNED` после accepted/integrated T-205. Активное задание переписано в `WORKER_BRIEF.md`; T-205 brief сохранён как `WORKER_BRIEF_T-205.md`.
+
+**Scope:** runtime loader/normalizer для `definition`/`synonym`/`antonym`/`compose`, точный embedded `tutorial_ru`, type-specific clue presentation, first-use cards с текстами референса, сохранение first-use flags через cross profile и явный dev-only доступ ко всем 10 fixtures. Production content pack, progression/unlock/Fact/Win, hint/review/50-50 UI, T-207+ и T-206B остаются вне scope.
+
+**Следующее действие:** worker fast-forward на control HEAD, содержащий R-016/R-017 и merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`, без force-push. После публикации контролёр проверит все 4 режима, dev-only isolation, first-use persistence, tutorial save/resume regression, compose keyboard, privacy и console/network. До accepted T-206A следующая задача не назначается.
+
+## 07.12.2026 — R-016 — T-205 accepted and integrated
+
+**Worker implementation/evidence:** `59e1716148b695b46db51485f975281c02951fe2`. **Report/HEAD:** `b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3`. **Base:** `95f05ceb0c3ee7e8acb15ebbdbdc61c5ba377c25`. **Control merge:** `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`.
+
+### Независимо подтверждено
+
+- Ancestry/full diff: 32 files, разрешённые repository/economy/StorageAdapter/scene/tests/report/evidence. `git diff --check` чистый. `QuotePuzzleModel.js` byte-identical accepted T-203 и остаётся import-free; `oncePerPuzzle()`, T-206A и scanword mechanics отсутствуют.
+- Detached clean checkout report SHA: `npm ci` — **PASS**; `npm test` — **92/92 PASS** в семи test files; `npm run validate:levels` — **PASS**, 11 valid puzzles; `npm run build:all` — **PASS** Yandex/VK/OK/Web.
+- Storage boundary: точный `<platform>:cross:save:v1` через `StorageAdapter`, `migrateLegacy:false`; web/vk/ok/yandex isolation. Legacy `game_economy` sentinel `{"coins":100,"marker":"sentinel"}` остался byte-identical, cross coins = 0. Scene не обращается к localStorage/SDK/cloud/analytics напрямую.
+- Repository/economy: defaults 0/3/1/0, schema/attempt validation, exact `serialize()`/`restore()`, atomic completion/best results/reward/stats/attempt removal, replay/double operation idempotency, restart только attempt, reward/spend/buy/refund без negative balance, 1024-entry non-evicting operation journal.
+- Independent Chromium 390×844 DPR2: один debounce commit; exact refresh resume; один synchronous Back flush и один pagehide flush до 300 ms timer; exact resume в обоих случаях. Touch completion записал `rewardClaimed`, reward 0, `levelsCompleted=1`, закрыл attempt; repeated render/refresh/replay не дублировали reward/stats. Пять re-entry cycles: одна active scene, `notifyReadyCount=1`, без лишних writes.
+- Desktop 1440×1000: physical Cyrillic `Г` save/restore exact, mouse navigation pass. Corrupt JSON: bounded backup + safe defaults + playable recovery + последующий valid commit. Simulated QuotaExceededError: `memory-only`, in-memory attempt сохранена, Back работает без page errors.
+- Live two-tab: реальные последовательные `storage` events обновили actual repository в обе стороны; malformed event ignored; durable JSON валиден и содержит оба operation IDs. Simultaneous stale-write stress не заявляется; policy — documented last-write-wins без merge/CRDT/cloud.
+- Normal browser runs: console/page/request errors = 0, external/SEVEREX requests = 0. Expected answers отсутствуют в page text/accessibility tree и unrevealed save. Все 24 worker artifacts (5 JSON, 9 PNG, 10 WebM) присутствуют и валидны; controller evidence — 12 artifacts, включая runtime JSON и screenshots.
+
+### Принятые границы и warnings
+
+T-205 criteria выполнены. Hint/review/50-50 UI, shop/acquisition, rewarded/IAP, lives/daily/settings, Fact/Win/Next/unlock, production content/mode loader и cross-cloud sync не начаты. Неблокирующие заметки: Chromium-only/headless; two-tab только sequential, quota/security simulated; tutorial reward = 0, nonzero economy покрыта transaction tests; 5 dev-tree advisories, ожидаемый `UNUSED_DEV_SYMBOL`, Vite large chunk. Evidence: `docs/review/t205-controller-r016.json`, `docs/review/t205/controller-evidence/`.
+
+**Следующее действие:** T-205 закрыт и интегрирован. Немедленно назначен T-206A как R-017; worker не расширяет его до T-206B/T-207+.
+
 ## 07.12.2026 — R-015 — T-205 assigned
 
 **Решение:** `T-205 = ASSIGNED` после accepted/integrated T-204. Активное задание переписано в `WORKER_BRIEF.md`; T-204 brief сохранён как `WORKER_BRIEF_T-204.md`. Worker fast-forward на control HEAD, содержащий R-014/R-015 и merge `d77426febead5295ab0f106e410bac57d5c5e7f6`, без force-push.

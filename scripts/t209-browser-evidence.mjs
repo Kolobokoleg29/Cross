@@ -208,6 +208,7 @@ try {
     // R-026 pointer-level touch verification on the two narrow mobile viewports.
     await runRealTouchProbe({ width: 360, height: 640, dpr: 1, name: '360x640' });
     await runRealTouchProbe({ width: 390, height: 844, dpr: 1, name: '390x844' });
+    await runRealTouchProbe({ width: 390, height: 844, dpr: 2, name: '390x844-dpr2' });
 
     // Responsive Home/Game/Fact probes. Each viewport boots at its own logical height;
     // DPR2 additionally verifies a doubled backing store while preserving logical input.

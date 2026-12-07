@@ -4,8 +4,8 @@
 
 - Branch: `arena/b13eadef-cross`
 - Base/control SHA: `86473307e2c845e6c024cf62a32faa067ad66d69`
-- Implementation SHA: `pending implementation commit at report draft; populated in the report amendment`
-- Final report content HEAD: the implementation/evidence commit listed above; this report-only metadata amendment is committed separately. The exact final branch HEAD is included in the completion message.
+- Implementation SHA: `0d864c41ffcf4e2a59d6193f9139c7269c27c0ba`
+- Final report content HEAD: `0d864c41ffcf4e2a59d6193f9139c7269c27c0ba` (implementation/evidence commit). This exact-SHA amendment is committed separately; the final branch HEAD including that report-only commit is included in the completion message.
 - Scope: help actions, lock presentation, 50/50 input, repository-backed inventory and truthful acquisition only.
 
 ## Implementation

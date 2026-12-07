@@ -233,3 +233,23 @@ describe('EconomyService transactions', () => {
         expect(Object.values(repo.getProfile().inventory).every((count) => count >= 0)).toBe(true);
     });
 });
+
+describe('additive inventory transactions', () => {
+    it('atomically consumes inventory with an attempt snapshot, prevents negatives, and journals rewarded grants once', () => {
+        const repo = makeRepo({ platform: 'web' });
+        const snapshot = makeSnapshot();
+        const applied = repo.applyInventoryOperation({ operationId: 'hint-1', item: 'hints', snapshot, metadata: { topic: 'tutorial' } });
+        expect(applied).toMatchObject({ ok: true, quantity: 2 });
+        expect(repo.getAttempt(snapshot.puzzleId).snapshot).toEqual(snapshot);
+        expect(repo.applyInventoryOperation({ operationId: 'hint-2', item: 'hints', snapshot })).toMatchObject({ ok: true, quantity: 1 });
+        expect(repo.applyInventoryOperation({ operationId: 'hint-3', item: 'hints', snapshot })).toMatchObject({ ok: true, quantity: 0 });
+        expect(repo.applyInventoryOperation({ operationId: 'hint-4', item: 'hints', snapshot })).toMatchObject({ ok: false, code: 'insufficient-items' });
+        expect(repo.getProfile().inventory.hints).toBe(0);
+        expect(repo.grantInventory({ operationId: 'ad-op', item: 'hints' })).toMatchObject({ ok: true, quantity: 1 });
+        expect(repo.grantInventory({ operationId: 'ad-op', item: 'hints' })).toMatchObject({ duplicate: true, quantity: 1 });
+        expect(repo.getProfile().inventory.hints).toBe(1);
+        const reloaded = makeRepo({ platform: 'web' });
+        expect(reloaded.getProfile().inventory.hints).toBe(1);
+        expect(reloaded.getAttempt(snapshot.puzzleId).snapshot).toEqual(snapshot);
+    });
+});

@@ -4,6 +4,9 @@ import { QuotePuzzleModel } from '../game/QuotePuzzleModel.js';
 import { buildModeTutorialViewModel } from '../game/crosswordModeTutorials.js';
 import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
 import { EconomyService } from '../game/EconomyService.js';
+import { HelpService } from '../game/HelpService.js';
+import { platform as platformManager } from '../platform/PlatformManager.js';
+import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
@@ -53,10 +56,21 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
         this.progressRepository = new CrosswordProgressRepository();
         this.economyService = new EconomyService(this.progressRepository);
+        this.helpObjects = [];
+        this.modalObjects = [];
+        this.modalOpen = false;
+        this.helpBusy = false;
+        this.lastHelpTapAt = 0;
         this.pendingAttemptSave = null;
         this.attemptDirty = false;
         this.completionRecorded = false;
         this.restoreAttemptIfAvailable();
+        this.helpService = new HelpService({
+            model: this.model,
+            repository: this.progressRepository,
+            puzzleId: this.#puzzleDefinition.id,
+            metadata: { topic: this.isDevFixture ? 'dev' : 'tutorial' },
+        });
         const canPersistModeTutorial = typeof this.progressRepository.hasSeenModeTutorial === 'function';
         const modeTutorialPending = canPersistModeTutorial
             && !this.progressRepository.hasSeenModeTutorial(this.#puzzleDefinition.mode);
@@ -187,19 +201,23 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.quoteView?.render(this.#puzzleDefinition, state);
         this.answerRowsView?.render(this.#puzzleDefinition, state);
         this.cluePanel?.render(selectedAnswer);
+        const selectedAnswerId = state.selectedAnswerId;
+        const disabledLetters = this.model.getFiftyFiftyDisabledLetters(selectedAnswerId);
         this.keyboard?.render(state, {
             visible: this.keyboardVisible,
-            enabled: this.inputEnabled && !state.levelComplete,
+            enabled: this.inputEnabled && !this.modalOpen && !state.levelComplete,
+            disabledLetters,
         });
         this.statusText?.destroy();
         const wrongCount = Object.values(state.entries).flat().filter(({ wrong }) => wrong).length;
         const status = state.levelComplete
             ? 'Цитата открыта — пазл пройден'
             : (wrongCount ? 'Исправьте отмеченные буквы' : 'Выберите ответ и откройте цитату');
-        this.statusText = addText(this, SHELL_LAYOUT.game.actions.x, SHELL_LAYOUT.game.actions.y, status, {
-            fontSize: '13px',
+        this.statusText = addText(this, SHELL_LAYOUT.game.actions.x, SHELL_LAYOUT.game.actions.y + 28, status, {
+            fontSize: '12px',
             color: state.levelComplete ? '#9dd3bf' : (wrongCount ? '#f19b9b' : SHELL_COLORS.subtle),
         });
+        this.drawHelpControls();
         setShellDiagnostic({
             scene: 'CrosswordGameScene',
             gameProgress: {
@@ -212,6 +230,169 @@ export class CrosswordGameScene extends Phaser.Scene {
             keyboardVisible: this.keyboardVisible,
         });
         if (state.levelComplete) this.recordCompletion(state);
+    }
+
+    drawHelpControls() {
+        for (const object of this.helpObjects.splice(0)) object.destroy?.();
+        if (!this.helpService) return;
+        const counts = this.helpService.counters();
+        const state = this.model.getState();
+        const disabled = !this.inputEnabled || this.modalOpen || state.levelComplete || this.helpBusy;
+        const controls = [
+            { x: 153, label: `Подсказка  ${counts.hints}`, action: 'hint' },
+            { x: 305, label: `Проверить  ${counts.reviews}`, action: 'review' },
+            { x: 457, label: `50/50  ${counts.fiftyFifty}`, action: 'fiftyFifty' },
+        ];
+        for (const control of controls) {
+            const g = this.add.graphics();
+            g.fillStyle(disabled ? 0x202a3b : 0x303e58, 1);
+            g.fillRoundedRect(control.x - 72, 1000, 144, 38, 13);
+            g.lineStyle(1.2, disabled ? 0x39465e : 0x71829f, 1);
+            g.strokeRoundedRect(control.x - 72, 1000, 144, 38, 13);
+            this.helpObjects.push(g);
+            this.helpObjects.push(this.add.text(control.x, 1019, control.label, {
+                fontFamily: 'Arial, sans-serif', fontSize: '11px', fontStyle: 'bold',
+                color: disabled ? '#8290a7' : '#f8f5ed',
+            }).setOrigin(0.5));
+            const zone = this.add.zone(control.x, 1019, 144, 40).setInteractive({ useHandCursor: !disabled });
+            zone.on('pointerup', () => { if (!disabled) this.performHelp(control.action); });
+            this.helpObjects.push(zone);
+        }
+    }
+
+    performHelp(action) {
+        if (!this.canAcceptInput() || this.modalOpen || this.helpBusy) return;
+        const now = Date.now();
+        if (now - (this.lastHelpTapAt ?? 0) < 350) return;
+        this.lastHelpTapAt = now;
+        const result = this.helpService.perform(action);
+        if (!result.ok) {
+            if (result.code === 'insufficient-items') this.showAcquisitionModal(action);
+            else if (result.code === 'review-duplicate') this.showInfoModal('Проверка уже выполнена', 'Сначала измените ответы, затем проверьте уровень снова.');
+            else if (action === 'hint') this.showInfoModal('Подсказка недоступна', 'Сейчас нет подходящей открытой клетки.');
+            this.renderFromModel();
+            return;
+        }
+        AnalyticsManager.logEvent(`cross_${action === 'fiftyFifty' ? 'fifty_fifty' : action}_use`, { mode: this.#puzzleDefinition.mode });
+        this.renderFromModel();
+        if (action === 'review') this.showReviewModal(result.result);
+        if (result.result.levelComplete) this.recordCompletion(this.model.getState());
+    }
+
+    showReviewModal(result) {
+        const wrongCount = result.errors?.filter(({ code }) => code === 'WRONG_LETTER').length ?? 0;
+        if (!wrongCount) {
+            this.showInfoModal('Проверка завершена', 'Все верно! Так держать!');
+            return;
+        }
+        const countText = wrongCount === 1 ? '1 ошибка' : `${wrongCount} ошибки`;
+        const text = wrongCount === 1
+            ? `В этом уровне есть ${countText}. Проверьте уровень и найдите ошибку.`
+            : `В этом уровне есть ${countText}. Проверьте уровень и найдите все ошибки.`;
+        this.showInfoModal('Некоторые слова некорректны', text);
+    }
+
+    showAcquisitionModal(action) {
+        const label = action === 'hint' ? 'подсказки' : (action === 'review' ? 'проверки' : '50/50');
+        const title = action === 'hint' ? 'Пополнить подсказки' : (action === 'review' ? 'Пополнить проверки' : 'Пополнить 50/50');
+        const adapter = platformManager.adapter;
+        const hasNativeSdk = platformManager.platform === 'yandex' ? Boolean(adapter?.manager?.ysdk)
+            : platformManager.platform === 'vk' ? Boolean(adapter?.bridge)
+                : platformManager.platform === 'ok' ? Boolean(adapter?.fapi) : false;
+        const available = platformManager.capabilities?.ads === true && hasNativeSdk;
+        this.showModal(title, available
+            ? `Запустить рекламный ролик, чтобы получить ${label}? Награда зачислится только после подтверждённого просмотра.`
+            : `Сейчас нельзя получить ${label}: реклама недоступна на этой платформе. Магазин пока не доступен.`, {
+            primary: available ? 'Смотреть ролик' : null,
+            onPrimary: () => this.requestRewarded(action),
+        });
+    }
+
+    requestRewarded(action) {
+        if (this.helpBusy) return;
+        this.helpBusy = true;
+        this.renderFromModel();
+        let grantedLabel = null;
+        const request = this.helpService.acquireRewarded({
+            action,
+            platform: platformManager,
+            platformManager,
+            onGranted: () => { grantedLabel?.setText('Награда зачислена'); },
+            onSettled: () => {
+                this.helpBusy = false;
+                this.closeModal();
+                this.renderFromModel();
+            },
+        });
+        if (!request.ok) {
+            this.helpBusy = false;
+            this.closeModal();
+            this.showInfoModal('Награда недоступна', 'Рекламный ролик не запущен. Инвентарь не изменён.');
+            return;
+        }
+        grantedLabel = this.modalObjects.find((object) => object.type === 'Text' && object.text === 'Смотреть ролик') ?? null;
+    }
+
+    showInfoModal(title, text) { this.showModal(title, text); }
+
+    showModal(title, text, { primary = null, onPrimary = null } = {}) {
+        if (this.modalOpen) this.closeModal();
+        this.modalRestoreInputEnabled = this.inputEnabled;
+        this.modalOpen = true;
+        this.inputEnabled = false;
+        this.renderFromModel();
+        const { width, height } = this.scale;
+        const overlay = this.add.graphics().setDepth(1000);
+        overlay.fillStyle(0x080d18, 0.78);
+        overlay.fillRect(0, 0, width, height);
+        this.modalObjects.push(overlay);
+        const panel = this.add.graphics().setDepth(1001);
+        panel.fillStyle(0x202c47, 1);
+        panel.fillRoundedRect(55, 510, 500, 330, 26);
+        panel.lineStyle(2, 0x566581, 1);
+        panel.strokeRoundedRect(55, 510, 500, 330, 26);
+        this.modalObjects.push(panel);
+        this.modalObjects.push(this.add.text(305, 565, title, {
+            fontFamily: 'Arial, sans-serif', fontSize: '23px', fontStyle: 'bold', color: '#f8f5ed',
+            align: 'center', wordWrap: { width: 430 },
+        }).setOrigin(0.5).setDepth(1002));
+        this.modalObjects.push(this.add.text(305, 665, text, {
+            fontFamily: 'Arial, sans-serif', fontSize: '17px', color: '#d7deeb',
+            align: 'center', wordWrap: { width: 420 }, lineSpacing: 5,
+        }).setOrigin(0.5).setDepth(1002));
+        if (primary) this.addModalButton(305, 765, primary, onPrimary, 1003);
+        this.addModalButton(305, primary ? 810 : 785, 'Закрыть', () => { if (!this.helpBusy) this.closeModal(); }, 1003);
+        const blocker = this.add.zone(width / 2, height / 2, width, height).setInteractive().setDepth(999);
+        blocker.on('pointerdown', (_pointer, _x, _y, event) => event?.stopPropagation?.());
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.());
+        this.modalObjects.push(blocker);
+    }
+
+    addModalButton(x, y, label, callback, depth) {
+        const g = this.add.graphics().setDepth(depth);
+        g.fillStyle(0x425573, 1);
+        g.fillRoundedRect(x - 115, y - 23, 230, 46, 18);
+        g.lineStyle(1, 0x8294b4, 1);
+        g.strokeRoundedRect(x - 115, y - 23, 230, 46, 18);
+        this.modalObjects.push(g);
+        const text = this.add.text(x, y, label, {
+            fontFamily: 'Arial, sans-serif', fontSize: '15px', fontStyle: 'bold', color: '#fffaf0',
+        }).setOrigin(0.5).setDepth(depth + 1);
+        this.modalObjects.push(text);
+        const zone = this.add.zone(x, y, 230, 46).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
+        zone.on('pointerup', (_pointer, _x, _y, event) => {
+            event?.stopPropagation?.();
+            callback?.();
+        });
+        this.modalObjects.push(zone);
+    }
+
+    closeModal() {
+        if (!this.modalOpen) return;
+        this.modalOpen = false;
+        for (const object of this.modalObjects.splice(0)) object.destroy?.();
+        this.inputEnabled = this.modalRestoreInputEnabled;
+        if (this.keyboard) this.renderFromModel();
     }
 
     drawTopBar() {
@@ -255,7 +436,9 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     enterLetter(letter, { physical = false } = {}) {
-        if (!this.canAcceptInput() || (!physical && !this.keyboardVisible)) return;
+        if (!this.canAcceptInput() || this.modalOpen || (!physical && !this.keyboardVisible)) return;
+        const normalized = String(letter).toUpperCase().replaceAll('Ё', 'Е');
+        if (this.model.getFiftyFiftyDisabledLetters(this.model.getState().selectedAnswerId).includes(normalized)) return;
         this.model.inputLetter(letter);
         this.recordInput();
         this.scheduleAttemptSave();
@@ -318,7 +501,7 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     canAcceptInput() {
-        if (!this.inputEnabled || this.transitionStarted || !this.model) return false;
+        if (!this.inputEnabled || this.modalOpen || this.transitionStarted || !this.model) return false;
         const state = this.model.getState();
         return !state.levelComplete;
     }
@@ -341,7 +524,7 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     returnHome() {
-        if (this.transitionStarted) return;
+        if (this.transitionStarted || this.modalOpen) return;
         this.transitionStarted = true;
         this.inputEnabled = false;
         this.flushAttemptSave();

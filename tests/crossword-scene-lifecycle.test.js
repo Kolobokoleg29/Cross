@@ -33,6 +33,8 @@ vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
             shellMocks.repoInstances.push(this);
         }
         getProfile() { return this.profile; }
+        applyInventoryOperation() { return { ok: true }; }
+        grantInventory() { return { ok: true }; }
         hasSeenModeTutorial() { return this.modeTutorialSeen; }
         markModeTutorialSeen(...args) { this.modeTutorialSeen = true; return this.calls.markModeTutorialSeen(...args); }
         getAttempt(id) { return this.profile.attempts[id] ?? null; }
@@ -261,6 +263,27 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         expect(globalThis.window.removeEventListener).toHaveBeenCalledTimes(5);
         expect(globalThis.document.addEventListener).toHaveBeenCalledTimes(5);
         expect(globalThis.document.removeEventListener).toHaveBeenCalledTimes(5);
+    });
+
+    it('guards 50/50 disabled letters on physical keyboard input while retaining required letters', () => {
+        const game = Object.create(CrosswordGameScene.prototype);
+        const puzzle = { id: 'physical-5050', answers: [{ id: 'a1', answer: 'КОТ', symbols: [1, 2, 3], locks: [] }], quoteCells: [{ symbol: 1 }, { symbol: 2 }, { symbol: 3 }] };
+        game.model = new QuotePuzzleModel(puzzle);
+        game.model.selectAnswer('a1');
+        game.model.applyFiftyFifty('a1');
+        game.inputEnabled = true;
+        game.transitionStarted = false;
+        game.modalOpen = false;
+        game.keyboardVisible = true;
+        game.recordInput = vi.fn();
+        game.scheduleAttemptSave = vi.fn();
+        game.renderFromModel = vi.fn();
+        game.handlePhysicalKey({ key: 'А', preventDefault: vi.fn() });
+        expect(game.model.getState().entries.a1[0].entered).toBeNull();
+        expect(game.recordInput).not.toHaveBeenCalled();
+        game.handlePhysicalKey({ key: 'К', preventDefault: vi.fn() });
+        expect(game.model.getState().entries.a1[0]).toMatchObject({ entered: 'К', correct: true });
+        expect(game.recordInput).toHaveBeenCalledTimes(1);
     });
 
     it('allows another Game → Home after the same Game scene instance is re-entered', () => {

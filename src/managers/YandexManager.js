@@ -653,8 +653,8 @@ export class YandexManager {
         }
 
         if (!this.ysdk) {
-            // В локальном режиме или при отсутствии SDK – сразу выдаём награду
-            if (onRewardCallback) onRewardCallback();
+            // SDK absence is not a confirmed ad view and must never grant a reward.
+            if (onErrorCallback) onErrorCallback(new Error('Rewarded ads are unavailable.'));
             if (onCloseCallback) onCloseCallback();
             return;
         }

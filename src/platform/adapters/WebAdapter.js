@@ -93,9 +93,9 @@ export class WebAdapter extends BasePlatformAdapter {
         if (onCloseCallback) onCloseCallback();
     }
 
-    showRewardedVideo(onRewardCallback, onCloseCallback) {
-        // В локальной разработке сохраняем прежнее поведение YandexManager: награда выдаётся.
-        if (onRewardCallback) onRewardCallback();
-        if (onCloseCallback) onCloseCallback();
+    showRewardedVideo(onRewardCallback, onCloseCallback, onErrorCallback) {
+        // Web does not offer rewarded ads. Never treat this adapter as a completed view.
+        onErrorCallback?.(new Error('Rewarded ads are unavailable on Web.'));
+        onCloseCallback?.();
     }
 }

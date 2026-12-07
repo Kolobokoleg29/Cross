@@ -13,7 +13,7 @@ export class CyrillicKeyboard {
         this.objects = [];
     }
 
-    render(state, { visible = this.visible, enabled = this.enabled, keyStates = {} } = {}) {
+    render(state, { visible = this.visible, enabled = this.enabled, keyStates = {}, disabledLetters = [] } = {}) {
         this.clear();
         this.visible = visible;
         this.enabled = enabled;
@@ -38,6 +38,7 @@ export class CyrillicKeyboard {
         });
 
         const keyState = collectKeyState(state, keyStates);
+        for (const letter of disabledLetters) if (!keyState.has(letter)) keyState.set(letter, 'disabled');
         const keyWidth = 41;
         const keyGap = 3;
         const rowY = [zone.y - 56, zone.y - 22, zone.y + 12];
@@ -48,7 +49,7 @@ export class CyrillicKeyboard {
                 const x = startX + columnIndex * (keyWidth + keyGap);
                 const style = keyState.get(letter) ?? 'normal';
                 addKey(this.scene, this.objects, x, rowY[rowIndex], keyWidth, 30, letter, style, enabled, () => {
-                    if (enabled) this.onLetter?.(letter);
+                    if (enabled && style !== 'disabled') this.onLetter?.(letter);
                 });
             });
         });

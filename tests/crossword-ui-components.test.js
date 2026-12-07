@@ -105,6 +105,20 @@ describe('T-204 Phaser UI components', () => {
         expect(onLetter).toHaveBeenCalledWith('Й');
     });
 
+    it('renders 50/50 disabled keys and ignores their pointerup while keeping required keys active', () => {
+        const scene = createMockScene();
+        const onLetter = vi.fn();
+        const keyboard = new CyrillicKeyboard(scene, { onLetter, onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn() });
+        keyboard.render(modelState, { disabledLetters: ['Й'] });
+        const firstKey = scene.zones.find(({ width }) => width === 41);
+        const secondKey = scene.zones.filter(({ width }) => width === 41)[1];
+        firstKey.emit('pointerup');
+        expect(onLetter).not.toHaveBeenCalled();
+        secondKey.emit('pointerup');
+        expect(onLetter).toHaveBeenCalledOnce();
+        expect(onLetter).toHaveBeenCalledWith('Ц');
+    });
+
     it('keyboard hide/show and backspace/enter controls have one pointerup action each', () => {
         const scene = createMockScene();
         const onBackspace = vi.fn();

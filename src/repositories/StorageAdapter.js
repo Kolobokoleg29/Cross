@@ -228,6 +228,7 @@ export class StorageAdapter {
     }
 
     quarantine(raw, reason = 'invalid-document') {
+        this.status = 'error';
         try {
             const backup = JSON.stringify({ reason, capturedAt: Date.now(), raw: String(raw).slice(0, this.maxBackupChars) });
             localStorage.setItem(this.quarantineKey, backup);

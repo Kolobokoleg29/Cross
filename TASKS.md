@@ -26,9 +26,10 @@
 - **T-204 — ✅ accepted (R-014).** Worker implementation `b04ed92392cc10b955f0975475cac0c0c1fe68cb`, report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`; интегрирован в control merge `d77426febead5295ab0f106e410bac57d5c5e7f6`. QuoteView, AnswerRowsView, CluePanel и CyrillicKeyboard; independent browser touch/mouse tutorial, 76/76 tests. Evidence: `docs/review/t204-controller-r014.json`.
 - **T-205 — ✅ accepted (R-016).** Worker implementation/evidence `59e1716148b695b46db51485f975281c02951fe2`, report/HEAD `b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3`; интегрирован в control merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. CrosswordProgressRepository, EconomyService, точный resume, lifecycle flush, completion/restart и corrupt/quota/two-tab policy независимо подтверждены; 92/92 tests. Evidence: `docs/review/t205-controller-r016.json`.
 - **T-206A — ✅ accepted (R-017).** Worker implementation `02843a9e5a12f5ddc70e8cc1ee3abfa3e452cc3f`, report/HEAD `01af1a0702dfe148fc6981f99f5ec281c6313578`; интегрирован в control merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`. Четыре runtime modes, exact tutorial, dev-only fixtures, first-use persistence, compose keyboard, independent browser/video evidence подтверждены; 100/100 tests. Evidence: `docs/review/t206a/controller-r017.json`.
+- **T-206B — ✅ accepted (R-019).** Worker implementation `de006204c22efa719997c92e83bd6ad05477165e`, report/HEAD `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`; интегрирован в control merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`. Exact tutorial + 12 authored production puzzles, quotas 4/3/3/2, orders 1–12, four topics, 13/87 production answers, editorial review и independent 146/146 content audit/autoplay подтверждены; 104/104 tests. Evidence: `docs/review/t206b/controller-r019.json`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
-- T-206A закрыт. Worker начинает T-206B только после fast-forward на control HEAD, содержащий R-017 acceptance/R-018 и merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`, без force-push. T-207+ остаются запрещены до accepted T-206B.
-- T-206B назначен текущему worker как следующий последовательный P0 content scope. Параллельный запуск T-207 остаётся запрещён до accepted T-206B.
+- T-206A и T-206B закрыты. Worker начинает T-207 только после fast-forward на control HEAD, содержащий R-019 acceptance/R-020 и merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`, без force-push. T-208+ остаются запрещены до accepted T-207.
+- T-207 назначен текущему worker как следующий последовательный P0 scope: hints/review/locks/50-50 и честные acquisition paths. Параллельный запуск T-208 остаётся запрещён до accepted T-207.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -203,7 +204,7 @@
 
 ## T-206B — Authored/licensed production content pack
 
-**Зависимости:** accepted T-201 и accepted/integrated T-206A. **Приоритет:** P0. **Статус:** 📌 assigned (R-018). Активное задание: `WORKER_BRIEF.md`; архив T-206A: `WORKER_BRIEF_T-206A.md`.
+**Зависимости:** accepted T-201 и accepted/integrated T-206A. **Приоритет:** P0. **Статус:** ✅ accepted (R-019). Evidence: `docs/review/t206b/controller-r019.json`; архив задания: `WORKER_BRIEF_T-206B.md`.
 
 Сделать:
 
@@ -224,7 +225,7 @@
 
 ## T-207 — Hints, review, locks, 50/50, acquisition paths
 
-**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0 для hint/review/locks; 50/50 можно выделить в P1 только если UI не показывается.
+**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0. **Статус:** 📌 assigned (R-020). Активное задание: `WORKER_BRIEF.md`.
 
 Сделать:
 - [ ] Hint inventory/reveal one/last-letter completion; counters and animations.

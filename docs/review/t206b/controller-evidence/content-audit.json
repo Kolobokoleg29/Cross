@@ -1,0 +1,1512 @@
+{
+  "task": "T-206B",
+  "review": "R-019",
+  "baseSha": "b126288a045ad60eeb6054f78cde23c3de0aea29",
+  "reportHead": "1b7c5080edb15cf04f24232ea0bfb7633716fd9e",
+  "startedAt": "2026-12-07T13:22:41.647Z",
+  "assertions": [
+    {
+      "name": "tutorial deep-equals accepted base",
+      "pass": true,
+      "detail": {
+        "current": "5e2e10b1f8d8a4b7c9cbf20375a9b9b07a0612341c669d79951fe91b9dacc2d3",
+        "base": "5e2e10b1f8d8a4b7c9cbf20375a9b9b07a0612341c669d79951fe91b9dacc2d3"
+      }
+    },
+    {
+      "name": "production validation with accepted tutorial audit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "production count and helpers",
+      "pass": true,
+      "detail": {
+        "puzzles": 13,
+        "ordered": 13,
+        "stats": {
+          "puzzles": 13,
+          "answers": 87,
+          "symbols": 228,
+          "byMode": {
+            "definition": 5,
+            "synonym": 3,
+            "antonym": 3,
+            "compose": 2
+          },
+          "byTopic": {
+            "tutorial": 1,
+            "nature": 3,
+            "history": 3,
+            "science": 3,
+            "culture": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "new quotas",
+      "pass": true,
+      "detail": {
+        "definition": 4,
+        "synonym": 3,
+        "antonym": 3,
+        "compose": 2
+      }
+    },
+    {
+      "name": "topics/orders/ids",
+      "pass": true,
+      "detail": {
+        "topics": {
+          "nature": 3,
+          "history": 3,
+          "science": 3,
+          "culture": 3
+        },
+        "orders": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "uniqueIds": 12
+      }
+    },
+    {
+      "name": "tutorial production-only lookup",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all ten dev fixtures isolated",
+      "pass": true,
+      "detail": [
+        "dev-allow-unused",
+        "dev-antonym-01",
+        "dev-antonym-02",
+        "dev-compose-01",
+        "dev-compose-02",
+        "dev-definition-01",
+        "dev-definition-02",
+        "dev-synonym-01",
+        "dev-synonym-02",
+        "dev-yo-normalization"
+      ]
+    },
+    {
+      "name": "tutorial_ru validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "tutorial_ru autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "tutorial_ru quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ПРАВИЛА ИГРЫ",
+        "auto": "ПРАВИЛА ИГРЫ"
+      }
+    },
+    {
+      "name": "tutorial_ru answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    },
+    {
+      "name": "tutorial_ru independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "tutorial_ru model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-definition-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-definition-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-definition-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ.",
+        "auto": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ."
+      }
+    },
+    {
+      "name": "nature-definition-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "nature-definition-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "nature-definition-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-definition-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "nature-definition-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 7,
+        "types": [
+          "definition"
+        ]
+      }
+    },
+    {
+      "name": "nature-definition-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nature-definition-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-definition-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-definition-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-definition-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ.",
+        "auto": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ."
+      }
+    },
+    {
+      "name": "history-definition-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      }
+    },
+    {
+      "name": "history-definition-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "history-definition-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-definition-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "history-definition-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 7,
+        "types": [
+          "definition"
+        ]
+      }
+    },
+    {
+      "name": "history-definition-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-definition-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "science-definition-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ.",
+        "auto": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ."
+      }
+    },
+    {
+      "name": "science-definition-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      }
+    },
+    {
+      "name": "science-definition-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "science-definition-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "science-definition-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "definition"
+        ]
+      }
+    },
+    {
+      "name": "science-definition-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "science-definition-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "science-definition-02 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-02 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-02 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА.",
+        "auto": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА."
+      }
+    },
+    {
+      "name": "science-definition-02 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18"
+        ]
+      }
+    },
+    {
+      "name": "science-definition-02 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "science-definition-02 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-definition-02 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "science-definition-02 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "definition"
+        ]
+      }
+    },
+    {
+      "name": "science-definition-02 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "science-definition-02 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nature-synonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-synonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-synonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ.",
+        "auto": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ."
+      }
+    },
+    {
+      "name": "nature-synonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      }
+    },
+    {
+      "name": "nature-synonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "nature-synonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-synonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "nature-synonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 9,
+        "types": [
+          "synonym"
+        ]
+      }
+    },
+    {
+      "name": "nature-synonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nature-synonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "culture-synonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-synonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-synonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ.",
+        "auto": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ."
+      }
+    },
+    {
+      "name": "culture-synonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23"
+        ]
+      }
+    },
+    {
+      "name": "culture-synonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "culture-synonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-synonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "culture-synonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 8,
+        "types": [
+          "synonym"
+        ]
+      }
+    },
+    {
+      "name": "culture-synonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "culture-synonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-synonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-synonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-synonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ.",
+        "auto": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ."
+      }
+    },
+    {
+      "name": "history-synonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18"
+        ]
+      }
+    },
+    {
+      "name": "history-synonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "history-synonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-synonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "history-synonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 8,
+        "types": [
+          "synonym"
+        ]
+      }
+    },
+    {
+      "name": "history-synonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-synonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nature-antonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-antonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-antonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА.",
+        "auto": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА."
+      }
+    },
+    {
+      "name": "nature-antonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      }
+    },
+    {
+      "name": "nature-antonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "nature-antonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nature-antonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "nature-antonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "antonym"
+        ]
+      }
+    },
+    {
+      "name": "nature-antonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nature-antonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-antonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-antonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-antonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА.",
+        "auto": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА."
+      }
+    },
+    {
+      "name": "history-antonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      }
+    },
+    {
+      "name": "history-antonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 1,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "history-antonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "history-antonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "history-antonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "antonym"
+        ]
+      }
+    },
+    {
+      "name": "history-antonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "history-antonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "culture-antonym-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-antonym-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-antonym-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ.",
+        "auto": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ."
+      }
+    },
+    {
+      "name": "culture-antonym-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      }
+    },
+    {
+      "name": "culture-antonym-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "culture-antonym-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-antonym-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "culture-antonym-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "antonym"
+        ]
+      }
+    },
+    {
+      "name": "culture-antonym-01 no compose groups",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "culture-antonym-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "science-compose-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-compose-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-compose-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ.",
+        "auto": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ."
+      }
+    },
+    {
+      "name": "science-compose-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      }
+    },
+    {
+      "name": "science-compose-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "science-compose-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "science-compose-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "science-compose-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 6,
+        "types": [
+          "compose"
+        ]
+      }
+    },
+    {
+      "name": "science-compose-01/a1 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "РАД",
+          "УГА"
+        ],
+        "answer": "РАДУГА"
+      }
+    },
+    {
+      "name": "science-compose-01/a2 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ДОЖ",
+          "ДЬ"
+        ],
+        "answer": "ДОЖДЬ"
+      }
+    },
+    {
+      "name": "science-compose-01/a3 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "СОЛ",
+          "НЦЕ"
+        ],
+        "answer": "СОЛНЦЕ"
+      }
+    },
+    {
+      "name": "science-compose-01/a4 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ТИ",
+          "ХОЙ"
+        ],
+        "answer": "ТИХОЙ"
+      }
+    },
+    {
+      "name": "science-compose-01/a5 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ЗЕМ",
+          "ЛЕЙ"
+        ],
+        "answer": "ЗЕМЛЕЙ"
+      }
+    },
+    {
+      "name": "science-compose-01/a6 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "СОЕ",
+          "ДИН",
+          "ЯЕТ"
+        ],
+        "answer": "СОЕДИНЯЕТ"
+      }
+    },
+    {
+      "name": "science-compose-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "culture-compose-01 validator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-compose-01 autosolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-compose-01 quote decodes",
+      "pass": true,
+      "detail": {
+        "decoded": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ.",
+        "auto": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ."
+      }
+    },
+    {
+      "name": "culture-compose-01 answer codes all used in quote",
+      "pass": true,
+      "detail": {
+        "codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      }
+    },
+    {
+      "name": "culture-compose-01 independent model autoplay",
+      "pass": true,
+      "detail": {
+        "passes": 2,
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "culture-compose-01 model restore",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "culture-compose-01 source/metadata",
+      "pass": true,
+      "detail": {
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "factSource": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+        "reward": {
+          "coins": 10
+        }
+      }
+    },
+    {
+      "name": "culture-compose-01 answers metadata",
+      "pass": true,
+      "detail": {
+        "answers": 8,
+        "types": [
+          "compose"
+        ]
+      }
+    },
+    {
+      "name": "culture-compose-01/a1 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ПРЕМ",
+          "ЬЕРА"
+        ],
+        "answer": "ПРЕМЬЕРА"
+      }
+    },
+    {
+      "name": "culture-compose-01/a2 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "СОБ",
+          "ИРАЕТ"
+        ],
+        "answer": "СОБИРАЕТ"
+      }
+    },
+    {
+      "name": "culture-compose-01/a3 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ЗРИТ",
+          "ЕЛЕЙ"
+        ],
+        "answer": "ЗРИТЕЛЕЙ"
+      }
+    },
+    {
+      "name": "culture-compose-01/a4 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ТЕ",
+          "АТР"
+        ],
+        "answer": "ТЕАТР"
+      }
+    },
+    {
+      "name": "culture-compose-01/a5 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "НАП",
+          "ОЛНЯЕТ"
+        ],
+        "answer": "НАПОЛНЯЕТ"
+      }
+    },
+    {
+      "name": "culture-compose-01/a6 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "З",
+          "АЛ"
+        ],
+        "answer": "ЗАЛ"
+      }
+    },
+    {
+      "name": "culture-compose-01/a7 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ЖИВ",
+          "ЫМ"
+        ],
+        "answer": "ЖИВЫМ"
+      }
+    },
+    {
+      "name": "culture-compose-01/a8 compose multiset",
+      "pass": true,
+      "detail": {
+        "groups": [
+          "ГО",
+          "ЛОСОМ"
+        ],
+        "answer": "ГОЛОСОМ"
+      }
+    },
+    {
+      "name": "culture-compose-01 no url/dev markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "worker inventory agrees with content",
+      "pass": true,
+      "detail": [
+        "nature-definition-01",
+        "history-definition-01",
+        "science-definition-01",
+        "science-definition-02",
+        "nature-synonym-01",
+        "culture-synonym-01",
+        "history-synonym-01",
+        "nature-antonym-01",
+        "history-antonym-01",
+        "culture-antonym-01",
+        "science-compose-01",
+        "culture-compose-01"
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "nature-definition-01",
+      "order": 1,
+      "mode": "definition",
+      "topicId": "nature",
+      "answers": 7,
+      "decodedQuote": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "history-definition-01",
+      "order": 2,
+      "mode": "definition",
+      "topicId": "history",
+      "answers": 7,
+      "decodedQuote": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "science-definition-01",
+      "order": 3,
+      "mode": "definition",
+      "topicId": "science",
+      "answers": 6,
+      "decodedQuote": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "science-definition-02",
+      "order": 4,
+      "mode": "definition",
+      "topicId": "science",
+      "answers": 6,
+      "decodedQuote": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "nature-synonym-01",
+      "order": 5,
+      "mode": "synonym",
+      "topicId": "nature",
+      "answers": 9,
+      "decodedQuote": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "culture-synonym-01",
+      "order": 6,
+      "mode": "synonym",
+      "topicId": "culture",
+      "answers": 8,
+      "decodedQuote": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "history-synonym-01",
+      "order": 7,
+      "mode": "synonym",
+      "topicId": "history",
+      "answers": 8,
+      "decodedQuote": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "nature-antonym-01",
+      "order": 8,
+      "mode": "antonym",
+      "topicId": "nature",
+      "answers": 6,
+      "decodedQuote": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "history-antonym-01",
+      "order": 9,
+      "mode": "antonym",
+      "topicId": "history",
+      "answers": 6,
+      "decodedQuote": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "culture-antonym-01",
+      "order": 10,
+      "mode": "antonym",
+      "topicId": "culture",
+      "answers": 6,
+      "decodedQuote": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "science-compose-01",
+      "order": 11,
+      "mode": "compose",
+      "topicId": "science",
+      "answers": 6,
+      "decodedQuote": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    },
+    {
+      "id": "culture-compose-01",
+      "order": 12,
+      "mode": "compose",
+      "topicId": "culture",
+      "answers": 8,
+      "decodedQuote": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ.",
+      "modelAutoplay": true,
+      "validator": true,
+      "resume": true
+    }
+  ],
+  "result": "pass",
+  "finishedAt": "2026-12-07T13:22:41.841Z"
+}

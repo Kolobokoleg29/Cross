@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201/T-202/T-203/T-204 приняты**. Текущая задача — **T-205 local progress/resume/economy transactions (R-015)**; T-206+ заблокированы до её приёмки.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-206B приняты и интегрированы**. Текущая задача — **T-207 hints/review/locks/50-50/acquisition (R-020)**; T-208+ заблокированы до её приёмки.
 
 ### Факты, изменившие план
 
@@ -22,12 +22,15 @@
 | T-202: portrait shell/new scene graph | ✅ accepted (R-009) | Worker commit `520fad8`, merge `3b509ae`; high-DPI/restart-safe navigation PASS |
 | T-203: pure QuotePuzzleModel | ✅ accepted (R-012) | Correction `fc02cb2`, merge `885dc02`; 63/63 tests, model fuzz/regressions PASS |
 | T-204: quote UI, answers, ЙЦУКЕН/physical keyboard | ✅ accepted (R-014) | Worker `b04ed92`, report `2c67709`, merge `d77426f`; 76/76 tests, independent browser PASS |
-| T-205: progress repository, resume, transactions | 📌 assigned (R-015) | Worker fast-forward на control HEAD с R-014/R-015, затем обычный implementation commit |
-| T-206A/T-206B…T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
+| T-205: progress repository, resume, transactions | ✅ accepted (R-016) | Merge `ccfa607`; 92/92 tests, independent save/resume/economy PASS |
+| T-206A: four-mode runtime/tutorial | ✅ accepted (R-017) | Merge `ee3dcff`; 100/100 tests, independent 63 browser assertions + video |
+| T-206B: authored production content | ✅ accepted (R-019) | Merge `fd5b0d0`; 104/104 tests, 13/87 production, content audit 146/146 |
+| T-207: hints/review/locks/50-50/acquisition | 📌 assigned (R-020) | Worker fast-forward на control HEAD с R-019/R-020, затем обычный implementation commit |
+| T-208…T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-204 worker report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`: clean tests/build PASS, independent tutorial touch/mouse, wrong/correction/backspace/next/completion, physical keyboard, responsive viewports, 5+5 navigation cycles, `notifyReadyCount = 1`, one active scene, 0 console/network/SEVEREX errors. Evidence: `docs/review/t204-controller-r014.json`.
+**Последняя проверка:** T-206B worker report `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`: clean checkout 104/104 tests, validator 13/87, build:all PASS; independent 146/146 content/model/autoplay audit, tutorial hash exact, all four production bundle isolation scans and focused Chromium smoke 8/8 PASS. Evidence: `docs/review/t206b/controller-r019.json`.
 
 ## Что сохраняем из прежней работы
 
@@ -42,7 +45,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202 portrait shell после исправления high-DPI (R-009), T-203 model (R-012) и T-204 gameplay UI (R-014); выполнить T-205 save/resume/transactions, затем последовательно T-206A…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017) и T-206B content (R-019). ✅ Выполнять последовательно T-207…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 
@@ -60,7 +63,10 @@
 - `REFERENCE_ANALYSIS.md` — фактический разбор APK/MP4, evidence/unknowns.
 - `GAME_SPEC.md` — механика, UX, контент, экономика, архитектура, P0/P1/P2.
 - `TASKS.md` — новый worker backlog T-201…T-213 и legacy-задачи.
-- `WORKER_BRIEF.md` — активное задание T-205 для сотрудника.
+- `WORKER_BRIEF.md` — активное задание T-207 для сотрудника.
+- `WORKER_BRIEF_T-206B.md` — историческое принятое задание T-206B.
+- `WORKER_BRIEF_T-206A.md` — историческое принятое задание T-206A.
+- `WORKER_BRIEF_T-205.md` — историческое принятое задание T-205.
 - `WORKER_BRIEF_T-204.md` — историческое принятое задание T-204.
 - `WORKER_BRIEF_T-203.md` — историческое принятое задание T-203.
 - `ACCEPTANCE.md` — матрица приёмки и stop-условия.

@@ -1,0 +1,139 @@
+{
+  "task": "T-206B",
+  "review": "R-019",
+  "reportHead": "1b7c5080edb15cf04f24232ea0bfb7633716fd9e",
+  "startedAt": "2026-12-07T13:22:52.574Z",
+  "assertions": [
+    {
+      "name": "production tutorial mode unchanged",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "q1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "definition",
+        "devFixture": false
+      }
+    },
+    {
+      "name": "first-use card still shown on fresh profile",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "inputEnabled": false
+      }
+    },
+    {
+      "name": "close and ordinary input still work",
+      "pass": true,
+      "detail": {
+        "entered": "Г",
+        "inputEnabled": true
+      }
+    },
+    {
+      "name": "raw save excludes unrevealed tutorial answers",
+      "pass": true,
+      "detail": {
+        "bytes": 2324
+      }
+    },
+    {
+      "name": "refresh suppresses card and restores entry",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "entered": "Г"
+      }
+    },
+    {
+      "name": "dev compose fixture still loads independently",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "a1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "compose",
+        "devFixture": true
+      }
+    },
+    {
+      "name": "no browser console/page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no external requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "result": "pass",
+  "finishedAt": "2026-12-07T13:23:05.705Z"
+}

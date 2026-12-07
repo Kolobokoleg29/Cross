@@ -4,6 +4,37 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-020 — T-207 assigned
+
+**Решение:** `T-207 = ASSIGNED` после accepted/integrated T-205/T-206A/T-206B. Активное задание переписано в `WORKER_BRIEF.md`; T-206B brief сохранён как `WORKER_BRIEF_T-206B.md`.
+
+**Scope:** inventory-gated hint/review/50-50, все четыре lock variants и честные acquisition paths. Model/validator/content/T-205 save/economy semantics остаются frozen. Запрещены бесплатная выдача при нуле, negative inventory, fake web rewarded, reward до confirmed callback, прямые localStorage/SDK calls, новые lock rules, shop/SKU/prices и T-208+.
+
+**Следующее действие:** worker fast-forward на control HEAD, содержащий R-019 acceptance/R-020 и merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`, без force-push. После публикации контролёр независимо проверит transactions/idempotency, hint/review/50-50, locks, mocked rewarded callbacks, refresh/resume/completion, responsive/browser/network/privacy и production/dev isolation. До accepted T-207 следующая задача не назначается.
+
+## 07.12.2026 — R-019 — T-206B accepted and integrated
+
+**Worker implementation:** `de006204c22efa719997c92e83bd6ad05477165e`. **Report/HEAD:** `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`. **Base:** `b126288a045ad60eeb6054f78cde23c3de0aea29`. **Control merge:** `fd5b0d06d758d28b00747b71be309b77b2b4ceff`.
+
+**Решение:** `accepted`. Worker history обычный fast-forward без force-push/rebase; published SHA совпали. T-207/T-208 и новые механики не начаты.
+
+### Независимо подтверждено
+
+- Полный diff: 9 файлов, 6106 insertions/61 deletions — только authored production content, content docs/tests и report/evidence. `QuotePuzzleModel.js`, `QuoteContentValidator.js`, T-206A runtime/UI, tutorial reference и T-205 persistence/economy byte-identical к base. `git diff --check` чистый; `.gitignore`, dist и unrelated files не затронуты.
+- Detached clean checkout report SHA: `npm ci` — **PASS**; `npm test` — **104/104 PASS** в 9 files; `npm run validate:levels` — **PASS**, 13 production puzzles / 87 answers / 228 aggregate per-puzzle symbols; `npm run build:all` — **PASS** Yandex/VK/OK/Web. Ожидаемые warnings: 5 dev-tree advisories, `UNUSED_DEV_SYMBOL`, Vite large chunk.
+- Independent content audit **146/146 PASS**: 12 новых пазлов, quotas 4/3/3/2, orders 1–12, nature/history/science/culture по 3; 4–9 answers; source/license/editorial metadata; quote/symbol resolution; compose multiset groups 3+3 и 4+4; 10 dev fixtures остаются `devOnly` и вне production. Exact tutorial deep-equals base, SHA-256 `5e2e10b1f8d8a4b7c9cbf20375a9b9b07a0612341c669d79951fe91b9dacc2d3`, order 0, reward 0.
+- Validator/model autoplay независимо пройден для всех 13 production puzzles до `levelComplete`; serialize/restore проверен для каждого. Worker inventory 13/87 и 12 new/83 answers совпадает с raw JSON/decoded quotes.
+- Редакторски проверены все 12 новых clues/answers, quotes/facts/synonyms/antonyms/compose groups/locks/source stamps. Факты — original general-knowledge summaries без неподтверждённых дат/чисел и атрибутированных цитат. Uniform 10-coin reward зафиксирован как authored choice, не reference economy.
+- Production bundles Yandex/VK/OK/Web: 10 dev IDs и `devPuzzle` отсутствуют, новые static IDs присутствуют; runtime network loader не добавлен.
+- Focused independent Chromium smoke **8/8 PASS**: production tutorial definition, first-use card, immediate ЙЦУКЕН input, refresh/card suppression/exact letter restore, raw-save privacy, DEV-only compose selector; console/page errors и external requests = 0. Полный R-017 browser/video matrix не повторялся для неизменённых UI/runtime.
+- Evidence: `docs/review/t206b/controller-r019.json`, `docs/review/t206b/controller-evidence/content-audit.json`, `browser-smoke.json`.
+
+### Принятые границы и warnings
+
+Новый production pack пока content-only и не подключён к Home/progression до T-208. T-207 help/locks/acquisition, T-208+ и full shop не начаты. Project-authored metadata не является внешней лицензией. Headless Chromium smoke only; physical devices/other engines не проверялись. Non-blocking: npm advisories, expected `UNUSED_DEV_SYMBOL`, Vite large chunks.
+
+**Следующее действие:** T-206B закрыт и интегрирован. Назначен T-207 как R-020; worker fast-forward на control HEAD с R-019 acceptance/R-020 и merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`, без force-push.
+
 ## 07.12.2026 — R-018 — T-206B assigned
 
 **Решение:** `T-206B = ASSIGNED` после accepted/integrated T-206A. Активное задание переписано в `WORKER_BRIEF.md`; T-206A brief сохранён как `WORKER_BRIEF_T-206A.md`.

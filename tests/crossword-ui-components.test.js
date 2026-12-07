@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AnswerRowsView } from '../src/components/crossword/AnswerRowsView.js';
 import { CluePanel } from '../src/components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../src/components/crossword/CyrillicKeyboard.js';
+import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.js';
 
 class MockDisplayObject {
     constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '') {
@@ -9,6 +10,7 @@ class MockDisplayObject {
     }
     fillStyle() { return this; }
     fillRoundedRect() { return this; }
+    fillRect() { return this; }
     strokeRoundedRect() { return this; }
     lineStyle() { return this; }
     clear() { return this; }
@@ -67,6 +69,23 @@ const modelState = {
 };
 
 describe('T-204 Phaser UI components', () => {
+    it('mode tutorial card exposes one close action and destroys its overlay objects', () => {
+        const scene = createMockScene();
+        const onClose = vi.fn();
+        const card = new ModeTutorialCard(scene, {
+            mode: 'compose', title: 'Составьте: Четыре + Четыре = Один',
+            tips: ['Найдите ответ из букв.'],
+        }, onClose);
+        expect(scene.texts.some(({ text }) => text === 'Понятно')).toBe(true);
+        const close = scene.zones.find(({ width }) => width === 230);
+        close.emit('pointerdown');
+        expect(onClose).not.toHaveBeenCalled();
+        close.emit('pointerup');
+        expect(onClose).toHaveBeenCalledTimes(1);
+        card.destroy();
+        expect([...scene.graphics, ...scene.texts, ...scene.zones].every(({ destroyed }) => destroyed)).toBe(true);
+    });
+
     it('a keyboard tap invokes one letter callback on pointerup, not pointerdown', () => {
         const scene = createMockScene();
         const onLetter = vi.fn();

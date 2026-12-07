@@ -9,6 +9,7 @@ import {
     CYRILLIC_KEY_ROWS,
     mapPhysicalKey,
 } from '../src/game/crosswordUiViewModels.js';
+import { buildModeTutorialViewModel, MODE_TUTORIAL_LOCALIZATION } from '../src/game/crosswordModeTutorials.js';
 
 const tutorialDefinition = {
     answers: [
@@ -124,7 +125,10 @@ describe('T-204 safe UI view models', () => {
             '../src/components/crossword/AnswerRowsView.js',
             '../src/components/crossword/CluePanel.js',
             '../src/components/crossword/CyrillicKeyboard.js',
+            '../src/components/crossword/ModeTutorialCard.js',
             '../src/game/crosswordUiViewModels.js',
+            '../src/game/crosswordModeTutorials.js',
+            '../src/data/crossword-runtime-content.js',
         ];
         const sources = await Promise.all(files.map((file) => readFile(new URL(file, import.meta.url), 'utf8')));
         const modelImports = [...sources[0].matchAll(/^\s*import\s+.*?from\s+['"]([^'"]+)['"]/gmu)];
@@ -136,6 +140,30 @@ describe('T-204 safe UI view models', () => {
         expect(sceneAllowedPersistenceImports).not.toMatch(/from ['"][^'"]*(?:WordWheel|GameScene|MapScene|VictoryModal|(?:Economy|Progress|Daily|Settings|Purchases|Quests|Cloud|Storage)Repository|platform|analytics)[^'"]*['"]/iu);
         expect(uiSource).not.toMatch(/\b(?:localStorage|sessionStorage|fetch|XMLHttpRequest|oncePerPuzzle)\b/u);
         expect(uiSource).not.toContain('answer.answer');
+    });
+
+    it('uses exact mode tutorial localization keys and compose group rules', async () => {
+        const source = await readFile(new URL('../reference/apk/localization-relevant.tsv', import.meta.url), 'utf8');
+        const translations = new Map(source.trimEnd().split(/\r?\n/u).map((line) => {
+            const [key, value] = line.split('\t');
+            return [key, value];
+        }));
+        const everyTranslation = Object.values(MODE_TUTORIAL_LOCALIZATION).flatMap((mode) => (
+            mode.tips ? [[mode.titleKey, mode.title], ...mode.tipKeys.map((key, index) => [key, mode.tips[index]])]
+                : [[mode.title3Key, mode.title3], [mode.title4Key, mode.title4], [mode.tip1Key, mode.tip1], [mode.tip3Key, mode.tip3], [mode.tip4Key, mode.tip4]]
+        ));
+        for (const [key, text] of everyTranslation) expect(translations.get(key)).toBe(text);
+        expect(buildModeTutorialViewModel('definition')).toMatchObject({ mode: 'definition', titleKey: 'regular_title', tipKeys: ['regular_tip_1', 'regular_tip_2'] });
+        expect(buildModeTutorialViewModel('synonym')).toMatchObject({ mode: 'synonym', titleKey: 'synonyms_title' });
+        expect(buildModeTutorialViewModel('antonym')).toMatchObject({ mode: 'antonym', titleKey: 'antonyms_title' });
+        expect(buildModeTutorialViewModel('compose', ['АБА', 'РЖУ'])).toMatchObject({ mode: 'compose', groupShape: '3+3', titleKey: 'compose_3_title', tipKeys: ['compose_3_tip_2'], groups: ['АБА', 'РЖУ'] });
+        expect(buildModeTutorialViewModel('compose', ['ИНОВ', 'РДАГ'])).toMatchObject({ mode: 'compose', groupShape: '4+4', titleKey: 'compose_4_title', tipKeys: ['compose_4_tip_2'] });
+        expect(buildModeTutorialViewModel('compose', ['АА', 'БББ'])).toMatchObject({ mode: 'compose', groupShape: 'other', tipKeys: ['compose_4_tip_1'], groups: ['АА', 'БББ'] });
+        for (const type of ['definition', 'synonym', 'antonym']) {
+            expect(buildClueViewModel({ type, clue: 'Короткий вопрос.' })).toMatchObject({ mode: type, label: 'Вопрос:' });
+        }
+        expect(buildClueViewModel({ type: 'compose', clue: 'Составьте слово.', composeGroups: ['ИНОВ', 'РДАГ'] }))
+            .toMatchObject({ label: 'Загадка:', composeGroups: ['ИНОВ', 'РДАГ'] });
     });
 
     it('provides all ЙЦУКЕН letters and maps only unmodified, non-repeat physical keys', () => {

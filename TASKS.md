@@ -225,7 +225,7 @@
 
 ## T-207 — Hints, review, locks, 50/50, acquisition paths
 
-**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0. **Статус:** 🔄 changes_requested (R-021). Correction: `WORKER_BRIEF.md`; evidence: `docs/review/t207/controller-r021.json`.
+**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0. **Статус:** ✅ accepted (R-022). Evidence: `docs/review/t207/controller-r022.json`; historical assignment: `WORKER_BRIEF_T-207.md`.
 
 Сделать:
 - [ ] Hint inventory/reveal one/last-letter completion; counters and animations.

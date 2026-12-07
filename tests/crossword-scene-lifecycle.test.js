@@ -25,7 +25,7 @@ vi.mock('../src/platform/index.js', () => ({ platform: { notifyReady: vi.fn() } 
 vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
     CrosswordProgressRepository: class MockProgressRepository {
         constructor() {
-            this.profile = shellMocks.nextProfile ?? { completed: {}, attempts: {} };
+            this.profile = shellMocks.nextProfile ?? { completed: {}, attempts: {}, coins: 0, inventory: { hints: 3, reviews: 1 }, currentPuzzleByTopic: {} };
             shellMocks.nextProfile = null;
             this.modeTutorialSeen = shellMocks.nextModeTutorialSeen;
             shellMocks.nextModeTutorialSeen = true;
@@ -33,6 +33,8 @@ vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
             shellMocks.repoInstances.push(this);
         }
         getProfile() { return this.profile; }
+        getSettings() { return this.profile.settings ?? { sound: true, music: true, reducedMotion: false }; }
+        saveSettings() { return true; }
         applyInventoryOperation() { return { ok: true }; }
         grantInventory() { return { ok: true }; }
         hasSeenModeTutorial() { return this.modeTutorialSeen; }
@@ -69,6 +71,9 @@ function makeHomeScene() {
     scene.drawHero = vi.fn();
     scene.drawTutorialCard = vi.fn();
     scene.drawPrimaryAction = vi.fn();
+    scene.drawPuzzleList = vi.fn();
+    scene.drawFooter = vi.fn();
+    scene.events = { once: vi.fn() };
     return scene;
 }
 
@@ -115,14 +120,33 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         home.openGame();
         home.openGame();
         expect(home.scene.start).toHaveBeenCalledTimes(1);
-        expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene');
+        expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene', { puzzleId: 'tutorial_ru' });
 
         // Phaser reuses the instance and calls create() again on scene.start().
         home.create();
         home.openGame();
         home.openGame();
         expect(home.scene.start).toHaveBeenCalledTimes(2);
-        expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene');
+        expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene', { puzzleId: 'tutorial_ru' });
+    });
+
+    it('prioritizes a returned current-puzzle attempt over stale Home-instance selection and offers Continue', () => {
+        shellMocks.nextProfile = {
+            completed: { tutorial_ru: { completedAt: 1, bestMistakes: 0, bestTimeMs: 0, rewardClaimed: true } },
+            attempts: { 'nature-definition-01': { snapshot: {}, updatedAt: 2, metadata: { topic: 'nature', topicId: 'nature' } } },
+            currentPuzzleByTopic: { nature: 'nature-definition-01' },
+            coins: 0, inventory: { hints: 3, reviews: 1 },
+        };
+        const home = makeHomeScene();
+        home.selectedPuzzleId = 'tutorial_ru';
+        home.create();
+        expect(home.progression.current.id).toBe('nature-definition-01');
+        expect(home.selectedPuzzleId).toBe('nature-definition-01');
+
+        shellMocks.drawButton.mockReturnValue({ graphics: {}, text: { text: 'Продолжить' }, zone: {} });
+        home.drawPrimaryAction = CrosswordHomeScene.prototype.drawPrimaryAction;
+        home.drawPrimaryAction();
+        expect(shellMocks.drawButton.mock.calls.at(-1)[1].label).toBe('Продолжить');
     });
 
     it('removes the physical keyboard listener on shutdown', () => {

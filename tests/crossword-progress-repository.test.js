@@ -37,6 +37,16 @@ afterEach(() => {
 globalThis.localStorage = storage;
 
 describe('CrosswordProgressRepository single-document storage', () => {
+    it('saves additive settings and routes attempts by production topicId without changing schema', () => {
+        const repo = makeRepo({ platform: 'web' });
+        expect(repo.saveSettings({ sound: false, music: false, reducedMotion: true })).toBe(true);
+        expect(repo.saveSettings({ legacySetting: true })).toBe(false);
+        expect(repo.getProfile().schemaVersion).toBe(1);
+        expect(repo.getSettings()).toMatchObject({ sound: false, music: false, reducedMotion: true });
+        expect(repo.saveAttempt('nature-definition-01', { ...makeSnapshot(), puzzleId: 'nature-definition-01' }, { topic: 'nature', topicId: 'nature' })).toBe(true);
+        expect(repo.getProfile().currentPuzzleByTopic.nature).toBe('nature-definition-01');
+    });
+
     it('writes each logical commit once and flush does not repeat an already-synchronous write', () => {
         const repo = makeRepo({ platform: 'web' });
         storage.setItem.mockClear();

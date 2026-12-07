@@ -41,15 +41,17 @@ function validateRuntimePuzzle(puzzle, { allowDevFixtures }) {
     return validatePuzzle(puzzle, { allowDevFixtures }).ok;
 }
 
-function getProductionTutorial(options) {
-    const source = getPuzzleById(FALLBACK_ID);
+function getProductionPuzzle(puzzleId, options) {
+    const source = getPuzzleById(puzzleId) ?? getPuzzleById(FALLBACK_ID);
     if (!source) throw new Error('The embedded tutorial_ru puzzle is unavailable.');
     const normalized = normalizePuzzleModes(source, options);
     if (!validateRuntimePuzzle(normalized, { allowDevFixtures: false })) {
-        throw new Error('The accepted production tutorial_ru content failed runtime validation.');
+        throw new Error(`The embedded production puzzle ${source.id} failed runtime validation.`);
     }
     return normalized;
 }
+
+function getProductionTutorial(options) { return getProductionPuzzle(FALLBACK_ID, options); }
 
 /**
  * Resolve the embedded tutorial by default. The only fixture access path is an
@@ -58,7 +60,15 @@ function getProductionTutorial(options) {
 export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, warn = console.warn } = {}) {
     const canLoadFixtures = dev === true && import.meta.env.DEV === true;
     const options = { dev: canLoadFixtures, warn };
-    if (canLoadFixtures && typeof puzzleId === 'string' && puzzleId.length > 0) {
+    const requested = typeof puzzleId === 'string' && puzzleId.length > 0 ? puzzleId : null;
+    if (requested && getPuzzleById(requested)) {
+        return {
+            puzzle: getProductionPuzzle(requested, options),
+            isDevFixture: false,
+            requestedPuzzleId: requested,
+        };
+    }
+    if (canLoadFixtures && requested) {
         return import('./crossword-dev-fixtures.js').then(({ getDevPuzzleById }) => {
             const fixture = getDevPuzzleById(puzzleId);
             if (!fixture) {
@@ -76,7 +86,8 @@ export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, 
             return { puzzle: getProductionTutorial(options), isDevFixture: false, requestedPuzzleId: puzzleId };
         });
     }
-    return { puzzle: getProductionTutorial({ ...options, dev: canLoadFixtures }), isDevFixture: false, requestedPuzzleId: null };
+    if (requested && canLoadFixtures) warn(`[Word Cross] Development puzzle "${requested}" is unavailable; using tutorial_ru.`);
+    return { puzzle: getProductionTutorial({ ...options, dev: canLoadFixtures }), isDevFixture: false, requestedPuzzleId: canLoadFixtures ? requested : null };
 }
 
 export function clearModeNormalizationWarningsForTests() {

@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { loadRuntimePuzzle } from '../data/crossword-runtime-content.js';
+import { createProgressionModel } from '../game/ProgressionModel.js';
+import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNavigation.js';
 import { QuotePuzzleModel } from '../game/QuotePuzzleModel.js';
 import { buildModeTutorialViewModel } from '../game/crosswordModeTutorials.js';
 import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
@@ -26,6 +28,8 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.transitionStarted = false;
     }
 
+    init(data = {}) { this.routeData = data ?? {}; }
+
     create() {
         this.transitionStarted = false;
         this.inputEnabled = false;
@@ -36,9 +40,21 @@ export class CrosswordGameScene extends Phaser.Scene {
         drawShellBackground(this);
         this.drawTopBar();
 
-        const requestedPuzzleId = import.meta.env.DEV
-            ? new URLSearchParams(globalThis.location?.search ?? '').get('devPuzzle')
-            : null;
+        const devPuzzleId = import.meta.env.DEV
+            ? new URLSearchParams(globalThis.location?.search ?? '').get('devPuzzle') : null;
+        const requestedPuzzleId = this.routeData?.puzzleId ?? devPuzzleId ?? null;
+        this.progressRepository = new CrosswordProgressRepository();
+        enterCrosswordScene(this);
+        const progression = createProgressionModel(this.progressRepository.getProfile());
+        const requestedProduction = requestedPuzzleId ? progression.getPuzzle(requestedPuzzleId) : progression.firstAvailable;
+        const devFixtureRoute = !this.routeData?.puzzleId && Boolean(devPuzzleId && !requestedProduction);
+        if (!devFixtureRoute && (!requestedProduction || !requestedProduction.unlocked)) {
+            // Deny unknown or locked routes before loading content, creating a model, or touching attempt storage.
+            this.progressRepository.dispose();
+            this.transitionStarted = true;
+            startCrosswordScene(this, 'CrosswordHomeScene');
+            return;
+        }
         const loaded = loadRuntimePuzzle({ puzzleId: requestedPuzzleId, dev: import.meta.env.DEV });
         if (loaded && typeof loaded.then === 'function') {
             loaded.then((result) => {
@@ -52,9 +68,10 @@ export class CrosswordGameScene extends Phaser.Scene {
     initializePuzzle(loaded) {
         this.#puzzleDefinition = loaded.puzzle;
         this.isDevFixture = loaded.isDevFixture;
+        this.gameTitleText?.setText(this.#puzzleDefinition.title);
+        this.gameBadgeText?.setText(this.#puzzleDefinition.topicTitle?.toUpperCase() ?? 'ПАЗЛ');
         this.model = new QuotePuzzleModel(this.#puzzleDefinition);
         this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
-        this.progressRepository = new CrosswordProgressRepository();
         this.economyService = new EconomyService(this.progressRepository);
         this.helpObjects = [];
         this.modalObjects = [];
@@ -69,7 +86,7 @@ export class CrosswordGameScene extends Phaser.Scene {
             model: this.model,
             repository: this.progressRepository,
             puzzleId: this.#puzzleDefinition.id,
-            metadata: { topic: this.isDevFixture ? 'dev' : 'tutorial' },
+            metadata: { topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId, topicId: this.#puzzleDefinition.topicId },
         });
         const canPersistModeTutorial = typeof this.progressRepository.hasSeenModeTutorial === 'function';
         const modeTutorialPending = canPersistModeTutorial
@@ -83,6 +100,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.handleShutdown, this);
         setShellDiagnostic({
             scene: 'CrosswordGameScene',
+            puzzleId: this.#puzzleDefinition.id,
             puzzleMode: this.#puzzleDefinition.mode,
             devFixture: this.isDevFixture,
             gameInputCount: 0,
@@ -153,7 +171,8 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (!this.attemptDirty || !this.progressRepository || !this.model) return this.progressRepository?.getSaveStatus?.() ?? 'saved';
         this.attemptDirty = false;
         this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), {
-            topic: this.isDevFixture ? 'dev' : 'tutorial',
+            topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId,
+            topicId: this.#puzzleDefinition.topicId,
         });
         return this.progressRepository.flush();
     }
@@ -170,11 +189,18 @@ export class CrosswordGameScene extends Phaser.Scene {
             this.progressRepository.clearAttempt(this.#puzzleDefinition.id);
             return;
         }
-        this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
+        const completionResult = this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
             mistakes: state.mistakes,
             timeMs: state.elapsedMs,
             reward: this.#puzzleDefinition.reward?.coins ?? 0,
             operationId: `complete:${this.#puzzleDefinition.id}`,
+        });
+        if (!completionResult.ok || this.transitionStarted) return;
+        this.transitionStarted = true;
+        this.inputEnabled = false;
+        startCrosswordScene(this, 'CrosswordFactScene', {
+            puzzleId: this.#puzzleDefinition.id,
+            completionResult,
         });
     }
 
@@ -410,11 +436,11 @@ export class CrosswordGameScene extends Phaser.Scene {
         const backZone = this.add.zone(x, y, radius * 2 + 14, radius * 2 + 14).setInteractive({ useHandCursor: true });
         backZone.on('pointerup', () => this.returnHome());
 
-        addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Первый пазл', {
-            fontSize: '23px', fontStyle: 'bold', color: SHELL_COLORS.text,
+        this.gameTitleText = addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Загрузка пазла…', {
+            fontSize: '20px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 360 },
         });
-        addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ОБУЧЕНИЕ', {
-            width: 130, height: 31, fontSize: '11px', color: '#f6d98d', fill: 0x36445d,
+        this.gameBadgeText = addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
+            width: 150, height: 31, fontSize: '11px', color: '#f6d98d', fill: 0x36445d,
         });
     }
 
@@ -528,7 +554,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.transitionStarted = true;
         this.inputEnabled = false;
         this.flushAttemptSave();
-        this.scene.start('CrosswordHomeScene');
+        startCrosswordScene(this, 'CrosswordHomeScene');
     }
 }
 

@@ -144,12 +144,16 @@ describe('T-202 portrait shell foundation', () => {
         expect(source).not.toMatch(/dictionary|WordWheel|VictoryModal|levels\.json/i);
     });
 
-    it('keeps the Fact scene registered without routing to it from the shell', async () => {
-        const [home, game] = await Promise.all([
+    it('routes accepted production completion from Game to Fact while Home remains the launch scene', async () => {
+        const [home, game, fact] = await Promise.all([
             readSource('../src/scenes/CrosswordHomeScene.js'),
             readSource('../src/scenes/CrosswordGameScene.js'),
+            readSource('../src/scenes/CrosswordFactScene.js'),
         ]);
-        expect(home + game).not.toContain("scene.start('CrosswordFactScene')");
+        expect(home).not.toContain("scene.start('CrosswordFactScene')");
+        expect(game).toContain("startCrosswordScene(this, 'CrosswordFactScene'");
+        expect(game).toContain('completePuzzle');
+        expect(fact).toContain("'Поздравляем!'");
         expect(home.match(/\(\) => platform\.notifyReady\(\)/g)).toHaveLength(1);
         expect(home).toContain('createReadyNotifier');
     });

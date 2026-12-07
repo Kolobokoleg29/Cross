@@ -1,6 +1,17 @@
 # Активное задание T-203 — Pure QuotePuzzleModel + unit tests
 
-**Статус:** 📌 assigned (R-010). T-201/T-202 accepted. Worker реализует только чистую игровую модель и тесты; T-204+ не начинать.
+**Статус:** 🔄 changes_requested (R-011). Исходный worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6` не accepted. Worker исправляет только модель/тесты обычным fix commit от этого SHA, без rebase/force-push; T-204+ не начинать.
+
+## R-011 — обязательные исправления перед accepted
+
+Контролёр независимо подтвердил clean `npm ci`, **59/59 tests**, validator 11/11 и все четыре builds, но обнаружил четыре blocking defects. Полный evidence: `docs/review/t203-controller-r011.json`.
+
+1. **Serialize/restore валидной selection.** Завершённая модель производит `selectedAnswerId = "a1"`, `selectedLetterIndex = null`, `levelComplete = true`. `restore(serialize())` отклоняет этот собственный snapshot как `INVALID_SNAPSHOT`. Restore должен принимать `(knownAnswerId, null)`; неизвестные answer ids и невалидные integer indexes по-прежнему отклонять. Добавить round-trip тест полного завершения и выбора complete answer в незавершённом пазле.
+2. **Review после change/revert.** Сейчас dedup сравнивает текущую signature с последней проверенной: review A → изменить A→B→A → review снова считается duplicate и не расходуется. Требуется отдельное использование после любого изменения поля с последнего review. Сохранить защиту от немедленного double-tap и корректное поведение после restore. Не полагаться только на равенство signature.
+3. **Caret к следующему незавершённому ответу.** Если следующий незавершённый ответ полностью заполнен неверными буквами, empty-only поиск его пропускает. После завершения текущего ответа нужно выбрать следующий незавершённый ответ и первую подходящую editable/wrong позицию, даже если пустых ячеек нет. Добавить regression на этот случай.
+4. **50/50 selector до применения.** `getFiftyFiftyDisabledLetters(answerId)` на свежей модели возвращает elimination set при `fiftyFiftyAppliedByAnswer = false`, позволяя получить эффект без применения и вычислить обязательные буквы. Селектор должен отражать applied state: до применения — пусто/недоступно, после применения — стабильный набор; либо заменить его эквивалентным безопасным API. Добавить before/after/repeated/restore tests.
+
+**Fix base:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`, один обычный correction commit, без rebase/force-push. Можно синхронизировать control docs обычным merge при необходимости, но не переписывать историю. Повторить `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, `git diff --check`. В отчёте указать fix SHA, changed files, targeted tests и подтвердить отсутствие `oncePerPuzzle()`, T-204+ и новых правил.
 
 ## Обязательный старт
 

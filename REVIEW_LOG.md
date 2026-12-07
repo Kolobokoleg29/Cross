@@ -4,6 +4,30 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-011 — T-203 changes_requested
+
+**Worker commit:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **Base:** `3cfc32575bbdc740c470a6c1320fdf4c376cfb8c`. **Result:** `changes_requested`. T-203 не accepted; T-204+ остаётся заблокированным.
+
+### Независимо подтверждено
+
+- Base — прямой parent worker commit; diff содержит только `src/game/QuotePuzzleModel.js` и `tests/quote-puzzle-model.test.js`; `git diff --check` чистый.
+- Detached clean checkout точного worker SHA: `npm ci` — **PASS**; `npm test` — **59/59 PASS** в четырёх test files; `npm run validate:levels` — **PASS**, 11 valid puzzles; `npm run build:all` — **PASS** для Yandex/VK/OK/Web.
+- Модель не имеет imports; Phaser/DOM/storage/platform/repositories/timer/network не используются. `oncePerPuzzle()` отсутствует согласно уточнению; T-204 не начат.
+- Warnings не изменились: 5 dev-tree advisories, ожидаемый dev-only `UNUSED_DEV_SYMBOL`, Vite large chunk.
+
+### Blocking defects
+
+1. **Собственный snapshot завершённой попытки не восстанавливается.** После полного ввода `КОТ` модель закономерно имеет `selectedAnswerId = "a1"`, `selectedLetterIndex = null`, `levelComplete = true`. `restore(serialize())` возвращает `INVALID_SNAPSHOT: Snapshot selection is invalid`, потому что restore допускает только `(null, null)` или `(answerId, integer editable index)`. Аналогичное состояние возникает при выборе уже завершённого ответа в незавершённом пазле. Нужно принять валидный `(knownAnswerId, null)` и добавить round-trip tests завершения и выбора complete answer.
+2. **Review ошибочно остаётся duplicate после изменения поля.** Воспроизведение: review состояния A → `reviewsUsed = 1`; изменить A → B → A; повторный review возвращает `reviewDuplicate = true` и не увеличивает счётчик. Требование §6.5: review после изменения поля — отдельное использование. Нужно отслеживать изменение поля/монотонную revision с момента последнего review, а не только равенство текущей signature последней проверенной. Немедленный повторный клик без изменений по-прежнему не должен списываться дважды; защита должна сохраняться через serialize/restore.
+3. **Caret пропускает следующий незавершённый ответ, если в нём нет пустых ячеек.** При `a1=А`, `a2=Б`: заполнить a2 неверной `В`, затем завершить a1 правильной `А`. a2 остаётся незавершённым, но selection остаётся `a1/null`, потому что `#moveCaretAfterInput()` ищет в следующем ответе только empty editable cell. Требуется выбирать следующий незавершённый ответ и детерминированную editable/wrong позицию, даже если пустых ячеек уже нет.
+4. **Read-only 50/50 selector обходит состояние применения.** На свежей модели `fiftyFiftyAppliedByAnswer.a1 = false`, но `getFiftyFiftyDisabledLetters("a1")` уже возвращает 29 букв; дополнение множества раскрывает обязательные буквы. Селектор должен отражать текущее applied state: до применения — пусто/недоступно, после — стабильный набор; альтернативно предоставить эквивалентный безопасный API. Нужны before/after/repeated/restore tests.
+
+### Требуемое исправление
+
+Обычный fix commit от `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`, без rebase/force-push. Scope остаётся T-203 model/tests; `oncePerPuzzle()` не добавлять, T-204+ не начинать. Повторить `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, `git diff --check` и targeted regression tests для всех четырёх находок. Полные repro/expected/evidence: `docs/review/t203-controller-r011.json`.
+
+**Следующее действие:** worker публикует correction commit и report; контролёр повторяет focused R-011 checks и полный T-203 review. Только после accepted назначается T-204.
+
 ## 07.12.2026 — R-010 — T-203 assigned
 
 **Решение:** `T-203 = ASSIGNED` после accepted T-202. Активное задание переписано в `WORKER_BRIEF.md`; архив T-202 сохранён как `WORKER_BRIEF_T-202.md`. Scope: только чистая `QuotePuzzleModel` и unit tests; UI/storage/economy/content runtime не входят.

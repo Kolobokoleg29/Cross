@@ -22,9 +22,9 @@
 
 - **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`) и интегрирован в control history по R-006. Это принятый foundation, не готовая игра.
 - **T-202 — ✅ accepted (R-009).** Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. High-DPI и restart-safe navigation независимо подтверждены.
-- **T-203 — 📌 assigned (R-010).** Чистая `QuotePuzzleModel` + unit tests, без Phaser/DOM/platform/storage/UI. Задание: `WORKER_BRIEF.md`; архив T-202: `WORKER_BRIEF_T-202.md`.
+- **T-203 — 🔄 changes_requested (R-011).** Worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6` проходит clean tests/builds, но имеет четыре blocking model defects: restore собственной завершённой попытки, review после change/revert, caret к следующему незавершённому ответу без пустых ячеек и 50/50 selector до применения. Исправление — обычным commit от `8ad8dd5`, без rebase/force-push. Задание: `WORKER_BRIEF.md`; evidence: `docs/review/t203-controller-r011.json`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
-- Worker начинает T-203 только после fast-forward на control HEAD, содержащий R-010, без force-push. T-204+ остаётся запрещён до accepted T-203.
+- Worker исправляет T-203 от опубликованного implementation HEAD `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6` обычным fix commit. Rebase/force-push запрещены. T-204+ остаётся запрещён до accepted T-203; повторный fast-forward на control не требуется для локального исправления.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
@@ -95,7 +95,7 @@
 
 ## T-203 — Pure QuotePuzzleModel + unit tests
 
-**Зависимости:** accepted T-201/T-202 (можно параллелить UI после API freeze). **Приоритет:** P0. **Статус:** 📌 assigned (R-010).
+**Зависимости:** accepted T-201/T-202 (можно параллелить UI после API freeze). **Приоритет:** P0. **Статус:** 🔄 changes_requested (R-011). Worker SHA `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`; base `3cfc32575bbdc740c470a6c1320fdf4c376cfb8c`. Все команды проходят, но четыре blocking defects перечислены в `WORKER_BRIEF.md` R-011 и `docs/review/t203-controller-r011.json`.
 
 **Ограничение:** не придумывать сканворды, перекрёстные сетки, пересечения слов или неподтверждённые правила. Ядро — quote-decoding по спецификации. Открытые интернет-источники разрешены как референс/основа собственных материалов только с фиксацией источника и условий использования; при неоднозначности — вопрос контролёру, не импровизация. Подробности: `GAME_SPEC.md` §6.0.
 

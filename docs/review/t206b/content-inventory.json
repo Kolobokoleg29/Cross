@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 1,
+  "baseSha": "b126288a045ad60eeb6054f78cde23c3de0aea29",
+  "createdAt": "2026-12-07",
+  "sourceLicensePolicy": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+  "summary": {
+    "productionPuzzles": 13,
+    "newPuzzles": 12,
+    "totalAnswers": 87,
+    "newAnswerCount": 83,
+    "newModes": {
+      "definition": 4,
+      "synonym": 3,
+      "antonym": 3,
+      "compose": 2
+    },
+    "topicCounts": {
+      "nature": 3,
+      "history": 3,
+      "science": 3,
+      "culture": 3
+    },
+    "orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "aggregatePerPuzzleSymbols": 228,
+    "tutorialSerializedDataSha256": "5e2e10b1f8d8a4b7c9cbf20375a9b9b07a0612341c669d79951fe91b9dacc2d3"
+  },
+  "puzzles": [
+    {
+      "id": "nature-definition-01",
+      "mode": "definition",
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "title": "Лесная тишина",
+      "order": 1,
+      "answerCount": 7,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Участок земли, густо покрытый деревьями.",
+          "answer": "ЛЕС",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Мелкие капли воды на траве в прохладное утро.",
+          "answer": "РОСА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Вода, содержащаяся в воздухе, почве или растениях.",
+          "answer": "ВЛАГА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Сохраняет и не дает исчезнуть.",
+          "answer": "ХРАНИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Отсутствие слышимых звуков; в предложении — что хранит лес.",
+          "answer": "ТИШИНУ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Полный цикл времени, за который сменяются сезоны.",
+          "answer": "ГОД",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "definition",
+          "clue": "Верхняя разветвленная часть дерева.",
+          "answer": "КРОНА",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Лес и влага",
+        "text": "Лесная подстилка и растительность задерживают часть осадков и помогают воде постепенно проникать в почву.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "В лесу вода и растительность связаны: влага поддерживает жизнь, а покров почвы помогает ее удерживать.",
+      "decodedQuote": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ."
+    },
+    {
+      "id": "history-definition-01",
+      "mode": "definition",
+      "topicId": "history",
+      "topicTitle": "История",
+      "title": "Письма времени",
+      "order": 2,
+      "answerCount": 7,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Способность сохранять и воспроизводить пережитое.",
+          "answer": "ПАМЯТЬ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Сохраняет, не дает исчезнуть.",
+          "answer": "ХРАНИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Относящиеся к давнему времени; не новые.",
+          "answer": "СТАРЫЕ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Письменные сообщения, отправленные другому человеку.",
+          "answer": "ПИСЬМА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Последовательность событий и их длительность.",
+          "answer": "ВРЕМЯ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Охраняет, сохраняет с заботой.",
+          "answer": "БЕРЕЖЕТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "definition",
+          "clue": "Главное содержание, значение сказанного.",
+          "answer": "СМЫСЛ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Следы прошлого",
+        "text": "Письма помогают увидеть повседневную жизнь прошлого; исторический контекст становится яснее, когда разные свидетельства читают вместе.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Один документ дает голос частному опыту, а сопоставление документов помогает понять эпоху.",
+      "decodedQuote": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ."
+    },
+    {
+      "id": "science-definition-01",
+      "mode": "definition",
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "title": "Звук и пауза",
+      "order": 3,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Колебания, которые могут восприниматься слухом.",
+          "answer": "ЗВУК",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Перемещается, меняя положение.",
+          "answer": "ДВИЖЕТСЯ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Последовательными колебаниями, распространяющимися в среде.",
+          "answer": "ВОЛНАМИ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Краткий перерыв в звучании или действии.",
+          "answer": "ПАУЗА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Снова приносит или восстанавливает.",
+          "answer": "ВОЗВРАЩАЕТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Отсутствие слышимых звуков.",
+          "answer": "ТИШИНУ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Звук как волна",
+        "text": "Звук распространяется в материальной среде как механическая волна; в вакууме ему нечем передавать колебания.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Слышимость возникает благодаря колебаниям среды, а пауза делает структуру звучания заметнее.",
+      "decodedQuote": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ."
+    },
+    {
+      "id": "science-definition-02",
+      "mode": "definition",
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "title": "Мир частиц",
+      "order": 4,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Наименьшие частицы химического элемента, сохраняющие его свойства.",
+          "answer": "АТОМЫ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Очень малые составные единицы вещества.",
+          "answer": "ЧАСТИЦЫ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Перемещаются в пространстве.",
+          "answer": "ДВИЖУТСЯ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Делая иным, преобразуя.",
+          "answer": "МЕНЯЯ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Особенности, по которым можно описать и различить объект.",
+          "answer": "СВОЙСТВА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Материала, из которого состоят тела; форма слова после «свойства».",
+          "answer": "ВЕЩЕСТВА",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Строение вещества",
+        "text": "Обычное вещество состоит из атомов и молекул; движение и взаимодействие частиц связаны с его наблюдаемыми свойствами.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Микроскопические частицы не видны невооруженным глазом, но их движение помогает объяснить свойства вещества.",
+      "decodedQuote": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА."
+    },
+    {
+      "id": "nature-synonym-01",
+      "mode": "synonym",
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "title": "Источник в долине",
+      "order": 5,
+      "answerCount": 9,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Спокойный, негромкий — о журчании источника.",
+          "answer": "ТИХИЙ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Ключ, источник — место выхода воды на поверхность.",
+          "answer": "РОДНИК",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Преподносит, вручает — что источник делает природе.",
+          "answer": "ДАРИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Чистую, прохладную — о воде из источника.",
+          "answer": "СВЕЖУЮ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Влагу, жидкость — то, что несет ручей.",
+          "answer": "ВОДУ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Светлый, безоблачный — о дне.",
+          "answer": "ЯСНЫЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Дневное время — светлая часть суток.",
+          "answer": "ДЕНЬ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Сияет, светится — что делает дневной свет.",
+          "answer": "СВЕТИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a9",
+          "type": "synonym",
+          "clue": "Лощине, низине — о месте между возвышенностями.",
+          "answer": "ДОЛИНЕ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Родник и долина",
+        "text": "Родник — место, где подземная вода естественно выходит на поверхность; его вода может питать ручьи и увлажнять близлежащую почву.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Источник связывает подземную воду с поверхностью и окружающим ландшафтом.",
+      "decodedQuote": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ."
+    },
+    {
+      "id": "culture-synonym-01",
+      "mode": "synonym",
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "title": "Узор мастера",
+      "order": 6,
+      "answerCount": 8,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Умелец, ремесленник — человек, искусно работающий руками.",
+          "answer": "МАСТЕР",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Творит, производит — что делает мастер с орнаментом.",
+          "answer": "СОЗДАЕТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Красивый, чудесный — о выразительном узоре.",
+          "answer": "ПРЕКРАСНЫЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Орнамент, повторяющийся рисунок.",
+          "answer": "УЗОР",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Аккуратный, осторожный — о внимательном отношении.",
+          "answer": "БЕРЕЖНЫЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Взор — направление, которым смотрят.",
+          "answer": "ВЗГЛЯД",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Обнаруживает, замечает — что делает внимательный человек.",
+          "answer": "НАХОДИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Прелесть, привлекательность — качество прекрасного.",
+          "answer": "КРАСОТУ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Орнамент и ремесло",
+        "text": "Орнамент строится на повторении и сочетании элементов; мастер может менять ритм узора, сохраняя его узнаваемую структуру.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Повторяющийся рисунок становится выразительным благодаря точности и вниманию к деталям.",
+      "decodedQuote": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ."
+    },
+    {
+      "id": "history-synonym-01",
+      "mode": "synonym",
+      "topicId": "history",
+      "topicTitle": "История",
+      "title": "Смелый рассказ",
+      "order": 7,
+      "answerCount": 8,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Отважный, храбрый — о человеке, который не отступает перед трудностью.",
+          "answer": "СМЕЛЫЙ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Смелый, отважный — о человеке, готовом действовать несмотря на риск.",
+          "answer": "ХРАБРЫЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Умелец, ремесленник.",
+          "answer": "МАСТЕР",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Сохраняет, бережет — о памяти или документе.",
+          "answer": "ХРАНИТ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Старинный, очень давний — о событии или предании.",
+          "answer": "ДРЕВНИЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Повествование, история — связное изложение событий.",
+          "answer": "РАССКАЗ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Близком, дорогом — о месте, с которым человека связывают корни.",
+          "answer": "РОДНОМ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Земле, местности — часть страны или края.",
+          "answer": "КРАЕ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Устная память",
+        "text": "Устные рассказы передают семейные и местные воспоминания; при сопоставлении с другими свидетельствами они помогают изучать прошлое.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "История места складывается из многих голосов и бережного отношения к памяти.",
+      "decodedQuote": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ."
+    },
+    {
+      "id": "nature-antonym-01",
+      "mode": "antonym",
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "title": "Противоположности природы",
+      "order": 8,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Противоположность тьме: освещенность, позволяющая видеть.",
+          "answer": "СВЕТ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Противоположность свету: отсутствие освещения.",
+          "answer": "ТЬМА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Противоположность холоду; согретое состояние.",
+          "answer": "ТЕПЛО",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Противоположность теплу; низкая температура.",
+          "answer": "ХОЛОД",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Противоположность влажности; отсутствие заметной воды.",
+          "answer": "СУХОСТЬ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Противоположность сухости: наличие воды в воздухе или материале.",
+          "answer": "ВЛАГА",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Контрасты погоды",
+        "text": "Ощущения тепла, холода, сухости и влажности описывают разные свойства среды; в природе они могут быстро меняться вместе с погодой.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Сравнение противоположных состояний помогает точнее описывать окружающую среду.",
+      "decodedQuote": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА."
+    },
+    {
+      "id": "history-antonym-01",
+      "mode": "antonym",
+      "topicId": "history",
+      "topicTitle": "История",
+      "title": "Выбор общества",
+      "order": 9,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Состояние без вооруженного конфликта; противоположность войне.",
+          "answer": "МИР",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Вооруженное столкновение сторон; противоположность миру.",
+          "answer": "ВОЙНА",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Общность мнений и доброжелательность; противоположность раздору.",
+          "answer": "СОГЛАСИЕ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Разногласие и вражда; противоположность согласию.",
+          "answer": "РАЗДОР",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Спокойное состояние без волнения; противоположность тревоге.",
+          "answer": "ПОКОЙ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Волнение и беспокойство; противоположность покою.",
+          "answer": "ТРЕВОГА",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Общественный мир",
+        "text": "Мирное сосуществование поддерживается правилами, переговорами и готовностью сторон искать решения без насилия.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Общий покой требует взаимного согласия и внимания к причинам разногласий.",
+      "decodedQuote": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА."
+    },
+    {
+      "id": "culture-antonym-01",
+      "mode": "antonym",
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "title": "Эмоциональный контраст",
+      "order": 10,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Звучное выражение веселья; противоположность плачу.",
+          "answer": "СМЕХ",
+          "composeGroups": null,
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Выражение печали со слезами; противоположность смеху.",
+          "answer": "ПЛАЧ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Веселое чувство; противоположность грусти.",
+          "answer": "РАДОСТЬ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Печальное чувство; противоположность радости.",
+          "answer": "ГРУСТЬ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Свойство яркого цвета или света; противоположность тусклости.",
+          "answer": "ЯРКОСТЬ",
+          "composeGroups": null,
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Слабая выраженность цвета или света; противоположность яркости.",
+          "answer": "ТУСКЛОСТЬ",
+          "composeGroups": null,
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Контраст в искусстве",
+        "text": "Контраст выразительных средств помогает выделять различия: например, светлые и темные участки или радостные и печальные интонации.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Художественный контраст делает настроение произведения заметнее.",
+      "decodedQuote": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ."
+    },
+    {
+      "id": "science-compose-01",
+      "mode": "compose",
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "title": "Цвет после дождя",
+      "order": 11,
+      "answerCount": 6,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "compose",
+          "clue": "Соберите атмосферное цветное явление после дождя.",
+          "answer": "РАДУГА",
+          "composeGroups": [
+            "РАД",
+            "УГА"
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "compose",
+          "clue": "Соберите осадки из капель воды, падающих из облаков.",
+          "answer": "ДОЖДЬ",
+          "composeGroups": [
+            "ДОЖ",
+            "ДЬ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "compose",
+          "clue": "Соберите звезду, чей свет освещает Землю.",
+          "answer": "СОЛНЦЕ",
+          "composeGroups": [
+            "СОЛ",
+            "НЦЕ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "compose",
+          "clue": "Соберите характеристику негромкого места.",
+          "answer": "ТИХОЙ",
+          "composeGroups": [
+            "ТИ",
+            "ХОЙ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "compose",
+          "clue": "Соберите поверхность суши, на которой живут люди.",
+          "answer": "ЗЕМЛЕЙ",
+          "composeGroups": [
+            "ЗЕМ",
+            "ЛЕЙ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "compose",
+          "clue": "Соберите действие, которое связывает элементы между собой.",
+          "answer": "СОЕДИНЯЕТ",
+          "composeGroups": [
+            "СОЕ",
+            "ДИН",
+            "ЯЕТ"
+          ],
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Свет и радуга",
+        "text": "Радуга появляется, когда солнечный свет преломляется и разделяется в каплях воды; наблюдателю она видна в направлении, противоположном Солнцу.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Дождевые капли могут разложить солнечный свет на цветные полосы.",
+      "decodedQuote": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ."
+    },
+    {
+      "id": "culture-compose-01",
+      "mode": "compose",
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "title": "Вечер в театре",
+      "order": 12,
+      "answerCount": 8,
+      "answers": [
+        {
+          "id": "a1",
+          "type": "compose",
+          "clue": "Соберите первое публичное представление нового спектакля.",
+          "answer": "ПРЕМЬЕРА",
+          "composeGroups": [
+            "ПРЕМ",
+            "ЬЕРА"
+          ],
+          "locks": [
+            {
+              "letterIndex": 3,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "compose",
+          "clue": "Соберите действие: привлекает людей в одно место.",
+          "answer": "СОБИРАЕТ",
+          "composeGroups": [
+            "СОБ",
+            "ИРАЕТ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "compose",
+          "clue": "Соберите людей, которые смотрят спектакль.",
+          "answer": "ЗРИТЕЛЕЙ",
+          "composeGroups": [
+            "ЗРИТ",
+            "ЕЛЕЙ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "compose",
+          "clue": "Соберите место, где показывают спектакли.",
+          "answer": "ТЕАТР",
+          "composeGroups": [
+            "ТЕ",
+            "АТР"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "compose",
+          "clue": "Соберите действие: заполняет пространство звуком или людьми.",
+          "answer": "НАПОЛНЯЕТ",
+          "composeGroups": [
+            "НАП",
+            "ОЛНЯЕТ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "compose",
+          "clue": "Соберите помещение для зрителей или собрания.",
+          "answer": "ЗАЛ",
+          "composeGroups": [
+            "З",
+            "АЛ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "compose",
+          "clue": "Соберите характеристику звучащего голоса.",
+          "answer": "ЖИВЫМ",
+          "composeGroups": [
+            "ЖИВ",
+            "ЫМ"
+          ],
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "compose",
+          "clue": "Соберите звучание, создаваемое голосом.",
+          "answer": "ГОЛОСОМ",
+          "composeGroups": [
+            "ГО",
+            "ЛОСОМ"
+          ],
+          "locks": []
+        }
+      ],
+      "reward": {
+        "coins": 10
+      },
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "fact": {
+        "title": "Театр и зритель",
+        "text": "Театральное представление объединяет исполнителей и зрителей в одном времени и пространстве; голос актера — один из средств сценического рассказа.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "На сцене текст, голос и внимание зала складываются в общее событие.",
+      "decodedQuote": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ."
+    }
+  ]
+}

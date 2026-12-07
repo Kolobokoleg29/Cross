@@ -39,6 +39,16 @@ describe('crossword runtime content isolation and normalization', () => {
         expect(validatePuzzle(ordinary.puzzle).ok).toBe(true);
     });
 
+    it('loads every ordered production puzzle by explicit ID through embedded content in DEV and production modes', async () => {
+        for (const definition of getOrderedPuzzles()) {
+            const loaded = loadRuntimePuzzle({ puzzleId: definition.id, dev: false });
+            expect(loaded).toMatchObject({ puzzle: { id: definition.id }, isDevFixture: false, requestedPuzzleId: definition.id });
+            expect(validatePuzzle(loaded.puzzle).ok).toBe(true);
+            const devServer = await loadRuntimePuzzle({ puzzleId: definition.id, dev: true, warn: vi.fn() });
+            expect(devServer).toMatchObject({ puzzle: { id: definition.id }, isDevFixture: false });
+        }
+    });
+
     it('loads all ten fixtures only through DEV loader, validates and completes them with the accepted model', async () => {
         expect(fixtures).toHaveLength(10);
         const loadedIds = [];

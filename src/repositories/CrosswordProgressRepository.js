@@ -112,6 +112,19 @@ export class CrosswordProgressRepository {
     }
 
     getProfile() { return clone(this.profile); }
+    getSettings() { return clone(this.profile.settings); }
+
+    saveSettings(settings = {}) {
+        const allowed = ['sound', 'music', 'reducedMotion'];
+        if (!settings || typeof settings !== 'object' || Array.isArray(settings)
+            || Object.keys(settings).some((key) => !allowed.includes(key))
+            || allowed.some((key) => Object.hasOwn(settings, key) && typeof settings[key] !== 'boolean')) return false;
+        const next = clone(this.profile);
+        for (const key of allowed) if (Object.hasOwn(settings, key)) next.settings[key] = settings[key];
+        this.#commit(next);
+        return true;
+    }
+
     getAttempt(puzzleId) { return this.profile.attempts[puzzleId] ? clone(this.profile.attempts[puzzleId]) : null; }
 
     hasSeenModeTutorial(mode) {
@@ -133,7 +146,7 @@ export class CrosswordProgressRepository {
         const next = clone(this.profile);
         const safeMetadata = sanitizeMetadata(metadata);
         next.attempts[puzzleId] = { snapshot: clone(snapshot), updatedAt: this.now(), metadata: safeMetadata };
-        const topic = safeMetadata.topic === 'dev' ? 'dev' : 'tutorial';
+        const topic = safeMetadata.topic === 'dev' ? 'dev' : (safeMetadata.topicId ?? 'tutorial');
         next.currentPuzzleByTopic[topic] = puzzleId;
         this.#commit(next);
         return true;
@@ -201,7 +214,7 @@ export class CrosswordProgressRepository {
         if (!snapshot.levelComplete) {
             const safeMetadata = sanitizeMetadata(metadata);
             next.attempts[snapshot.puzzleId] = { snapshot: clone(snapshot), updatedAt: this.now(), metadata: safeMetadata };
-            next.currentPuzzleByTopic[safeMetadata.topic === 'dev' ? 'dev' : 'tutorial'] = snapshot.puzzleId;
+            next.currentPuzzleByTopic[safeMetadata.topic === 'dev' ? 'dev' : (safeMetadata.topicId ?? 'tutorial')] = snapshot.puzzleId;
         }
         const result = { ok: true, code: 'inventory-consumed', item, quantity: next.inventory[item] };
         if (!this.#recordOperation(next, operationId, result)) return { ok: false, code: 'operation-journal-full' };
@@ -302,7 +315,7 @@ export class CrosswordProgressRepository {
 function sanitizeMetadata(metadata) {
     if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return {};
     const result = {};
-    for (const key of ['source', 'topic']) {
+    for (const key of ['source', 'topic', 'topicId']) {
         const value = metadata[key];
         if (typeof value === 'string' && value.length <= 80) result[key] = value;
     }

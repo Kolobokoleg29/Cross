@@ -1,6 +1,11 @@
 # Активное задание T-207 — Hints, review, locks, 50/50 and acquisition paths
 
-**Статус:** 📌 assigned (R-020) после accepted/integrated T-205, T-206A и T-206B. Worker реализует только help/locks/50-50 и честные acquisition paths. T-208 progression/Fact/Win/Next, T-209 visual pass, T-210 shop/daily/stats и T-211 lives/quests не начинать.
+**Статус:** ✅ accepted/integrated (R-022). T-207 завершён; T-208 будет отдельным заданием и этой acceptance не начинается.
+## ✅ R-022: accepted
+
+Controller accepted R-021 corrections over `08a6287058f280c596e5e408b24e6740128a58e3`: 50/50 disabled keys now override prior wrong/correct states (including after refresh), `BasePlatformAdapter` never synthesizes a reward, and Russian review pluralization handles 1/2–4/5+/11–14. Independent clean-checkout result: 116/116 tests, validator 13/87, four builds, fixture isolation, browser regressions, and diff-check passed. Exact decision and controller evidence: `docs/review/t207/controller-r022.json`, `docs/review/t207/controller-evidence/controller-r022.json`.
+
+---
 
 ## Обязательная коррекция R-021 (текущий приоритет)
 

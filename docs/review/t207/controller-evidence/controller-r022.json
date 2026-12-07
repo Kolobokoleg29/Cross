@@ -1,0 +1,69 @@
+{
+  "result": "pass",
+  "baseAdapter": {
+    "reward": 0,
+    "close": 1,
+    "error": 1
+  },
+  "fiftyFifty": {
+    "setup": {
+      "ok": true,
+      "inventory": {
+        "hints": 3,
+        "reviews": 1,
+        "fiftyFifty": 0
+      },
+      "applied": true,
+      "disabled": [
+        "П",
+        "Ю"
+      ],
+      "colors": {
+        "P": "#718098",
+        "Yu": "#718098",
+        "required": "#f2f4f8"
+      }
+    },
+    "restored": {
+      "applied": true,
+      "inventory": {
+        "hints": 3,
+        "reviews": 1,
+        "fiftyFifty": 0
+      },
+      "q2": {
+        "answerId": "q2",
+        "letterIndex": 0,
+        "entered": "П",
+        "revealed": false,
+        "locked": false,
+        "correct": true,
+        "wrong": false,
+        "lockKind": null
+      },
+      "q3": {
+        "answerId": "q3",
+        "letterIndex": 0,
+        "entered": "Ю",
+        "revealed": false,
+        "locked": false,
+        "correct": false,
+        "wrong": true,
+        "lockKind": null
+      },
+      "colors": {
+        "P": "#718098",
+        "Yu": "#718098"
+      }
+    }
+  },
+  "review": {
+    "expected": "В этом уровне есть 5 ошибок. Проверьте уровень и найдите все ошибки.",
+    "inventory": {
+      "hints": 3,
+      "reviews": 0,
+      "fiftyFifty": 0
+    }
+  },
+  "consoleOrPageErrors": []
+}

@@ -25,10 +25,10 @@
 - **T-203 — ✅ accepted (R-012).** Worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`, R-011 correction `fc02cb253170b501aa2a4479ce24754b35b3fb56`; интегрирован в control merge `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`. Чистая модель + 23 model tests, полный suite 63/63. Evidence: `docs/review/t203-controller-r012.json`.
 - **T-204 — ✅ accepted (R-014).** Worker implementation `b04ed92392cc10b955f0975475cac0c0c1fe68cb`, report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`; интегрирован в control merge `d77426febead5295ab0f106e410bac57d5c5e7f6`. QuoteView, AnswerRowsView, CluePanel и CyrillicKeyboard; independent browser touch/mouse tutorial, 76/76 tests. Evidence: `docs/review/t204-controller-r014.json`.
 - **T-205 — ✅ accepted (R-016).** Worker implementation/evidence `59e1716148b695b46db51485f975281c02951fe2`, report/HEAD `b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3`; интегрирован в control merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. CrosswordProgressRepository, EconomyService, точный resume, lifecycle flush, completion/restart и corrupt/quota/two-tab policy независимо подтверждены; 92/92 tests. Evidence: `docs/review/t205-controller-r016.json`.
-- **T-206A — 📌 assigned (R-017).** Runtime для definition/synonym/antonym/compose, embedded tutorial, first-use mode cards и явный dev-only доступ к fixtures. Задание: `WORKER_BRIEF.md`; архив T-205: `WORKER_BRIEF_T-205.md`.
+- **T-206A — ✅ accepted (R-017).** Worker implementation `02843a9e5a12f5ddc70e8cc1ee3abfa3e452cc3f`, report/HEAD `01af1a0702dfe148fc6981f99f5ec281c6313578`; интегрирован в control merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`. Четыре runtime modes, exact tutorial, dev-only fixtures, first-use persistence, compose keyboard, independent browser/video evidence подтверждены; 100/100 tests. Evidence: `docs/review/t206a/controller-r017.json`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
-- T-205 закрыт. Worker начинает T-206A только после fast-forward на control HEAD, содержащий R-016/R-017, без force-push. T-206B/T-207+ остаются запрещены до accepted T-206A.
-- T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
+- T-206A закрыт. Worker начинает T-206B только после fast-forward на control HEAD, содержащий R-017 acceptance/R-018 и merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`, без force-push. T-207+ остаются запрещены до accepted T-206B.
+- T-206B назначен текущему worker как следующий последовательный P0 content scope. Параллельный запуск T-207 остаётся запрещён до accepted T-206B.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -181,15 +181,15 @@
 
 ## T-206A — Runtime for four clue modes and embedded tutorial
 
-**Зависимости:** accepted T-201/T-204/T-205. **Приоритет:** P0. **Статус:** 📌 assigned (R-017). Активное задание: `WORKER_BRIEF.md`; архив T-205: `WORKER_BRIEF_T-205.md`.
+**Зависимости:** accepted T-201/T-204/T-205. **Приоритет:** P0. **Статус:** ✅ accepted (R-017), integrated merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`; evidence `docs/review/t206a/controller-r017.json`.
 
 Сделать:
 
-- [ ] Runtime loader/normalizer для definition/synonym/antonym/compose; unknown/`standard` → definition with log.
-- [ ] Type-specific clue presentation and first-use tutorial cards с текстами референса; tutorial closes once and doesn't block input.
-- [ ] Подключить точный `tutorial_ru` из T-201; `compose` groups и `locks` проходят через модель/UI без hardcode.
-- [ ] Dev fixtures доступны только под явным dev flag и не попадают в production progression.
-- [ ] Не создавать production-пазлы в этой задаче: контентный пакет — отдельный T-206B.
+- [x] Runtime loader/normalizer для definition/synonym/antonym/compose; unknown/`standard` → definition with log.
+- [x] Type-specific clue presentation and first-use tutorial cards с текстами референса; tutorial closes once and doesn't block input.
+- [x] Подключить точный `tutorial_ru` из T-201; `compose` groups и `locks` проходят через модель/UI без hardcode.
+- [x] Dev fixtures доступны только под явным dev flag и не попадают в production progression.
+- [x] Не создавать production-пазлы в этой задаче: контентный пакет — отдельный T-206B.
 
 **Критерии приёмки:**
 
@@ -203,7 +203,7 @@
 
 ## T-206B — Authored/licensed production content pack
 
-**Зависимости:** accepted T-201; может выполняться параллельно с T-202…T-206A отдельным content worker. Для включения в playable — accepted T-206A. **Приоритет:** P0.
+**Зависимости:** accepted T-201 и accepted/integrated T-206A. **Приоритет:** P0. **Статус:** 📌 assigned (R-018). Активное задание: `WORKER_BRIEF.md`; архив T-206A: `WORKER_BRIEF_T-206A.md`.
 
 Сделать:
 

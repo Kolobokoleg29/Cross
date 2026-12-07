@@ -1,119 +1,96 @@
-# Активное задание T-206A — Runtime for four clue modes and embedded tutorial
+# Активное задание T-206B — Authored production content pack
 
-**Статус:** 📌 assigned (R-017). T-201…T-205 accepted; T-205 интегрирован как R-016. Worker реализует только runtime четырёх режимов, embedded tutorial, first-use mode cards и явный dev-доступ к fixtures. T-206B/T-207+ не начинать.
+**Статус:** 📌 assigned (R-018) после accepted/integrated T-206A. Worker реализует только статический контентный пакет. T-207/T-208+, progression UI, новые механики и внешние runtime-загрузчики не начинать.
 
 ## Обязательный старт
 
-1. Fast-forward `arena/b13eadef-cross` на новый control HEAD, содержащий R-016/R-017 и T-205 merge `ccfa607fff50fdb28b860bff8b0bb5fa2887db72`. Force-push запрещён.
-2. Убедиться, что `QuotePuzzleModel.js`, `crossword-content.json`, validator и T-205 save/economy semantics остаются принятыми. Если обнаружен их дефект — остановиться и сообщить контролёру, не исправлять внутри T-206A.
-3. Реализация — новым обычным commit от control HEAD. Локальные старые документы, `.gitignore`, dist и несвязанные изменения не включать.
+1. Fast-forward `arena/b13eadef-cross` на control HEAD, содержащий R-017 acceptance, R-018 и T-206A merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`. Force-push запрещён.
+2. Убедиться, что T-206A принят: четыре runtime modes, first-use cards, точный `tutorial_ru`, dev-only fixtures. Если найден дефект принятого model/validator/runtime — остановиться и сообщить контролёру, не исправлять в T-206B.
+3. Реализация — новым обычным commit от control HEAD. Не включать локальные старые документы, `.gitignore`, dist, APK/MP4/RAR/native binaries и несвязанные изменения.
 
 ## Главное ограничение
 
-**Не придумывать сканворды, пересечения, новые правила ввода, production-пазлы или progression.** Четыре режима меняют presentation/loader, но используют один accepted `QuotePuzzleModel`. Неизвестную механику не додумывать: задать вопрос контролёру.
+**Не выдумывать сканворды, пересечения, drag-and-drop, новые правила ввода/экономики или «уровни из APK».** Все 12 новых пазлов используют уже принятый quote-code формат: ответы с буквенно-числовой картой открывают осмысленную цитату. Dev fixtures остаются тестовыми и не входят в production.
+
+Контент должен быть **оригинальным project-authored**: не копировать чужие цитаты/факты/словарные статьи, не использовать OCR как источник и не добавлять внешние URL. Интернет-исследование для runtime не требуется; если без внешнего источника задача невозможна — остановиться и спросить контролёра, а не подставлять непроверенный текст.
 
 ## Цель
 
-- Runtime loader/normalizer для `definition`, `synonym`, `antonym`, `compose`; `unknown`/`standard` безопасно нормализуются в `definition` с dev log.
-- Точный embedded `tutorial_ru` остаётся production default.
-- Type-specific clue presentation и first-use cards используют тексты референса; карточка показывается один раз на режим и не блокирует игру навсегда.
-- Все 10 dev fixtures доступны только по явному dev flag, проходимы через существующий model/UI и не попадают в production progression/bundle.
-- Compose использует обычную ЙЦУКЕН-клавиатуру, не drag-and-drop.
+Добавить к точному `tutorial_ru` ещё **12 production puzzles**:
 
-## 1. Runtime loader/normalizer
+- 4 `definition`;
+- 3 `synonym`;
+- 3 `antonym`;
+- 2 `compose`;
+- минимум 3 темы; рекомендуемая раскладка — `nature`, `history`, `culture`, `science`, по 3 пазла;
+- в каждом новом пазле 4–10 answers, осмысленные quote/fact/completion, stable id/order, source metadata и reward;
+- tutorial остаётся order 0 и byte-equivalent по игровым данным; новые пазлы получают orders 1–12 без дублей.
 
-- Добавить чистый runtime loader, например `src/data/crossword-runtime-content.js` или эквивалент.
-- Production path: `getPuzzleById('tutorial_ru')`; не копировать ответы/цитату в код сцены.
-- Нормализовать `mode` пазла и `type` ответов: `standard` и неизвестные значения → `definition`, dev warning/log один раз на значение. Не мутировать исходный JSON. Сохранить `composeGroups`, `locks`, `quoteCells.line` и другой presentation metadata.
-- Проверять загружаемый пазл существующим `QuoteContentValidator`; не ослаблять production validation. Для dev fixture передавать `allowDevFixtures: true` только под `import.meta.env.DEV`.
-- Явный dev flag: например `?devPuzzle=dev-compose-01`. Точный формат worker документирует. В production query игнорируется, dev JSON/answers не должны попадать в production bundle/progression.
-- Неизвестный/недоступный dev id: безопасный fallback на `tutorial_ru` с dev warning, без white screen. Dev attempts/saves keyed by puzzleId через T-205 repository; tutorial state не затирать.
+## 1. Контент и editorial rules
 
-## 2. Type-specific presentation
+Для каждого пазла:
 
-- `CluePanel`/view-model:
-  - `definition`/`synonym`/`antonym` → `Вопрос:`;
-  - `compose` → `Загадка:` и видимые `composeGroups`;
-  - `standard`/unknown после нормализации выглядят как definition, без fallback-warning на каждом render.
-- Добавить mode title/hint card view model без expected answer. Тексты брать из `reference/apk/localization-relevant.tsv`, не сочинять новые:
+- Уникальный stable `id`, `topicId`, `topicTitle`, `title`, `mode`, `order`, `schemaVersion: 1`, `devOnly: false`.
+- `answers[]`: уникальные id, `type` совпадает с `mode`, ясный русский `clue`, `answer` только А–Я после `Ё → Е`, `symbols` той же длины, `locks` по принятой спецификации.
+- `quoteCells[]`: только `symbol`, `fixed`, `line`; декодированная цитата должна быть осмысленной, без внешних URL и битых символов. Каждый код ответов обязан встречаться в цитате; `allowUnusedSymbols` в production запрещён.
+- `fact.title`, `fact.text`, непустой `fact.source`; `completionText`; `reward.coins` — неотрицательное целое; `livesMode: "off"`.
+- Source/license: существующее поле `source` и документация должны честно указывать `project-authored`, дату и отсутствие внешнего текста. Не выдумывать авторство реальных людей и не называть контент reference-derived.
+- Reward — явное project-authored игровое решение, не «экономика референса». Значение должно быть одинаково обосновано в отчёте; не менять `EconomyService` или T-205 semantics.
 
-| Mode | Ключи |
-|---|---|
-| definition | `regular_title`, `regular_tip_1`, `regular_tip_2` |
-| synonym | `synonyms_title`, `synonyms_tip_1`, `synonyms_tip_2` |
-| antonym | `antonyms_title`, `antonyms_tip_1`, `antonyms_tip_2` |
-| compose | `compose_3_title` / `compose_4_title`, `compose_4_tip_1`, `compose_3_tip_2` / `compose_4_tip_2` |
+### Mode-specific editorial requirements
 
-- Для compose 3+3 использовать `compose_3_title` и `compose_3_tip_2`; для 4+4 — `compose_4_title` и `compose_4_tip_2`. Для иной формы групп не выдумывать пример: показать `compose_4_tip_1`, heading `Загадка:` и сами groups.
-- HTML `<b>` из локализации не выводить буквально: допустим plain text или styled spans. Слова/примеры не переписывать. Не добавлять внешние URL.
-- Long clue expand/collapse, responsive layout и отсутствие expected answers в DOM/accessibility/save сохранить.
+- **definition:** вопрос однозначно ведёт к ответу, без тавтологических/битых формулировок.
+- **synonym:** синоним корректен в указанном контексте; рядом в отчёте дать краткое editorial обоснование, если слово многозначно.
+- **antonym:** пара действительно антонимична в одном значении; не использовать случайные словарные пары.
+- **compose:** `composeGroups` — точный multiset букв ответа. Использовать понятные группы 3+3 и 4+4; для каждого compose-пазла первый ответ должен давать корректную first-use card. Рекомендуется один compose-пазл 3+3 и один 4+4.
+- Locks использовать только существующие `single`/`double`/`question`/`doubleQuestion` по правилам T-203. Если locks не нужны, оставлять `locks: []`; не добавлять UI/hint mechanics.
 
-## 3. First-use tutorial cards
+Не генерировать production-ответы случайным выбором из `public/assets/dictionary`. Итоговый JSON должен быть статическим и редакторски проверенным. Offline authoring/checking scripts допустимы, но не должны становиться runtime-генератором.
 
-- При первом входе в режим показывать карточку с title/tips из таблицы. Это mode-specific first-use, не новый onboarding с выдуманными шагами.
-- У карточки есть явная кнопка `Понятно`. Пока она открыта, активен только её close; Back остаётся рабочим. После close обычный input сразу доступен. Нельзя оставлять постоянную блокировку ввода.
-- Факт закрытия сохранять в cross profile, не в `QuotePuzzleModel` и не через прямой `localStorage`. Допустимо обратносуместимое поле вроде `modeTutorials: { definition: true, ... }` и методы repository.
-- Закрытие одного режима не помечает остальные. Refresh/re-entry после close не показывает карточку повторно; refresh до close может показать её снова.
-- Tutorial completion/replay T-205 не ломать: reward/attempt/completion остаются прежними. Dev fixtures не должны менять production tutorial completion или production progression.
+## 2. Allowed changes
 
-## Разрешённые изменения
-
-- Новый runtime loader/normalizer и его тесты.
-- `src/data/crossword-content.js` — только безопасные exports/loader integration без изменения embedded tutorial.
-- `CrosswordGameScene`, `CluePanel`, `crosswordUiViewModels` и новые UI/card components.
-- `CrosswordProgressRepository` — только обратносуместимое хранение first-use flags; существующие T-205 contracts/idempotency не ослаблять.
-- Новые tests и T-206A report/evidence docs.
+- `src/data/crossword-content.json` — точный tutorial + 12 новых production puzzles.
+- Content tests: quota/id/order/topic, exact tutorial, all production autoplay, production/dev isolation, source/editorial invariants.
+- `scripts/validate-crossword-content.mjs` и/или отдельный offline content-report script — только для более полного отчёта, без ослабления validator rules.
+- `docs/CONTENT_IMPORT.md` — фактические counts, source/license status, editorial method, known gaps.
+- `docs/review/t206b/` — worker report, content inventory, autoplay report и evidence.
 
 ## Запрещено
 
-- Менять `QuotePuzzleModel.js`, model rules, `crossword-content.json`, validator rules, licenses, accepted T-203/T-204/T-205 behavior.
-- Production puzzles, progression/unlock/Fact/Win/Next, hint/review/50-50 UI/acquisition, shop/IAP/rewarded, lives/daily/settings UI.
-- Dev fixtures в production progression, per-level hardcode ответов, runtime-generated content, network loaders, external URLs.
-- Scanword grids/intersections/new compose drag-and-drop rules.
-- `oncePerPuzzle()`.
+- Менять `QuotePuzzleModel.js`, `QuoteContentValidator.js` rules, T-206A runtime loader, first-use cards, `CrosswordProgressRepository`, save/economy semantics, UI или platform code.
+- Добавлять dev fixtures в `crossword-content.json`, progression/unlocks/next puzzle navigation, Fact/Win/Next, hints/review/50-50 UI, shop/IAP/rewarded, lives/daily/settings.
+- Делать новые production puzzles доступными через dev query. Их подключение к Home/progression — T-208 после accepted T-206B.
+- Runtime network, external URLs, runtime-generated content, random dictionary answers, external quotes/OCR facts, `allowUnusedSymbols` в production, `oncePerPuzzle()`.
+- Сканвордные сетки, пересечения слов, новые compose rules/drag-and-drop.
 
-## Обязательные тесты
+## Обязательные проверки
 
-1. Loader: все 4 modes; `standard` и unknown → definition с log; source object не мутируется; invalid/unknown id safe fallback.
-2. Все 10 valid dev fixtures проходят validator с `allowDevFixtures` только в DEV; model autoplay завершает каждый. Production `getOrderedPuzzles()`/`getContentStats()` их не включает.
-3. Dev flag: разрешённый fixture открывается по документированному query; production build не содержит dev fixture ids/answer payload и игнорирует query.
-4. Clue view models: labels `Вопрос:`/`Загадка:`, compose groups, exact mode card source mapping, long clue expansion, unknown fallback.
-5. First-use: card once per mode; close enables input; refresh after close не повторяет; per-mode independence; persistence через repository.
-6. Tutorial: exact `tutorial_ru`, save/resume/completion/replay T-205 unchanged; dev fixture не затирает tutorial attempt/completion.
-7. Static boundaries: model import-free; no expected answers in UI/save before reveal; no direct localStorage/SDK/cloud/network in scene/card.
-8. Existing 92 tests, validator, builds, high-DPI and repeated navigation remain green.
+1. `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, `git diff --check`.
+2. Production validation: tutorial + 12 = 13 puzzles; by mode totals definition=5 (включая tutorial), synonym=3, antonym=3, compose=2; минимум 3 новых topic IDs. Отдельно подтвердить quotas 4/3/3/2 для новых пазлов.
+3. Каждый новый пазл: 4–10 answers, stable unique order 1–12, valid source/fact/reward, no `allowUnusedSymbols`, devOnly=false.
+4. Model autoplay **всех 13 production puzzles** до `levelComplete=true`; compose multiset/locks/resume не нарушены. Сохранить machine-readable autoplay report с id, mode, topic, answers, decoded quote, result.
+5. `getOrderedPuzzles()`/`getContentStats()` включают 13 production puzzles и не включают 10 dev fixtures; production scene default остаётся `tutorial_ru`.
+6. Production bundle scans: dev fixture IDs/records отсутствуют; новый production content является статическим локальным JSON, без network URLs.
+7. Существующие 100 tests, validator, builds и T-205 save/economy tests остаются зелёными. Точный tutorial не изменился.
+8. Editorial audit: таблица всех 12 пазлов с вопросами/ответами/цитатой/фактом/source; отдельно отметить проверку синонимов, антонимов, compose multiset и фактической корректности. Не скрывать сомнительные места — спорный контент переписать.
 
-## Команды worker
+## Evidence и отчёт
 
-```bash
-npm ci
-npm test
-npm run validate:levels
-npm run build:all
-git diff --check
-```
+В `docs/review/t206b/` приложить:
 
-Дополнительно production build проверить на отсутствие dev fixture ids/answers. Не повторять полную T-204 video matrix без необходимости.
+- `T206B-WORKER-REPORT.md`: base/worker SHA, changed files, counts, source/license/editorial policy, commands, known gaps;
+- `content-inventory.json`: 12 новых id, mode/topic/order/answers/reward/source/quote;
+- `autoplay-report.json`: все 13 production puzzles, validator + model completion;
+- `editorial-review.md`: проверка каждого вопроса/факта/синонима/антонима/compose group;
+- `evidence/browser-evidence.json`: production tutorial regression, console/network/privacy; для новых пазлов — model/validator evidence, поскольку их UI navigation принадлежит T-208.
 
-## Browser evidence
+Отдельно подтвердить:
 
-- Dev server без page/console errors и external/SEVEREX requests.
-- Production tutorial: definition card first-use → close → input works → refresh no repeat; save/resume/completion T-205 not regressed.
-- Каждый из 4 режимов открыть по documented dev flag, показать соответствующую card/clue/compose groups и пройти fixture через UI/model-backed flow до `levelComplete`.
-- Screenshots минимум 390×844 для 4 modes, 360×640 и desktop для card/layout; один короткий WebM first-use/close/replay persistence достаточно.
-- Page text/accessibility/raw save не содержат unrevealed expected answers. Evidence и machine-readable JSON приложить в `docs/review/t206a/evidence/`.
-
-## Отчёт worker
-
-Task T-206A, base/worker SHA, changed files, loader/normalization design, exact dev flag, mode card source keys and persistence, список model operations, tests/commands results, fixtures, known gaps. Отдельно подтвердить:
-
-- `QuotePuzzleModel.js`, content и validator не изменены;
-- production tutorial точен, dev fixtures не попадают в production bundle/progression;
-- first-use cards не блокируют игру после close и сохраняются через repository;
-- compose использует keyboard, новых правил нет;
-- T-206B/T-207+/production progression не начаты;
-- report/evidence приложены.
+- `QuotePuzzleModel.js`, validator rules, T-206A runtime/UI и T-205 save/economy semantics не изменены;
+- tutorial точен, dev fixtures не в production content/progression/bundle;
+- весь новый контент authored/project-owned, не «извлечён из APK», без внешних runtime URLs;
+- T-207/T-208+ не начаты.
 
 ## Контролёрская приёмка
 
-Контролёр независимо проверит ancestry/full diff, tests/validator/builds, loader/normalization, dev-only isolation, all four mode flows, first-use persistence, tutorial save/resume regression, compose input, page/save privacy and console/network. Полная T-204 responsive/video matrix повторно не требуется без изменений UI layout. Только после `accepted` назначается следующая задача.
+Контролёр независимо проверит diff/frozen files, clean install/tests/validator/builds, quotas/topics/counts, editorial artifacts, validator + model autoplay всех 13 пазлов, source/license records, dev isolation, production tutorial regression and console/network/privacy. Полная UI navigation новых пазлов не требуется до T-208. Только после `accepted` назначается следующая задача.

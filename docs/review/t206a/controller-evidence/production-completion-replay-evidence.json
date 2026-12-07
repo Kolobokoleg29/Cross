@@ -1,0 +1,214 @@
+{
+  "task": "T-206A",
+  "review": "R-017",
+  "scenario": "production-back-close-resume-complete-replay",
+  "startedAt": "2026-12-07T13:00:06.518Z",
+  "checks": [
+    {
+      "backWhileCardOpen": true,
+      "firstUsePersistence": true,
+      "exactResume": true,
+      "completion": true,
+      "replayIdempotent": true
+    }
+  ],
+  "assertions": [
+    {
+      "name": "initial first-use card",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "inputEnabled": false
+      }
+    },
+    {
+      "name": "Back remains usable while card open",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unclosed card may return after Back",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "inputEnabled": false
+      }
+    },
+    {
+      "name": "input immediate and first letter saved",
+      "pass": true,
+      "detail": {
+        "entered": "Г"
+      }
+    },
+    {
+      "name": "refresh keeps card closed and resumes exact entry",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "entered": "Г",
+        "selected": 1
+      }
+    },
+    {
+      "name": "production tutorial completes through UI",
+      "pass": true,
+      "detail": {
+        "completedAnswers": [
+          "q1",
+          "q2",
+          "q3",
+          "q4"
+        ],
+        "levelComplete": true,
+        "selectedAnswerId": "q4",
+        "selectedLetterIndex": null
+      }
+    },
+    {
+      "name": "completion and zero reward recorded once",
+      "pass": true,
+      "detail": {
+        "completed": {
+          "completedAt": 1796648430219,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "rewardClaimed": true
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 1,
+          "totalTimeMs": 0
+        },
+        "coins": 0,
+        "attempts": []
+      }
+    },
+    {
+      "name": "first-use flags survive completion",
+      "pass": true,
+      "detail": {
+        "definition": true
+      }
+    },
+    {
+      "name": "completed replay starts fresh without card",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "levelComplete": false,
+        "entries": [
+          {
+            "answerId": "q1",
+            "letterIndex": 0,
+            "entered": null,
+            "revealed": false,
+            "locked": false,
+            "correct": false,
+            "wrong": false,
+            "lockKind": null
+          },
+          {
+            "answerId": "q1",
+            "letterIndex": 1,
+            "entered": null,
+            "revealed": false,
+            "locked": false,
+            "correct": false,
+            "wrong": false,
+            "lockKind": null
+          },
+          {
+            "answerId": "q1",
+            "letterIndex": 2,
+            "entered": null,
+            "revealed": false,
+            "locked": false,
+            "correct": false,
+            "wrong": false,
+            "lockKind": null
+          },
+          {
+            "answerId": "q1",
+            "letterIndex": 3,
+            "entered": null,
+            "revealed": false,
+            "locked": false,
+            "correct": false,
+            "wrong": false,
+            "lockKind": null
+          },
+          {
+            "answerId": "q1",
+            "letterIndex": 4,
+            "entered": null,
+            "revealed": false,
+            "locked": false,
+            "correct": false,
+            "wrong": false,
+            "lockKind": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "replay does not duplicate completion/reward/stats",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 1,
+          "totalTimeMs": 0
+        },
+        "coins": 0,
+        "completed": {
+          "completedAt": 1796648430219,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "rewardClaimed": true
+        }
+      }
+    },
+    {
+      "name": "no page/console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "finalProfile": {
+    "key": "web:cross:save:v1",
+    "modeTutorials": {
+      "definition": true
+    },
+    "completed": {
+      "tutorial_ru": {
+        "completedAt": 1796648430219,
+        "bestMistakes": 0,
+        "bestTimeMs": 0,
+        "rewardClaimed": true
+      }
+    },
+    "stats": {
+      "solvedWords": 0,
+      "mistakes": 0,
+      "hintsUsed": 0,
+      "reviewsUsed": 0,
+      "levelsCompleted": 1,
+      "totalTimeMs": 0
+    },
+    "coins": 0,
+    "attempts": [],
+    "rawAnswerTextAbsent": true
+  },
+  "consoleErrors": [],
+  "result": "pass",
+  "video": "docs/review/t206a/controller-evidence/production-first-use-resume-completion-replay.webm",
+  "videoBytes": 936605,
+  "finishedAt": "2026-12-07T13:00:47.956Z"
+}

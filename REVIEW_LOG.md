@@ -4,6 +4,34 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-018 — T-206B assigned
+
+**Решение:** `T-206B = ASSIGNED` после accepted/integrated T-206A. Активное задание переписано в `WORKER_BRIEF.md`; T-206A brief сохранён как `WORKER_BRIEF_T-206A.md`.
+
+**Scope:** 12 оригинальных project-authored production puzzles + точный tutorial: 4 definition, 3 synonym, 3 antonym, 2 compose, минимум 3 темы, 4–10 answers на пазл, quotes/facts/source metadata/rewards/stable order, editorial review и autoplay. Новые механики, progression UI, Fact/Win/Next/unlock, hint/review/shop, runtime network/generation и T-207+ исключены. Новые пазлы станут доступны через Home только в T-208.
+
+**Следующее действие:** worker fast-forward на control HEAD, содержащий R-017 acceptance/R-018 и merge `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`, без force-push. После публикации контролёр проверит content quotas/editorial quality, validator/model autoplay всех 13 production puzzles, source/license records, dev/bundle isolation и tutorial regression. До accepted T-206B следующая задача не назначается.
+
+## 07.12.2026 — R-017 — T-206A accepted and integrated
+
+**Worker implementation/evidence:** `02843a9e5a12f5ddc70e8cc1ee3abfa3e452cc3f`. **Report/HEAD:** `01af1a0702dfe148fc6981f99f5ec281c6313578`. **Base:** `9e04ccd96a197e5b69a6156ee9e09fd65639901c`. **Control merge:** `ee3dcff7521c553f85e4406e4bc024b6bb6ecf18`.
+
+### Независимо подтверждено
+
+- Full diff/ancestry: 14 файлов, 605 insertions/10 deletions, только loader/normalizer, dev fixture registry, clue/card presentation, backward-compatible first-use flags, scene integration, tests и worker report/evidence. `QuotePuzzleModel.js`, `crossword-content.json`, `QuoteContentValidator.js`, licenses и T-205 save/economy semantics не изменены. T-206B/T-207/progression controls не начаты; `git diff --check` чистый.
+- Detached clean checkout report SHA: `npm ci` — **PASS**; `npm test` — **100/100 PASS** в 8 files; `npm run validate:levels` — **PASS**, 1 production + 10 dev fixtures; `npm run build:all` — **PASS** Yandex/VK/OK/Web. Ожидаемые warnings: 5 dev-tree advisories, `UNUSED_DEV_SYMBOL`, Vite large chunk.
+- Independent loader probes **3/3 PASS**: production default deep-equals exact `tutorial_ru` and is cloned; `standard`/unknown puzzle mode и answer type normalize to definition once per value with dev-only warning; metadata `locks`/`composeGroups`/`quoteCells.line` сохраняется, source не мутируется; unknown dev id безопасно возвращает exact tutorial.
+- Все 10 fixtures прошли validator/model autoplay worker tests. Production bundle scans для всех 4 platforms: fixture IDs, compact compose records и `devPuzzle` отсутствуют; production registry остаётся `tutorial_ru`.
+- Independent Chromium 158 targeted matrix **52/52 PASS**: production first-use card, input gate/close/immediate ЙЦУКЕН input, Back, persistence, exact refresh resume, DOM/accessibility/raw-save privacy; все 4 mode dev flows до `levelComplete`; per-mode independence and refresh suppression; dev topic cursor/completion isolation; 390×844, 360×640, desktop 1440×1000 layouts for all modes. Console/page errors, external requests and failed requests = 0.
+- Отдельный production completion/replay scenario **11/11 PASS**: Back remains usable while card open; close → input → refresh → exact resume; tutorial completion with reward 0 recorded once; replay starts fresh and does not duplicate completion/reward/stats. Видео `production-first-use-resume-completion-replay.webm` (390×844, 41.72 s) и 18 screenshots приложены.
+- Evidence: `docs/review/t206a/controller-r017.json`, `docs/review/t206a/controller-evidence/`. Worker browser limitation не считалась pass; недостающие browser checks независимо выполнены controller.
+
+### Принятые границы и warnings
+
+T-206A criteria выполнены. T-206B, production content pack, Fact/Win/Next/unlock, hint/review/50-50 UI, shop/IAP/rewarded, lives/daily/settings, cloud и fake controls не начаты. Non-blocking: headless Chromium only, physical devices/other engines не проверялись; tutorial reward=0; ожидаемые npm/validator/Vite warnings. Для compose поддерживаются reference examples 3+3/4+4, а иная форма использует generic tip without invented example.
+
+**Следующее действие:** T-206A закрыт и интегрирован. Немедленно назначен T-206B как R-018; до accepted T-206B T-207+ не начинаются.
+
 ## 07.12.2026 — R-017 — T-206A assigned
 
 **Решение:** `T-206A = ASSIGNED` после accepted/integrated T-205. Активное задание переписано в `WORKER_BRIEF.md`; T-205 brief сохранён как `WORKER_BRIEF_T-205.md`.

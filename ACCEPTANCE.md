@@ -26,7 +26,7 @@
 
 Для каждой задачи контролёр:
 
-1. `git fetch origin`; находит `arena/b13eadef-cross`, фиксирует worker SHA, base SHA, дату, T-XXX. Base должен содержать актуальные control docs (`PROJECT_AUDIT.md`, `WORKER_BRIEF.md`). Если branch/commit нет — `BLOCKED`, реализация не принимается.
+1. `git fetch origin`; затем явно получить worker ref, если локальный fetch refspec его не включает: `git fetch origin +refs/heads/arena/b13eadef-cross:refs/remotes/origin/arena/b13eadef-cross`. Зафиксировать worker SHA, base SHA, дату, T-XXX. Base должен содержать актуальные control docs (`PROJECT_AUDIT.md`, `WORKER_BRIEF.md`). Если branch/commit нет — `BLOCKED`, реализация не принимается.
 2. Читает `git diff --stat`, полный diff критичных файлов, worker report, content/asset provenance.
 3. С clean checkout/install: `npm ci` (или `npm install` при отсутствии lockfile), `npm test`, `npm run validate:levels`, `npm run build:all`.
 4. Запускает dev preview на `0.0.0.0:3000`; проверяет viewport, Console, Network, offline и touch/mouse input.
@@ -45,12 +45,13 @@
 - [ ] A4. Каждый пазл имеет model autoplay: правильные ответы → все quote cells раскрыты → completion. Недостаточно только загрузить JSON.
 - [ ] A5. Одна и та же буква/код согласована во всех ответах и цитате; конфликт validator ловит.
 - [ ] A6. `definition/synonym/antonym/compose` реально запускаются; `standard/unknown` нормализуется с log. Dev fixtures не загрязняют production без флага.
-- [ ] A7. `Ё/Е`, case, punctuation/fixed spaces обрабатываются последовательно. Compose groups содержат ровно буквы ответа.
+- [ ] A7. `Ё/Е` нормализуется до `Е` до построения map; `Е` и `Ё` не получают разные коды. Case, punctuation/fixed spaces обрабатываются последовательно. Compose groups содержат ровно буквы ответа.
 - [ ] A8. Нет HTTP к `api.severex.io`, production endpoints референса, Google Play/Qonversion runtime dependencies.
 - [ ] A9. Corrupt/missing one puzzle даёт recoverable error и не блокирует остальные; validator/CI это демонстрируют.
 - [ ] A10. В runtime/dist нет Unity DLL, IL2CPP, APK, MP4, RAR, `.so`, полного atlas bundle. Content/source/license metadata присутствует.
 - [ ] A11. Authored контент не выдаётся за извлечённый; факты/вопросы прошли редакторскую проверку, нет OCR garbage/случайных dictionary words.
 - [ ] A12. `npm test` (Vitest) и `npm run validate:levels` работают без браузера/Phaser; validator проверяет обе стороны `code ↔ letter`, tutorial autoplay и invalid fixtures.
+- [ ] A13. Tutorial проходит strict production validation без `allowUnusedSymbols`: все коды 1–8 встречаются в цитате, включая `В=4` в `ПРАВИЛА`. Dev-only `allowUnusedSymbols` не попадает в production content.
 
 ### B. Portrait app and scene flow
 

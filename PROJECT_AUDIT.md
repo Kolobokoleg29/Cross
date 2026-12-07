@@ -144,12 +144,12 @@ CrosswordBootScene
 
 1. `QuoteContentValidator.js` — чистый ESM без Phaser/DOM/SDK/storage/import.meta.env.
 2. `scripts/validate-crossword-content.mjs` импортирует validator и читает JSON через `fs`; он не использует Vite aliases.
-3. Проверяется двусторонняя биекция внутри пазла:
+3. Проверяется двусторонняя биекция внутри пазла после нормализации `Ё → Е`:
    - `code → letter`;
    - `letter → code`.
-   Повтор одного кода для одной буквы разрешён (`ГЛАВА`: А = 3), разные буквы для одного кода — ошибка.
+   Повтор одного кода для одной буквы разрешён (`ГЛАВА`: А = 3), разные буквы для одного кода — ошибка. `Е` и `Ё` считаются одной буквой.
 4. `quoteCells` могут иметь `line` (0-based, неубывающий); `fixed` — пробел/знак; `symbol` — положительный integer.
-5. Каждый symbol ответа должен встречаться в quote. Для dev fixture можно явно указать `allowUnusedSymbols: true`; production это запрещено.
+5. Каждый symbol ответа должен встречаться в quote. Для dev fixture можно явно указать `allowUnusedSymbols: true`; production это запрещено. Tutorial не требует исключения: все коды 1–8 встречаются, включая `В=4` в `ПРАВИЛА`.
 6. `composeGroups` обязателен только для compose; сравнение идёт по multiset букв, а не по порядку.
 7. `double`/`doubleQuestion` lock не может стоять на краю без двух соседей.
 8. Tutorial:

@@ -42,7 +42,7 @@
 - [ ] Создать `src/data/crossword-content.json` с точным `tutorial_ru` из `reference/apk/tutorial-content-ru.json`: цитата `правила игры`, 4 Q/A, сообщение завершения. Tutorial reward = 0 (наше решение), source = embedded tutorial.
 - [ ] Реализовать явный числовой symbol map. Для tutorial использовать карту из `REFERENCE_ANALYSIS.md`; validator должен доказать `answers ↔ quote`.
 - [ ] Добавить test fixtures для 4 типов: definition, synonym, antonym, compose; минимум 2 кейса каждого типа, включая `ИНОВ + РДАГ = ВИНОГРАД` и `АБА + РЖУ = АБАЖУР`. Fixtures лежат в `tests/fixtures/`, не в production progression.
-- [ ] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, letter→different codes, missing quote cells, invalid `Ё/Е`, compose multiset, invalid locks, autoplay all puzzles.
+- [ ] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, letter→different codes, missing quote cells, normalization `Ё/Е` и post-normalization conflict, compose multiset, invalid locks, autoplay all puzzles.
 - [ ] Добавить `src/data/crossword-assets.js` и `public/assets/crossword/manifest.json`: whitelist нейтральных UI-источников из `reference/apk/selected-assets/`, SHA/provenance/license status; скопировать только реально нужные P0 assets. Логотипы/фактовые иллюстрации референса не копировать.
 - [ ] `docs/CONTENT_IMPORT.md`: что извлечено из APK, что отсутствует, authored content plan, количество пазлов/ответов/символов, известные ограничения.
 - [ ] Удалить/исправить старые ссылки и скрипты, предполагающие `reference/apk/streaming-assets/levels/`; не создавать converter для несуществующих файлов.
@@ -57,6 +57,8 @@
 6. Asset manifest не ссылается на несуществующие файлы; initial assets не превышают бюджет; у каждого `licenseStatus: reference-only-unverified`.
 7. Документация явно говорит: production уровней в XAPK нет, 12+ пазлов будут authored/licensed.
 8. Нет изменений в `src/scenes`, `src/components`, `src/platform`, старой экономике или UI. Это foundation, не реализация игры.
+
+**Уточнение:** tutorial использует все коды 1–8; `В=4` присутствует в `ПРАВИЛА`. Неиспользуемый код ответа в production отклоняется, dev-only исключение `allowUnusedSymbols` сохраняется только для явно dev fixtures. `Ё` нормализуется в `Е`; отдельные `Е/Ё` коды после нормализации считаются конфликтом.
 
 **Ожидаемый результат:** content foundation, без UI и без попытки клонировать сеть референса.
 

@@ -18,12 +18,12 @@
 
 | Задача | Статус | Следующее действие |
 |---|---|---|
-| T-201: content schema, tutorial fixture, validator, asset manifest | 📋 готово к назначению / ⛔ ожидание worker branch | Передать `WORKER_BRIEF.md`; worker публикует branch/commit |
+| T-201: content schema, tutorial fixture, validator, asset manifest | 📋 готово к назначению / ⛔ ожидание явного назначения | Worker branch готова; контролёр уточнил validator, далее выдать старт |
 | T-202–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** `arena/b13eadef-cross` отсутствует локально и в `origin`. Worker commit ещё не существует/не опубликован, review невозможен. Подробности — `REVIEW_LOG.md` R-001/R-000.
+**Последняя проверка:** `arena/b13eadef-cross` опубликована, HEAD `30b49ce` совпадает с control HEAD; implementation diff пустой. Worker изучил задание и задал два вопроса по validator; контролёр зафиксировал ответы в `REVIEW_LOG.md` R-002. Реализация не начата.
 
 ## Что сохраняем из прежней работы
 

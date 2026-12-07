@@ -4,6 +4,38 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-002 — Worker branch verified, уточнение validator contract
+
+**Результат:** `arena/b13eadef-cross` опубликована; HEAD `30b49ceaded66c81b485123f1ea7d54db8a190da` совпадает с control HEAD. `git diff control...worker` пустой; T-201 не реализовывался. Это `ready_to_assign`, не `accepted`.
+
+Техническая заметка: локальный `remote.origin.fetch` включает только `main` и control branch. Worker ref получен явно:
+
+```bash
+git fetch origin +refs/heads/arena/b13eadef-cross:refs/remotes/origin/arena/b13eadef-cross
+```
+
+### Вопрос worker: неиспользуемый код ответа
+
+Предпосылка про tutorial оказалась ошибочной. Проверка `reference/apk/tutorial-content-ru.json`:
+
+```text
+ПРАВИЛА = П5 Р7 А3 В4 И6 Л2 А3
+ИГРЫ    = И6 Г1 Р7 Ы8
+```
+
+`В=4` есть в цитате `ПРАВИЛА`; все коды ответов 1–8 используются. Машиночитаемая проверка: `reference/apk/tutorial-symbol-audit.json` (`unusedAnswerCodes: []`, `quoteCodesMissingFromAnswers: []`). Поэтому:
+
+- strict production rule остаётся;
+- tutorial не получает исключение;
+- symbol map/контент не меняются;
+- dev-only `allowUnusedSymbols` остаётся только для явно dev fixtures.
+
+### Вопрос worker: `Ё/Е`
+
+Это не противоречие: `Ё` не запрещён, но нормализуется в `Е` до построения symbol map. Требуются valid `ЁЖ → ЕЖ` и invalid post-normalization code conflict fixtures. Символы вне `А-Я` после нормализации отклоняются.
+
+**Следующее действие:** выдать T-201 по обновлённому `WORKER_BRIEF.md`; реализация начинается только после явного назначения.
+
 ## 07.12.2026 — R-001 — Baseline audit и подготовка назначения
 
 **Результат:** управление подготовлено; реализация не начата. Роль ассистента подтверждена владельцем: только controller/director.

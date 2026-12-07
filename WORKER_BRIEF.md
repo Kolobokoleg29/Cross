@@ -86,7 +86,7 @@ getContentStats(content)          -> counts
 - `schemaVersion`, уникальные puzzle/answer IDs, обязательные поля;
 - `answer` нормализуется uppercase, `Ё → Е`, `symbols.length === answer.length`;
 - symbol codes — positive integers;
-- `code ↔ letter` двусторонняя биекция;
+- `code ↔ letter` двусторонняя биекция после нормализации `Ё → Е`;
 - quote symbol существует в map; answer codes встречаются в quote (кроме dev-only `allowUnusedSymbols`);
 - `quoteCells` содержит только один вариант: `{symbol}` или `{fixed}` плюс optional `line`;
 - `line` — integer, не убывает;
@@ -98,6 +98,11 @@ getContentStats(content)          -> counts
 - нет внешних runtime URLs/исполняемых полей/ответов в debug-полях;
 - dev fixtures не попадают в production order;
 - все пазлы проходят `autoSolvePuzzle`.
+
+**Уточнение контролёра по tutorial и `Ё/Е`:**
+
+- В tutorial используются все коды 1–8. `В=4` **встречается** в цитате: `ПРАВИЛА = П5 Р7 А3 В4 И6 Л2 А3`. Эта же буква есть в `ГЛАВА` и `ЛАВР`. Исключение/флаг для tutorial не нужен; symbol map и strict production rule не меняем.
+- `Ё` не является запрещённым символом. Импорт/валидация нормализует `Ё → Е` до построения map. Тест должен проверить `ЁЖ → ЕЖ` и одинаковый код для `Е/Ё`; конфликт разных кодов для `Е` и `Ё` после нормализации отклоняется. Латиница/иные запрещённые символы по-прежнему отклоняются.
 
 Ошибка должна иметь стабильную форму:
 
@@ -139,6 +144,8 @@ src/data/crossword-content.js
 Г=1 Л=2 А=3 В=4 П=5 И=6 Р=7 Ы=8
 ```
 
+  Проверка: `reference/apk/tutorial-symbol-audit.json` — `unusedAnswerCodes: []`, `quoteCodesMissingFromAnswers: []`.
+
 - `completionText` точно равен `completion` источника;
 - `fact.source = "embedded tutorial"`;
 - `reward.coins = 0`;
@@ -155,7 +162,7 @@ src/data/crossword-content.js
 - synonym: 2 valid + invalid cases;
 - antonym: 2 valid + invalid cases;
 - compose: минимум `ИНОВ + РДАГ = ВИНОГРАД`, `АБА + РЖУ = АБАЖУР`;
-- отдельные invalid fixtures: duplicate id, unknown symbol, code/letter conflict, missing quote symbol, invalid `Ё/Е`, compose multiset mismatch, invalid double lock.
+- отдельные invalid fixtures: duplicate id, unknown symbol, code/letter conflict, missing quote symbol, post-normalization `Е/Ё` code conflict, compose multiset mismatch, invalid double lock; отдельный valid fixture `ЁЖ → ЕЖ`.
 
 Можно переиспользовать один fixture в нескольких тестах, но покрытие всех правил обязательно.
 

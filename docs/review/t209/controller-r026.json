@@ -1,0 +1,71 @@
+{
+  "task": "T-209",
+  "review": "R-026",
+  "date": "2026-12-07",
+  "result": "changes_requested",
+  "workerBranch": "arena/b13eadef-cross",
+  "baseSha": "0c2cfe2055d7931837a573ed07a82149115aa630",
+  "implementationSha": "e6ae818423511bd711b7b60ca24aa7fb2721406e",
+  "reportHead": "bc1adb59fce04b50dcc11c29e29cc5dd9741056d",
+  "scope": {
+    "ordinaryFastForwardAndHistory": true,
+    "commitsAfterBase": 2,
+    "frozenModelValidatorContentEconomyUnchanged": true,
+    "t210OrLaterStarted": false,
+    "diffCheck": "pass",
+    "details": "Two ordinary commits over the assigned control HEAD: T-209 implementation and worker report/evidence. Production content, QuotePuzzleModel, QuoteContentValidator and EconomyService are unchanged. No shop, IAP, daily, statistics, lives or unrelated runtime feature was added."
+  },
+  "independentChecks": {
+    "cleanCheckout": {
+      "npmTest": { "result": "pass", "passed": 135, "total": 135, "testFiles": 15 },
+      "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+      "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+      "productionBundleIsolation": "pass: dev fixture IDs, fixture paths and devPuzzle absent in all four distributions",
+      "npmAudit": "5 pre-existing advisories; no audit fix applied"
+    },
+    "passed": [
+      "All 13 production quote presentations wrap within their panel while preserving cell order, fixed values, symbols and reveal metadata.",
+      "All 87 answer rows remain reachable through pagination; selected-answer auto-reveal and direct pointer pagination were exercised.",
+      "Home pagination, tutorial answer-cell/keyboard pointer input, completion, Fact heading, next-by-order, final no-next and all-completed replay behavior were exercised.",
+      "Independent full browser run reached 13/13 completed, 120 coins and levelsCompleted=13 with zero page errors, console errors, failed requests or external requests.",
+      "Bundled DejaVu Sans regular and bold both loaded successfully; no external font request occurred.",
+      "Audio event routing, gesture gating, independent sound/music settings, refresh persistence, visibility lifecycle and zero duplicate music instances were verified; human audibility is not claimed.",
+      "T-205 through T-208 regression tests, validator, all four builds and production fixture-isolation scans pass."
+    ],
+    "evidence": [
+      "docs/review/t209/controller-evidence/controller-r026-probes.json",
+      "docs/review/t209/controller-evidence/controller-r026-game-360x640.png",
+      "docs/review/t209/controller-evidence/controller-r026-game-390x844.png",
+      "docs/review/t209/controller-evidence/controller-r026-fact-wheel-390x844.png"
+    ],
+    "harnessNote": "The worker browser harness requires Playwright's ffmpeg for WebM recording, which is unavailable in the controller environment. A temporary no-video copy of the same harness passed the full 13-puzzle run. Controller probe scripts and generated temporary files remain outside the submitted control diff except for the listed evidence."
+  },
+  "defects": [
+    {
+      "id": "T209-FACT-WHEEL-SIGNATURE",
+      "severity": "acceptance-blocking",
+      "file": "src/scenes/CrosswordFactScene.js:47",
+      "summary": "Mouse-wheel scrolling is a no-op on long Fact/Q&A content because the GameObject wheel callback reads the wrong argument.",
+      "reproduction": "Open culture-synonym-01 Fact at 390x844, place the pointer over the Q&A panel and emit a real mouse wheel event. The long body has height 1103 and visible mask height 1037, so it requires scrolling. Phaser fires both the local zone wheel callback and GAMEOBJECT_WHEEL with dx=0, dy=700.",
+      "actual": "scrollOffset remains 0 after the real wheel event. The handler is (_pointer, _objects, _dx, dy), so it passes deltaZ (0) to scrollBody. Drag scrolling still reaches the 106 px maximum, and a direct emit using the handler's accidental fourth-argument shape also scrolls, which isolates the defect to the callback signature.",
+      "expected": "A real wheel-down over the scrollable Q&A body must move it toward the bottom, while preserving drag, CTA guards and all frozen Fact/progression semantics.",
+      "requiredFix": "Use Phaser's actual GameObject wheel signature, for example (_pointer, _dx, dy) => this.scrollBody(dy). Add a regression that dispatches the real wheel path with (pointer, deltaX, deltaY, deltaZ, event), asserts scrollOffset > 0 and verifies the final content is reachable. Do not fix this by testing only the helper directly."
+    },
+    {
+      "id": "T209-MOBILE-TOUCH-TARGETS",
+      "severity": "acceptance-blocking",
+      "file": "src/components/crossword/CyrillicKeyboard.js, src/components/crossword/AnswerRowsView.js, src/scenes/CrosswordGameScene.js",
+      "summary": "The P0 mobile touch-target correction is incomplete: the 360px layout is full-width, but measured interactive hit areas remain far below the required 44x44 CSS px guideline.",
+      "reproduction": "At 360x640, open the tutorial Game and measure each interactive Zone's hitArea after the actual canvas CSS transform. Repeat at 390x844. Measurements in controller-r026-probes.json use the real scene objects, not visual estimates.",
+      "actual": "At 360x640: keyboard keys are 25.4x22.4 CSS px, tutorial answer cells 19.5x37.2, answer pager 43.7x43.7, help controls 99.1x42.5, hide keyboard 51.9x24.8, Delete/Next 69.6/75.5 x 26.0. At 390x844: keyboard keys remain 27.5x24.3, answer cells 21.1 wide, hide 56.3x26.9 and Delete/Next 75.4/81.8 x 28.1.",
+      "expected": "The required P0 correction must provide practical touch targets on mobile, using the assignment's 44x44 CSS px target as the acceptance baseline for critical key/cell/action controls without causing overlap, misrouting or hiding mandatory actions.",
+      "requiredFix": "Reflow and/or enlarge the actual interactive hit areas rather than relying on logical-pixel constants or proportional canvas scaling. Cover keyboard keys, answer cells, pagination, help, hide, Delete and Next at both 360x640 and 390x844. Include DPR/CSS-scale calculations and actual pointer tests for edge keys, long answer cells and all 9-answer pagination. Preserve the already-correct quote wrapping, answer availability, physical keyboard and frozen gameplay semantics."
+    }
+  ],
+  "acceptedBoundaries": [
+    "T-209 is not accepted and must not be merged at the current worker HEAD. Quote wrapping, answer pagination, light visual direction, bundled font, audio routing/settings, Fact/progression/economy and T-205 through T-208 regressions otherwise passed the checks listed here.",
+    "The touch-target blocker is based on measured interactive CSS dimensions in the real browser; the side-letterbox part of the original 360x640 defect is fixed.",
+    "Native partner ad playback and physical-device audible output were not available and remain unverified; existing honest callback boundaries are unchanged.",
+    "npm audit, dev-fixture validator and Vite chunk-size warnings remain non-blocking."
+  ]
+}

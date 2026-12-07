@@ -4,6 +4,35 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-009 — T-202 accepted
+
+**Worker commit:** `520fad8833e5729e6e64a5b1bd3493ed78265d70`. **Base:** `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b`. **Result:** `accepted`. R-008 исправлен; R-007 high-DPI сохранён. T-202 принят и интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. T-203 разблокирован, но ожидает отдельного назначения.
+
+### Независимо подтверждено
+
+- Worker HEAD совпал с опубликованным SHA; fix — один обычный commit, strict descendant `d55f9df`. Diff содержит только Home/Game guard reset, lifecycle test и T-202 evidence. High-DPI implementation, validator/content и T-203 файлы не изменены. `git diff --check` чистый.
+- Clean isolated checkout точного worker SHA: `npm ci` — **PASS**; `npm test` — **40/40 PASS** в трёх test files; `npm run validate:levels` — **PASS**, 1 production tutorial + 10 dev fixtures = 11 valid puzzles; `npm run build:all` — **PASS** Yandex/VK/OK/Web.
+- Regression proof: новый `tests/crossword-scene-lifecycle.test.js` скопирован на старый base `d55f9df` без scene fix — оба теста ожидаемо падают (`2 failed`, только один transition start вместо двух). На `520fad8` те же тесты проходят **2/2**, полный suite — **40/40**.
+- Chromium DPR2, 390×844 touch и desktop 1440×1000 mouse: по **два** полных Home → Game → Back → Home цикла через CTA, затем tutorial card → Game → Back → Home дважды. Все переходы прошли; на каждом checkpoint активна одна сцена, Home guard после возврата снова `false`, `notifyReadyCount = 1`.
+- Rapid repeated input: три быстрых CTA/back input в первом цикле не создали лишних scene transitions и не заблокировали последующие циклы.
+- High-DPI regression: backing и WebGL drawing buffer `1220×2712`, logical `610×1356`, camera viewport `1220×2712`, zoom `2`, world view `(0,0,610,1356)`. Mobile CSS `379.671875×844`, offset `(5,0)`; desktop CSS `449.84375×1000`, offset `(495,0)`.
+- Pointer mapping: mobile CTA world `(305,1161.99999)` и Back `(76.000003,83.999997)`; desktop CTA `(303.7499,1160.736)` и Back `(75.9375,82.716)`. Desktop отклонение от target около 1.3 logical px — CSS pixel quantization, навигация не смещена.
+- Delayed Yandex SDK: offline Home, `platformInit = "timeout"`, preload complete, `notifyReadyCount = 1`, page/Console errors = 0, SEVEREX requests = 0. В headless SwiftShader DPR2 до Home около 9.5 s; это не live-device performance benchmark.
+- Web external requests = 0; SDK timeout path содержит только ожидаемый задержанный Yandex SDK request. Evidence: `docs/review/t202-controller-r009.json`, `docs/review/t202-controller-r009-runtime.json`.
+
+### Принятый scope и границы
+
+T-202 criteria выполнены: portrait shell/new scene graph, high-DPI, Home/Game/Back, повторная навигация, offline SDK fallback и one-time ready. Применимые B1/B4/B7/B8 и shell-части B2/B5/B6 подтверждены. Gameplay model/input/save/Fact/Next остаются в T-203+ и в этот accepted scope не входят.
+
+Неблокирующие known gaps сохраняются:
+
+- live VK/OK/Yandex containers — T-212;
+- полный offline reload после прежней успешной online SDK initialization отдельно не доказан — T-212, не называть проверенным;
+- `BackButtonIcon` остаётся `reference-only-unverified` до замены или legal approval;
+- пять dev-tree advisories и Vite chunk-size warning не изменились.
+
+**Следующее действие:** T-202 закрыт. T-203 можно назначить отдельным обновлением `WORKER_BRIEF.md`; worker не начинает его без явного назначения. Перед новым назначением worker может fast-forward на control HEAD, содержащий accepted T-202 и R-009.
+
 ## 07.12.2026 — R-008 — T-202 changes_requested: high-DPI исправлен, повторная навигация заблокирована
 
 **Worker commit:** `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b`. **Fix base:** `a844d10508dcba02265575070bec18b58e5af6d2`. **T-202 base:** `bec76ec9330fd4b4e9d1472ce775011232f834f2`. **Result:** `changes_requested`. T-202 не accepted; T-203 остаётся заблокированным.

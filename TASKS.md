@@ -21,9 +21,9 @@
 ## Текущее назначение
 
 - **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`) и интегрирован в control history по R-006. Это принятый foundation, не готовая игра.
-- **T-202 — 🔍 review / 🔄 changes_requested (R-007).** Worker commit `a844d10508dcba02265575070bec18b58e5af6d2`; функциональность shell в основном работает, но high-DPI критерий не выполнен. Worker продолжает на существующей ветке и публикует fix commit; T-203 запрещён.
-- Полное задание T-202 и defect addendum: `WORKER_BRIEF.md`; historical T-201 brief — `WORKER_BRIEF_T-201.md`.
-- Для fix commit T-202 не требовать fast-forward: worker уже имеет T-202 commit. Добавлять обычные коммиты без rebase/force-push. После accepted контролёр интегрирует T-202 в control.
+- **T-202 — ✅ accepted (R-009).** Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. High-DPI и restart-safe navigation независимо подтверждены. T-203 разблокирован, но ожидает отдельного назначения.
+- Полное задание T-202 сохранено в `WORKER_BRIEF.md` как архив; historical T-201 brief — `WORKER_BRIEF_T-201.md`.
+- Worker не начинает T-203 без нового явного задания контролёра. После публикации R-009 worker fast-forward на актуальный control HEAD без force-push.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
@@ -68,19 +68,19 @@
 
 ## T-202 — Portrait shell and new scene graph
 
-**Зависимости:** accepted T-201. **Приоритет:** P0. **Статус:** 🔍 changes_requested (R-007).
+**Зависимости:** accepted T-201. **Приоритет:** P0. **Статус:** ✅ accepted (R-009).
 
 Сделать:
 
-- [ ] Перевести игру на логический portrait canvas 610×1356, `FIT`, autoCenter, high-DPI, touch/mouse; ориентация не должна ломать state.
-- [ ] Ввести `CrosswordBootScene`, `CrosswordPreloadScene`, `CrosswordHomeScene`, `CrosswordGameScene`, `CrosswordFactScene`; зарегистрировать только их в `src/main.js`. Старые сцены не удалять, но не регистрировать/не импортировать в новый flow.
-- [ ] `CrosswordBootScene`: инициализация platform/audio с timeout и offline fallback; не создавать `DailyQuestsManager`, не запускать старую migration/daily UI. Платформенные адаптеры получают legacy repos только для совместимости, cross save вводится в T-205.
-- [ ] `CrosswordPreloadScene`: только whitelist новых crossword assets, без 6 dictionary JSON, WordWheel и старого UI. `notifyReady()` вызвать один раз после готовности Home.
-- [ ] Boot/Preload: собственное нейтральное название `Word Cross`, progress, offline-safe asset loading, audio unlock after gesture.
-- [ ] Home показывает tutorial/play и только реально доступные кнопки. Continue/inventory/settings counters до появления cross save (T-205/T-208) не показывать как работающие. Основной CTA не является заглушкой; до T-204 он открывает shell игровой сцены.
-- [ ] Layout constants для topbar/quote/answers/clue/keyboard/actions, без разбросанных magic numbers.
-- [ ] Старые Menu/Map/Game/WordWheel/VictoryModal/BonusChest не должны запускаться. Исключить их из активного preload и scene flow.
-- [ ] Controlled fallback при отсутствующем optional asset/SDK; без бесконечного loader.
+- [x] Перевести игру на логический portrait canvas 610×1356, `FIT`, autoCenter, high-DPI, touch/mouse; ориентация не должна ломать state.
+- [x] Ввести `CrosswordBootScene`, `CrosswordPreloadScene`, `CrosswordHomeScene`, `CrosswordGameScene`, `CrosswordFactScene`; зарегистрировать только их в `src/main.js`. Старые сцены не удалять, но не регистрировать/не импортировать в новый flow.
+- [x] `CrosswordBootScene`: инициализация platform/audio с timeout и offline fallback; не создавать `DailyQuestsManager`, не запускать старую migration/daily UI. Платформенные адаптеры получают legacy repos только для совместимости, cross save вводится в T-205.
+- [x] `CrosswordPreloadScene`: только whitelist новых crossword assets, без 6 dictionary JSON, WordWheel и старого UI. `notifyReady()` вызвать один раз после готовности Home.
+- [x] Boot/Preload: собственное нейтральное название `Word Cross`, progress, offline-safe asset loading, audio unlock after gesture.
+- [x] Home показывает tutorial/play и только реально доступные кнопки. Continue/inventory/settings counters до появления cross save (T-205/T-208) не показывать как работающие. Основной CTA не является заглушкой; до T-204 он открывает shell игровой сцены.
+- [x] Layout constants для topbar/quote/answers/clue/keyboard/actions, без разбросанных magic numbers.
+- [x] Старые Menu/Map/Game/WordWheel/VictoryModal/BonusChest не должны запускаться. Исключить их из активного preload и scene flow.
+- [x] Controlled fallback при отсутствующем optional asset/SDK; без бесконечного loader.
 
 **Критерии приёмки:**
 

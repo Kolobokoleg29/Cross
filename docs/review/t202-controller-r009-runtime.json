@@ -1,0 +1,1070 @@
+{
+  "review": "R-009",
+  "task": "T-202",
+  "result": "accepted",
+  "workerCommit": "520fad8833e5729e6e64a5b1bd3493ed78265d70",
+  "runtime": {
+    "review": "R-009",
+    "commit": "520fad8833e5729e6e64a5b1bd3493ed78265d70",
+    "browser": "Chromium headless via Playwright",
+    "results": [
+      {
+        "name": "390x844-dpr2",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "devicePixelRatio": 2,
+        "input": "touch",
+        "checkpoints": [
+          {
+            "label": "initial Home",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "CTA Game cycle 1",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              305,
+              1161.999991900548
+            ]
+          },
+          {
+            "label": "returned Home cycle 1",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              76.00000277306935,
+              83.99999712541774
+            ]
+          },
+          {
+            "label": "CTA Game cycle 2",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              305,
+              1161.999991900548
+            ]
+          },
+          {
+            "label": "returned Home cycle 2",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              76.00000277306935,
+              83.99999712541774
+            ]
+          },
+          {
+            "label": "tutorial Game cycle 1",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              305,
+              929.9999852474267
+            ]
+          },
+          {
+            "label": "tutorial returned Home cycle 1",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              76.00000277306935,
+              83.99999712541774
+            ]
+          },
+          {
+            "label": "tutorial Game cycle 2",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              305,
+              929.9999852474267
+            ]
+          },
+          {
+            "label": "tutorial returned Home cycle 2",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              76.00000277306935,
+              83.99999712541774
+            ]
+          }
+        ],
+        "externalRequests": [],
+        "severexRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "result": "pass"
+      },
+      {
+        "name": "desktop-1440x1000-dpr2",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "devicePixelRatio": 2,
+        "input": "mouse",
+        "checkpoints": [
+          {
+            "label": "initial Home",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "CTA Game cycle 1",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              303.74991316429316,
+              1160.736
+            ]
+          },
+          {
+            "label": "returned Home cycle 1",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              75.93747829107329,
+              82.71600000000001
+            ]
+          },
+          {
+            "label": "CTA Game cycle 2",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              303.74991316429316,
+              1160.736
+            ]
+          },
+          {
+            "label": "returned Home cycle 2",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              75.93747829107329,
+              82.71600000000001
+            ]
+          },
+          {
+            "label": "tutorial Game cycle 1",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              303.74991316429316,
+              928.86
+            ]
+          },
+          {
+            "label": "tutorial returned Home cycle 1",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              75.93747829107329,
+              82.71600000000001
+            ]
+          },
+          {
+            "label": "tutorial Game cycle 2",
+            "active": [
+              "CrosswordGameScene"
+            ],
+            "diagScene": "CrosswordGameScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": true,
+            "gameTransitionStarted": false,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              303.74991316429316,
+              928.86
+            ]
+          },
+          {
+            "label": "tutorial returned Home cycle 2",
+            "active": [
+              "CrosswordHomeScene"
+            ],
+            "diagScene": "CrosswordHomeScene",
+            "notifyReadyCount": 1,
+            "homeTransitionStarted": false,
+            "gameTransitionStarted": true,
+            "backing": [
+              1220,
+              2712
+            ],
+            "webglDrawingBuffer": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "logical": [
+              610,
+              1356
+            ],
+            "baseSize": [
+              1220,
+              2712
+            ],
+            "camera": {
+              "viewport": [
+                1220,
+                2712
+              ],
+              "zoom": 2,
+              "worldView": [
+                0,
+                0,
+                610,
+                1356
+              ]
+            },
+            "pointerWorld": [
+              75.93747829107329,
+              82.71600000000001
+            ]
+          }
+        ],
+        "externalRequests": [],
+        "severexRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "result": "pass"
+      }
+    ]
+  },
+  "yandexSdkTimeout": {
+    "commit": "520fad8833e5729e6e64a5b1bd3493ed78265d70",
+    "platform": "yandex",
+    "scenario": "SDK response delayed beyond 1800 ms platform timeout",
+    "elapsedToHomeMs": 9481,
+    "home": {
+      "scene": "CrosswordHomeScene",
+      "activeScenes": [
+        "CrosswordHomeScene"
+      ],
+      "diagnostics": {
+        "scene": "CrosswordHomeScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 2,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 2,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          1220,
+          2712
+        ],
+        "platformInit": "timeout",
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ]
+      },
+      "backing": [
+        1220,
+        2712
+      ],
+      "logical": [
+        610,
+        1356
+      ],
+      "cameraZoom": 2
+    },
+    "returned": {
+      "scene": "CrosswordHomeScene",
+      "notifyReadyCount": 1
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "expectedWarnings": [
+      {
+        "type": "warning",
+        "text": "[Word Cross] Platform SDK timeout; continuing in offline mode."
+      },
+      {
+        "type": "warning",
+        "text": "[sdkLoader] Таймаут загрузки https://yandex.ru/games/sdk/v2"
+      }
+    ],
+    "requests": [
+      "http://127.0.0.1:5174/",
+      "http://127.0.0.1:5174/@vite/client",
+      "http://127.0.0.1:5174/src/main.js",
+      "http://127.0.0.1:5174/node_modules/vite/dist/client/env.mjs",
+      "http://127.0.0.1:5174/node_modules/.vite/deps/phaser.js?v=1b5051af",
+      "http://127.0.0.1:5174/src/game/crosswordShellLayout.js",
+      "http://127.0.0.1:5174/src/game/crosswordDpi.js",
+      "http://127.0.0.1:5174/src/game/crosswordRuntime.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordBootScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordPreloadScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordHomeScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordGameScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordFactScene.js",
+      "http://127.0.0.1:5174/src/platform/index.js",
+      "http://127.0.0.1:5174/src/scenes/crosswordShellHelpers.js",
+      "http://127.0.0.1:5174/src/data/crossword-assets.js",
+      "http://127.0.0.1:5174/src/platform/config.js",
+      "http://127.0.0.1:5174/src/platform/PlatformManager.js",
+      "http://127.0.0.1:5174/src/platform/sdkLoader.js",
+      "http://127.0.0.1:5174/src/platform/storageKeys.js",
+      "http://127.0.0.1:5174/src/platform/adapters/WebAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/YandexAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/VkAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/OkAdapter.js",
+      "http://127.0.0.1:5174/src/utils/logger.js",
+      "http://127.0.0.1:5174/src/platform/adapters/BasePlatformAdapter.js",
+      "http://127.0.0.1:5174/src/managers/YandexManager.js",
+      "http://127.0.0.1:5174/src/managers/AnalyticsManager.js",
+      "http://127.0.0.1:5174/src/repositories/EventBus.js",
+      "http://127.0.0.1:5174/node_modules/.vite/deps/chunk-BUSYA2B4.js?v=1b5051af",
+      "https://yandex.ru/games/sdk/v2",
+      "http://127.0.0.1:5174/assets/crossword/BackButtonIcon.png"
+    ],
+    "severexRequests": [],
+    "result": "pass"
+  },
+  "regressionOnBase": {
+    "base": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "command": "vitest run tests/crossword-scene-lifecycle.test.js (new test copied onto base without scene fix)",
+    "result": "expected failure reproduced: 2 failed; Home and Game each saw one start instead of two",
+    "exitCode": 1
+  }
+}

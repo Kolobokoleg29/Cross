@@ -1,0 +1,115 @@
+{
+  "review": "R-009",
+  "task": "T-202",
+  "date": "2026-12-07",
+  "result": "accepted",
+  "workerCommit": "520fad8833e5729e6e64a5b1bd3493ed78265d70",
+  "workerBase": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+  "acceptedT201IntegrationBase": "bec76ec9330fd4b4e9d1472ce775011232f834f2",
+  "controlIntegrationMerge": "3b509ae4875476c6d6568eadd61d03ae9cba4365",
+  "history": {
+    "workerHeadMatchedRemote": true,
+    "strictDescendantOfR008Base": true,
+    "incrementalCommitCount": 1,
+    "forcePushUsed": false,
+    "diffCheck": "pass",
+    "incrementalFiles": [
+      "src/scenes/CrosswordHomeScene.js",
+      "src/scenes/CrosswordGameScene.js",
+      "tests/crossword-scene-lifecycle.test.js",
+      "docs/review/t202/R008-FIX.md",
+      "docs/review/t202/runtime-evidence.json"
+    ],
+    "r007HighDpiImplementationChangedInR008Fix": false
+  },
+  "cleanVerification": {
+    "npmCi": "pass; 80 packages; five existing dev-tree advisories",
+    "npmTest": "pass; 40/40 across 3 files",
+    "newLifecycleRegressionOnBase": "pass as a regression proof: with the new test copied onto d55f9df and no fix, both tests fail because only one transition start is recorded",
+    "validateLevels": "pass; 1 production tutorial + 10 dev fixtures = 11 valid puzzles; expected dev-only warning",
+    "buildAll": "pass; Yandex, VK, OK, Web; existing Vite chunk-size warning"
+  },
+  "independentRuntime": {
+    "mobile390x844Dpr2Touch": {
+      "result": "pass",
+      "ctaCyclesCompleted": 2,
+      "tutorialCardCyclesCompleted": 2,
+      "rapidRepeatedInput": "pass; three rapid CTA/back inputs on the first cycle created one active scene and did not block later cycles",
+      "backing": [1220, 2712],
+      "webglDrawingBuffer": [1220, 2712],
+      "css": [379.671875, 844],
+      "offset": [5, 0],
+      "logicalGameSize": [610, 1356],
+      "baseSize": [1220, 2712],
+      "cameraViewport": [1220, 2712],
+      "cameraZoom": 2,
+      "cameraWorldView": [0, 0, 610, 1356],
+      "ctaPointerWorld": [305, 1161.999991900548],
+      "backPointerWorld": [76.00000277306937, 83.9999971254177],
+      "homeGuardAfterEveryReturn": false,
+      "notifyReadyCount": 1,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "externalRequests": 0,
+      "severexRequests": 0
+    },
+    "desktop1440x1000Dpr2Mouse": {
+      "result": "pass",
+      "ctaCyclesCompleted": 2,
+      "tutorialCardCyclesCompleted": 2,
+      "rapidRepeatedInput": "pass; three rapid CTA/back inputs on the first cycle created one active scene and did not block later cycles",
+      "backing": [1220, 2712],
+      "webglDrawingBuffer": [1220, 2712],
+      "css": [449.84375, 1000],
+      "offset": [495, 0],
+      "logicalGameSize": [610, 1356],
+      "baseSize": [1220, 2712],
+      "cameraViewport": [1220, 2712],
+      "cameraZoom": 2,
+      "cameraWorldView": [0, 0, 610, 1356],
+      "ctaPointerWorld": [303.74991316429316, 1160.736],
+      "backPointerWorld": [75.93747829107329, 82.71600000000001],
+      "pointerDeltaFromLogicalTarget": [-1.25008683570684, -1.264],
+      "homeGuardAfterEveryReturn": false,
+      "notifyReadyCount": 1,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "externalRequests": 0,
+      "severexRequests": 0
+    },
+    "yandexSdkTimeout": {
+      "result": "pass",
+      "finalScene": "CrosswordHomeScene",
+      "platformInit": "timeout",
+      "preload": "complete",
+      "notifyReadyCount": 1,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "severexRequests": 0,
+      "elapsedToHomeMs": 9481,
+      "timingNote": "Headless Chromium/SwiftShader DPR2 timing, not a live-device performance benchmark"
+    }
+  },
+  "acceptance": {
+    "B1": "pass; logical 610x1356, real DPR2 backing store, FIT/centering across required viewports",
+    "B2": "local non-SDK and delayed/blocked-SDK startup pass; full offline reload after prior online initialization remains a documented T-212 gap",
+    "B4": "pass; active entry/scene flow contains only the five Crossword scenes",
+    "B5": "SDK failure does not block local play; controlled offline fallback reached Home",
+    "B7": "pass; no SEVEREX or other external runtime requests",
+    "B8": "pass; visible CTA, tutorial card and back controls work repeatedly",
+    "gameplayMatrix": "B3/B6 gameplay portions and C/D criteria remain for later assigned tasks"
+  },
+  "scope": {
+    "t203Started": false,
+    "t203AssignedByThisReview": false,
+    "tutorialOrValidatorChanged": false,
+    "localControlDocsIncludedInWorkerImplementation": false
+  },
+  "knownNonBlockingGaps": [
+    "Live VK/OK/Yandex container checks remain for T-212.",
+    "Full offline reload after a prior online SDK initialization remains unverified.",
+    "Reference-derived BackButtonIcon remains reference-only-unverified pending replacement or legal approval.",
+    "Five dev-tree dependency advisories and the Vite chunk-size warning remain unchanged."
+  ],
+  "runtimeEvidence": "docs/review/t202-controller-r009-runtime.json"
+}

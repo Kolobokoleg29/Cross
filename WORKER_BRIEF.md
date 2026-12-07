@@ -1,34 +1,22 @@
-# Активное задание T-202 — Portrait shell и новый scene graph
+# Архив задания T-202 — Portrait shell и новый scene graph
 
-**Статус:** 🔄 changes_requested (R-008). Worker commit `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b` исправил high-DPI из R-007, но не принят из-за блокировки повторной навигации. T-203 запрещён.
+**Статус:** ✅ **accepted (R-009)**. Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` принят и интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`.
 
-## Обязательный fix для текущего T-202
+**T-203 разблокирован, но ещё не назначен. Не начинай T-203 без нового явного задания в `WORKER_BRIEF.md`.**
 
-Продолжай от текущего worker HEAD `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b` обычным fix commit; **не делай rebase/force-push и не требуй нового fast-forward**. R-007 high-DPI принят по фактическому backing store; не ломай его. Детали — R-008.
+## Что делать worker сейчас
 
-**Blocking defect:** после `Home → Game → Back → Home` повторный CTA `Играть` игнорируется. Phaser повторно использует scene instances, но `transitionStarted` задан только в constructor:
+1. После публикации R-009 fast-forward `arena/b13eadef-cross` на актуальный control HEAD, содержащий accepted T-202 и R-009. Force-push запрещён.
+2. Убедиться, что worker и control синхронизированы; implementation commits T-202 теперь входят в control history.
+3. Остановиться и ждать отдельного назначения T-203. Не менять код, не создавать model/gameplay/save/economy заранее.
 
-- `CrosswordHomeScene.create()` не сбрасывает флаг; после первого перехода `openGame()` всегда выходит по `if (this.transitionStarted) return`.
-- `CrosswordGameScene.create()` тоже не сбрасывает флаг; после первого Back перестанет работать `returnHome()`.
+## Итог приёмки T-202
 
-Controller runtime на exact worker SHA:
-
-```text
-initial Home:     homeFlag=false, gameFlag=false
-first Game:       homeFlag=true,  gameFlag=false
-returned Home:    homeFlag=true,  gameFlag=true
-second Play tap:  остаётся Home; оба флага true
-```
-
-**Минимальное исправление:** сбрасывать `transitionStarted` в начале `create()` обеих сцен либо использовать эквивалентный restart-safe guard. Не переносить логику в T-203.
-
-**Для повторной приёмки:**
-
-1. Regression test/runtime check на повторный вход в те же scene instances; source-only assertion недостаточен.
-2. Минимум два полных цикла Home → Game → Back → Home через CTA, tutorial card → Game, rapid repeated input без дублей, одна активная сцена и `notifyReadyCount = 1`.
-3. Повторить DPR2 390×844 и desktop 1440×1000: backing/WebGL `1220×2712`, logical `610×1356`, FIT/centering и camera/pointer mapping без offset.
-4. Повторные clean `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, blocked Yandex SDK timeout.
-5. Остальной scope без изменений; T-203+ не начинать. После accepted контролёр отдельно интегрирует T-202 в control.
+- R-007: настоящий high-DPI backing store `1220×2712` при DPR2, логический canvas `610×1356`, FIT/centering и pointer mapping подтверждены.
+- R-008: restart-safe navigation guards; независимо пройдены два CTA-цикла, два tutorial-card цикла, rapid repeated input, одна активная сцена и `notifyReadyCount = 1`.
+- Clean `npm ci`, `npm test` **40/40**, `npm run validate:levels` **11 valid puzzles**, `npm run build:all` — PASS для Yandex/VK/OK/Web.
+- Delayed Yandex SDK доходит до offline Home без page/Console errors и SEVEREX requests.
+- Evidence: `docs/review/t202-controller-r009.json`, `docs/review/t202-controller-r009-runtime.json`, `REVIEW_LOG.md` R-009.
 
 ## Исходное условие старта (выполнено)
 

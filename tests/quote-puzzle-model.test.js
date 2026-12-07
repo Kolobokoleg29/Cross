@@ -88,6 +88,48 @@ describe('QuotePuzzleModel selection, entry, quote decoding and completion', () 
         expect(state.quoteCells.map(({ value }) => value ?? '').join('')).toBe('ПРАВИЛА ИГРЫ');
     });
 
+    it('round-trips completed selection and a completed answer selected within an unfinished puzzle', () => {
+        const oneAnswer = puzzle({ answers: [{ id: 'a1', answer: 'КОТ', symbols: [1, 2, 3], locks: [] }] });
+        const completed = new QuotePuzzleModel(oneAnswer);
+        completed.selectAnswer('a1');
+        completed.inputLetter('К');
+        completed.inputLetter('О');
+        completed.inputLetter('Т');
+        expect(completed.getState()).toMatchObject({ levelComplete: true, selectedAnswerId: 'a1', selectedLetterIndex: null });
+        const restoredCompleted = new QuotePuzzleModel(oneAnswer);
+        expect(restoredCompleted.restore(completed.serialize()).errors).toEqual([]);
+        expect(restoredCompleted.getState()).toEqual(completed.getState());
+
+        const twoAnswers = puzzle({
+            answers: [
+                { id: 'a1', answer: 'А', symbols: [1], locks: [] },
+                { id: 'a2', answer: 'Б', symbols: [2], locks: [] },
+            ],
+        });
+        const unfinished = new QuotePuzzleModel(twoAnswers);
+        unfinished.selectCell('a1', 0);
+        unfinished.inputLetter('А');
+        unfinished.selectAnswer('a1');
+        expect(unfinished.getState()).toMatchObject({ levelComplete: false, selectedAnswerId: 'a1', selectedLetterIndex: null });
+        const restoredUnfinished = new QuotePuzzleModel(twoAnswers);
+        expect(restoredUnfinished.restore(unfinished.serialize()).errors).toEqual([]);
+        expect(restoredUnfinished.getState()).toEqual(unfinished.getState());
+    });
+
+    it('moves the caret to the next unfinished fully-filled answer at its first wrong cell', () => {
+        const model = new QuotePuzzleModel(puzzle({
+            answers: [
+                { id: 'a1', answer: 'А', symbols: [1], locks: [] },
+                { id: 'a2', answer: 'Б', symbols: [2], locks: [] },
+            ],
+        }));
+        model.selectCell('a2', 0);
+        model.inputLetter('В');
+        model.selectCell('a1', 0);
+        model.inputLetter('А');
+        expect(model.getState()).toMatchObject({ selectedAnswerId: 'a2', selectedLetterIndex: 0 });
+    });
+
     it('skips revealed and locked cells, respects backspace bounds, and advances to the next unfinished answer', () => {
         const model = new QuotePuzzleModel(puzzle({
             answers: [
@@ -169,13 +211,57 @@ describe('QuotePuzzleModel hint, review and 50/50', () => {
         expect(model.getState().reviewsUsed).toBe(2);
     });
 
-    it('applies 50/50 once per answer without removing required letters', () => {
+    it('charges a review after the field changes and reverts, including across serialize/restore', () => {
+        const model = new QuotePuzzleModel(puzzle({
+            answers: [{ id: 'a1', answer: 'А', symbols: [1], locks: [] }],
+        }));
+        model.selectCell('a1', 0);
+        model.inputLetter('В');
+        expect(model.review()).toMatchObject({ reviewDuplicate: false });
+        expect(model.getState().reviewsUsed).toBe(1);
+        expect(model.review()).toMatchObject({ reviewDuplicate: true });
+        expect(model.getState().reviewsUsed).toBe(1);
+
+        model.selectCell('a1', 0);
+        model.inputLetter('Б');
+        model.selectCell('a1', 0);
+        model.inputLetter('В');
+        const restored = new QuotePuzzleModel(puzzle({
+            answers: [{ id: 'a1', answer: 'А', symbols: [1], locks: [] }],
+        }));
+        expect(restored.restore(model.serialize()).errors).toContainEqual(expect.objectContaining({ code: 'WRONG_LETTER' }));
+        expect(restored.review()).toMatchObject({ reviewDuplicate: false });
+        expect(restored.getState().reviewsUsed).toBe(2);
+        expect(restored.review()).toMatchObject({ reviewDuplicate: true });
+        expect(restored.getState().reviewsUsed).toBe(2);
+    });
+
+    it('exposes disabled letters only after 50/50 is applied and preserves them across restore', () => {
+        const definition = puzzle();
+        const model = new QuotePuzzleModel(definition);
+        expect(model.getState().fiftyFiftyAppliedByAnswer.a1).toBe(false);
+        expect(model.getFiftyFiftyDisabledLetters('a1')).toEqual([]);
+
+        const applied = model.applyFiftyFifty('a1');
+        const disabled = model.getFiftyFiftyDisabledLetters('a1');
+        expect(applied.disabledLetters).toEqual(disabled);
+        expect(disabled).toHaveLength(29);
+        expect(disabled).not.toContain('К');
+        expect(disabled).not.toContain('О');
+        expect(disabled).not.toContain('Т');
+        expect(model.getFiftyFiftyDisabledLetters('missing')).toEqual([]);
+
+        expect(model.applyFiftyFifty('a1').errors).toContainEqual(expect.objectContaining({ code: 'FIFTY_FIFTY_ALREADY_APPLIED' }));
+        expect(model.getFiftyFiftyDisabledLetters('a1')).toEqual(disabled);
+        const restored = new QuotePuzzleModel(definition);
+        expect(restored.restore(model.serialize()).errors).toEqual([]);
+        expect(restored.getState().fiftyFiftyAppliedByAnswer.a1).toBe(true);
+        expect(restored.getFiftyFiftyDisabledLetters('a1')).toEqual(disabled);
+    });
+
+    it('applies 50/50 once per answer without changing answer cells', () => {
         const model = new QuotePuzzleModel(puzzle());
-        const result = model.applyFiftyFifty('a1');
-        expect(result.disabledLetters).not.toContain('К');
-        expect(result.disabledLetters).not.toContain('О');
-        expect(result.disabledLetters).not.toContain('Т');
-        expect(result.disabledLetters).toContain('А');
+        model.applyFiftyFifty('a1');
         expect(model.getState().entries.a1.map(({ entered }) => entered)).toEqual([null, null, null]);
         expect(model.applyFiftyFifty('a1').errors).toContainEqual(expect.objectContaining({ code: 'FIFTY_FIFTY_ALREADY_APPLIED' }));
     });
@@ -245,6 +331,10 @@ describe('QuotePuzzleModel locks and snapshots', () => {
         const before = model.getState();
         const invalid = { ...model.serialize(), puzzleId: 'other' };
         expect(model.restore(invalid).errors).toContainEqual(expect.objectContaining({ code: 'SNAPSHOT_MISMATCH' }));
+        const unknownSelection = { ...model.serialize(), selectedAnswerId: 'missing', selectedLetterIndex: null };
+        expect(model.restore(unknownSelection).errors).toContainEqual(expect.objectContaining({ code: 'INVALID_SNAPSHOT' }));
+        const invalidIndex = { ...model.serialize(), selectedAnswerId: 'a1', selectedLetterIndex: 99 };
+        expect(model.restore(invalidIndex).errors).toContainEqual(expect.objectContaining({ code: 'INVALID_SNAPSHOT' }));
         expect(model.getState()).toEqual(before);
     });
 });

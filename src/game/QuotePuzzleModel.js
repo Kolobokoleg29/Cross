@@ -24,7 +24,8 @@ export class QuotePuzzleModel {
     #mistakes = 0;
     #hintsUsed = 0;
     #reviewsUsed = 0;
-    #lastReviewedSignature = null;
+    #fieldRevision = 0;
+    #lastReviewedRevision = null;
     #fiftyFiftyAppliedByAnswer;
     #elapsedMs;
 
@@ -192,6 +193,7 @@ export class QuotePuzzleModel {
         const { answerId, letterIndex, state } = cell;
         if (state.entered !== normalized) {
             state.entered = normalized;
+            this.#fieldRevision += 1;
             if (normalized !== state.expected) this.#mistakes += 1;
         }
         this.#refreshQuoteCells();
@@ -209,13 +211,17 @@ export class QuotePuzzleModel {
         const { answerId, letterIndex, state } = cell;
         if (state.entered !== null) {
             state.entered = null;
+            this.#fieldRevision += 1;
             this.#selectedLetterIndex = letterIndex;
         } else {
             const cells = this.#entries.get(answerId);
             let previousIndex = letterIndex - 1;
             while (previousIndex >= 0 && !this.#isEditable(cells[previousIndex])) previousIndex -= 1;
             if (previousIndex < 0) return this.#finish(before);
-            cells[previousIndex].entered = null;
+            if (cells[previousIndex].entered !== null) {
+                cells[previousIndex].entered = null;
+                this.#fieldRevision += 1;
+            }
             this.#selectedLetterIndex = previousIndex;
         }
         this.#refreshQuoteCells();
@@ -254,12 +260,11 @@ export class QuotePuzzleModel {
 
     review() {
         const before = this.#capture();
-        const signature = this.#answerSignature();
-        if (signature === this.#lastReviewedSignature) {
+        if (this.#fieldRevision === this.#lastReviewedRevision) {
             return this.#finish(before, [], { reviewStatus: this.#wrongCells().length ? 'errors' : 'clean', reviewDuplicate: true });
         }
         this.#reviewsUsed += 1;
-        this.#lastReviewedSignature = signature;
+        this.#lastReviewedRevision = this.#fieldRevision;
         return this.#finish(before, [], { reviewStatus: this.#wrongCells().length ? 'errors' : 'clean', reviewDuplicate: false });
     }
 
@@ -291,7 +296,8 @@ export class QuotePuzzleModel {
             mistakes: this.#mistakes,
             hintsUsed: this.#hintsUsed,
             reviewsUsed: this.#reviewsUsed,
-            lastReviewedSignature: this.#lastReviewedSignature,
+            fieldRevision: this.#fieldRevision,
+            lastReviewedRevision: this.#lastReviewedRevision,
             fiftyFiftyAppliedByAnswer: Object.fromEntries(this.#fiftyFiftyAppliedByAnswer),
             completedAnswers: this.#completedAnswerIds(),
             levelComplete: this.#isLevelComplete(),
@@ -325,6 +331,7 @@ export class QuotePuzzleModel {
             mistakes: this.#mistakes,
             hintsUsed: this.#hintsUsed,
             reviewsUsed: this.#reviewsUsed,
+            fieldRevision: this.#fieldRevision,
             fiftyFiftyAppliedByAnswer: Object.fromEntries(this.#fiftyFiftyAppliedByAnswer),
             completedAnswers: this.#completedAnswerIds(),
             levelComplete: this.#isLevelComplete(),
@@ -333,7 +340,7 @@ export class QuotePuzzleModel {
     }
 
     getFiftyFiftyDisabledLetters(answerId) {
-        if (!this.#answers.has(answerId)) return [];
+        if (!this.#answers.has(answerId) || !this.#fiftyFiftyAppliedByAnswer.get(answerId)) return [];
         const required = new Set(this.#answers.get(answerId).answer);
         return RUSSIAN_ALPHABET.filter((candidate) => !required.has(candidate));
     }
@@ -347,6 +354,7 @@ export class QuotePuzzleModel {
         }
         state.entered = state.expected;
         state.revealed = true;
+        this.#fieldRevision += 1;
         this.#hintsUsed += 1;
         this.#selectedAnswerId = answerId;
         this.#selectedLetterIndex = this.#findFirstEditable(answerId, letterIndex + 1, true);
@@ -366,9 +374,13 @@ export class QuotePuzzleModel {
         this.#assertCounter(snapshot.mistakes, 'mistakes');
         this.#assertCounter(snapshot.hintsUsed, 'hintsUsed');
         this.#assertCounter(snapshot.reviewsUsed, 'reviewsUsed');
+        this.#assertCounter(snapshot.fieldRevision, 'fieldRevision');
         this.#assertCounter(snapshot.elapsedMs, 'elapsedMs');
-        if (snapshot.lastReviewedSignature !== null && typeof snapshot.lastReviewedSignature !== 'string') {
-            throw new QuotePuzzleModelError('lastReviewedSignature must be a string or null.', 'INVALID_SNAPSHOT');
+        if (snapshot.lastReviewedRevision !== null
+            && (!Number.isInteger(snapshot.lastReviewedRevision)
+                || snapshot.lastReviewedRevision < 0
+                || snapshot.lastReviewedRevision > snapshot.fieldRevision)) {
+            throw new QuotePuzzleModelError('lastReviewedRevision must be null or a valid field revision.', 'INVALID_SNAPSHOT');
         }
         if (!snapshot.entries || typeof snapshot.entries !== 'object' || Array.isArray(snapshot.entries)) {
             throw new QuotePuzzleModelError('Snapshot entries are missing.', 'INVALID_SNAPSHOT');
@@ -434,11 +446,12 @@ export class QuotePuzzleModel {
         }
         const selectionIsNull = snapshot.selectedAnswerId === null && snapshot.selectedLetterIndex === null;
         const selectionIsValid = typeof snapshot.selectedAnswerId === 'string'
-            && Number.isInteger(snapshot.selectedLetterIndex)
             && this.#entries.has(snapshot.selectedAnswerId)
-            && snapshot.selectedLetterIndex >= 0
-            && snapshot.selectedLetterIndex < this.#entries.get(snapshot.selectedAnswerId).length
-            && this.#isEditable(restored.get(snapshot.selectedAnswerId)[snapshot.selectedLetterIndex]);
+            && (snapshot.selectedLetterIndex === null
+                || (Number.isInteger(snapshot.selectedLetterIndex)
+                    && snapshot.selectedLetterIndex >= 0
+                    && snapshot.selectedLetterIndex < this.#entries.get(snapshot.selectedAnswerId).length
+                    && this.#isEditable(restored.get(snapshot.selectedAnswerId)[snapshot.selectedLetterIndex])));
         if (!selectionIsNull && !selectionIsValid) {
             throw new QuotePuzzleModelError('Snapshot selection is invalid.', 'INVALID_SNAPSHOT');
         }
@@ -469,7 +482,8 @@ export class QuotePuzzleModel {
         this.#mistakes = snapshot.mistakes;
         this.#hintsUsed = snapshot.hintsUsed;
         this.#reviewsUsed = snapshot.reviewsUsed;
-        this.#lastReviewedSignature = snapshot.lastReviewedSignature;
+        this.#fieldRevision = snapshot.fieldRevision;
+        this.#lastReviewedRevision = snapshot.lastReviewedRevision;
         this.#elapsedMs = snapshot.elapsedMs;
         this.#fiftyFiftyAppliedByAnswer = new Map(this.#answerOrder.map((id) => [id, fifty[id]]));
     }
@@ -572,6 +586,14 @@ export class QuotePuzzleModel {
         return index < 0 ? null : index;
     }
 
+    #findCaretTarget(answerId) {
+        const empty = this.#findFirstEditable(answerId, 0, true);
+        if (empty !== null) return empty;
+        const cells = this.#entries.get(answerId);
+        const wrong = cells.findIndex((cell) => this.#isEditable(cell) && this.#isWrong(cell));
+        return wrong >= 0 ? wrong : this.#findFirstEditable(answerId);
+    }
+
     #moveCaretAfterInput(answerId, letterIndex) {
         const next = this.#findFirstEditable(answerId, letterIndex + 1, true);
         if (next !== null) {
@@ -583,12 +605,10 @@ export class QuotePuzzleModel {
         for (let offset = 0; offset < this.#answerOrder.length; offset += 1) {
             const nextAnswerId = this.#answerOrder[(start + offset) % this.#answerOrder.length];
             if (nextAnswerId === answerId || this.#isAnswerComplete(nextAnswerId)) continue;
-            const nextCell = this.#findFirstEditable(nextAnswerId, 0, true);
-            if (nextCell !== null) {
-                this.#selectedAnswerId = nextAnswerId;
-                this.#selectedLetterIndex = nextCell;
-                return;
-            }
+            const nextCell = this.#findCaretTarget(nextAnswerId);
+            this.#selectedAnswerId = nextAnswerId;
+            this.#selectedLetterIndex = nextCell;
+            return;
         }
         const wrongIndex = this.#entries.get(answerId).findIndex((cell) => this.#isEditable(cell) && this.#isWrong(cell));
         this.#selectedAnswerId = answerId;
@@ -665,9 +685,6 @@ export class QuotePuzzleModel {
             && this.#quoteCells.every((cell) => cell.revealed);
     }
 
-    #answerSignature() {
-        return JSON.stringify(this.#answerOrder.map((answerId) => this.#entries.get(answerId).map(({ entered, revealed }) => [entered, revealed])));
-    }
 }
 
 function isCellCorrect(cell) {

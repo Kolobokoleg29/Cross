@@ -1,4 +1,4 @@
-import { SHELL_COLORS } from '../../game/crosswordShellLayout.js';
+import { logicalTouchTarget, SHELL_COLORS } from '../../game/crosswordShellLayout.js';
 
 export class ModeTutorialCard {
     constructor(scene, viewModel, onClose) { this.scene = scene; this.viewModel = viewModel; this.onClose = onClose; this.objects = []; this.render(); }
@@ -20,10 +20,13 @@ export class ModeTutorialCard {
                 wordWrap: { width: width - 56 }, lineSpacing: 4,
             }).setOrigin(0, 0); text.setMaxLines(4); this.objects.push(text);
         });
-        const buttonY = cy + cardHeight / 2 - 54;
-        const button = scene.add.graphics(); button.fillStyle(SHELL_COLORS.accent, 1); button.fillRoundedRect(cx - 112, buttonY - 26, 224, 52, 18); this.objects.push(button);
+        const target = logicalTouchTarget(scene);
+        const buttonHeight = Math.max(60, target);
+        const buttonY = cy + cardHeight / 2 - buttonHeight / 2 - 12;
+        const button = scene.add.graphics(); button.fillStyle(SHELL_COLORS.accent, 1); button.fillRoundedRect(cx - 112, buttonY - buttonHeight / 2, 224, buttonHeight, buttonHeight / 2); this.objects.push(button);
         this.objects.push(scene.add.text(cx, buttonY, 'Понятно', { fontFamily: 'Crossword Sans, sans-serif', fontSize: '17px', fontStyle: 'bold', color: '#ffffff' }).setOrigin(0.5));
-        const close = scene.add.zone(cx, buttonY, 240, 60).setInteractive({ useHandCursor: true }); close.on('pointerup', () => this.onClose?.()); this.objects.push(close);
+        const close = scene.add.zone(cx, buttonY, 240, buttonHeight).setInteractive({ useHandCursor: true });
+        close.setName?.('mode-tutorial-close'); close.on('pointerup', () => this.onClose?.()); this.objects.push(close);
     }
     destroy() { for (const object of this.objects.splice(0)) object.destroy?.(); }
 }

@@ -1,4 +1,4 @@
-import { SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 
 export function drawShellBackground(scene) {
     const height = scene.scale?.gameSize?.height ?? 1356;
@@ -29,6 +29,9 @@ export function drawPanel(scene, x, y, width, height, options = {}) {
 }
 
 export function drawButton(scene, { x, y, width, height, label, secondary = false, onPress }) {
+    const touchTarget = logicalTouchTarget(scene);
+    width = Math.max(width, touchTarget);
+    height = Math.max(height, touchTarget);
     const graphics = scene.add.graphics();
     const fill = secondary ? 0xffffff : SHELL_COLORS.accent;
     const textColor = secondary ? SHELL_COLORS.text : SHELL_COLORS.ink;
@@ -49,6 +52,7 @@ export function drawButton(scene, { x, y, width, height, label, secondary = fals
     paint();
     const text = addText(scene, x, y - 1, label, { color: textColor, fontSize: secondary ? '23px' : '29px', fontStyle: 'bold' });
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: true });
+    zone.setName?.(`shell-action:${label}`);
     let transitioning = false;
     zone.on('pointerover', () => paint(true)); zone.on('pointerout', () => paint()); zone.on('pointerdown', () => paint(true, true));
     zone.on('pointerup', () => { paint(true); if (transitioning) return; transitioning = true; onPress?.(); });

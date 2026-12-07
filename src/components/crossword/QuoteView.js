@@ -21,7 +21,9 @@ export class QuoteView {
         const headerHeight = 31;
         const available = Math.max(1, zone.height - headerHeight - 18);
         const pitch = Math.min(39, available / Math.max(1, rows.length));
-        const cellHeight = Math.max(22, Math.min(35, pitch - 3));
+        const cellHeight = SHELL_LAYOUT.game.compactTouch
+            ? Math.max(12, Math.min(35, pitch - 3))
+            : Math.max(22, Math.min(35, pitch - 3));
         const gap = 3;
         const startY = zone.y - zone.height / 2 + headerHeight + pitch / 2;
         rows.forEach((row, rowIndex) => {
@@ -60,9 +62,11 @@ function drawQuoteCell(scene, objects, x, y, width, height, cell) {
         graphics.lineStyle(1.4, stroke, 1); graphics.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 7);
         objects.push(graphics);
     }
+    const compact = height < 20;
     addText(scene, objects, x, y, cell.revealed ? cell.value ?? '' : String(cell.symbol), {
-        fontSize: cell.revealed ? '18px' : '11px', fontStyle: 'bold',
-        color: cell.revealed ? '#276f59' : SHELL_COLORS.muted,
+        fontSize: cell.revealed ? (compact ? `${Math.max(8, Math.round(height * 0.72))}px` : '18px')
+            : (compact ? `${Math.max(7, Math.round(height * 0.58))}px` : '11px'),
+        fontStyle: 'bold', color: cell.revealed ? '#276f59' : SHELL_COLORS.muted,
     });
 }
 

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { createReadyNotifier, setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { platform } from '../platform/index.js';
@@ -130,7 +130,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
             const detail = this.add.text(558, y - 1, `${prefix} · ${puzzle.completed ? 'Решён' : (puzzle.locked ? 'Закрыт' : (puzzle.current ? 'Доступен' : 'Открыт'))}`, {
                 fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', color: puzzle.locked ? '#9ba8b6' : '#75869a', align: 'right',
             }).setOrigin(1, 0.5);
-            const zone = this.add.zone(305, y, 550, pitch - 2).setInteractive({ useHandCursor: !puzzle.locked });
+            const zone = this.add.zone(305, y, 550, Math.max(pitch - 2, logicalTouchTarget(this))).setInteractive({ useHandCursor: !puzzle.locked });
+            zone.setName?.(`home-level:${puzzle.id}`);
             zone.on('pointerup', () => {
                 if (puzzle.locked || this.transitionStarted) return;
                 this.selectedPuzzleId = puzzle.id;
@@ -191,7 +192,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
         toggles.forEach(([key, label], index) => {
             const y = cy - 82 + index * 82;
             this.modalObjects.push(addText(this, 120, y, label, { fontSize: '20px', color: SHELL_COLORS.text }, 0, 0.5).setDepth(1002));
-            const toggle = this.add.zone(492, y, 120, 72).setInteractive({ useHandCursor: true }).setDepth(1004);
+            const toggle = this.add.zone(492, y, 120, Math.max(72, logicalTouchTarget(this))).setInteractive({ useHandCursor: true }).setDepth(1004);
+            toggle.setName?.(`setting:${key}`);
             let switchObjects = [];
             const renderSwitch = () => {
                 const g = this.add.graphics().setDepth(1002);

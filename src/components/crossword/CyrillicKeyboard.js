@@ -1,5 +1,7 @@
-import { SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
+import { logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { CYRILLIC_KEY_ROWS } from '../../game/crosswordUiViewModels.js';
+
+export const COMPACT_CYRILLIC_KEY_ROWS = Object.freeze(['ЙЦУКЕНГ', 'ШЩЗХЪФЫ', 'ВАПРОЛД', 'ЖЭЯЧСМИ', 'ТЬБЮ']);
 
 export class CyrillicKeyboard {
     constructor(scene, { onLetter, onBackspace, onEnter, onToggleVisibility }) {
@@ -19,49 +21,74 @@ export class CyrillicKeyboard {
         this.enabled = enabled;
         const zone = SHELL_LAYOUT.game.keyboard;
         drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
-        addText(this.scene, this.objects, zone.x - 255, zone.y - zone.height / 2 + 21, 'БУКВЫ', {
+        const target = logicalTouchTarget(this.scene);
+        const compact = SHELL_LAYOUT.game.compactTouch;
+        if (!compact) addText(this.scene, this.objects, zone.x - 255, zone.y - zone.height / 2 + 21, 'БУКВЫ', {
             fontSize: '13px', fontStyle: 'bold', color: SHELL_COLORS.subtle,
         }, 0, 0.5);
-
         if (!visible) {
-            addButton(this.scene, this.objects, zone.x, zone.y, 250, 48, 'Показать клавиатуру', {
-                enabled: true,
-                onPress: () => this.onToggleVisibility?.(true),
+            addButton(this.scene, this.objects, zone.x, SHELL_LAYOUT.game.actions.y, Math.max(target * 2, 150), target, 'Показать', {
+                enabled: true, onPress: () => this.onToggleVisibility?.(true), name: 'keyboard-show',
             });
             return;
         }
 
-        addButton(this.scene, this.objects, zone.x + 228, zone.y - zone.height / 2 + 20, 88, 42, 'Скрыть', {
-            enabled: true,
-            compact: true,
-            onPress: () => this.onToggleVisibility?.(false),
-        });
-
         const keyState = collectKeyState(state, keyStates);
         // Exclusion is authoritative even when another answer previously marked this key wrong/correct.
         for (const letter of disabledLetters) keyState.set(letter, 'disabled');
-        const keyWidth = 43;
-        const keyGap = 2;
-        const rowY = [zone.y - 38, zone.y + 4, zone.y + 42];
-        CYRILLIC_KEY_ROWS.forEach((row, rowIndex) => {
+        const keyWidth = Math.max(target, 43);
+        const keyHeight = target;
+        const keyGap = compact ? 3 : 4;
+        if (compact) {
+            const { top, rowGap } = SHELL_LAYOUT.game.keyGrid;
+            COMPACT_CYRILLIC_KEY_ROWS.forEach((letters, rowIndex) => {
+                const totalWidth = letters.length * keyWidth + (letters.length - 1) * keyGap;
+                const startX = zone.x - totalWidth / 2 + keyWidth / 2;
+                [...letters].forEach((letter, columnIndex) => {
+                    const x = startX + columnIndex * (keyWidth + keyGap);
+                    const y = top + rowIndex * rowGap;
+                    const style = keyState.get(letter) ?? 'normal';
+                    addKey(this.scene, this.objects, x, y, keyWidth, keyHeight, letter, style, enabled, () => {
+                        if (enabled && style !== 'disabled') this.onLetter?.(letter);
+                    });
+                });
+            });
+            const actionWidth = Math.max(130, target * 2);
+            const actions = [
+                { x: 135, label: 'Удалить', name: 'keyboard-delete', enabled, callback: () => this.onBackspace?.() },
+                { x: 305, label: 'Дальше', name: 'keyboard-next', enabled, callback: () => this.onEnter?.() },
+                { x: 475, label: 'Скрыть', name: 'keyboard-hide', enabled: true, callback: () => this.onToggleVisibility?.(false) },
+            ];
+            for (const action of actions) addButton(this.scene, this.objects, action.x, SHELL_LAYOUT.game.actions.y, actionWidth, target, action.label, {
+                enabled: action.enabled, onPress: action.callback, name: action.name,
+            });
+            return;
+        }
+
+        addButton(this.scene, this.objects, zone.x + 228, zone.y - zone.height / 2 + target / 2 + 8,
+            Math.max(88, target * 1.6), target, 'Скрыть', {
+                enabled: true, compact: true, onPress: () => this.onToggleVisibility?.(false), name: 'keyboard-hide',
+            });
+        const rowTop = zone.y - zone.height / 2 + target + 18;
+        const rowGap = target + 5;
+        const rowY = [rowTop, rowTop + rowGap, rowTop + rowGap * 2];
+        const keyRows = CYRILLIC_KEY_ROWS;
+        keyRows.forEach((row, rowIndex) => {
             const totalWidth = row.length * keyWidth + (row.length - 1) * keyGap;
             const startX = zone.x - totalWidth / 2 + keyWidth / 2;
             row.forEach((letter, columnIndex) => {
                 const x = startX + columnIndex * (keyWidth + keyGap);
                 const style = keyState.get(letter) ?? 'normal';
-                addKey(this.scene, this.objects, x, rowY[rowIndex], keyWidth, 38, letter, style, enabled, () => {
+                addKey(this.scene, this.objects, x, rowY[rowIndex], keyWidth, keyHeight, letter, style, enabled, () => {
                     if (enabled && style !== 'disabled') this.onLetter?.(letter);
                 });
             });
         });
-
-        addButton(this.scene, this.objects, zone.x - 104, zone.y + 84, 118, 44, 'Удалить', {
-            enabled,
-            onPress: () => this.onBackspace?.(),
+        addButton(this.scene, this.objects, zone.x - 104, zone.y + zone.height / 2 - target / 2 - 8, Math.max(118, target * 1.8), target, 'Удалить', {
+            enabled, onPress: () => this.onBackspace?.(), name: 'keyboard-delete',
         });
-        addButton(this.scene, this.objects, zone.x + 73, zone.y + 84, 128, 44, 'Дальше', {
-            enabled,
-            onPress: () => this.onEnter?.(),
+        addButton(this.scene, this.objects, zone.x + 73, zone.y + zone.height / 2 - target / 2 - 8, Math.max(128, target * 1.8), target, 'Дальше', {
+            enabled, onPress: () => this.onEnter?.(), name: 'keyboard-next',
         });
     }
 
@@ -124,6 +151,7 @@ function addKey(scene, objects, x, y, width, height, letter, state, enabled, onP
     }).setOrigin(0.5);
     objects.push(text);
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: enabled });
+    zone.setName?.(`keyboard-key:${letter}`);
     // pointerdown is visual only; the game operation is invoked exactly once on pointerup.
     zone.on('pointerdown', () => paint(true));
     zone.on('pointerout', () => paint(false));
@@ -134,7 +162,7 @@ function addKey(scene, objects, x, y, width, height, letter, state, enabled, onP
     objects.push(zone);
 }
 
-function addButton(scene, objects, x, y, width, height, label, { enabled, compact = false, onPress }) {
+function addButton(scene, objects, x, y, width, height, label, { enabled, compact = false, onPress, name = `keyboard-action:${label}` }) {
     const graphics = scene.add.graphics();
     const paint = (pressed = false) => {
         graphics.clear();
@@ -151,6 +179,7 @@ function addButton(scene, objects, x, y, width, height, label, { enabled, compac
     }).setOrigin(0.5);
     objects.push(text);
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: enabled });
+    zone.setName?.(name);
     zone.on('pointerdown', () => paint(true));
     zone.on('pointerout', () => paint(false));
     zone.on('pointerup', () => {

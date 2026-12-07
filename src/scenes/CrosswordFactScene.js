@@ -44,7 +44,7 @@ export class CrosswordFactScene extends Phaser.Scene {
         mask.fillStyle(0xffffff); mask.fillRect(this.bodyBounds.x, this.bodyBounds.y, this.bodyBounds.width, this.bodyBounds.height);
         this.bodyMask = mask.createGeometryMask(); this.bodyText.setMask(this.bodyMask); this.bodyMaskGraphics = mask;
         this.scrollZone = this.add.zone(305, (bodyTop + bodyBottom) / 2, 554, bodyBottom - bodyTop).setInteractive();
-        this.scrollZone.on('wheel', (_pointer, _objects, _dx, dy) => this.scrollBody(dy));
+        this.scrollZone.on('wheel', (_pointer, _deltaX, deltaY) => this.scrollBody(deltaY));
         this.scrollZone.on('pointerdown', (pointer) => { this.dragStartY = pointer.y; this.dragStartOffset = this.scrollOffset; });
         this.scrollZone.on('pointermove', (pointer) => { if (pointer.isDown && this.dragStartY !== undefined) this.setScrollOffset(this.dragStartOffset + (this.dragStartY - pointer.y) / (this.scale.displayScale?.y || 1)); });
         this.scrollZone.on('pointerup', () => { this.dragStartY = undefined; });

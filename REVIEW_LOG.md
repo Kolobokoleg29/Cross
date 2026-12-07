@@ -4,6 +4,14 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-006 — Accepted T-201 integrated for strict fast-forward
+
+**Проблема:** worker корректно остановил старт T-202: `ec2fcef` (control assignment) и `07a0b82` (accepted T-201) разошлись от `bad9ebd`, поэтому `merge --ff-only` невозможен. Worker не сделал force-push и не начал T-202.
+
+**Действие контролёра:** в `arena/ff832f70-cross` создан merge commit `82cd7e48593454a1bde550bc24c18d0c075f5da5` с двумя parents: `ec2fcef` и `07a0b82`. Код T-201, который вошёл в control, ранее принят в R-004; это интеграция принятого commit, а не реализация контролёром. После merge worker HEAD `07a0b82` — ancestor control HEAD; worker-only commits отсутствуют.
+
+**Следующее действие:** опубликовать R-006 control docs commit; worker fast-forward на итоговый control HEAD, содержащий R-006, и только затем начать T-202. Force-push по-прежнему запрещён. Если strict FF снова невозможен, остановиться и сообщить; не переписывать историю.
+
 ## 07.12.2026 — R-005 — T-202 assigned
 
 **Решение:** `T-202 = ASSIGNED` после accepted T-201. Активное задание переписано в `WORKER_BRIEF.md`; T-201 brief сохранён как `WORKER_BRIEF_T-201.md`. Scope: только portrait shell/new scene graph. T-203+ остаются запрещены до accepted T-202.

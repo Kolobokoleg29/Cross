@@ -21,7 +21,7 @@
 ## Текущее назначение
 
 - **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`). Это принятый foundation, не готовая игра.
-- **T-202 — 📌 assigned.** Полное рабочее задание: `WORKER_BRIEF.md`; historical T-201 brief сохранён в `WORKER_BRIEF_T-201.md`. Worker начинает после fast-forward на control HEAD, содержащий R-004/R-005 и это назначение.
+- **T-202 — 📌 assigned.** Полное рабочее задание: `WORKER_BRIEF.md`; historical T-201 brief сохранён в `WORKER_BRIEF_T-201.md`. Worker начинает после fast-forward на control HEAD, содержащий R-004/R-005/R-006 и это назначение.
 - Scope только T-202; T-203+ запрещены до controller acceptance.
 - Локальные старые документы и `.gitignore` вне опубликованного коммита не включать в T-202. Worker коммитит только файлы задания.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.

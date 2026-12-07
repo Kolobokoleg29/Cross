@@ -4,7 +4,7 @@
 
 ## Обязательное условие старта
 
-T-201 принят: worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`, review R-004. Начинать T-202 можно только после fast-forward worker branch на control HEAD, который содержит это назначение и R-004/R-005. Не делать force-push. Несвязанные локальные документы/`.gitignore` в commit не включать.
+T-201 принят: worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`, review R-004. Принятый T-201 интегрирован в control history (R-006), поэтому worker branch может обновиться строго fast-forward. Начинать T-202 можно только после fast-forward на control HEAD, который содержит R-006 и это назначение. Не делать force-push. Несвязанные локальные документы/`.gitignore` в commit не включать.
 
 ```bash
 git fetch origin

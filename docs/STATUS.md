@@ -24,7 +24,7 @@
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-201 worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04` независимо проверен на clean checkout: `npm ci`, 27/27 tests, validator 11 valid puzzles, `build:all` PASS. Детали и non-blocking dependency/license notes — `REVIEW_LOG.md` R-004. T-202 назначен, но его реализация ещё не принята.
+**Последняя проверка:** T-201 worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04` независимо проверен на clean checkout: `npm ci`, 27/27 tests, validator 11 valid puzzles, `build:all` PASS. Детали — R-004. Принятый T-201 интегрирован в control history merge commit `82cd7e4` (R-006), чтобы worker мог обновиться strict fast-forward. T-202 назначен, но его реализация ещё не начата/не принята.
 
 ## Что сохраняем из прежней работы
 

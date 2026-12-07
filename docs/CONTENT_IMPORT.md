@@ -1,50 +1,41 @@
-# Импорт и проверка crossword-контента — T-201
+# Crossword content source, license and validation record
 
-## Источники и границы данных
+## Dataset boundary and provenance
 
-- Runtime tutorial перенесён из `reference/apk/tutorial-content-ru.json`: четыре вопроса/ответа, фраза `ПРАВИЛА ИГРЫ` и embedded completion text.
-- Явная карта символов и последовательность кодов фразы сверяются с `reference/apk/tutorial-symbol-audit.json` и `REFERENCE_ANALYSIS.md`.
-- В локально исследованном XAPK не найден production-каталог уровней или полный серверный набор фактов. Четыре tutorial-ответа — единственный включённый reference-derived runtime puzzle.
-- Production puzzles для будущего набора должны быть authored/licensed; не выдавать dev fixtures или тексты OCR за готовый production-контент.
-- В `reference/apk/selected-assets/` находятся выбранные спрайты. Их лицензия для публичного релиза не подтверждена; в runtime manifest они помечены `reference-only-unverified`.
+- `src/data/crossword-content.json` is the versioned static production dataset. It contains the accepted embedded `tutorial_ru` followed by 12 original project-authored puzzles. Runtime content remains local JSON; no network content loader or URL-based answer source was added.
+- The `tutorial_ru` puzzle is the sole reference-derived production entry and is retained exactly as accepted. It was imported from `reference/apk/tutorial-content-ru.json`; its quote and symbol map are checked against `reference/apk/tutorial-symbol-audit.json`.
+- T-206B additions are original in-project editorial text authored on 2026-12-07. Their `source` and `fact.source` values record `project-authored; original project text; 2026-12-07; no external quotation or OCR`. The new puzzle copy contains no attributed quotations, OCR text, answers copied from dictionary articles or randomly selected from word assets, external URL, or third-party source excerpts. These are project-authored records, not a claim of third-party license or attribution.
+- The new fact panels are short project-written summaries of general subject knowledge. They do not contain external excerpts or numerical/date claims requiring an external source. Editorial notes and the per-puzzle audit are in `docs/review/t206b/editorial-review.md`.
+- Ten development fixtures remain under `tests/fixtures/crossword/valid/`, are `devOnly`, and are not entries in `crossword-content.json`. They are not production progression content.
 
-## Формат
+## Production pack inventory
 
-`src/data/crossword-content.json` — versioned локальный JSON с `schemaVersion: 1` и массивом `puzzles`. У каждого пазла есть stable id, тема, режим, порядок, ответы с `symbols`, quote cells, fact/source и награда. Dev fixtures хранятся отдельно в `tests/fixtures/crossword/` и имеют `devOnly: true`; `allowUnusedSymbols` разрешён только для таких тестовых fixtures и только при явном флаге валидатора.
+| Production content | Puzzles | Answers | Definition | Synonym | Antonym | Compose |
+|---|---:|---:|---:|---:|---:|---:|
+| Accepted tutorial | 1 | 4 | 1 | 0 | 0 | 0 |
+| New project-authored pack | 12 | 83 | 4 | 3 | 3 | 2 |
+| Total production | 13 | 87 | 5 | 3 | 3 | 2 |
 
-Нормализация перед проверкой: Unicode NFKC, uppercase, `Ё → Е`. Поэтому конфликт кодов проверяется уже по нормализованным буквам. Один код не может обозначать разные буквы, одна буква не может иметь разные коды; production answer codes должны встречаться в quote.
+New topic distribution is balanced at three puzzles each: `nature`, `history`, `science`, and `culture`. The tutorial remains order 0; the new stable orders are 1–12. Each new puzzle has 4–9 answers, `devOnly: false`, explicit `livesMode: "off"`, source/fact metadata, and an authored 10-coin reward record. The reward is a uniform content-pack authoring decision only; T-205 economy semantics and completion handling were not changed.
 
-## Инструменты и команды
+All new quote texts are locally authored short original lines or paired contrasts. Each quote is encoded by its own static symbol map. Every answer symbol occurs in its quote; production `allowUnusedSymbols` is absent. Both compose puzzles have exact case-insensitive letter multisets for every answer's `composeGroups`; their first answers use 3+3 and 4+4 groups respectively. Existing `single`, `double`, `question`, and `doubleQuestion` locks are used only at interior answer positions. No model or lock rules were added.
 
-- `src/game/QuoteContentValidator.js` — чистый ESM validator/autosolver, без Phaser, DOM, SDK, storage и `import.meta.env`.
-- `src/data/crossword-content.js` — JSON loader и helpers, исключающие `devOnly` из runtime списка.
-- `scripts/validate-crossword-content.mjs` — Node CLI, проверяет production content и valid dev fixtures; выводит counts по режимам/темам и завершается с кодом 1 при ошибке.
-- `npm test` — Vitest tests для валидного/невалидного контента, normalization, tutorial audit и assets.
-- `npm run validate:levels` — ручная/CI проверка без браузера и Phaser.
+## Earlier import and asset record
 
-## Текущие counts
+- The locally researched XAPK did not provide a production level catalog or full server fact set. T-206B did not treat OCR, APK text, or development fixtures as production content sources.
+- `public/assets/crossword/manifest.json` contains reference-derived prototype image assets with status `reference-only-unverified`. That unresolved asset license status is separate from the text provenance of the new T-206B content. Replace those assets with owned/licensed material or receive permission before public release.
 
-| Набор | Пазлы | Ответы | Режимы |
-|---|---:|---:|---|
-| Runtime tutorial | 1 | 4 | definition |
-| Валидные dev fixtures | 10 | 11 | 2 definition + 2 synonym + 2 antonym + 2 compose + 1 Ё/Е + 1 dev-only unused-code case (Ё/Е fixture содержит два ответа) |
-| Invalid fixtures | 11 | — | конфликт карты, quote reference, Ё/Е после нормализации, compose, locks и другие ошибки |
+## Format and checks
 
-Уникальных числовых кодов tutorial: 8. Runtime production content не включает ни один dev fixture.
+`src/game/QuoteContentValidator.js` validates the existing content format. Text answers are normalized using Unicode NFKC, uppercase, and `Ё → Е`. A symbol code maps to one normalized letter and vice versa. Production answer codes must all occur in the quote, quote codes must map to an answer letter, and compose groups must match the answer multiset. Lock kinds and boundaries remain governed by the accepted validator/model.
 
-## Asset whitelist / лицензия
-
-`public/assets/crossword/manifest.json` содержит 26 небольших UI PNG-файлов (в сумме 77,234 байта на момент создания), SHA-256, исходный путь и статус `reference-only-unverified`. `src/data/crossword-assets.js` задаёт runtime allowlist; runtime paths не ведут в `reference/`. Логотипы, иллюстрации фактов, APK, видео, Unity bundles и native libraries не копировались.
-
-Эти файлы предназначены только для внутреннего прототипа/проверки. Перед публичной публикацией заменить их собственными/лицензированными assets либо получить юридическое разрешение и обновить статусы manifest. SFX в T-201 не добавлялись.
-
-## План контента после T-201
-
-План control-документов: отдельный пакет минимум из 12 authored/licensed puzzles: 4 definition, 3 synonym, 3 antonym и 2 compose, минимум три темы. Это отдельная задача (T-206B), не часть T-201. Для каждого уровня потребуются редакторская и фактологическая проверка, source metadata, валидатор и autoplay.
+- `npm test` includes production-pack quota, order, topic, source, tutorial fingerprint, dev-isolation, validator, model-autoplay and resume assertions.
+- `npm run validate:levels` validates production content and dev fixtures separately and prints mode/topic counts.
+- `npm run build:all` builds Yandex, VK, OK and Web targets.
+- `docs/review/t206b/content-inventory.json` and `autoplay-report.json` are the machine-readable delivery inventories.
 
 ## Known gaps
 
-- Нет production-каталога 200 уровней/12+ authored puzzle pack, daily/event-контента или server catalog.
-- `autoSolvePuzzle` проверяет разрешимость символов/цитаты; это content foundation, не финальная интерактивная игровая модель (она планируется в T-203).
-- Не подключены UI, сцены, сохранение, экономика, platform APIs или runtime-события.
-- Лицензия reference-derived PNG не подтверждена для публичного использования.
+- The 12-puzzle pack is an authored foundation, not a full commercial catalog or progression path. Production puzzle navigation remains out of scope until T-208.
+- The fact panels are original summaries of general knowledge and have project-authored source records; no external citations were added because no external quotation or specialized claim was used.
+- Prototype art in the old asset manifest still has unresolved public-release licensing, as noted above.

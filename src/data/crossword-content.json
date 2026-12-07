@@ -17,7 +17,13 @@
           "type": "definition",
           "clue": "Раздел книги",
           "answer": "ГЛАВА",
-          "symbols": [1, 2, 3, 4, 3],
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            3
+          ],
           "locks": []
         },
         {
@@ -25,7 +31,12 @@
           "type": "definition",
           "clue": "Инструмент для разрезания дерева",
           "answer": "ПИЛА",
-          "symbols": [5, 6, 2, 3],
+          "symbols": [
+            5,
+            6,
+            2,
+            3
+          ],
           "locks": []
         },
         {
@@ -33,7 +44,12 @@
           "type": "definition",
           "clue": "Дерево, символ победы",
           "answer": "ЛАВР",
-          "symbols": [2, 3, 4, 7],
+          "symbols": [
+            2,
+            3,
+            4,
+            7
+          ],
           "locks": []
         },
         {
@@ -41,23 +57,65 @@
           "type": "definition",
           "clue": "Астерикс и Обеликс",
           "answer": "ГАЛЛЫ",
-          "symbols": [1, 3, 2, 2, 8],
+          "symbols": [
+            1,
+            3,
+            2,
+            2,
+            8
+          ],
           "locks": []
         }
       ],
       "quoteCells": [
-        { "symbol": 5, "line": 0 },
-        { "symbol": 7, "line": 0 },
-        { "symbol": 3, "line": 0 },
-        { "symbol": 4, "line": 0 },
-        { "symbol": 6, "line": 0 },
-        { "symbol": 2, "line": 0 },
-        { "symbol": 3, "line": 0 },
-        { "fixed": " ", "line": 0 },
-        { "symbol": 6, "line": 1 },
-        { "symbol": 1, "line": 1 },
-        { "symbol": 7, "line": 1 },
-        { "symbol": 8, "line": 1 }
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        }
       ],
       "fact": {
         "title": "Правила игры",
@@ -65,7 +123,4261 @@
         "source": "embedded tutorial"
       },
       "completionText": "Вы освоили правила игры! Поздравляем с решением вашего первого Кейворда!",
-      "reward": { "coins": 0 },
+      "reward": {
+        "coins": 0
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-definition-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "definition",
+      "title": "Лесная тишина",
+      "order": 1,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Участок земли, густо покрытый деревьями.",
+          "answer": "ЛЕС",
+          "symbols": [
+            1,
+            2,
+            3
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Мелкие капли воды на траве в прохладное утро.",
+          "answer": "РОСА",
+          "symbols": [
+            4,
+            5,
+            3,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Вода, содержащаяся в воздухе, почве или растениях.",
+          "answer": "ВЛАГА",
+          "symbols": [
+            7,
+            1,
+            6,
+            8,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Сохраняет и не дает исчезнуть.",
+          "answer": "ХРАНИТ",
+          "symbols": [
+            9,
+            4,
+            6,
+            10,
+            11,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Отсутствие слышимых звуков; в предложении — что хранит лес.",
+          "answer": "ТИШИНУ",
+          "symbols": [
+            12,
+            11,
+            13,
+            11,
+            10,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Полный цикл времени, за который сменяются сезоны.",
+          "answer": "ГОД",
+          "symbols": [
+            8,
+            5,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "definition",
+          "clue": "Верхняя разветвленная часть дерева.",
+          "answer": "КРОНА",
+          "symbols": [
+            16,
+            4,
+            5,
+            10,
+            6
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Лес и влага",
+        "text": "Лесная подстилка и растительность задерживают часть осадков и помогают воде постепенно проникать в почву.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "В лесу вода и растительность связаны: влага поддерживает жизнь, а покров почвы помогает ее удерживать.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-definition-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "definition",
+      "title": "Письма времени",
+      "order": 2,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Способность сохранять и воспроизводить пережитое.",
+          "answer": "ПАМЯТЬ",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Сохраняет, не дает исчезнуть.",
+          "answer": "ХРАНИТ",
+          "symbols": [
+            7,
+            8,
+            2,
+            9,
+            10,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Относящиеся к давнему времени; не новые.",
+          "answer": "СТАРЫЕ",
+          "symbols": [
+            11,
+            5,
+            2,
+            8,
+            12,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Письменные сообщения, отправленные другому человеку.",
+          "answer": "ПИСЬМА",
+          "symbols": [
+            1,
+            10,
+            11,
+            6,
+            3,
+            2
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Последовательность событий и их длительность.",
+          "answer": "ВРЕМЯ",
+          "symbols": [
+            14,
+            8,
+            13,
+            3,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Охраняет, сохраняет с заботой.",
+          "answer": "БЕРЕЖЕТ",
+          "symbols": [
+            15,
+            13,
+            8,
+            13,
+            16,
+            13,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "definition",
+          "clue": "Главное содержание, значение сказанного.",
+          "answer": "СМЫСЛ",
+          "symbols": [
+            11,
+            3,
+            12,
+            11,
+            17
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Следы прошлого",
+        "text": "Письма помогают увидеть повседневную жизнь прошлого; исторический контекст становится яснее, когда разные свидетельства читают вместе.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Один документ дает голос частному опыту, а сопоставление документов помогает понять эпоху.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Звук и пауза",
+      "order": 3,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Колебания, которые могут восприниматься слухом.",
+          "answer": "ЗВУК",
+          "symbols": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Перемещается, меняя положение.",
+          "answer": "ДВИЖЕТСЯ",
+          "symbols": [
+            5,
+            2,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Последовательными колебаниями, распространяющимися в среде.",
+          "answer": "ВОЛНАМИ",
+          "symbols": [
+            2,
+            12,
+            13,
+            14,
+            15,
+            16,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Краткий перерыв в звучании или действии.",
+          "answer": "ПАУЗА",
+          "symbols": [
+            17,
+            15,
+            3,
+            1,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Снова приносит или восстанавливает.",
+          "answer": "ВОЗВРАЩАЕТ",
+          "symbols": [
+            2,
+            12,
+            1,
+            2,
+            18,
+            15,
+            19,
+            15,
+            8,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Отсутствие слышимых звуков.",
+          "answer": "ТИШИНУ",
+          "symbols": [
+            9,
+            6,
+            20,
+            6,
+            14,
+            3
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 16,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 19,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 20,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Звук как волна",
+        "text": "Звук распространяется в материальной среде как механическая волна; в вакууме ему нечем передавать колебания.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Слышимость возникает благодаря колебаниям среды, а пауза делает структуру звучания заметнее.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-02",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Мир частиц",
+      "order": 4,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "definition",
+          "clue": "Наименьшие частицы химического элемента, сохраняющие его свойства.",
+          "answer": "АТОМЫ",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "definition",
+          "clue": "Очень малые составные единицы вещества.",
+          "answer": "ЧАСТИЦЫ",
+          "symbols": [
+            6,
+            1,
+            7,
+            2,
+            8,
+            9,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "definition",
+          "clue": "Перемещаются в пространстве.",
+          "answer": "ДВИЖУТСЯ",
+          "symbols": [
+            10,
+            11,
+            8,
+            12,
+            13,
+            2,
+            7,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "definition",
+          "clue": "Делая иным, преобразуя.",
+          "answer": "МЕНЯЯ",
+          "symbols": [
+            4,
+            15,
+            16,
+            14,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "definition",
+          "clue": "Особенности, по которым можно описать и различить объект.",
+          "answer": "СВОЙСТВА",
+          "symbols": [
+            7,
+            11,
+            3,
+            17,
+            7,
+            2,
+            11,
+            1
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "definition",
+          "clue": "Материала, из которого состоят тела; форма слова после «свойства».",
+          "answer": "ВЕЩЕСТВА",
+          "symbols": [
+            11,
+            15,
+            18,
+            15,
+            7,
+            2,
+            11,
+            1
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Строение вещества",
+        "text": "Обычное вещество состоит из атомов и молекул; движение и взаимодействие частиц связаны с его наблюдаемыми свойствами.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Микроскопические частицы не видны невооруженным глазом, но их движение помогает объяснить свойства вещества.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "synonym",
+      "title": "Источник в долине",
+      "order": 5,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Спокойный, негромкий — о журчании источника.",
+          "answer": "ТИХИЙ",
+          "symbols": [
+            1,
+            2,
+            3,
+            2,
+            4
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Ключ, источник — место выхода воды на поверхность.",
+          "answer": "РОДНИК",
+          "symbols": [
+            5,
+            6,
+            7,
+            8,
+            2,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Преподносит, вручает — что источник делает природе.",
+          "answer": "ДАРИТ",
+          "symbols": [
+            7,
+            10,
+            5,
+            2,
+            1
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Чистую, прохладную — о воде из источника.",
+          "answer": "СВЕЖУЮ",
+          "symbols": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Влагу, жидкость — то, что несет ручей.",
+          "answer": "ВОДУ",
+          "symbols": [
+            12,
+            6,
+            7,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Светлый, безоблачный — о дне.",
+          "answer": "ЯСНЫЙ",
+          "symbols": [
+            17,
+            11,
+            8,
+            18,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Дневное время — светлая часть суток.",
+          "answer": "ДЕНЬ",
+          "symbols": [
+            7,
+            13,
+            8,
+            19
+          ],
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Сияет, светится — что делает дневной свет.",
+          "answer": "СВЕТИТ",
+          "symbols": [
+            11,
+            12,
+            13,
+            1,
+            2,
+            1
+          ],
+          "locks": []
+        },
+        {
+          "id": "a9",
+          "type": "synonym",
+          "clue": "Лощине, низине — о месте между возвышенностями.",
+          "answer": "ДОЛИНЕ",
+          "symbols": [
+            7,
+            6,
+            20,
+            2,
+            8,
+            13
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 16,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 19,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 20,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Родник и долина",
+        "text": "Родник — место, где подземная вода естественно выходит на поверхность; его вода может питать ручьи и увлажнять близлежащую почву.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Источник связывает подземную воду с поверхностью и окружающим ландшафтом.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "synonym",
+      "title": "Узор мастера",
+      "order": 6,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Умелец, ремесленник — человек, искусно работающий руками.",
+          "answer": "МАСТЕР",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Творит, производит — что делает мастер с орнаментом.",
+          "answer": "СОЗДАЕТ",
+          "symbols": [
+            3,
+            7,
+            8,
+            9,
+            2,
+            5,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Красивый, чудесный — о выразительном узоре.",
+          "answer": "ПРЕКРАСНЫЙ",
+          "symbols": [
+            10,
+            6,
+            5,
+            11,
+            6,
+            2,
+            3,
+            12,
+            13,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Орнамент, повторяющийся рисунок.",
+          "answer": "УЗОР",
+          "symbols": [
+            15,
+            8,
+            7,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Аккуратный, осторожный — о внимательном отношении.",
+          "answer": "БЕРЕЖНЫЙ",
+          "symbols": [
+            16,
+            5,
+            6,
+            5,
+            17,
+            12,
+            13,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Взор — направление, которым смотрят.",
+          "answer": "ВЗГЛЯД",
+          "symbols": [
+            18,
+            8,
+            19,
+            20,
+            21,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Обнаруживает, замечает — что делает внимательный человек.",
+          "answer": "НАХОДИТ",
+          "symbols": [
+            12,
+            2,
+            22,
+            7,
+            9,
+            23,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Прелесть, привлекательность — качество прекрасного.",
+          "answer": "КРАСОТУ",
+          "symbols": [
+            11,
+            6,
+            2,
+            3,
+            7,
+            4,
+            15
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 19,
+          "line": 1
+        },
+        {
+          "symbol": 20,
+          "line": 1
+        },
+        {
+          "symbol": 21,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 22,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 23,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Орнамент и ремесло",
+        "text": "Орнамент строится на повторении и сочетании элементов; мастер может менять ритм узора, сохраняя его узнаваемую структуру.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Повторяющийся рисунок становится выразительным благодаря точности и вниманию к деталям.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "synonym",
+      "title": "Смелый рассказ",
+      "order": 7,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "synonym",
+          "clue": "Отважный, храбрый — о человеке, который не отступает перед трудностью.",
+          "answer": "СМЕЛЫЙ",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "synonym",
+          "clue": "Смелый, отважный — о человеке, готовом действовать несмотря на риск.",
+          "answer": "ХРАБРЫЙ",
+          "symbols": [
+            7,
+            8,
+            9,
+            10,
+            8,
+            5,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "synonym",
+          "clue": "Умелец, ремесленник.",
+          "answer": "МАСТЕР",
+          "symbols": [
+            2,
+            9,
+            1,
+            11,
+            3,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "synonym",
+          "clue": "Сохраняет, бережет — о памяти или документе.",
+          "answer": "ХРАНИТ",
+          "symbols": [
+            7,
+            8,
+            9,
+            12,
+            13,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "synonym",
+          "clue": "Старинный, очень давний — о событии или предании.",
+          "answer": "ДРЕВНИЙ",
+          "symbols": [
+            14,
+            8,
+            3,
+            15,
+            12,
+            13,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "synonym",
+          "clue": "Повествование, история — связное изложение событий.",
+          "answer": "РАССКАЗ",
+          "symbols": [
+            8,
+            9,
+            1,
+            1,
+            16,
+            9,
+            17
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "type": "synonym",
+          "clue": "Близком, дорогом — о месте, с которым человека связывают корни.",
+          "answer": "РОДНОМ",
+          "symbols": [
+            8,
+            18,
+            14,
+            12,
+            18,
+            2
+          ],
+          "locks": []
+        },
+        {
+          "id": "a8",
+          "type": "synonym",
+          "clue": "Земле, местности — часть страны или края.",
+          "answer": "КРАЕ",
+          "symbols": [
+            16,
+            8,
+            9,
+            3
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Устная память",
+        "text": "Устные рассказы передают семейные и местные воспоминания; при сопоставлении с другими свидетельствами они помогают изучать прошлое.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "История места складывается из многих голосов и бережного отношения к памяти.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "antonym",
+      "title": "Противоположности природы",
+      "order": 8,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Противоположность тьме: освещенность, позволяющая видеть.",
+          "answer": "СВЕТ",
+          "symbols": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Противоположность свету: отсутствие освещения.",
+          "answer": "ТЬМА",
+          "symbols": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Противоположность холоду; согретое состояние.",
+          "answer": "ТЕПЛО",
+          "symbols": [
+            4,
+            3,
+            8,
+            9,
+            10
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Противоположность теплу; низкая температура.",
+          "answer": "ХОЛОД",
+          "symbols": [
+            11,
+            10,
+            9,
+            10,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Противоположность влажности; отсутствие заметной воды.",
+          "answer": "СУХОСТЬ",
+          "symbols": [
+            1,
+            13,
+            11,
+            10,
+            1,
+            4,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Противоположность сухости: наличие воды в воздухе или материале.",
+          "answer": "ВЛАГА",
+          "symbols": [
+            2,
+            9,
+            7,
+            14,
+            7
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "fixed": "—",
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Контрасты погоды",
+        "text": "Ощущения тепла, холода, сухости и влажности описывают разные свойства среды; в природе они могут быстро меняться вместе с погодой.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Сравнение противоположных состояний помогает точнее описывать окружающую среду.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "antonym",
+      "title": "Выбор общества",
+      "order": 9,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Состояние без вооруженного конфликта; противоположность войне.",
+          "answer": "МИР",
+          "symbols": [
+            1,
+            2,
+            3
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Вооруженное столкновение сторон; противоположность миру.",
+          "answer": "ВОЙНА",
+          "symbols": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Общность мнений и доброжелательность; противоположность раздору.",
+          "answer": "СОГЛАСИЕ",
+          "symbols": [
+            9,
+            5,
+            10,
+            11,
+            8,
+            9,
+            2,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Разногласие и вражда; противоположность согласию.",
+          "answer": "РАЗДОР",
+          "symbols": [
+            3,
+            8,
+            13,
+            14,
+            5,
+            3
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Спокойное состояние без волнения; противоположность тревоге.",
+          "answer": "ПОКОЙ",
+          "symbols": [
+            15,
+            5,
+            16,
+            5,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Волнение и беспокойство; противоположность покою.",
+          "answer": "ТРЕВОГА",
+          "symbols": [
+            17,
+            3,
+            12,
+            4,
+            5,
+            10,
+            8
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "fixed": "—",
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "symbol": 5,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Общественный мир",
+        "text": "Мирное сосуществование поддерживается правилами, переговорами и готовностью сторон искать решения без насилия.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Общий покой требует взаимного согласия и внимания к причинам разногласий.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "antonym",
+      "title": "Эмоциональный контраст",
+      "order": 10,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "antonym",
+          "clue": "Звучное выражение веселья; противоположность плачу.",
+          "answer": "СМЕХ",
+          "symbols": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "antonym",
+          "clue": "Выражение печали со слезами; противоположность смеху.",
+          "answer": "ПЛАЧ",
+          "symbols": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "type": "antonym",
+          "clue": "Веселое чувство; противоположность грусти.",
+          "answer": "РАДОСТЬ",
+          "symbols": [
+            9,
+            7,
+            10,
+            11,
+            1,
+            12,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "type": "antonym",
+          "clue": "Печальное чувство; противоположность радости.",
+          "answer": "ГРУСТЬ",
+          "symbols": [
+            14,
+            9,
+            15,
+            1,
+            12,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "type": "antonym",
+          "clue": "Свойство яркого цвета или света; противоположность тусклости.",
+          "answer": "ЯРКОСТЬ",
+          "symbols": [
+            16,
+            9,
+            17,
+            11,
+            1,
+            12,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "type": "antonym",
+          "clue": "Слабая выраженность цвета или света; противоположность яркости.",
+          "answer": "ТУСКЛОСТЬ",
+          "symbols": [
+            12,
+            15,
+            1,
+            17,
+            6,
+            11,
+            1,
+            12,
+            13
+          ],
+          "locks": []
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "fixed": "—",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "fixed": ";",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 9,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "fixed": "—",
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Контраст в искусстве",
+        "text": "Контраст выразительных средств помогает выделять различия: например, светлые и темные участки или радостные и печальные интонации.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Художественный контраст делает настроение произведения заметнее.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-compose-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "compose",
+      "title": "Цвет после дождя",
+      "order": 11,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "compose",
+          "clue": "Соберите атмосферное цветное явление после дождя.",
+          "answer": "РАДУГА",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            2
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "doubleQuestion"
+            }
+          ],
+          "composeGroups": [
+            "РАД",
+            "УГА"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "compose",
+          "clue": "Соберите осадки из капель воды, падающих из облаков.",
+          "answer": "ДОЖДЬ",
+          "symbols": [
+            3,
+            6,
+            7,
+            3,
+            8
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ДОЖ",
+            "ДЬ"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "compose",
+          "clue": "Соберите звезду, чей свет освещает Землю.",
+          "answer": "СОЛНЦЕ",
+          "symbols": [
+            9,
+            6,
+            10,
+            11,
+            12,
+            13
+          ],
+          "locks": [],
+          "composeGroups": [
+            "СОЛ",
+            "НЦЕ"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "compose",
+          "clue": "Соберите характеристику негромкого места.",
+          "answer": "ТИХОЙ",
+          "symbols": [
+            14,
+            15,
+            16,
+            6,
+            17
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ТИ",
+            "ХОЙ"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "compose",
+          "clue": "Соберите поверхность суши, на которой живут люди.",
+          "answer": "ЗЕМЛЕЙ",
+          "symbols": [
+            18,
+            13,
+            19,
+            10,
+            13,
+            17
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ЗЕМ",
+            "ЛЕЙ"
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "compose",
+          "clue": "Соберите действие, которое связывает элементы между собой.",
+          "answer": "СОЕДИНЯЕТ",
+          "symbols": [
+            9,
+            6,
+            13,
+            3,
+            15,
+            11,
+            20,
+            13,
+            14
+          ],
+          "locks": [],
+          "composeGroups": [
+            "СОЕ",
+            "ДИН",
+            "ЯЕТ"
+          ]
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 20,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 15,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 14,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 19,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Свет и радуга",
+        "text": "Радуга появляется, когда солнечный свет преломляется и разделяется в каплях воды; наблюдателю она видна в направлении, противоположном Солнцу.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "Дождевые капли могут разложить солнечный свет на цветные полосы.",
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-compose-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "compose",
+      "title": "Вечер в театре",
+      "order": 12,
+      "devOnly": false,
+      "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR",
+      "answers": [
+        {
+          "id": "a1",
+          "type": "compose",
+          "clue": "Соберите первое публичное представление нового спектакля.",
+          "answer": "ПРЕМЬЕРА",
+          "symbols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            3,
+            2,
+            6
+          ],
+          "locks": [
+            {
+              "letterIndex": 3,
+              "kind": "double"
+            }
+          ],
+          "composeGroups": [
+            "ПРЕМ",
+            "ЬЕРА"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "compose",
+          "clue": "Соберите действие: привлекает людей в одно место.",
+          "answer": "СОБИРАЕТ",
+          "symbols": [
+            7,
+            8,
+            9,
+            10,
+            2,
+            6,
+            3,
+            11
+          ],
+          "locks": [],
+          "composeGroups": [
+            "СОБ",
+            "ИРАЕТ"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "compose",
+          "clue": "Соберите людей, которые смотрят спектакль.",
+          "answer": "ЗРИТЕЛЕЙ",
+          "symbols": [
+            12,
+            2,
+            10,
+            11,
+            3,
+            13,
+            3,
+            14
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ЗРИТ",
+            "ЕЛЕЙ"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "compose",
+          "clue": "Соберите место, где показывают спектакли.",
+          "answer": "ТЕАТР",
+          "symbols": [
+            11,
+            3,
+            6,
+            11,
+            2
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ТЕ",
+            "АТР"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "compose",
+          "clue": "Соберите действие: заполняет пространство звуком или людьми.",
+          "answer": "НАПОЛНЯЕТ",
+          "symbols": [
+            15,
+            6,
+            1,
+            8,
+            13,
+            15,
+            16,
+            3,
+            11
+          ],
+          "locks": [],
+          "composeGroups": [
+            "НАП",
+            "ОЛНЯЕТ"
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "compose",
+          "clue": "Соберите помещение для зрителей или собрания.",
+          "answer": "ЗАЛ",
+          "symbols": [
+            12,
+            6,
+            13
+          ],
+          "locks": [],
+          "composeGroups": [
+            "З",
+            "АЛ"
+          ]
+        },
+        {
+          "id": "a7",
+          "type": "compose",
+          "clue": "Соберите характеристику звучащего голоса.",
+          "answer": "ЖИВЫМ",
+          "symbols": [
+            17,
+            10,
+            18,
+            19,
+            4
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ЖИВ",
+            "ЫМ"
+          ]
+        },
+        {
+          "id": "a8",
+          "type": "compose",
+          "clue": "Соберите звучание, создаваемое голосом.",
+          "answer": "ГОЛОСОМ",
+          "symbols": [
+            20,
+            8,
+            13,
+            8,
+            7,
+            8,
+            4
+          ],
+          "locks": [],
+          "composeGroups": [
+            "ГО",
+            "ЛОСОМ"
+          ]
+        }
+      ],
+      "quoteCells": [
+        {
+          "symbol": 1,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 4,
+          "line": 0
+        },
+        {
+          "symbol": 5,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 7,
+          "line": 0
+        },
+        {
+          "symbol": 8,
+          "line": 0
+        },
+        {
+          "symbol": 9,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 6,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 12,
+          "line": 0
+        },
+        {
+          "symbol": 2,
+          "line": 0
+        },
+        {
+          "symbol": 10,
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 13,
+          "line": 0
+        },
+        {
+          "symbol": 3,
+          "line": 0
+        },
+        {
+          "symbol": 14,
+          "line": 0
+        },
+        {
+          "fixed": ",",
+          "line": 0
+        },
+        {
+          "fixed": " ",
+          "line": 0
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "symbol": 2,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 1,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 15,
+          "line": 1
+        },
+        {
+          "symbol": 16,
+          "line": 1
+        },
+        {
+          "symbol": 3,
+          "line": 1
+        },
+        {
+          "symbol": 11,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 12,
+          "line": 1
+        },
+        {
+          "symbol": 6,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 17,
+          "line": 1
+        },
+        {
+          "symbol": 10,
+          "line": 1
+        },
+        {
+          "symbol": 18,
+          "line": 1
+        },
+        {
+          "symbol": 19,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "fixed": " ",
+          "line": 1
+        },
+        {
+          "symbol": 20,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 13,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 7,
+          "line": 1
+        },
+        {
+          "symbol": 8,
+          "line": 1
+        },
+        {
+          "symbol": 4,
+          "line": 1
+        },
+        {
+          "fixed": ".",
+          "line": 1
+        }
+      ],
+      "fact": {
+        "title": "Театр и зритель",
+        "text": "Театральное представление объединяет исполнителей и зрителей в одном времени и пространстве; голос актера — один из средств сценического рассказа.",
+        "source": "project-authored; original project text; 2026-12-07; no external quotation or OCR"
+      },
+      "completionText": "На сцене текст, голос и внимание зала складываются в общее событие.",
+      "reward": {
+        "coins": 10
+      },
       "livesMode": "off"
     }
   ]

@@ -1,0 +1,67 @@
+{
+  "id": "dev-compose-01",
+  "schemaVersion": 1,
+  "topicId": "dev-compose",
+  "topicTitle": "Dev fixtures",
+  "mode": "compose",
+  "title": "dev-compose-01",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "compose",
+      "clue": "Составьте слово.",
+      "answer": "ВИНОГРАД",
+      "symbols": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "locks": [],
+      "composeGroups": [
+        "ИНОВ",
+        "РДАГ"
+      ]
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1
+    },
+    {
+      "symbol": 2
+    },
+    {
+      "symbol": 3
+    },
+    {
+      "symbol": 4
+    },
+    {
+      "symbol": 5
+    },
+    {
+      "symbol": 6
+    },
+    {
+      "symbol": 7
+    },
+    {
+      "symbol": 8
+    }
+  ],
+  "fact": {
+    "title": "Test fact",
+    "text": "Dev-only test fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

@@ -4,6 +4,34 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-015 — T-205 assigned
+
+**Решение:** `T-205 = ASSIGNED` после accepted/integrated T-204. Активное задание переписано в `WORKER_BRIEF.md`; T-204 brief сохранён как `WORKER_BRIEF_T-204.md`. Worker fast-forward на control HEAD, содержащий R-014/R-015 и merge `d77426febead5295ab0f106e410bac57d5c5e7f6`, без force-push.
+
+**Scope:** `CrosswordProgressRepository`, `EconomyService`, `<platform>:cross:save:v1` через существующий `StorageAdapter`, точный model snapshot resume, debounce/pagehide/back flush, completion/reward idempotency, restart attempt, corrupt/quota/two-tab policy и T-204 scene integration. Legacy saves/cloud/SDK/analytics, hint/review/50-50 UI, shop/Fact/Win/Next/unlock/daily/settings UI, production content и mode loader остаются вне scope.
+
+**Следующее действие:** worker публикует обычный T-205 commit/report с schema/API, тестами, browser refresh/back/pagehide evidence, legacy sentinel, completion/replay/restart, console/network и screenshots/video. Контролёр независимо проверит всё перечисленное; только после accepted назначается T-206A.
+
+## 07.12.2026 — R-014 — T-204 accepted and integrated
+
+**Worker implementation:** `b04ed92392cc10b955f0975475cac0c0c1fe68cb`. **Report/HEAD:** `2c67709fbbf458a8eedb6312c08ea71ee01690f3`. **Base:** `b4282fd4db3e156185e78520054314e2d74627fc`. **Control merge:** `d77426febead5295ab0f106e410bac57d5c5e7f6`.
+
+### Независимо подтверждено
+
+- Ancestry/full diff: 22 files, только T-204 UI/components/view-model/tests/report/evidence. `git diff --check` чистый. `QuotePuzzleModel.js` byte-identical accepted T-203, imports отсутствуют; `oncePerPuzzle()` и T-205+ не добавлены. Dev fixture runtime/progression не появился.
+- Detached clean checkout report SHA: `npm ci` — **PASS**; `npm test` — **76/76 PASS** в шести test files; `npm run validate:levels` — **PASS**, 11 valid puzzles; `npm run build:all` — **PASS** Yandex/VK/OK/Web.
+- Independent Chromium: полный tutorial path на 390×844 DPR2 touch и mouse flows на 360×640, 596×1280, desktop 1440×1000. Wrong/correction/backspace/next/completion прошли; после completion ввод заблокирован. Touch probes дополнительно подтвердили Home → Game и one touch = one input на всех мобильных viewport.
+- Visual/pixel checks: wrong key/cell красные с рамкой; после correction красные состояния исчезли. Quote не открывается от wrong letter, открывается после correction. Locked/revealed states покрыты model/component tests.
+- 5/5 virtual и 5/5 physical Home → Game → Home cycles: fresh state, `fieldRevision = 1`, `uiInputCount = 1`, одна active scene. Physical Cyrillic/Enter работают при скрытой экранной клавиатуре, Escape возвращает клавиатуру. `notifyReadyCount = 1`; final active scene Home.
+- Logical/backing: DPR2 `610×1356` / `1220×2712`, DPR1 `610×1356`; CSS mapping соответствует accepted T-202. Body/canvas text пустые, expected answers отсутствуют в accessibility tree. Console/page/request errors = 0, external/SEVEREX requests = 0.
+- Все 12 worker artifacts присутствуют и имеют валидные PNG/WebM/JSON signatures. Два 390×844 worker screenshots независимо воспроизведены byte-identical. Controller evidence: 12 дополнительных artifacts, включая video, screenshots, wrong-state и runtime JSON.
+
+### Принятые границы и warnings
+
+T-204 criteria выполнены. UI синхронизируется только через accepted model operations и presentation metadata; expected answers не извлекаются. Storage/economy/hints/Fact/Win/T-205+ не начаты. Неблокирующие заметки: headless/эмуляция вместо физических устройств и других browser engines; production packs/four-mode runtime позже; tutorial clues короткие, long-clue покрыт synthetic tests; 5 dev-tree advisories, ожидаемый `UNUSED_DEV_SYMBOL`, Vite large chunk. Evidence: `docs/review/t204-controller-r014.json`, `docs/review/t204/controller-evidence/`.
+
+**Следующее действие:** T-204 закрыт и интегрирован. Немедленно назначен T-205 по постоянному workflow; worker не расширяет его до T-206+.
+
 ## 07.12.2026 — R-013 — T-204 assigned
 
 **Решение:** `T-204 = ASSIGNED` после accepted/integrated T-203. Постоянное рабочее правило владельца: после завершения и приёмки задачи контролёр сразу готовит следующий рабочий handoff, не ожидая отдельного напоминания. T-203 закрыт; worker получает T-204.

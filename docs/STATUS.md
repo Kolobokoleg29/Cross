@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 принят** по R-004 и интегрирован по R-006. **T-202 находится на review:** shell работает, но R-007 вернул его на исправление фактического high-DPI режима. T-203+ заблокированы до повторной приёмки T-202.
+Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201/T-202/T-203/T-204 приняты**. Текущая задача — **T-205 local progress/resume/economy transactions (R-015)**; T-206+ заблокированы до её приёмки.
 
 ### Факты, изменившие план
 
@@ -19,12 +19,15 @@
 | Задача | Статус | Следующее действие |
 |---|---|---|
 | T-201: content schema, tutorial fixture, validator, asset manifest | ✅ accepted (R-004) | Worker commit `07a0b82`; 27/27 tests, 11 valid puzzles, build:all PASS |
-| T-202: portrait shell/new scene graph | 🔄 changes_requested (R-007) | Worker commit `a844d10`; исправить реальный high-DPI backing store, затем повторить runtime/build review |
-| T-203–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
+| T-202: portrait shell/new scene graph | ✅ accepted (R-009) | Worker commit `520fad8`, merge `3b509ae`; high-DPI/restart-safe navigation PASS |
+| T-203: pure QuotePuzzleModel | ✅ accepted (R-012) | Correction `fc02cb2`, merge `885dc02`; 63/63 tests, model fuzz/regressions PASS |
+| T-204: quote UI, answers, ЙЦУКЕН/physical keyboard | ✅ accepted (R-014) | Worker `b04ed92`, report `2c67709`, merge `d77426f`; 76/76 tests, independent browser PASS |
+| T-205: progress repository, resume, transactions | 📌 assigned (R-015) | Worker fast-forward на control HEAD с R-014/R-015, затем обычный implementation commit |
+| T-206A/T-206B…T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-202 worker commit `a844d10508dcba02265575070bec18b58e5af6d2`: clean tests/build PASS, independent Chromium Home/Game/Back PASS, `notifyReadyCount = 1`, Console/third-party requests отсутствуют. Однако при DPR2 canvas backing store остаётся 610×1356 — high-DPI не реализован. Результат R-007: `changes_requested`.
+**Последняя проверка:** T-204 worker report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`: clean tests/build PASS, independent tutorial touch/mouse, wrong/correction/backspace/next/completion, physical keyboard, responsive viewports, 5+5 navigation cycles, `notifyReadyCount = 1`, one active scene, 0 console/network/SEVEREX errors. Evidence: `docs/review/t204-controller-r014.json`.
 
 ## Что сохраняем из прежней работы
 
@@ -39,7 +42,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202 portrait shell после исправления high-DPI (R-007), затем последовательно T-203…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202 portrait shell после исправления high-DPI (R-009), T-203 model (R-012) и T-204 gameplay UI (R-014); выполнить T-205 save/resume/transactions, затем последовательно T-206A…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 
@@ -57,8 +60,9 @@
 - `REFERENCE_ANALYSIS.md` — фактический разбор APK/MP4, evidence/unknowns.
 - `GAME_SPEC.md` — механика, UX, контент, экономика, архитектура, P0/P1/P2.
 - `TASKS.md` — новый worker backlog T-201…T-213 и legacy-задачи.
-- `WORKER_BRIEF.md` — активное задание T-202 для сотрудника.
-- `WORKER_BRIEF_T-201.md` — историческое принятое задание T-201.
+- `WORKER_BRIEF.md` — активное задание T-205 для сотрудника.
+- `WORKER_BRIEF_T-204.md` — историческое принятое задание T-204.
+- `WORKER_BRIEF_T-203.md` — историческое принятое задание T-203.
 - `ACCEPTANCE.md` — матрица приёмки и stop-условия.
 - `REVIEW_LOG.md` — журнал проверки worker commits.
 

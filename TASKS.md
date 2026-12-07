@@ -23,9 +23,10 @@
 - **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`) и интегрирован в control history по R-006. Это принятый foundation, не готовая игра.
 - **T-202 — ✅ accepted (R-009).** Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. High-DPI и restart-safe navigation независимо подтверждены.
 - **T-203 — ✅ accepted (R-012).** Worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`, R-011 correction `fc02cb253170b501aa2a4479ce24754b35b3fb56`; интегрирован в control merge `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`. Чистая модель + 23 model tests, полный suite 63/63. Evidence: `docs/review/t203-controller-r012.json`.
-- **T-204 — 📌 assigned (R-013).** QuoteView, AnswerRowsView, CluePanel и CyrillicKeyboard поверх accepted `QuotePuzzleModel`; touch/mouse tutorial, без saves/economy/hints/Fact/Win. Задание: `WORKER_BRIEF.md`; архив T-203: `WORKER_BRIEF_T-203.md`.
+- **T-204 — ✅ accepted (R-014).** Worker implementation `b04ed92392cc10b955f0975475cac0c0c1fe68cb`, report `2c67709fbbf458a8eedb6312c08ea71ee01690f3`; интегрирован в control merge `d77426febead5295ab0f106e410bac57d5c5e7f6`. QuoteView, AnswerRowsView, CluePanel и CyrillicKeyboard; independent browser touch/mouse tutorial, 76/76 tests. Evidence: `docs/review/t204-controller-r014.json`.
+- **T-205 — 📌 assigned (R-015).** Crossword progress repository, resume и idempotent economy transactions поверх accepted T-204. Задание: `WORKER_BRIEF.md`; архив T-204: `WORKER_BRIEF_T-204.md`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
-- T-203 закрыт. Worker начинает T-204 только после fast-forward на control HEAD, содержащий R-013, без force-push. T-205+ остаётся запрещён до accepted T-204.
+- T-204 закрыт. Worker начинает T-205 только после fast-forward на control HEAD, содержащий R-014/R-015, без force-push. T-206+ остаётся запрещён до accepted T-205.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
@@ -126,7 +127,7 @@
 
 ## T-204 — Quote view, answer rows, Cyrillic keyboard
 
-**Зависимости:** accepted T-203. **Приоритет:** P0. **Статус:** 📌 assigned (R-013). Worker стартует с control HEAD, содержащего R-012/R-013; реализация новым обычным commit, без force-push. Активное задание: `WORKER_BRIEF.md`; архив T-203: `WORKER_BRIEF_T-203.md`.
+**Зависимости:** accepted T-203. **Приоритет:** P0. **Статус:** ✅ accepted (R-014). Worker `b04ed92`, report `2c67709`, control merge `d77426f`. Независимо подтверждены tutorial touch/mouse, wrong/correction/backspace/next/completion, physical keyboard, responsive viewports, 5+5 navigation cycles, one active scene, `notifyReadyCount = 1`, отсутствие ответов в page text/accessibility и 0 console/network/SEVEREX errors. Evidence: `docs/review/t204-controller-r014.json`.
 
 Сделать:
 
@@ -152,7 +153,7 @@
 
 ## T-205 — Crossword progress repository, resume, transactions
 
-**Зависимости:** accepted T-203; интерфейс согласуется с T-204. **Приоритет:** P0.
+**Зависимости:** accepted T-203/T-204. **Приоритет:** P0. **Статус:** 📌 assigned (R-015). Worker стартует с control HEAD, содержащего R-014/R-015 и T-204 merge `d77426f`; реализация новым обычным commit, без force-push. Активное задание: `WORKER_BRIEF.md`; архив T-204: `WORKER_BRIEF_T-204.md`.
 
 Сделать:
 

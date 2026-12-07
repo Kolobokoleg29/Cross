@@ -4,6 +4,31 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-001 — Baseline audit и подготовка назначения
+
+**Результат:** управление подготовлено; реализация не начата. Роль ассистента подтверждена владельцем: только controller/director.
+
+Проверено по коду:
+
+- `src/main.js`: старый граф `Boot → Preload → Menu/Game/Map`, canvas 720×1280.
+- `GameScene`: `CrosswordGrid` + `WordWheel`, legacy generated levels; для новой механики требуется отдельный scene graph.
+- `EconomyRepository`: 100 стартовых монет и ключ `game_economy`; отделено от нового cross profile.
+- `CloudRepository`/`BasePlatformAdapter`: cloud payload содержит только legacy fields; `platform.saveData()` не сохраняет cross progress.
+- `PreloadScene`: грузит старые UI/6 словарей; новый preload должен использовать whitelist.
+- Тестов/CI нет; direct Node imports legacy modules не работают из-за extensionless imports и `import.meta.env`.
+- `npm run build:all` успешен для Yandex/VK/OK/Web; предупреждение Vite о chunk >500 KB.
+- Worker branch отсутствует; коммитов для review нет.
+
+Действия контролёра:
+
+- созданы `PROJECT_AUDIT.md` и `WORKER_BRIEF.md`;
+- T-201 переведён в `готово к назначению`;
+- T-206 разделён на runtime T-206A и content T-206B;
+- уточнены test runner, `cross:save:v1`, двусторонняя symbol map, tutorial reward 0, cloud boundary;
+- worker file boundaries и acceptance обновлены.
+
+**Следующее действие:** передать `WORKER_BRIEF.md` сотруднику; получить branch/commit T-201. До commit статус остаётся `BLOCKED/NOT_STARTED`, не `accepted`.
+
 ## 07.12.2026 — R-000 / T-201 — blocked: worker branch отсутствует
 
 **Результат:** `blocked`, не `accepted` и не `changes_requested`.

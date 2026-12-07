@@ -1,10 +1,12 @@
 # Бэклог worker — воспроизведение Crostic/Cross
 
-Формат: **P0** — первый offline playable; **P1** — retention/монетизация; **P2** — online/growth. Статусы: 🔲 backlog · 📌 assigned · 🔄 worker · 🔍 review · ✅ accepted · ⛔ blocked.
+Формат: **P0** — первый offline playable; **P1** — retention/монетизация; **P2** — online/growth. Статусы: 🔲 backlog · 📋 готово к назначению · 📌 assigned · 🔄 worker · 🔍 review · ✅ accepted · ⛔ blocked.
 
 **Источник требований:** `REFERENCE_ANALYSIS.md` + `GAME_SPEC.md` версии 2.0. Старые черновые утверждения о 20 JSON-уровнях, версии `1.75.4`, ролике `10:51` и пересекающемся кроссворде недействительны.
 
-**Исполнитель:** worker, `arena/b13eadef-cross`. **Контролёр:** `arena/ff832f70-cross`. **Основной текущий статус:** T-201 ожидает публикации worker branch; реализация не считается начатой только потому, что задача описана.
+**Исполнитель:** worker, `arena/b13eadef-cross`. **Контролёр:** `arena/ff832f70-cross`. **Роль:** контролёр не пишет реализацию и не принимает код без commit/проверки. Текущая готовность и точки интеграции — в `PROJECT_AUDIT.md`; активное задание — в `WORKER_BRIEF.md`.
+
+**База для worker:** создать/обновить `arena/b13eadef-cross` от последнего `origin/arena/ff832f70-cross`, который содержит `PROJECT_AUDIT.md` и `WORKER_BRIEF.md`. Нельзя стартовать от `main` напрямую: там нет платформенного слоя и материалов/спецификаций.
 
 ## Правила работы
 
@@ -18,8 +20,9 @@
 
 ## Текущее назначение
 
-- **T-201 — assigned, ожидание worker branch/commit.**
-- T-202+ — backlog до accepted T-201.
+- **T-201 — готово к назначению, ожидает публикации worker branch/commit.** Полное рабочее задание: `WORKER_BRIEF.md`.
+- Worker начинает только после получения задания; реализация не считается начатой только потому, что задача описана.
+- T-202+ — backlog до accepted T-201. T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -29,29 +32,31 @@
 
 ## T-201 — Evidence contract, tutorial fixture, content schema/validator
 
-**Зависимости:** нет. **Приоритет:** P0. **Статус:** 📌 assigned/ожидание worker.
+**Зависимости:** control HEAD с аудитом. **Приоритет:** P0. **Статус:** 📋 готово к назначению.
 
 Сделать:
 
-- [ ] Добавить `scripts/validate-crossword-content.mjs` и npm script `validate:levels`.
-- [ ] Создать schema/loader для `src/data/crossword-content.json`; формат и правила — `GAME_SPEC.md` §5.
-- [ ] Создать `src/data/crossword-content.json` с точным `tutorial_ru` из `reference/apk/tutorial-content-ru.json`: цитата `правила игры`, 4 Q/A, сообщение завершения.
-- [ ] Реализовать явный числовой symbol map. Для tutorial использовать согласованную карту из `REFERENCE_ANALYSIS.md`; validator должен доказать `answers → quote`.
-- [ ] Добавить test fixtures для 4 типов: definition, synonym, antonym, compose; минимум 2 кейса каждого типа, включая `ИНОВ + РДАГ = ВИНОГРАД` и `АБА + РЖУ = АБАЖУР`.
-- [ ] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, missing quote cells, invalid `Ё/Е`, compose multiset, invalid locks, autoplay all puzzles.
-- [ ] Добавить `src/data/crossword-assets.js` и `public/assets/crossword/manifest.json`: whitelist источников из `reference/apk/selected-assets/`, SHA/provenance/license status; скопировать только реально нужные P0 assets.
+- [ ] Добавить тестовую инфраструктуру: `vitest` как devDependency (совместимый с Vite 5), `npm test`, `npm run test:watch`; в `package.json` добавить `"type": "module"`. Разрешено снять `package-lock.json` с ignore и закоммитить lockfile для воспроизводимости.
+- [ ] Добавить `scripts/validate-crossword-content.mjs` и npm script `validate:levels`; команды обязаны работать без браузера и Phaser.
+- [ ] Создать чистый `src/game/QuoteContentValidator.js`, schema/loader для `src/data/crossword-content.json`; формат/правила — `GAME_SPEC.md` §5 + `PROJECT_AUDIT.md` §6.
+- [ ] Создать `src/data/crossword-content.json` с точным `tutorial_ru` из `reference/apk/tutorial-content-ru.json`: цитата `правила игры`, 4 Q/A, сообщение завершения. Tutorial reward = 0 (наше решение), source = embedded tutorial.
+- [ ] Реализовать явный числовой symbol map. Для tutorial использовать карту из `REFERENCE_ANALYSIS.md`; validator должен доказать `answers ↔ quote`.
+- [ ] Добавить test fixtures для 4 типов: definition, synonym, antonym, compose; минимум 2 кейса каждого типа, включая `ИНОВ + РДАГ = ВИНОГРАД` и `АБА + РЖУ = АБАЖУР`. Fixtures лежат в `tests/fixtures/`, не в production progression.
+- [ ] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, letter→different codes, missing quote cells, invalid `Ё/Е`, compose multiset, invalid locks, autoplay all puzzles.
+- [ ] Добавить `src/data/crossword-assets.js` и `public/assets/crossword/manifest.json`: whitelist нейтральных UI-источников из `reference/apk/selected-assets/`, SHA/provenance/license status; скопировать только реально нужные P0 assets. Логотипы/фактовые иллюстрации референса не копировать.
 - [ ] `docs/CONTENT_IMPORT.md`: что извлечено из APK, что отсутствует, authored content plan, количество пазлов/ответов/символов, известные ограничения.
 - [ ] Удалить/исправить старые ссылки и скрипты, предполагающие `reference/apk/streaming-assets/levels/`; не создавать converter для несуществующих файлов.
 
 **Критерии приёмки:**
 
-1. `npm test` и `npm run validate:levels` проходят без браузера/Phaser.
-2. Tutorial полностью совпадает с embedded источником по вопросам/ответам/цитате; autoplay завершает его.
-3. Validator ловит все перечисленные ошибки и не пропускает конфликт `code → letter`.
+1. `npm test` и `npm run validate:levels` проходят без браузера/Phaser, в том числе из clean install по инструкции worker.
+2. Tutorial полностью совпадает с embedded источником по вопросам/ответам/цитате/завершению; autoplay завершает его; tutorial reward = 0.
+3. Validator ловит все перечисленные ошибки и не пропускает конфликт `code → letter` или `letter → code`.
 4. `compose` проверяет multiset, а не только длину.
 5. В runtime content нет network URLs, Unity binaries, RAR, APK/MP4, `fact.source` отсутствует только у явно dev fixtures.
-6. Asset manifest не ссылается на несуществующие файлы; initial assets не превышают бюджет.
+6. Asset manifest не ссылается на несуществующие файлы; initial assets не превышают бюджет; у каждого `licenseStatus: reference-only-unverified`.
 7. Документация явно говорит: production уровней в XAPK нет, 12+ пазлов будут authored/licensed.
+8. Нет изменений в `src/scenes`, `src/components`, `src/platform`, старой экономике или UI. Это foundation, не реализация игры.
 
 **Ожидаемый результат:** content foundation, без UI и без попытки клонировать сеть референса.
 
@@ -64,9 +69,11 @@
 Сделать:
 
 - [ ] Перевести игру на логический portrait canvas 610×1356, `FIT`, autoCenter, high-DPI, touch/mouse; ориентация не должна ломать state.
-- [ ] Ввести `CrosswordBootScene`, `CrosswordHomeScene`, `CrosswordGameScene`, `CrosswordFactScene` (или эквиваленты).
-- [ ] Boot/Preload: own brand, progress, offline-safe asset loading, audio unlock after gesture.
-- [ ] Home показывает tutorial/play/continue и только реально доступные кнопки. Основной flow ведёт в настоящий пазл.
+- [ ] Ввести `CrosswordBootScene`, `CrosswordPreloadScene`, `CrosswordHomeScene`, `CrosswordGameScene`, `CrosswordFactScene`; зарегистрировать только их в `src/main.js`. Старые сцены не удалять, но не регистрировать/не импортировать в новый flow.
+- [ ] `CrosswordBootScene`: инициализация platform/audio с timeout и offline fallback; не создавать `DailyQuestsManager`, не запускать старую migration/daily UI. Платформенные адаптеры получают legacy repos только для совместимости, cross save вводится в T-205.
+- [ ] `CrosswordPreloadScene`: только whitelist новых crossword assets, без 6 dictionary JSON, WordWheel и старого UI. `notifyReady()` вызвать один раз после готовности Home.
+- [ ] Boot/Preload: собственное нейтральное название `Word Cross`, progress, offline-safe asset loading, audio unlock after gesture.
+- [ ] Home показывает tutorial/play и только реально доступные кнопки. Continue/inventory/settings counters до появления cross save (T-205/T-208) не показывать как работающие. Основной CTA не является заглушкой; до T-204 он открывает shell игровой сцены.
 - [ ] Layout constants для topbar/quote/answers/clue/keyboard/actions, без разбросанных magic numbers.
 - [ ] Старые Menu/Map/Game/WordWheel/VictoryModal/BonusChest не должны запускаться. Исключить их из активного preload и scene flow.
 - [ ] Controlled fallback при отсутствующем optional asset/SDK; без бесконечного loader.
@@ -76,7 +83,7 @@
 1. `npm run dev -- --host 0.0.0.0` на порту 3000 доходит до Home без console errors.
 2. 360×640, 390×844, 596×1280 и desktop portrait не имеют clipping/overlap; desktop показывает portrait frame.
 3. `npm run build:web`, `build:vk`, `build:ok`, `build:yandex`, `build:all` проходят.
-4. При заблокированном SDK/сети Home и tutorial остаются доступны.
+4. При заблокированном SDK/сети Home остаётся доступен; игровой CTA не требует SDK. Полная играбельность tutorial проверяется в T-204/T-206A, а не в этой задаче.
 5. В player flow нет старого WordWheel/rebus/map/chests и внешних SEVEREX calls.
 
 ---
@@ -92,7 +99,7 @@
 - [ ] Возвращать changed cells/quote/completed answers/errors из каждой операции; UI не дублирует правила.
 - [ ] `single/double/question/doubleQuestion` locks по правилам соседних правильных букв.
 - [ ] Revealed/locked cells защищены от перезаписи; unlock persists.
-- [ ] Node tests через `node:test` или lightweight runner, одна команда `npm test`.
+- [ ] Vitest tests (настроен в T-201), одна команда `npm test`; модель не импортирует `repositories/index.js`, Phaser, SDK, storage.
 
 **Обязательные тесты:**
 
@@ -130,7 +137,7 @@
 3. Backspace, tap filled cell, end-of-answer, next answer работают по модели.
 4. Locked/revealed cells визуально отличимы и не редактируются.
 5. Клавиши не перекрываются на 360×640; long clue не закрывает keyboard/actions.
-6. 12+ production puzzles открываются без per-level hardcode; console без ошибок.
+6. Tutorial и dev fixtures открываются без per-level hardcode; production pack подключается после T-206B; console без ошибок.
 7. Ответы не видны в page text/accessibility tree до решения; debug only under dev flag.
 
 ---
@@ -142,12 +149,14 @@
 Сделать:
 
 - [ ] `CrosswordProgressRepository` и `EconomyService` с `schemaVersion`, platform prefix, safe parse/defaults, atomic writes, quota handling.
-- [ ] Сохранять coins/hints/reviews/50-50, completed/unlock/current puzzle, best results, attempts, daily/stats/settings/lives fields per spec.
+- [ ] Единый источник истины: `cross:save:v1` в namespace платформы через существующий `StorageAdapter`. Внутри одного документа coins/inventory/progress/attempts; старый `EconomyRepository`/`game_economy` не читать и не менять.
+- [ ] Сохранять coins (новый профиль = 0), hints/reviews/50-50, completed/unlock/current puzzle, best results, attempts, daily/stats/settings/lives fields per spec.
+- [ ] `platform.saveData()` не считать сохранением cross state. Cloud sync cross state не имитировать; интеграция с Yandex/VK cloud выносится в T-212/T-103 после аудита conflict policy.
 - [ ] Autosave после хода с debounce, на `visibilitychange`, `pagehide`, back, restart, modal close.
 - [ ] Resume точной попытки; completed replay starts clean and rewardClaimed respected.
 - [ ] Единая transaction для reward/spend/buy/refund; double tap/animation не дублирует операцию.
 - [ ] Legacy saves не затираются и не используются как crossword progress.
-- [ ] Tests в Node без DOM/Phaser; corrupt/quota/two-tab behavior задокументировать.
+- [ ] Vitest tests без DOM/Phaser; corrupt/quota/two-tab behavior задокументировать. Тест: при legacy `game_economy=100` новый cross profile всё равно начинает с 0 монет и не изменяет legacy ключ.
 
 **Критерии приёмки:**
 
@@ -160,7 +169,7 @@
 
 ---
 
-## T-206 — Four clue modes, tutorial and authored content pack
+## T-206A — Runtime for four clue modes and embedded tutorial
 
 **Зависимости:** accepted T-201/T-204. **Приоритет:** P0.
 
@@ -168,26 +177,44 @@
 
 - [ ] Runtime loader/normalizer для definition/synonym/antonym/compose; unknown/`standard` → definition with log.
 - [ ] Type-specific clue presentation and first-use tutorial cards с текстами референса; tutorial closes once and doesn't block input.
+- [ ] Подключить точный `tutorial_ru` из T-201; `compose` groups и `locks` проходят через модель/UI без hardcode.
+- [ ] Dev fixtures доступны только под явным dev flag и не попадают в production progression.
+- [ ] Не создавать production-пазлы в этой задаче: контентный пакет — отдельный T-206B.
+
+**Критерии приёмки:**
+
+1. Все 4 режима доступны и проходимы на явно включённых dev fixtures.
+2. `npm run validate:levels` + model autoplay проходят для tutorial и dev fixtures.
+3. Type меняет clue presentation, но не модель ввода; compose использует keyboard, не drag-and-drop.
+4. Tutorial first-use only, закрывается и не переигрывается каждый запуск.
+5. Нет пустых/битых вопросов, ответов в UI до решения, unsupported external URLs.
+
+---
+
+## T-206B — Authored/licensed production content pack
+
+**Зависимости:** accepted T-201; может выполняться параллельно с T-202…T-206A отдельным content worker. Для включения в playable — accepted T-206A. **Приоритет:** P0.
+
+Сделать:
+
 - [ ] Добавить **12 authored/licensed production puzzles + tutorial**: 4 definition, 3 synonym, 3 antonym, 2 compose, минимум 3 темы.
-- [ ] Для каждого пазла: 4–10 answers, quote, fact, source metadata, reward, stable order; compose groups exact.
-- [ ] Редакторская проверка вопросов/фактов/синонимов/антонимов; без OCR garbage, случайных dictionary words и кодировочных ошибок.
-- [ ] Dev fixtures не попадают в production progression.
+- [ ] Для каждого пазла: 4–10 answers, quote, fact, source metadata, reward, stable order; compose groups exact; locks по спецификации.
+- [ ] Редакторская проверка вопросов/фактов/синонимов/антонимов; без OCR garbage, случайных dictionary words, двусмысленностей и кодировочных ошибок.
 - [ ] `docs/CONTENT_IMPORT.md` обновить фактическими counts/source/license status; autoplay report по всем пазлам.
 
 **Критерии приёмки:**
 
-1. Все 4 режима доступны и проходимы в production или явно включённом dev fixture mode.
+1. Tutorial + 12 пазлов соответствуют квотам по типам/темам; production progression не содержит dev fixtures.
 2. `npm run validate:levels` + model autoplay проходят для tutorial и всех 12+ пазлов.
-3. Type меняет clue presentation, но не модель ввода; compose использует keyboard, не drag-and-drop.
-4. Tutorial first-use only, закрывается и не переигрывается каждый запуск.
-5. Нет пустых/битых вопросов, ответов в UI до решения, unsupported external URLs.
-6. Контент честно помечен authored/licensed, не «извлечён из APK».
+3. Все факты/вопросы/синонимы/антонимы осмысленны; compose groups multiset-correct.
+4. Контент честно помечен authored/licensed, не «извлечён из APK».
+5. Нет ответов в UI до решения, внешних runtime URLs и битых символов.
 
 ---
 
 ## T-207 — Hints, review, locks, 50/50, acquisition paths
 
-**Зависимости:** accepted T-205/T-206. **Приоритет:** P0 для hint/review/locks; 50/50 можно выделить в P1 только если UI не показывается.
+**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0 для hint/review/locks; 50/50 можно выделить в P1 только если UI не показывается.
 
 Сделать:
 - [ ] Hint inventory/reveal one/last-letter completion; counters and animations.
@@ -212,7 +239,7 @@
 
 ## T-208 — Home, progression, fact/win and coin loop
 
-**Зависимости:** accepted T-204/T-205/T-207. **Приоритет:** P0.
+**Зависимости:** accepted T-204/T-205/T-206A/T-206B/T-207. **Приоритет:** P0.
 
 Сделать:
 - [ ] Home: тема, пазл, прогресс, play/continue, inventory, settings; список тем/пазлов с lock/completed states.
@@ -294,7 +321,7 @@
 **Зависимости:** accepted T-209; repeat after T-210/T-211. **Приоритет:** P0 for M-CROSS-1, then P1.
 
 Сделать:
-- [ ] CI/script: `npm test`, `npm run validate:levels`, `npm run build:all`; clean install instructions.
+- [ ] CI/script: `npm test`, `npm run validate:levels`, `npm run build:all`; clean install (`npm ci` при закоммиченном lockfile, иначе `npm install`), instructions.
 - [ ] Integration: tutorial + all content autoplay, 4 types, save/restore, rewards, hint/review/locks/50-50, daily/lives if enabled.
 - [ ] Web/VK/OK/Yandex boot smoke: SDK unavailable, init reject, ad fail/skip/reward, storage unavailable.
 - [ ] Verify dynamic SDK loading, ready calls, audio pause, no third-party SEVEREX request, no secrets in dist.
@@ -338,7 +365,7 @@
 - T-006/T-007/T-008: preserve platform adapters, validate compatibility with new events/economy.
 - T-010: remove `t.py`/`out/`/wheel assets only after grep proves no references; never remove reference evidence.
 - T-011/T-012: old economy/map balance obsolete for main flow; use `GAME_SPEC.md`.
-- T-013: tutorial covered by T-206/T-207.
+- T-013: tutorial covered by T-206A/T-207.
 - T-014: MapScene culling obsolete for main flow.
 - T-015: README/.env.example covered by T-212.
 

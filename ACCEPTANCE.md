@@ -26,7 +26,7 @@
 
 Для каждой задачи контролёр:
 
-1. `git fetch origin`; находит `arena/b13eadef-cross`, фиксирует worker SHA, base SHA, дату, T-XXX. Если branch/commit нет — `BLOCKED`, реализация не принимается.
+1. `git fetch origin`; находит `arena/b13eadef-cross`, фиксирует worker SHA, base SHA, дату, T-XXX. Base должен содержать актуальные control docs (`PROJECT_AUDIT.md`, `WORKER_BRIEF.md`). Если branch/commit нет — `BLOCKED`, реализация не принимается.
 2. Читает `git diff --stat`, полный diff критичных файлов, worker report, content/asset provenance.
 3. С clean checkout/install: `npm ci` (или `npm install` при отсутствии lockfile), `npm test`, `npm run validate:levels`, `npm run build:all`.
 4. Запускает dev preview на `0.0.0.0:3000`; проверяет viewport, Console, Network, offline и touch/mouse input.
@@ -39,8 +39,8 @@
 
 ### A. Контент, tutorial, symbol code
 
-- [ ] A1. В runtime есть точный `tutorial_ru`: 4 Q/A, цитата `ПРАВИЛА ИГРЫ`, completion text; расхождений с `tutorial-content-ru.json` нет.
-- [ ] A2. Tutorial + минимум 12 authored/licensed пазлов: 4 definition, 3 synonym, 3 antonym, 2 compose, минимум 3 темы. Counts подтверждены отчётом.
+- [ ] A1. В runtime есть точный `tutorial_ru`: 4 Q/A, цитата `ПРАВИЛА ИГРЫ`, completion text; расхождений с `tutorial-content-ru.json` нет; tutorial reward = 0.
+- [ ] A2. Tutorial + минимум 12 authored/licensed пазлов (T-206B): 4 definition, 3 synonym, 3 antonym, 2 compose, минимум 3 темы. Counts подтверждены отчётом.
 - [ ] A3. `npm run validate:levels` проверяет unique IDs, answer/symbols length, code→letter consistency, quote references, compose multiset, lock geometry, fact/source.
 - [ ] A4. Каждый пазл имеет model autoplay: правильные ответы → все quote cells раскрыты → completion. Недостаточно только загрузить JSON.
 - [ ] A5. Одна и та же буква/код согласована во всех ответах и цитате; конфликт validator ловит.
@@ -50,6 +50,7 @@
 - [ ] A9. Corrupt/missing one puzzle даёт recoverable error и не блокирует остальные; validator/CI это демонстрируют.
 - [ ] A10. В runtime/dist нет Unity DLL, IL2CPP, APK, MP4, RAR, `.so`, полного atlas bundle. Content/source/license metadata присутствует.
 - [ ] A11. Authored контент не выдаётся за извлечённый; факты/вопросы прошли редакторскую проверку, нет OCR garbage/случайных dictionary words.
+- [ ] A12. `npm test` (Vitest) и `npm run validate:levels` работают без браузера/Phaser; validator проверяет обе стороны `code ↔ letter`, tutorial autoplay и invalid fixtures.
 
 ### B. Portrait app and scene flow
 
@@ -118,12 +119,13 @@
 
 - [ ] G1. Unfinished answers, quote, selection, mistakes, locks, 50/50, inventory, lives mode restore exactly.
 - [ ] G2. Autosave after move and on `visibilitychange`, `pagehide`, back and modal close.
-- [ ] G3. New key platform-prefixed; Web/VK/OK/Yandex values do not overwrite each other.
-- [ ] G4. Legacy `game_economy`, `game_progress`, daily/Yandex saves are not deleted or interpreted as quote progress.
+- [ ] G3. Cross save uses `<platform>:cross:save:v1` through `StorageAdapter`; Web/VK/OK/Yandex values do not overwrite each other.
+- [ ] G4. Legacy `game_economy`, `game_progress`, daily/Yandex saves are not deleted, read or interpreted as quote progress; with legacy 100 coins a new cross profile still starts at 0.
 - [ ] G5. Refresh after victory leaves completed puzzle, not a claimable in-progress attempt.
 - [ ] G6. Corrupt JSON recovers safely; quota exception allows in-memory play. Two-tab behavior documented and JSON stays valid.
 - [ ] G7. Background pauses audio/timers safely; lives/daily use elapsed timestamps, not `setInterval` count.
 - [ ] G8. Repeated scene transitions remove listeners/timers/tweens; no monotonic leak in 20 transitions.
+- [ ] G9. `platform.saveData()` is not presented as cross-cloud save. Cross-cloud sync is either implemented/accepted or explicitly absent; legacy cloud data is not overwritten with a cross payload.
 
 ## 4. P1 retention matrix
 

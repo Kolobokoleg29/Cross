@@ -57,7 +57,9 @@
 - Сцены не обращаются напрямую к `YaGames`, `VK Bridge`, `FAPI` или `localStorage`.
 - Игровая модель — чистый JS без Phaser, DOM, SDK и сетевых вызовов.
 - Контент загружается из локального versioned JSON; runtime-генерация ответов запрещена.
-- Все сохранения идут через существующий `StorageAdapter`/репозиторий с platform prefix.
+- Все сохранения идут через существующий `StorageAdapter`/репозиторий с platform prefix. Новый cross profile — отдельный агрегат `cross:save:v1`; старые `EconomyRepository`/`ProgressRepository`/`game_economy` не являются источником cross state и не изменяются.
+- Новый профиль начинается с 0 монет, 3 hints, 1 review. Наличие 100 legacy-монет не переносится в cross profile.
+- `platform.saveData()` сохраняет legacy cloud-модель и не считается сохранением cross state. P0 обязан честно сохранять cross state локально; cross-cloud sync добавляется только после отдельной conflict/merge политики.
 - Ошибка SDK, сети, отдельного asset или storage не должна приводить к белому экрану.
 - Единый transaction layer для валюты/инвентаря/наград. Запрещены независимые копии баланса в сценах.
 
@@ -91,7 +93,9 @@ tests/
   content-validator.test.js
 ```
 
-Имена можно уточнять, но модель/UI/платформа/экономика должны оставаться разделёнными. Старые Boot/Preload можно переиспользовать, если удаётся сократить активный граф сцен.
+Имена можно уточнять, но модель/UI/платформа/экономика должны оставаться разделёнными. Старые Boot/Preload/Menu/Game/Map не регистрируются в новом flow; безопасные идеи инициализации переносятся в `CrosswordBootScene`/`CrosswordPreloadScene`.
+
+Тестовая инфраструктура: `vitest` (совместимый с Vite 5) как devDependency, `npm test` и `npm run test:watch`; `"type": "module"` в `package.json`. Модель и validator тестируются без браузера/Phaser. Детали baseline — `PROJECT_AUDIT.md`.
 
 ## 5. Контракт контента
 
@@ -123,11 +127,12 @@ tests/
   ],
   "fact": {
     "title": "Правила игры",
-    "text": "Вы освоили правила игры!",
+    "text": "Вы освоили правила игры! Поздравляем с решением вашего первого Кейворда!",
     "image": "tutorial_fact_mobile",
     "source": "embedded tutorial"
   },
-  "reward": {"coins": 10},
+  "completionText": "Вы освоили правила игры! Поздравляем с решением вашего первого Кейворда!",
+  "reward": {"coins": 0},
   "livesMode": "off"
 }
 ```
@@ -140,10 +145,12 @@ tests/
 - `symbols[i]`: числовой код i-й буквы ответа. Одинаковый код обязан означать одинаковую букву во всём пазле.
 - `quoteCells[].symbol`: код, который раскрывается после правильного ввода соответствующей буквы ответа.
 - `quoteCells[].fixed`: пробел, знак препинания, тире или уже открытый символ.
+- `quoteCells[].line`: необязательный 0-based номер строки; если не задан, UI может переносить по ширине. Значения line не должны убывать.
 - `type`: `definition | synonym | antonym | compose`; `standard` при импорте нормализуется в `definition`.
 - `composeGroups`: для compose, например `["ИНОВ", "РДАГ"]`; объединённый multiset букв обязан совпадать с ответом.
 - `locks`: `{letterIndex, kind: "single|double|question|doubleQuestion"}`.
-- `reward.coins`: неотрицательное целое; значение по умолчанию 10 берётся из нашего economy config.
+- `reward.coins`: неотрицательное целое; значение по умолчанию 10 берётся из нашего economy config. Для `tutorial_ru` явно 0.
+- `completionText`: необязательная строка экрана завершения. Для tutorial обязана точно совпадать с `completion` из `tutorial-content-ru.json`.
 - `fact.source`: происхождение/пометка `original`; нельзя выдавать выдуманный факт за проверенную цитату.
 
 ### 5.3 Обязательная валидация
@@ -152,8 +159,8 @@ CLI должен падать, если:
 
 - id пазла/ответа/символа дублируется или отсутствует;
 - ответ пуст, содержит запрещённые символы или не совпадает с длиной `symbols`;
-- один код используется для разных букв;
-- quote ссылается на неизвестный код;
+- один код используется для разных букв, или одна буква получает разные коды;
+- quote ссылается на неизвестный код, либо код ответа не имеет ни одного вхождения в quote (если это не разрешено явным `allowUnusedSymbols` для dev fixture);
 - правильное заполнение не восстанавливает `fact`/цитату;
 - compose-группы не совпадают с буквами ответа;
 - double lock стоит на краю ответа, где невозможно выполнить «буквы с обеих сторон»;
@@ -280,8 +287,8 @@ P0 Home содержит только реально работающие эле
 
 ### P0 минимум
 
-- `tutorial_ru`: точные 4 вопроса, цитата `правила игры`, сообщение из APK.
-- 12 дополнительных пазлов, authored/licensed:
+- `tutorial_ru`: точные 4 вопроса, цитата `правила игры`, сообщение из APK; награда tutorial = 0 (наше решение).
+- 12 дополнительных пазлов, authored/licensed (T-206B):
   - 4 definition;
   - 3 synonym;
   - 3 antonym;
@@ -309,7 +316,7 @@ P0 Home содержит только реально работающие эле
 ### 9.1 Save schema
 
 ```text
-<platform>:cross:progress:v1 = {
+<platform>:cross:save:v1 = {
   schemaVersion: 1,
   coins: 0,
   inventory: {hints: 3, reviews: 1, fiftyFifty: 0},
@@ -320,7 +327,8 @@ P0 Home содержит только реально работающие эле
   lives: {count, updatedAt, mode},
   daily: {lastClaimDate, streak, claimedDates, freeHintAt},
   stats: {solvedWords, mistakes, hintsUsed, reviewsUsed, levelsCompleted, totalTimeMs},
-  settings: {sound, music, locale, oneHand, fontSize, reducedMotion}
+  settings: {sound, music, locale, oneHand, fontSize, reducedMotion},
+  processedOperations: {operationId: result}
 }
 ```
 
@@ -328,6 +336,9 @@ P0 Home содержит только реально работающие эле
 - Restore точной попытки, включая quote/revealed/locks/50-50/current selection.
 - Completed replay не получает reward повторно. После victory attempt не должен восстановиться как незавершённый.
 - Legacy `game_economy`, `game_progress`, daily и Yandex saves не удаляются и не интерпретируются как crossword save.
+- Cross settings являются источником истины для новой игры. В T-209 `SoundManager` подключается к ним через adapter/events; legacy `game_settings` не управляет cross settings напрямую.
+- `processedOperations` хранит ограниченный журнал idempotency keys для rewarded/purchase/claim; записи старше retention можно удалять только если повтор операции невозможен по бизнес-правилам.
+- `platform.saveData()` не является механизмом сохранения cross state. Cross-cloud sync не объявляется работающим, пока отдельно не реализован и не принят.
 - Corrupt JSON: backup/default без белого экрана. Quota exception: in-memory продолжение + лог.
 - Поведение двух вкладок задокументировать; JSON не должен повреждаться (version/write guard или предупреждение).
 
@@ -430,8 +441,9 @@ T-201 evidence/schema/tutorial/validator
   -> T-203 QuotePuzzleModel + tests
   -> T-204 quote/answers/keyboard UI
   -> T-205 save/resume/economy transactions
-  -> T-206 four modes + authored content + tutorial
-  -> T-207 hint/review/locks/50-50
+  -> T-206A four modes + tutorial runtime
+  -> T-206B authored content pack (можно параллельно после T-201)
+  -> T-207 helps/locks
   -> T-208 Home/progression/fact/reward
   -> T-209 visual/audio/responsive
   -> T-210 daily/stats/shop (P1)

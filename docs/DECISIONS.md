@@ -32,6 +32,17 @@
 - **План:** `REFERENCE_ANALYSIS.md` → `GAME_SPEC.md` → `TASKS.md` (T-201…T-213) → независимая проверка по `ACCEPTANCE.md`. Назначен T-201, но worker branch на момент проверки отсутствует.
 - **Статус:** принято для исполнения; worker-код ещё не принят.
 
+## 07.12.2026 — Роль: только управление, реализация у worker
+
+- **Решение владельца:** ассистент отвечает только за управление созданием. Нужно изучить проект-основу, подготовить назначения; далее работы назначаются сотруднику. Ассистент не пишет реализацию.
+- **База:** `arena/b13eadef-cross` должна исходить из актуального `origin/arena/ff832f70-cross`, а не из `main`. На момент решения ветка worker отсутствует.
+- **Аудит:** `PROJECT_AUDIT.md` фиксирует reusable platform layer и legacy карантин. Новые сцены `Crossword*` создаются отдельно; старые Menu/Map/Game/WordWheel не регистрируются.
+- **Экономика/save:** cross profile живёт в `<platform>:cross:save:v1` через `StorageAdapter`; 0 стартовых монет; legacy `EconomyRepository`/`game_economy` (100 монет по умолчанию) не читается и не изменяется.
+- **Cloud:** `platform.saveData()` не является cross save. Cross-cloud sync не имитируется; отдельная задача после P0.
+- **Тесты:** T-201 вводит Vitest, `npm test`, `npm run validate:levels`; чистая модель/validator без Phaser/DOM.
+- **Первое задание:** T-201 по `WORKER_BRIEF.md`; готово к назначению, ожидает worker branch/commit.
+- **Статус:** принято.
+
 ## Шаблон новой записи
 ```
 ## ДД.ММ.ГГГГ — Тема

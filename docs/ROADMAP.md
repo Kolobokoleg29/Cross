@@ -19,12 +19,15 @@
 
 ## Этап 1c — Воспроизведение референса Crostic/Cross 🔄 (текущий)
 
-> Основание: `REFERENCE_ANALYSIS.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`. Worker реализует, контролёр проверяет. Ветка worker: `arena/b13eadef-cross`.
+> Основание: `REFERENCE_ANALYSIS.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `PROJECT_AUDIT.md`, `WORKER_BRIEF.md`. Worker реализует, контролёр только управляет и проверяет. Ветка worker: `arena/b13eadef-cross`.
 
 - [x] Исследовать XAPK: manifest, Unity, assets, TextAssets, localization, IL2CPP strings, аудио/экономика.
 - [x] Исследовать видео: 336.537 с, кадры/OCR, tutorial, 4 режима, hints/review/locks/50-50, daily/shop/win.
 - [x] Зафиксировать: механика «ответы → числовой код → цитата»; production уровни в XAPK отсутствуют.
-- [ ] **T-201…T-209 (P0):** content validator/tutorial, portrait shell, model, quote/keyboard UI, saves, 12+ authored puzzles, helps, progression/fact/win, visual/audio pass.
+- [x] Исследовать проект-основу: platform adapters reusable, старые Menu/Map/Game/WordWheel в карантин; cross save/экономика отделены от legacy.
+- [ ] **T-201:** test foundation, tutorial fixture, content schema/validator, asset whitelist.
+- [ ] **T-202…T-209 (P0):** portrait shell, model, quote/keyboard UI, cross save/economy, runtime modes, helps, progression/fact/win, visual/audio pass.
+- [ ] **T-206B:** 12+ authored/licensed пазлов (может идти параллельно после T-201).
 - [ ] **T-210/T-211 (P1):** daily/statistics/shop, lives/one-hand/free hint/quests.
 - [ ] **T-212:** automated integration, all platform builds, offline/SDK hardening, performance, release docs.
 - [ ] После M-CROSS-1 вернуться к live VK/OK, T-103/T-104, legal/asset approval and monetization.

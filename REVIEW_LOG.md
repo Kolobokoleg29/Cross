@@ -6,7 +6,7 @@
 
 ## 07.12.2026 — R-022 — T-207 accepted and integrated
 
-**Worker implementation:** `69b85c14283382714bcd52f4274570ca72b4ff4e`. **Report/HEAD:** `69de0794b03db9542bc78f77ae205f33e6b98a46`. **Base:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Control merge:** `4b4724432c0189da340c2715ee89a475469401f4a`.
+**Worker implementation:** `69b85c14283382714bcd52f4274570ca72b4ff4e`. **Report/HEAD:** `69de0794b03db9542bc78f77ae205f33e6b98a46`. **Base:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Control merge:** `4b47244653217d648ada3be189af7dd01467a539`.
 
 **Решение:** `accepted`. Четыре обычных commits поверх R-021 HEAD, без force-push/rebase. Frozen model/validator/content/EconomyService не изменены; T-208 не начинался до acceptance.
 

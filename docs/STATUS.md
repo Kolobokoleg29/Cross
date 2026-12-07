@@ -31,7 +31,7 @@
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-207/R-022 accepted: worker report HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`, integration merge `4b4724432c0189da340c2715ee89a475469401f4a`. Clean 116/116 tests, validator 13/87, build:all/bundle scans PASS; 50/50 prior wrong/correct keys, base adapter no-reward fallback, review pluralization и refresh независимо подтверждены. Evidence: `docs/review/t207/controller-r022.json`.
+**Последняя проверка:** T-207/R-022 accepted: worker report HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`, integration merge `4b47244653217d648ada3be189af7dd01467a539`. Clean 116/116 tests, validator 13/87, build:all/bundle scans PASS; 50/50 prior wrong/correct keys, base adapter no-reward fallback, review pluralization и refresh независимо подтверждены. Evidence: `docs/review/t207/controller-r022.json`.
 
 ## Что сохраняем из прежней работы
 

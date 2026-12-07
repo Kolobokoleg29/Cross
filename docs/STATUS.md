@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-206B приняты и интегрированы**. Текущая задача — **T-207 correction after R-021 changes_requested**: 50/50 key visual state, Base fake-reward fallback, review pluralization; T-208+ заблокированы.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-207 приняты и интегрированы**. Текущая задача — **T-208 / R-023**: Home/progression, Fact/Win и честный coin loop. T-209+ остаются заблокированы до accepted T-208.
 
 ### Факты, изменившие план
 
@@ -25,12 +25,13 @@
 | T-205: progress repository, resume, transactions | ✅ accepted (R-016) | Merge `ccfa607`; 92/92 tests, independent save/resume/economy PASS |
 | T-206A: four-mode runtime/tutorial | ✅ accepted (R-017) | Merge `ee3dcff`; 100/100 tests, independent 63 browser assertions + video |
 | T-206B: authored production content | ✅ accepted (R-019) | Merge `fd5b0d0`; 104/104 tests, 13/87 production, content audit 146/146 |
-| T-207: hints/review/locks/50-50/acquisition | 🔄 changes_requested (R-021) | Worker fixes на `arena/b13eadef-cross`, новый HEAD и targeted evidence |
-| T-208…T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
+| T-207: hints/review/locks/50-50/acquisition | ✅ accepted (R-022) | Merge `4b47244`; 116/116 tests, targeted browser/base adapter/pluralization PASS |
+| T-208: Home/progression/Fact/Win/coin loop | 📌 assigned (R-023) | Полный путь tutorial/level 1 → Fact/Win → next; locks/replay/settings |
+| T-209: visual/audio/responsive pass | 🔲 backlog | После accepted T-208 |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-207 report `08a6287058f280c596e5e408b24e6740128a58e3`: clean 114/114 tests, validator/build:all/bundle scans PASS; runtime/hint-completion/locks/service probes mostly PASS, но найдены 3 acceptance-blocking defects: 50/50 prior key state not disabled, BasePlatformAdapter auto-reward, `5 ошибки`. Evidence: `docs/review/t207/controller-r021.json`.
+**Последняя проверка:** T-207/R-022 accepted: worker report HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`, integration merge `4b4724432c0189da340c2715ee89a475469401f4a`. Clean 116/116 tests, validator 13/87, build:all/bundle scans PASS; 50/50 prior wrong/correct keys, base adapter no-reward fallback, review pluralization и refresh независимо подтверждены. Evidence: `docs/review/t207/controller-r022.json`.
 
 ## Что сохраняем из прежней работы
 
@@ -45,7 +46,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017) и T-206B content (R-019). ✅ Выполнять последовательно T-207…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017), T-206B content (R-019) и T-207 helps (R-022). ✅ Выполнять последовательно T-208…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 
@@ -63,7 +64,8 @@
 - `REFERENCE_ANALYSIS.md` — фактический разбор APK/MP4, evidence/unknowns.
 - `GAME_SPEC.md` — механика, UX, контент, экономика, архитектура, P0/P1/P2.
 - `TASKS.md` — новый worker backlog T-201…T-213 и legacy-задачи.
-- `WORKER_BRIEF.md` — активное задание T-207 для сотрудника.
+- `WORKER_BRIEF.md` — активное задание T-208 для сотрудника.
+- `WORKER_BRIEF_T-207.md` — историческое принятое задание T-207.
 - `WORKER_BRIEF_T-206B.md` — историческое принятое задание T-206B.
 - `WORKER_BRIEF_T-206A.md` — историческое принятое задание T-206A.
 - `WORKER_BRIEF_T-205.md` — историческое принятое задание T-205.

@@ -250,7 +250,7 @@
 
 ## T-208 — Home, progression, fact/win and coin loop
 
-**Зависимости:** accepted T-204/T-205/T-206A/T-206B/T-207. **Приоритет:** P0.
+**Зависимости:** accepted T-204/T-205/T-206A/T-206B/T-207. **Приоритет:** P0. **Статус:** 📌 assigned (R-023).
 
 Сделать:
 - [ ] Home: тема, пазл, прогресс, play/continue, inventory, settings; список тем/пазлов с lock/completed states.

@@ -1,124 +1,74 @@
-# Активное задание T-207 — Hints, review, locks, 50/50 and acquisition paths
+# Активное задание T-208 — Home, progression, Fact/Win and coin loop
 
-**Статус:** ✅ accepted/integrated (R-022). T-207 завершён; T-208 будет отдельным заданием и этой acceptance не начинается.
-## ✅ R-022: accepted
-
-Controller accepted R-021 corrections over `08a6287058f280c596e5e408b24e6740128a58e3`: 50/50 disabled keys now override prior wrong/correct states (including after refresh), `BasePlatformAdapter` never synthesizes a reward, and Russian review pluralization handles 1/2–4/5+/11–14. Independent clean-checkout result: 116/116 tests, validator 13/87, four builds, fixture isolation, browser regressions, and diff-check passed. Exact decision and controller evidence: `docs/review/t207/controller-r022.json`, `docs/review/t207/controller-evidence/controller-r022.json`.
-
----
-
-## Обязательная коррекция R-021 (текущий приоритет)
-
-R-021: **changes_requested**. Базовая реализация и 114 tests/builds приняты как проверенные, но T-207 не accepted. Исправить тот же scope, не начиная T-208:
-
-1. **`CyrillicKeyboard` 50/50 visual state:** `disabledLetters` должны переопределять прежние `wrong`/`correct` key states. Сейчас при заранее введённой `Ю` в другом ответе после 50/50 клавиша остаётся красной `#ffe9e9` вместо disabled `#718098`; on-screen callback доходит до `enterLetter`, но модель его отклоняет. Исправить приоритет disabled над keyState и добавить regression test с prior wrong/correct excluded letter.
-2. **`BasePlatformAdapter` fake reward:** базовый `showRewardedVideo` всё ещё вызывает reward callback без рекламы. Заменить на error/close only. Это прямое нарушение запрета fake rewarded/fallback. Добавить прямой test `BasePlatformAdapter` (Web override уже проверен).
-3. **Review pluralization:** сейчас выводится `В этом уровне есть 5 ошибки`. Использовать корректные формы `1 ошибка`, `2–4 ошибки`, `5+ ошибок`, включая `11–14`. Добавить 5-error coverage.
-
-После исправлений: новые обычные commits, push в `arena/b13eadef-cross`, обновить worker report/evidence с новыми SHA, повторить targeted browser 50/50 visual state, review 5 errors и direct fallback test, затем полный `npm ci`/tests/validator/build:all/diff-check. Не менять frozen model/content/validator и не начинать T-208.
-
----
+**Статус:** 📌 assigned (R-023) после accepted/integrated T-201…T-207. Worker реализует только подключение контента к Home/progression, Fact/Win и честный coin loop. T-209 visual/audio pass, T-210 shop/daily/stats, T-211 lives/quests и T-212 release hardening не начинать.
 
 ## Обязательный старт
 
-1. Fast-forward `arena/b13eadef-cross` на актуальный control HEAD, содержащий R-019 acceptance, R-020 и T-206B merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`. Force-push/rebase запрещены.
-2. Убедиться, что accepted baseline доступен: exact tutorial, 12 production puzzles, four-mode runtime, first-use cards, T-205 repository/economy. Если найден дефект frozen model/save semantics — остановиться и сообщить контролёру, не чинить его внутри T-207.
-3. Реализация — новым обычным commit от control HEAD. Не включать `.gitignore`, dist, локальные старые документы, media/native binaries или unrelated changes.
-
-## Главное ограничение
-
-**Не менять правила `QuotePuzzleModel`, контент, validator и T-205 contracts.** UI/services только вызывают уже принятые model operations и repository transactions. Не придумывать новые lock rules, цены, SKU, рекламу, progression или экономику. При нулевом inventory нельзя выдавать ресурс бесплатно, уходить в минус или показывать fake success.
+1. Обычным fast-forward обновить `arena/b13eadef-cross` до control HEAD, содержащего это назначение. Force-push/rebase запрещены.
+2. Зафиксировать base SHA от фактического `HEAD` и работать новыми обычными commits. Один implementation/report chain; в completion message указать base, implementation SHA и final report HEAD.
+3. Не менять `QuotePuzzleModel`, `QuoteContentValidator`, production content/tutorial и семантику принятых T-205 completion/save/economy operations. Разрешены additive helpers/repository methods только для T-208; старые saves/schemaVersion 1 и публичные T-205 methods должны продолжать работать.
+4. Не подключать production-пазлы через dev query/fallback. `devPuzzle` остаётся DEV-only, dev fixtures не попадают в production bundle.
 
 ## Цель
 
-- Hint: списать ровно 1, открыть ровно одну правильную editable-клетку, обновить quote и save; последняя hint-буква корректно завершает puzzle.
-- Review: списать ровно 1, показать clean/errors modal, отметить все текущие ошибки; повторный double tap не списывает дважды; после закрытия ошибки можно исправить.
-- Locks: визуально различить `single`, `double`, `question`, `doubleQuestion`; реальные правила unlock только из model; locked cell/index нельзя редактировать; unlock persists.
-- 50/50: применить к выбранному answer один раз, отключить только клавиши, не входящие в answer, сохранить обязательные буквы, persist и блокировать такие буквы также на physical keyboard.
-- Inventory counters 3/1/0 видимы и совпадают с repository. При нуле hint/review/50-50 открывают acquisition modal без изменения model/inventory.
-- Acquisition: только честный supported path. Rewarded — исключительно через `PlatformManager` и только после confirmed reward callback; close/fail/unavailable/duplicate callback не дают ресурс или дают его ровно один раз. Shop/prices/SKU не выдумывать; полноценный shop остаётся T-210.
+Собрать полный P0 путь: **Home → tutorial/level 1 → решение → атомарная награда → Fact/Win → следующий открытый пазл**, с сохранением unlock/completion/currency после refresh и replay без награды.
 
-## 1. Architecture and transaction boundaries
+### 1. Progression model/catalog
 
-- Добавить чистый service, например `src/game/HintService.js`/эквивалент, без Phaser/DOM. Он координирует inventory и model operation, но не дублирует model rules.
-- Списание inventory и сохранение эффекта не должны расходиться при double tap, ошибке, refresh или completion. Допустимо additive расширение `CrosswordProgressRepository` (например, явные `consumeInventory`/`grantInventory` methods или одна transaction), но существующие T-205 methods, schema compatibility, operation journal и economy semantics должны остаться рабочими.
-- Запрещены прямые `localStorage`, profile mutation из сцены, прямые SDK calls и бесплатный `buy` с нулевой ценой, замаскированный под rewarded. Reward grant должен быть отдельной идемпотентной операцией через repository transaction/journal.
-- Model operation выполняется только при положительном inventory. Ошибки `NO_HINT_CANDIDATE`, `CELL_LOCKED`, `CELL_REVEALED`, `FIFTY_FIFTY_ALREADY_APPLIED`, `reviewDuplicate`, отсутствующий answer и т.п. не списывают ресурс.
-- Operation + updated attempt должны сохраняться согласованно. На completion использовать существующий `recordCompletion`/T-205 path; reward/inventory не дублируются. Не менять `QuotePuzzleModel.serialize()`/`restore()`.
+- Добавить чистый `src/game/ProgressionModel.js` (или эквивалент без Phaser/DOM/storage) поверх `getOrderedPuzzles()`.
+- Канон порядка — стабильный `order` production content: `tutorial_ru` order 0, затем orders 1–12. Тема — `topicId`/`topicTitle`, не новое выдуманное правило.
+- `tutorial_ru` открыт всегда. Пазл order N открывается, когда завершены все предыдущие production-пазлы (непрерывный префикс). Нельзя полагаться только на клиентский список/`unlocked` при deep-link: проверка доступа обязательна при входе в Game.
+- Pure API должен давать ordered topics/puzzles, lock/completed state, solved/total, current/first available, next after completion. Completion markers из repository — источник истины; допустимо синхронизировать `unlocked`, но нельзя доверять ему в обход completion.
+- Неверный/несуществующий/заблокированный `puzzleId` не открывает puzzle: безопасный возврат на Home/текущий разрешённый экран. DEV fixtures — только по существующему DEV-only пути.
 
-## 2. UI integration
+### 2. Production runtime loading
 
-- Добавить отдельные понятные help controls с counters: `Подсказка`, `Проверить уровень`, `50/50`. Controls не должны перекрывать clue, keyboard, status или Back на 360×640/390×844/desktop.
-- Review modals используют reference texts:
-  - clean title `Проверка завершена`, text `Все верно! Так держать!`;
-  - errors title `Некоторые слова некорректны` и templates `mistakes_one`/`mistakes_many` из `reference/apk/localization-relevant.tsv`;
-  - hint/review acquisition titles `Пополнить подсказки`/`Пополнить проверки` where relevant.
-- Modal блокирует gameplay input, имеет явный close, не оставляет постоянную блокировку. Double tap не создаёт два списания/две награды.
-- Locked cells: `AnswerRowsView` показывает distinct single/double/question/doubleQuestion states; question variants скрывают index, как принято model. Unlock visual/state берётся только из model state.
-- 50/50: `CyrillicKeyboard` получает disabled letters из `getFiftyFiftyDisabledLetters(selectedAnswerId)`; `CrosswordGameScene.handlePhysicalKey`/entry path также отклоняет disabled letters. Disabled keys визуально отличимы и не вызывают model input.
-- Hint/review/50-50 modals/effects не должны блокировать последующий input после close. Existing first-use cards, exact resume, lifecycle saves и production completion/replay остаются рабочими.
-- Animations optional and lightweight; не начинать T-209. Reduced motion/accessibility можно учитывать без расширения scope.
+- Расширить `loadRuntimePuzzle({ puzzleId })`, чтобы production-режим мог загружать любой валидный non-dev puzzle из встроенного `crossword-content.json`, а не только tutorial. Внешние loaders/network URLs запрещены.
+- Сохранить normalization modes и runtime validation. Неизвестный ID безопасно обрабатывается; locked access проверяется до создания attempt/model.
+- Game scene должна получать выбранный puzzle через scene data/init либо эквивалентный явный route. Прямой `scene.start('CrosswordGameScene', { puzzleId: lockedId })` не может обойти lock.
+- Убрать/обновить устаревшие T-204/T-208 guard tests, запрещающие Fact transition, не ослабляя проверки реального поведения.
 
-## 3. Rewarded acquisition
+### 3. Home
 
-- При inventory = 0 modal не вызывает model operation и показывает доступный честный acquisition path.
-- Rewarded показывать только если `platform.capabilities.ads === true` и `PlatformManager.showRewardedVideo` доступен. Никаких прямых вызовов adapters/SDK из сцены.
-- На каждый запрос создаётся один operation ID; кнопка блокируется на время запроса. Grant выполняется только в confirmed reward callback. Close/fail/error/unavailable оставляют inventory и model без изменений.
-- Повторный callback с тем же operation ID не должен выдать второй ресурс. Следующий явно инициированный пользователем rewarded request получает новый operation ID.
-- Web/локальный fallback не должен использовать `BasePlatformAdapter`/`WebAdapter` auto-reward как доказательство просмотра: при `ads: false` показывать честную недоступность. Не имитировать рекламу и не давать ресурс.
-- Shop UI, prices, currencies, SKU и full rewarded shop не входят в T-207. Если поддержанный rewarded path недоступен, modal честно сообщает об этом и закрывается; бесплатной выдачи нет.
-- Analytics events (`cross_hint_use`, `cross_review_use`, 50/50/rewarded where applicable) — только через `AnalyticsManager.logEvent`, offline-safe, без PII/expected answers.
+- Top bar: coins, hints, reviews, settings; все значения из repository. Никаких fake shop/daily/stats/leaderboard buttons.
+- Текущая тема/пазл, рабочие `Играть`/`Продолжить` (attempt определяет continue), для completed — `Повторить` с нулевой наградой.
+- Прогресс `Решено N из 13` по реальному completed из production content; tutorial входит в 13.
+- Компактный список тем/пазлов с locked/completed/current states. Locked cards не запускают игру; completed доступны для replay; current CTA не является заглушкой.
+- Выбор пазла из списка должен реально менять title/topic/current CTA и открываемый puzzle.
+- Save metadata: production attempts/currentPuzzleByTopic должны отражать настоящий `topicId`, не записывать всё в tutorial. Старые saves читать без потери; dev остаётся `dev`.
+- UI функциональный, без T-209 visual/audio polish. Все text/CTA должны помещаться на 360×640, 390×844, 596×1280 и desktop portrait.
 
-## Allowed changes
+### 4. Completion, reward and Fact/Win
 
-- Новые services/components/view-models для hint/review/50-50/modals/transactions и их tests.
-- `CrosswordGameScene`, `CyrillicKeyboard`, `AnswerRowsView`, `crosswordUiViewModels`, `crosswordShellLayout` и shell helpers — только для T-207 UI/input/state.
-- `CrosswordProgressRepository`/`EconomyService` — только additive backward-compatible inventory transaction methods; все 104 accepted tests и T-205 idempotency/atomicity должны остаться зелёными.
-- Content tests only if needed for regression; production content/validator rules не менять.
-- `docs/review/t207/` — report and evidence.
+- При `levelComplete` completion и первый reward фиксируются ровно один раз **одной accepted repository transaction**. Не делать отдельные `completePuzzle` + `EconomyService.reward`, дающие двойную награду.
+- Reward берётся из puzzle definition: tutorial 0, новые puzzles по 10. Replay даёт 0. Баланс, `completed`, stats, attempt cleanup и processed operation согласованы.
+- После completion не оставлять восстанавливаемый незавершённый attempt. Refresh на Fact/Win/Home не показывает claim повторно и не начисляет монеты повторно.
+- Переход в `CrosswordFactScene` выполняется один раз. Double tap completion/next/replay не должен начислить дважды или перескочить два пазла.
+- Fact/Win показывает `Поздравляем!`, тему/пазл, фактическую награду, `fact.title`/`fact.text`, `completionText` при наличии, и `Вопросы и ответы` с реальными clues/answers пройденного пазла.
+- CTA:
+  - обычный следующий пазл по `order`: `Далее`;
+  - если следующий пазл относится к другой теме: `Следующая тема`;
+  - если следующего пазла нет: `К списку пазлов`;
+  - replay с Fact/Win/Home всегда чистая попытка без reward farming.
+- Несуществующая next theme не должна создавать dead button. Back/Home безопасен и идемпотентен.
+- При желании логировать `cross_puzzle_complete` через `AnalyticsManager` с puzzleId, durationSec, mistakes, hintsUsed, reviewsUsed, reward; без прямых SDK и без блокировки completion при ошибке analytics.
+
+### 5. Settings
+
+- Settings modal на Home: `sound`, `music`, `reducedMotion`, close; значения сохраняются в cross save через additive repository API, не legacy `game_settings` и не прямым localStorage.
+- Toggles реальные: reduced motion применяется к T-208 transitions; sound/music применяются к доступному audio state/adapter. Новые SFX/music assets и полный SoundManager pass — T-209; не имитировать звук/музыку и не добавлять неработающие вкладки.
+- Повторный вход/refresh сохраняет значения. Modal блокирует underlying input.
+
+## Обязательные тесты/evidence
+
+- Pure progression tests: initial lock state, every prefix unlock, topic grouping, next/no-next, all 13 reachable in order, replay 0.
+- Repository/runtime tests: old save compatibility, actual topic metadata, production puzzle loading/unknown/locked ids, DEV isolation.
+- Scene tests: continue/replay routing, single completion/reward, refresh/restore, next CTA, double click guards.
+- Browser E2E: new context Home → tutorial → solve → Fact/Win → next unlocked; refresh after win preserves completion/unlock/coins and no second reward; replay 0; locked direct access blocked; settings persist; end-of-content CTA truthful.
+- Responsive: 390×844, 360×640, 596×1280, desktop; screenshots + WebM. Console/page errors, failed and external requests = 0.
+- Полные проверки: `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, `git diff --check`, production fixture-isolation scans.
+- Report: `docs/review/t208/T208-WORKER-REPORT.md`; evidence in `docs/review/t208/evidence/` с base/implementation/final HEAD, точными командами, known gaps, asset/license notes.
 
 ## Запрещено
 
-- Менять `QuotePuzzleModel.js`, `QuoteContentValidator.js`, `crossword-content.json`, tutorial/dev fixture data или accepted content inventory.
-- Ослаблять T-205 save/economy semantics, direct localStorage/profile writes, negative inventory, duplicate operations, reward before confirmed callback, fake web rewarded.
-- Новые lock/input rules, automatic free hints, unlimited inventory, debug buttons in production.
-- Home/progression/unlock/Fact/Win/Next, full shop/daily/lives/settings, T-208/T-209/T-210/T-211.
-- Runtime network loaders, external URLs, `oncePerPuzzle()`, scanword/drag-and-drop mechanics.
-
-## Обязательные проверки
-
-1. `npm ci`, `npm test` (104 existing + new), `npm run validate:levels`, `npm run build:all`, `git diff --check`.
-2. Model/service tests:
-   - hint exactly one inventory and one revealed editable cell; quote update; last-letter completion;
-   - hint with no valid candidate does not consume;
-   - review clean/errors, exact texts, all wrong cells remain marked/correctable, duplicate review/double tap does not consume twice;
-   - 50/50 once per answer, exact disabled set, required letters preserved, physical-keyboard guard, restore;
-   - single/double/question/doubleQuestion unlock conditions and persistence, wrong neighbor does not unlock;
-   - inventory cannot become negative; refresh does not regrant/duplicate consumption.
-3. Acquisition tests with mocked platform:
-   - `ads: false` gives no reward and no fake success;
-   - close/fail/unavailable/error gives nothing;
-   - confirmed callback grants exactly one item;
-   - repeated callback with same operation ID grants once; new user request has distinct operation ID;
-   - double tap while request active creates one request/grant.
-4. Browser evidence (fresh, not reused R-017):
-   - 390×844: hint, review clean and error, 50/50, all four lock visuals/unlock and refresh persistence;
-   - 360×640 and desktop: controls/modals fit, mouse/touch/physical keyboard work;
-   - zero-inventory modal and unavailable/rewarded mock path;
-   - tutorial first-use/resume/completion/replay regression;
-   - console/page/external/failed requests = 0, raw save/privacy checks and no expected answers in DOM/accessibility before reveal;
-   - screenshots and one short WebM covering hint/review/50-50/refresh persistence.
-5. Production bundles for Yandex/VK/OK/Web: dev fixture IDs/records and `devPuzzle` absent; no new external runtime URL.
-
-## Отчёт worker
-
-В `docs/review/t207/` приложить:
-
-- `T207-WORKER-REPORT.md`: base/worker SHA, changed files, service/transaction design, operation IDs/idempotency, acquisition platform matrix, tests/commands, known gaps;
-- `evidence/runtime-evidence.json`: inventory/model/save before-after checks, hint/review/50-50/locks, rewarded callback cases;
-- screenshots/video for required viewports and modals;
-- explicit confirmation: model/content/validator unchanged, no fake rewarded, no T-208+ started.
-
-## Контролёрская приёмка
-
-Контролёр независимо проверит diff/frozen files, clean tests/validator/builds, transaction/idempotency semantics, hint/review/50-50, all lock variants, zero-inventory acquisition including mocked rewarded callbacks, refresh/resume/completion, browser console/network/privacy and responsive controls. Только после `accepted` назначается T-208.
+T-209 visual/audio pass, T-210 shop/SKU/IAP/daily/statistics, T-211 lives/quests/free timers, T-212 CI/dependency upgrade; новые механики/карта тем, изменение контента ради UI, fake rewards, прямые SDK/localStorage из сцен, force-push.

@@ -4,6 +4,22 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-022 — T-207 accepted and integrated
+
+**Worker implementation:** `69b85c14283382714bcd52f4274570ca72b4ff4e`. **Report/HEAD:** `69de0794b03db9542bc78f77ae205f33e6b98a46`. **Base:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Control merge:** `4b4724432c0189da340c2715ee89a475469401f4a`.
+
+**Решение:** `accepted`. Четыре обычных commits поверх R-021 HEAD, без force-push/rebase. Frozen model/validator/content/EconomyService не изменены; T-208 не начинался до acceptance.
+
+### Независимо подтверждено
+
+- Clean checkout: `npm ci` PASS; `npm test` **116/116** в 11 files; validator 13/87; build:all Yandex/VK/OK/Web PASS; fixture isolation и diff-check PASS.
+- 50/50: previously wrong `Ю` и correct `П` переопределяются в disabled `#718098`; input guard, entries и state после refresh сохраняются, повторного списания нет.
+- Прямой probe `BasePlatformAdapter.showRewardedVideo`: reward=0, close=1, error=1.
+- Review 1/2–4/5+/11–14: unit regression и production browser `5 ошибок`; consume ровно 1.
+- Evidence: `docs/review/t207/controller-r022.json`, `docs/review/t207/controller-evidence/controller-r022.json` и screenshots.
+
+**Следующее действие:** назначить T-208/R-023 отдельно; T-209+ остаются заблокированы до accepted T-208.
+
 ## 07.12.2026 — R-021 — T-207 changes requested
 
 **Worker implementation:** `0d864c41ffcf4e2a59d6193f9139c7269c27c0ba`. **Report/HEAD:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Base:** `86473307e2c845e6c024cf62a32faa067ad66d69`.

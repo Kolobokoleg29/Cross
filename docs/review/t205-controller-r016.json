@@ -1,0 +1,104 @@
+{
+  "review": "R-016",
+  "date": "2026-12-07",
+  "task": "T-205",
+  "decision": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "workerHead": "b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3",
+  "implementationEvidenceCommit": "59e1716148b695b46db51485f975281c02951fe2",
+  "workerReportCommit": "b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3",
+  "baseCommit": "95f05ceb0c3ee7e8acb15ebbdbdc61c5ba377c25",
+  "controlMergeCommit": "ccfa607fff50fdb28b860bff8b0bb5fa2887db72",
+  "scope": {
+    "ancestry": "pass: control base 95f05ce, T-204 implementation b04ed92 and T-204 report 2c67709 are ancestors of the published worker branch; merge completed without force-push",
+    "changedFileCount": 32,
+    "productionFiles": [
+      "src/repositories/CrosswordProgressRepository.js",
+      "src/game/EconomyService.js",
+      "src/repositories/StorageAdapter.js",
+      "src/scenes/CrosswordGameScene.js"
+    ],
+    "testFiles": [
+      "tests/crossword-progress-repository.test.js",
+      "tests/crossword-scene-lifecycle.test.js",
+      "tests/crossword-ui-view-models.test.js"
+    ],
+    "workerReportAndEvidenceFiles": 25,
+    "quotePuzzleModelChanged": false,
+    "quotePuzzleModelImports": [],
+    "oncePerPuzzlePresent": false,
+    "t206aStartedByWorker": false,
+    "scanwordOrIntersectionMechanicsAdded": false,
+    "devRuntimeFixturesAdded": false
+  },
+  "independentVerification": {
+    "checkout": "detached clean checkout of b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3",
+    "npmCi": "pass; 80 packages; 5 pre-existing dev-tree advisories (2 moderate, 1 high, 2 critical)",
+    "npmTest": "pass; 92/92 tests in 7 files",
+    "validateLevels": "pass; production tutorial and 10 dev fixtures, 11 total; expected dev-only UNUSED_DEV_SYMBOL warning",
+    "buildAll": "pass; Yandex, VK, OK and Web; expected Vite large-chunk warning",
+    "diffCheck": "pass",
+    "sourceBoundary": "pass: model remains byte-identical and import-free; scene uses model serialize/restore and repository methods, with no direct localStorage/SDK/cloud/analytics/network access; no expected answer strings in unrevealed save or accessibility tree",
+    "storageBoundary": "pass: exact web/vk/ok/yandex:<platform> keys use web:cross:save:v1 form through StorageAdapter with migrateLegacy=false; legacy game_economy sentinel remained byte-identical and cross coins stayed 0",
+    "transactions": "pass: reward/spend/buy/refund are atomic and operationId-idempotent; insufficient funds/items do not write; no negative balance; 1024-entry operation journal is bounded without eviction",
+    "completionAndRestart": "pass: completion/best results/reward/stats and attempt removal commit atomically; completed replay is clean; restart removes only attempt and preserves coins/inventory/unlocks/completed"
+  },
+  "browserAcceptance": {
+    "browser": "Chromium 158.0.8127.0 via Playwright 1.58.2, independent controller run",
+    "url": "http://127.0.0.1:3003/",
+    "runtimeEvidence": "docs/review/t205/controller-evidence/controller-runtime.json",
+    "touchPersistence": "pass at 390x844 DPR2: one debounce commit; exact model snapshot after refresh; one synchronous Back flush and one pagehide flush before the 300 ms timer; exact resume in both cases",
+    "completion": "pass through touch UI: completed.rewardClaimed=true, tutorial reward 0, attempt removed, stats.levelsCompleted=1; repeated render/refresh/replay did not duplicate completion; five re-entry cycles had one active scene, notifyReadyCount=1 and no extra writes",
+    "desktop": "pass at 1440x1000: physical Cyrillic Г saved and restored exactly; mouse navigation passed",
+    "corruption": "pass: invalid JSON produced bounded raw backup, safe defaults and continued gameplay; a later valid commit replaced corrupt data and Back worked",
+    "quota": "pass: simulated QuotaExceededError returned memory-only status, retained in-memory attempt and allowed Back without page errors",
+    "twoTab": "pass: live sequential storage events updated the actual repository in both directions, malformed event was ignored, durable JSON remained valid with both operation IDs; no simultaneous-conflict stress claimed",
+    "legacySentinel": "{\"coins\":100,\"marker\":\"sentinel\"} remained byte-identical",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "externalRequests": [],
+    "severexRequests": []
+  },
+  "artifactVerification": {
+    "workerArtifactCount": 24,
+    "workerArtifacts": "all 24 files present; all 5 JSON parsed; all 9 PNG and 10 WebM signatures valid",
+    "controllerArtifactCount": 12,
+    "controllerArtifacts": [
+      "docs/review/t205/controller-evidence/controller-runtime.json",
+      "docs/review/t205/controller-evidence/controller-initial-390x844.png",
+      "docs/review/t205/controller-evidence/controller-midword-before-refresh-390x844.png",
+      "docs/review/t205/controller-evidence/controller-midword-after-refresh-390x844.png",
+      "docs/review/t205/controller-evidence/controller-complete-390x844.png",
+      "docs/review/t205/controller-evidence/controller-cycles-home-390x844.png",
+      "docs/review/t205/controller-evidence/controller-desktop-physical-before-refresh.png",
+      "docs/review/t205/controller-evidence/controller-desktop-physical-restored.png",
+      "docs/review/t205/controller-evidence/controller-corruption-recovered-home.png",
+      "docs/review/t205/controller-evidence/controller-quota-home.png",
+      "docs/review/t205/controller-evidence/controller-two-tab-a.png",
+      "docs/review/t205/controller-evidence/controller-two-tab-b.png"
+    ]
+  },
+  "acceptedScope": {
+    "storage": "single platform-namespaced cross-save document through StorageAdapter with schema/defaults/validation, bounded corrupt backup and memory-only failure status",
+    "resume": "QuotePuzzleModel.serialize()/restore() attempt persistence, exact selection/caret/counters/locks/50-50/quote state, clean completed replay and safe invalid-attempt recovery",
+    "lifecycle": "300 ms debounce plus Back/pagehide/hidden-visibility/shutdown flush and listener cleanup",
+    "economy": "CrosswordProgressRepository transactions and EconomyService reward/spend/buy/refund facade",
+    "notIncluded": [
+      "hint/review/50-50/shop/acquisition UI",
+      "rewarded/IAP/lives/daily/settings logic",
+      "Fact/Win/Next/unlock flow",
+      "production content pack or four-mode runtime loader",
+      "cross-cloud sync",
+      "scanword grids/intersections/new rules"
+    ]
+  },
+  "knownNonBlockingNotes": [
+    "Headless Chromium was used; physical handsets, other browser engines and live platform-container saves were not available.",
+    "Two-tab live verification covered sequential storage events, not simultaneous stale-write stress; policy is documented last-write-wins without merge/CRDT/cloud.",
+    "Quota/SecurityError behavior was simulated in browser/unit tests; no physically exhausted browser profile was used.",
+    "Tutorial reward is authored as 0; nonzero economy behavior is covered through transaction tests rather than a production reward UI.",
+    "Five dev-tree npm advisories, the expected dev-only UNUSED_DEV_SYMBOL warning and Vite's large-chunk warning remain unchanged."
+  ],
+  "next": "T-205 is accepted and integrated. T-206A is assigned separately as R-017; the worker must fast-forward to the control HEAD containing R-016/R-017 before starting."
+}

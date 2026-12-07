@@ -12,7 +12,7 @@ import { CrosswordGrid } from '../components/CrosswordGrid.js';
 import { WordWheel } from '../components/WordWheel.js';
 import { getChapterInfo } from '../data/campaign-chapters.js';
 import { soundManager } from '../utils/SoundManager.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { DailyQuestsManager } from '../managers/DailyQuestsManager.js';
 import { TUTORIAL_LEVELS } from './TutorialLevels.js';
@@ -46,7 +46,7 @@ export class GameScene extends Phaser.Scene {
         const { width, height } = this.cameras.main;
         this.levelStartTime = Date.now();
 
-        YandexManager.getInstance().startGameplay();
+        platform.startGameplay();
         AnalyticsManager.logLevelStart(this.currentLevelIndex, this.currentLevelIndex < 2);
         this.events.once('shutdown', this.cleanup, this);
         // ✅ ИСПРАВЛЕНО: notifyReady() уже вызывается один раз в MenuScene.create() (см. комментарий
@@ -72,7 +72,7 @@ export class GameScene extends Phaser.Scene {
 
         this.headerUI = new HeaderUI(this, {
             onHome: () => {
-                YandexManager.getInstance().stopGameplay();
+                platform.stopGameplay();
                 this.scene.start('MapScene');
             },
             onShuffle: () => this.wordWheel.shuffle(),
@@ -411,17 +411,17 @@ export class GameScene extends Phaser.Scene {
         this.registry.set('playerData', playerData);
         progress.completeLevel(this.currentLevelIndex);
 
-        const yandexManager = YandexManager.getInstance();
-        await yandexManager.saveData();
+        const platformManager = platform;
+        await platformManager.saveData();
         
         devLog(`🏆 [GameScene] Отправка счета ${playerData.currentLevel} в лидерборд level_score`);
-        yandexManager.setLeaderboardScore('level_score', playerData.currentLevel);
+        platformManager.setLeaderboardScore('level_score', playerData.currentLevel);
 
         AnalyticsManager.logLevelComplete(this.currentLevelIndex, durationSec, this.hintsUsedOnLevel, this.isCurrentFallback);
         // ✅ Событие для трекинга количества пройденных уровней за сессию (используется в
         // main.js для корректного вызова AnalyticsManager.logSessionEnd(duration, levelsCompleted))
         eventBus.emit('levelCompleted', { levelIndex: this.currentLevelIndex });
-        yandexManager.stopGameplay();
+        platformManager.stopGameplay();
 
         this.victoryFX.playVictoryJuice(this.getAllGridCells(), () => {
             this.input.enabled = true;
@@ -453,7 +453,7 @@ export class GameScene extends Phaser.Scene {
             return;
         }
         this.scene.pause();
-        YandexManager.getInstance().showFullscreenAd(() => {
+        platform.showFullscreenAd(() => {
             this.scene.resume();
             this.scene.restart({ levelIndex: nextLevelIndex });
         });

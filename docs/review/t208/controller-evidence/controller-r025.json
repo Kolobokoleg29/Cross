@@ -1,0 +1,40 @@
+{
+  "result": "pass",
+  "homeResume": {
+    "before": "tutorial_ru",
+    "saved": {
+      "topic": {
+        "nature": "nature-definition-01"
+      },
+      "attempt": true
+    },
+    "after": {
+      "selected": "nature-definition-01",
+      "current": "nature-definition-01",
+      "texts": [
+        "Продолжить"
+      ]
+    }
+  },
+  "factHeading": {
+    "hasCongrats": true,
+    "heading": "Поздравляем!",
+    "reward": 10
+  },
+  "replayNext": {
+    "replay": {
+      "next": "nature-definition-01",
+      "reward": 0,
+      "coins": 10,
+      "cta": "Следующая тема"
+    },
+    "allDone": {
+      "next": "nature-definition-01",
+      "reward": 0,
+      "completed": 13,
+      "coins": 120,
+      "cta": "Следующая тема"
+    }
+  },
+  "consoleOrPageErrors": []
+}

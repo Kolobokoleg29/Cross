@@ -1,0 +1,104 @@
+{
+  "task": "T-207 / R-020",
+  "baseSha": "86473307e2c845e6c024cf62a32faa067ad66d69",
+  "browser": {
+    "engine": "Chromium headless with Playwright",
+    "site": "Vite dev server at 127.0.0.1:3002",
+    "freshContexts": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "externalRequests": 0,
+    "gameDomText": "empty; gameplay is rendered to canvas",
+    "expectedAnswerLeakage": "The saved crossword profile contained no production answer strings; only puzzle snapshots/cell inputs were persisted."
+  },
+  "inventory": {
+    "initial": { "hints": 3, "reviews": 1, "fiftyFifty": 0 },
+    "hint": { "before": 3, "after": 2, "modelHintsUsed": 1, "exactlyOneCellRevealed": true },
+    "reviewError": { "before": 1, "after": 0, "wrongCellsMarked": 1, "cellCorrectedAfterClose": true },
+    "reviewClean": { "before": 1, "after": 0, "cleanReferenceModalShown": true },
+    "fiftyFiftyAtZero": { "before": 0, "after": 0, "modelNotInvoked": true, "unavailableAcquisitionModalShown": true },
+    "rapidDoubleTapHint": { "taps": 2, "hintsConsumed": 1, "hintsRemaining": 2 }
+  },
+  "refreshPersistence": {
+    "tutorialAttempt": {
+      "beforeReload": { "selectedAnswerId": "q1", "selectedLetterIndex": 2, "hintsRemaining": 2 },
+      "afterReload": { "selectedAnswerId": "q1", "selectedLetterIndex": 2, "levelComplete": false },
+      "sameAttemptResumed": true
+    },
+    "lockHarness": {
+      "method": "In-memory synthetic puzzle rendered with the production QuotePuzzleModel and AnswerRowsView; persisted through CrosswordProgressRepository.saveAttempt, then the page was reloaded and the same model restored from the repository.",
+      "lockKindsRendered": ["single", "double", "question", "doubleQuestion"],
+      "questionLockIndicesHidden": true,
+      "afterCorrectNeighborInputsUnlocked": [true, true, true, true],
+      "afterReloadAndRestoreUnlocked": [true, true, true, true],
+      "restoreErrors": []
+    },
+    "fiftyFifty": {
+      "disabledLettersAreAnswerSpecific": true,
+      "requiredLettersRemainAvailable": true,
+      "appliedStateSurvivesModelSnapshotRestore": true,
+      "evidence": "Unit/service tests; the production tutorial starts with zero 50/50 inventory, so the browser only exercises the truthful zero-inventory path."
+    }
+  },
+  "inputAndResponsive": {
+    "390x844": { "reviewHintAcquisitionAndRefreshFlows": true, "physicalKeyboardCorrection": true },
+    "360x640": { "touchKeyInput": true, "gameInputCount": 1, "controlsAndKeyboardFit": true },
+    "desktop1440x900": { "mouseKeyInput": true, "gameInputCount": 1, "controlsAndKeyboardFit": true }
+  },
+  "tutorialRegression": {
+    "firstUseModeCardShownAndDismissed": true,
+    "allFourAnswersCompleted": true,
+    "levelComplete": true,
+    "replayStartedFresh": true,
+    "replayCompletedAnswers": []
+  },
+  "rewardedAcquisitionTests": {
+    "adsFalse": "No PlatformManager call and no grant.",
+    "closeFailUnavailableOrError": "No grant.",
+    "confirmedCallback": "Exactly one repository grant.",
+    "duplicateCallbackSameOperationId": "No duplicate grant.",
+    "newUserRequest": "Distinct operation id.",
+    "doubleRequestWhileActive": "Second request rejected as busy.",
+    "browserWeb": "Ads capability is false; modal says ads are unavailable and does not offer an invented price or shop item."
+  },
+  "r021Regression": {
+    "fiftyFifty": {
+      "setup": "Fresh 390x844 browser context; a one-item 50/50 inventory seed was issued through CrosswordProgressRepository only for this isolated test.",
+      "previousError": "Ю was entered incorrectly in q3 before selecting q1.",
+      "afterApply": { "selectedAnswerId": "q1", "fiftyFiftyApplied": true, "inventory": { "hints": 3, "reviews": 1, "fiftyFifty": 0 }, "priorWrongLetterColor": "#718098" },
+      "afterRefresh": { "sameWrongEntryRetained": true, "selectedAnswerId": "q1", "fiftyFiftyApplied": true, "disabledLetterColor": "#718098", "disabledForSelectedAnswer": true },
+      "screenshots": ["390-5050-disabled-wrong-key.png", "390-5050-after-refresh.png"],
+      "unitRegression": "Disabled exclusions override both previously-wrong and previously-correct keyboard states, render #718098, and invoke no callback."
+    },
+    "baseAdapterFallback": { "directProbe": "BasePlatformAdapter.showRewardedVideo(reward, close, error) invokes error and close exactly once and never invokes reward.", "unitTest": "tests/platform-adapters.test.js" },
+    "reviewPluralization": { "browserWrongCells": 5, "modalText": "В этом уровне есть 5 ошибок. Проверьте уровень и найдите все ошибки.", "inventoryAfterReview": 0, "unitCases": [1, 2, 4, 5, 11, 12, 14, 21], "screenshot": "390-review-five-errors.png" },
+    "targetedConsoleErrors": 0,
+    "targetedPageErrors": 0,
+    "targetedFailedRequests": 0,
+    "targetedExternalRequests": 0,
+    "video": "r021-targeted.webm"
+  },
+  "artifacts": [
+    "390-review-clean.png",
+    "390-review-errors.png",
+    "390-review-corrected.png",
+    "390-hint-after.png",
+    "390-refresh-resumed.png",
+    "390-acquisition-unavailable.png",
+    "390-5050-disabled-wrong-key.png",
+    "390-5050-after-refresh.png",
+    "390-r021-5050-video-frame.png",
+    "390-r021-refresh-video-frame.png",
+    "390-review-five-errors.png",
+    "r021-targeted.webm",
+    "390-lock-kinds.png",
+    "390-locks-unlocked.png",
+    "360-game.png",
+    "desktop-game.png",
+    "tutorial-completed.png",
+    "tutorial-replay.png",
+    "help-flow.webm"
+  ],
+  "lockEvidenceNote": "The home runtime deliberately exposes only the accepted tutorial, which has no locks. The lock screenshots use a temporary in-memory synthetic puzzle passed through the production model/view component; no production content, tutorial, or dev-fixture file was changed."
+}

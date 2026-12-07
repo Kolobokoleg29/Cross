@@ -1,0 +1,563 @@
+import Phaser from 'phaser';
+import { loadRuntimePuzzle } from '../data/crossword-runtime-content.js';
+import { createProgressionModel } from '../game/ProgressionModel.js';
+import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNavigation.js';
+import { QuotePuzzleModel } from '../game/QuotePuzzleModel.js';
+import { buildModeTutorialViewModel } from '../game/crosswordModeTutorials.js';
+import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
+import { EconomyService } from '../game/EconomyService.js';
+import { HelpService } from '../game/HelpService.js';
+import { platform as platformManager } from '../platform/PlatformManager.js';
+import { AnalyticsManager } from '../managers/AnalyticsManager.js';
+import { logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
+import { setShellDiagnostic } from '../game/crosswordRuntime.js';
+import { configureCrosswordCamera } from '../game/crosswordDpi.js';
+import { addPill, addText, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
+import { QuoteView } from '../components/crossword/QuoteView.js';
+import { AnswerRowsView } from '../components/crossword/AnswerRowsView.js';
+import { CluePanel } from '../components/crossword/CluePanel.js';
+import { CyrillicKeyboard } from '../components/crossword/CyrillicKeyboard.js';
+import { ModeTutorialCard } from '../components/crossword/ModeTutorialCard.js';
+import { getCrosswordAudio } from '../game/crosswordAudio.js';
+
+export class CrosswordGameScene extends Phaser.Scene {
+    #puzzleDefinition;
+
+    constructor() {
+        super({ key: 'CrosswordGameScene' });
+        this.transitionStarted = false;
+    }
+
+    init(data = {}) { this.routeData = data ?? {}; }
+
+    create() {
+        this.transitionStarted = false;
+        this.inputEnabled = false;
+        this.keyboardVisible = true;
+        this.uiInputCount = 0;
+        this.modeTutorialCard = null;
+        configureCrosswordCamera(this);
+        drawShellBackground(this);
+        this.drawTopBar();
+
+        const devPuzzleId = import.meta.env.DEV
+            ? new URLSearchParams(globalThis.location?.search ?? '').get('devPuzzle') : null;
+        const requestedPuzzleId = this.routeData?.puzzleId ?? devPuzzleId ?? null;
+        this.progressRepository = new CrosswordProgressRepository();
+        enterCrosswordScene(this);
+        const progression = createProgressionModel(this.progressRepository.getProfile());
+        const requestedProduction = requestedPuzzleId ? progression.getPuzzle(requestedPuzzleId) : progression.firstAvailable;
+        const devFixtureRoute = !this.routeData?.puzzleId && Boolean(devPuzzleId && !requestedProduction);
+        if (!devFixtureRoute && (!requestedProduction || !requestedProduction.unlocked)) {
+            // Deny unknown or locked routes before loading content, creating a model, or touching attempt storage.
+            this.progressRepository.dispose();
+            this.transitionStarted = true;
+            startCrosswordScene(this, 'CrosswordHomeScene');
+            return;
+        }
+        const loaded = loadRuntimePuzzle({ puzzleId: requestedPuzzleId, dev: import.meta.env.DEV });
+        if (loaded && typeof loaded.then === 'function') {
+            loaded.then((result) => {
+                if (!this.transitionStarted) this.initializePuzzle(result);
+            });
+            return;
+        }
+        this.initializePuzzle(loaded);
+    }
+
+    initializePuzzle(loaded) {
+        this.#puzzleDefinition = loaded.puzzle;
+        this.isDevFixture = loaded.isDevFixture;
+        this.gameTitleText?.setText(this.#puzzleDefinition.title);
+        this.gameBadgeText?.setText(this.#puzzleDefinition.topicTitle?.toUpperCase() ?? 'ПАЗЛ');
+        this.model = new QuotePuzzleModel(this.#puzzleDefinition);
+        this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
+        this.economyService = new EconomyService(this.progressRepository);
+        this.audioController = getCrosswordAudio(this, this.progressRepository.getSettings());
+        this.helpObjects = [];
+        this.modalObjects = [];
+        this.modalOpen = false;
+        this.helpBusy = false;
+        this.lastHelpTapAt = 0;
+        this.pendingAttemptSave = null;
+        this.attemptDirty = false;
+        this.completionRecorded = false;
+        this.restoreAttemptIfAvailable();
+        this.helpService = new HelpService({
+            model: this.model,
+            repository: this.progressRepository,
+            puzzleId: this.#puzzleDefinition.id,
+            metadata: { topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId, topicId: this.#puzzleDefinition.topicId },
+        });
+        const canPersistModeTutorial = typeof this.progressRepository.hasSeenModeTutorial === 'function';
+        const modeTutorialPending = canPersistModeTutorial
+            && !this.progressRepository.hasSeenModeTutorial(this.#puzzleDefinition.mode);
+        this.inputEnabled = !modeTutorialPending;
+        this.createViews();
+        this.renderFromModel();
+        if (modeTutorialPending) this.showModeTutorial();
+        this.attachPhysicalKeyboard();
+        this.attachPersistenceLifecycle();
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.handleShutdown, this);
+        setShellDiagnostic({
+            scene: 'CrosswordGameScene',
+            puzzleId: this.#puzzleDefinition.id,
+            puzzleMode: this.#puzzleDefinition.mode,
+            devFixture: this.isDevFixture,
+            gameInputCount: 0,
+            keyboardVisible: true,
+        });
+    }
+
+    showModeTutorial() {
+        const answer = this.#puzzleDefinition.answers[0];
+        const viewModel = buildModeTutorialViewModel(this.#puzzleDefinition.mode, answer?.composeGroups ?? []);
+        this.modeTutorialCard = new ModeTutorialCard(this, viewModel, () => this.closeModeTutorial());
+    }
+
+    closeModeTutorial() {
+        if (!this.modeTutorialCard) return;
+        this.progressRepository.markModeTutorialSeen?.(this.#puzzleDefinition.mode);
+        this.modeTutorialCard.destroy();
+        this.modeTutorialCard = null;
+        this.inputEnabled = true;
+        this.renderFromModel();
+    }
+
+    restoreAttemptIfAvailable() {
+        const puzzleId = this.#puzzleDefinition.id;
+        const profile = this.progressRepository.getProfile();
+        if (profile.completed[puzzleId]?.rewardClaimed) {
+            this.progressRepository.clearAttempt(puzzleId);
+            return;
+        }
+        const attempt = this.progressRepository.getAttempt(puzzleId);
+        if (!attempt?.snapshot) return;
+        const result = this.model.restore(attempt.snapshot);
+        // Wrong letters are a valid persisted attempt; only structural snapshot errors reject restore.
+        if (result.errors.some(({ code }) => code !== 'WRONG_LETTER')) {
+            this.progressRepository.clearAttempt(puzzleId);
+            this.model = new QuotePuzzleModel(this.#puzzleDefinition);
+            this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
+            if (import.meta.env.DEV) console.warn('[CrosswordGameScene] Invalid saved tutorial attempt discarded.');
+            return;
+        }
+        this.completionRecorded = false;
+    }
+
+    attachPersistenceLifecycle() {
+        this.pageHideHandler = () => this.flushAttemptSave();
+        this.visibilityHandler = () => {
+            if (globalThis.document?.visibilityState === 'hidden') this.flushAttemptSave();
+        };
+        globalThis.window?.addEventListener?.('pagehide', this.pageHideHandler);
+        globalThis.document?.addEventListener?.('visibilitychange', this.visibilityHandler);
+    }
+
+    scheduleAttemptSave() {
+        if (!this.progressRepository || this.model?.getState().levelComplete) return;
+        this.attemptDirty = true;
+        if (this.pendingAttemptSave !== null) globalThis.clearTimeout(this.pendingAttemptSave);
+        this.pendingAttemptSave = globalThis.setTimeout(() => {
+            this.pendingAttemptSave = null;
+            this.flushAttemptSave();
+        }, 300);
+    }
+
+    flushAttemptSave() {
+        if (this.pendingAttemptSave !== null) {
+            globalThis.clearTimeout(this.pendingAttemptSave);
+            this.pendingAttemptSave = null;
+        }
+        if (!this.attemptDirty || !this.progressRepository || !this.model) return this.progressRepository?.getSaveStatus?.() ?? 'saved';
+        this.attemptDirty = false;
+        this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), {
+            topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId,
+            topicId: this.#puzzleDefinition.topicId,
+        });
+        return this.progressRepository.flush();
+    }
+
+    recordCompletion(state) {
+        if (this.completionRecorded) return;
+        this.completionRecorded = true;
+        this.attemptDirty = false;
+        if (this.pendingAttemptSave !== null) {
+            globalThis.clearTimeout(this.pendingAttemptSave);
+            this.pendingAttemptSave = null;
+        }
+        if (this.isDevFixture) {
+            this.progressRepository.clearAttempt(this.#puzzleDefinition.id);
+            return;
+        }
+        const completionResult = this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
+            mistakes: state.mistakes,
+            timeMs: state.elapsedMs,
+            reward: this.#puzzleDefinition.reward?.coins ?? 0,
+            operationId: `complete:${this.#puzzleDefinition.id}`,
+        });
+        if (!completionResult.ok || this.transitionStarted) return;
+        this.audioController?.play('victory');
+        if (completionResult.reward > 0) this.audioController?.play('coin');
+        this.transitionStarted = true;
+        this.inputEnabled = false;
+        startCrosswordScene(this, 'CrosswordFactScene', {
+            puzzleId: this.#puzzleDefinition.id,
+            completionResult,
+        });
+    }
+
+    createViews() {
+        this.quoteView = new QuoteView(this);
+        this.answerRowsView = new AnswerRowsView(this, {
+            onSelectAnswer: (answerId) => this.selectAnswer(answerId),
+            onSelectCell: (answerId, letterIndex) => this.selectCell(answerId, letterIndex),
+        });
+        this.cluePanel = new CluePanel(this, { onChange: () => this.renderFromModel() });
+        this.keyboard = new CyrillicKeyboard(this, {
+            onLetter: (letter) => this.enterLetter(letter),
+            onBackspace: () => this.backspace(),
+            onEnter: () => this.selectNextAnswer(),
+            onToggleVisibility: (visible) => this.toggleKeyboard(visible),
+        });
+    }
+
+    renderFromModel() {
+        if (!this.model || !this.#puzzleDefinition) return;
+        const state = this.model.getState();
+        const selectedAnswer = this.#puzzleDefinition.answers.find(({ id }) => id === state.selectedAnswerId)
+            ?? this.#puzzleDefinition.answers[0];
+        this.quoteView?.render(this.#puzzleDefinition, state);
+        this.answerRowsView?.render(this.#puzzleDefinition, state);
+        this.cluePanel?.render(selectedAnswer);
+        const selectedAnswerId = state.selectedAnswerId;
+        const disabledLetters = this.model.getFiftyFiftyDisabledLetters(selectedAnswerId);
+        this.keyboard?.render(state, {
+            visible: this.keyboardVisible,
+            enabled: this.inputEnabled && !this.modalOpen && !state.levelComplete,
+            disabledLetters,
+        });
+        this.statusText?.destroy();
+        this.statusText = null;
+        this.drawHelpControls();
+        setShellDiagnostic({
+            scene: 'CrosswordGameScene',
+            gameProgress: {
+                completedAnswers: [...state.completedAnswers],
+                levelComplete: state.levelComplete,
+                selectedAnswerId: state.selectedAnswerId,
+                selectedLetterIndex: state.selectedLetterIndex,
+            },
+            gameInputCount: this.uiInputCount,
+            keyboardVisible: this.keyboardVisible,
+        });
+        if (state.levelComplete) this.recordCompletion(state);
+    }
+
+    drawHelpControls() {
+        for (const object of this.helpObjects.splice(0)) object.destroy?.();
+        if (!this.helpService) return;
+        const zone = SHELL_LAYOUT.game.help;
+        const target = logicalTouchTarget(this);
+        const counts = this.helpService.counters();
+        const state = this.model.getState();
+        const disabled = !this.inputEnabled || this.modalOpen || state.levelComplete || this.helpBusy;
+        const controls = [
+            { label: `Подсказка · ${counts.hints}`, action: 'hint', icon: 'Hint' },
+            { label: `Проверка · ${counts.reviews}`, action: 'review', icon: 'StatisticButtonIcon' },
+            { label: `50/50 · ${counts.fiftyFifty}`, action: 'fiftyFifty', icon: 'FiftyFifty' },
+        ];
+        const centers = [zone.x - zone.width / 3, zone.x, zone.x + zone.width / 3];
+        controls.forEach((control, index) => {
+            const x = centers[index];
+            const g = this.add.graphics(); g.fillStyle(disabled ? 0xf1f4f7 : 0xffffff, 1);
+            g.fillRoundedRect(x - 76, zone.y - target / 2, 152, target, 16);
+            g.lineStyle(1.3, disabled ? 0xdce3eb : 0xc8d6e5, 1); g.strokeRoundedRect(x - 76, zone.y - target / 2, 152, target, 16); this.helpObjects.push(g);
+            if (this.textures.exists(control.icon)) this.helpObjects.push(this.add.image(x - 48, zone.y, control.icon).setDisplaySize(25, 25));
+            this.helpObjects.push(this.add.text(x + 10, zone.y, control.label, {
+                fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', fontStyle: 'bold',
+                color: disabled ? '#9ba8b6' : '#354f6a',
+            }).setOrigin(0.5));
+            const buttonZone = this.add.zone(x, zone.y, 180, target).setInteractive({ useHandCursor: !disabled }).setName(`help:${control.action}`);
+            buttonZone.on('pointerup', () => { if (!disabled) this.performHelp(control.action); }); this.helpObjects.push(buttonZone);
+        });
+    }
+
+    performHelp(action) {
+        if (!this.canAcceptInput() || this.modalOpen || this.helpBusy) return;
+        const now = Date.now();
+        if (now - (this.lastHelpTapAt ?? 0) < 350) return;
+        this.lastHelpTapAt = now;
+        const result = this.helpService.perform(action);
+        if (!result.ok) {
+            if (result.code === 'insufficient-items') this.showAcquisitionModal(action);
+            else if (result.code === 'review-duplicate') this.showInfoModal('Проверка уже выполнена', 'Сначала измените ответы, затем проверьте уровень снова.');
+            else if (action === 'hint') this.showInfoModal('Подсказка недоступна', 'Сейчас нет подходящей открытой клетки.');
+            this.renderFromModel();
+            return;
+        }
+        AnalyticsManager.logEvent(`cross_${action === 'fiftyFifty' ? 'fifty_fifty' : action}_use`, { mode: this.#puzzleDefinition.mode });
+        if (action === 'review' && result.result.errors?.some(({ code }) => code === 'WRONG_LETTER')) this.audioController?.play('error');
+        this.renderFromModel();
+        if (action === 'review') this.showReviewModal(result.result);
+        if (result.result.levelComplete) this.recordCompletion(this.model.getState());
+    }
+
+    showReviewModal(result) {
+        const wrongCount = result.errors?.filter(({ code }) => code === 'WRONG_LETTER').length ?? 0;
+        if (!wrongCount) {
+            this.showInfoModal('Проверка завершена', 'Все верно! Так держать!');
+            return;
+        }
+        const countText = formatRussianMistakeCount(wrongCount);
+        const text = wrongCount === 1
+            ? `В этом уровне есть ${countText}. Проверьте уровень и найдите ошибку.`
+            : `В этом уровне есть ${countText}. Проверьте уровень и найдите все ошибки.`;
+        this.showInfoModal('Некоторые слова некорректны', text);
+    }
+
+    showAcquisitionModal(action) {
+        const label = action === 'hint' ? 'подсказки' : (action === 'review' ? 'проверки' : '50/50');
+        const title = action === 'hint' ? 'Пополнить подсказки' : (action === 'review' ? 'Пополнить проверки' : 'Пополнить 50/50');
+        const adapter = platformManager.adapter;
+        const hasNativeSdk = platformManager.platform === 'yandex' ? Boolean(adapter?.manager?.ysdk)
+            : platformManager.platform === 'vk' ? Boolean(adapter?.bridge)
+                : platformManager.platform === 'ok' ? Boolean(adapter?.fapi) : false;
+        const available = platformManager.capabilities?.ads === true && hasNativeSdk;
+        this.showModal(title, available
+            ? `Запустить рекламный ролик, чтобы получить ${label}? Награда зачислится только после подтверждённого просмотра.`
+            : `Сейчас нельзя получить ${label}: реклама недоступна на этой платформе. Магазин пока не доступен.`, {
+            primary: available ? 'Смотреть ролик' : null,
+            onPrimary: () => this.requestRewarded(action),
+        });
+    }
+
+    requestRewarded(action) {
+        if (this.helpBusy) return;
+        this.helpBusy = true;
+        this.renderFromModel();
+        let grantedLabel = null;
+        const request = this.helpService.acquireRewarded({
+            action,
+            platform: platformManager,
+            platformManager,
+            onGranted: () => { grantedLabel?.setText('Награда зачислена'); },
+            onSettled: () => {
+                this.helpBusy = false;
+                this.closeModal();
+                this.renderFromModel();
+            },
+        });
+        if (!request.ok) {
+            this.helpBusy = false;
+            this.closeModal();
+            this.showInfoModal('Награда недоступна', 'Рекламный ролик не запущен. Инвентарь не изменён.');
+            return;
+        }
+        grantedLabel = this.modalObjects.find((object) => object.type === 'Text' && object.text === 'Смотреть ролик') ?? null;
+    }
+
+    showInfoModal(title, text) { this.showModal(title, text); }
+
+    showModal(title, text, { primary = null, onPrimary = null } = {}) {
+        if (this.modalOpen) this.closeModal();
+        this.modalRestoreInputEnabled = this.inputEnabled; this.modalOpen = true; this.inputEnabled = false; this.renderFromModel();
+        const width = this.scale.gameSize.width, height = this.scale.gameSize.height, cx = width / 2, cy = height / 2;
+        const overlay = this.add.graphics().setDepth(1000); overlay.fillStyle(0x24364c, 0.35); overlay.fillRect(0, 0, width, height); this.modalObjects.push(overlay);
+        const panel = this.add.graphics().setDepth(1001); panel.fillStyle(0xffffff, 1); panel.fillRoundedRect(cx - 260, cy - 190, 520, 380, 28);
+        panel.lineStyle(2, SHELL_COLORS.outline, 1); panel.strokeRoundedRect(cx - 260, cy - 190, 520, 380, 28); this.modalObjects.push(panel);
+        this.modalObjects.push(this.add.text(cx, cy - 128, title, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text,
+            align: 'center', wordWrap: { width: 450 },
+        }).setOrigin(0.5).setDepth(1002));
+        const body = this.add.text(cx, cy - 38, text, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', color: SHELL_COLORS.muted,
+            align: 'center', wordWrap: { width: 445 }, lineSpacing: 5,
+        }).setOrigin(0.5).setDepth(1002); body.setMaxLines(5); this.modalObjects.push(body);
+        if (primary) this.addModalButton(cx, cy + 52, primary, onPrimary, 1003);
+        this.addModalButton(cx, cy + (primary ? 145 : 105), 'Закрыть', () => { if (!this.helpBusy) this.closeModal(); }, 1003);
+        const blocker = this.add.zone(cx, cy, width, height).setInteractive().setDepth(999);
+        blocker.on('pointerdown', (_pointer, _x, _y, event) => event?.stopPropagation?.());
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
+    }
+
+    addModalButton(x, y, label, callback, depth) {
+        const target = logicalTouchTarget(this);
+        const buttonHeight = Math.max(72, target);
+        const g = this.add.graphics().setDepth(depth);
+        g.fillStyle(0x3978d4, 1);
+        g.fillRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
+        g.lineStyle(1, 0x2f69b6, 1);
+        g.strokeRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
+        this.modalObjects.push(g);
+        const text = this.add.text(x, y, label, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#ffffff',
+        }).setOrigin(0.5).setDepth(depth + 1);
+        this.modalObjects.push(text);
+        const zone = this.add.zone(x, y, 280, buttonHeight).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
+        zone.on('pointerup', (_pointer, _x, _y, event) => {
+            event?.stopPropagation?.();
+            callback?.();
+        });
+        this.modalObjects.push(zone);
+    }
+
+    closeModal() {
+        if (!this.modalOpen) return;
+        this.modalOpen = false;
+        for (const object of this.modalObjects.splice(0)) object.destroy?.();
+        this.inputEnabled = this.modalRestoreInputEnabled;
+        if (this.keyboard) this.renderFromModel();
+    }
+
+    drawTopBar() {
+        const { x, y, radius } = SHELL_LAYOUT.game.back;
+        const g = this.add.graphics();
+        g.fillStyle(SHELL_COLORS.panel, 1);
+        g.fillCircle(x, y, radius);
+        g.lineStyle(2, SHELL_COLORS.outline, 0.75);
+        g.strokeCircle(x, y, radius);
+        if (this.textures.exists('BackButtonIcon')) {
+            this.add.image(x, y, 'BackButtonIcon').setDisplaySize(29, 29).setAlpha(0.96);
+        } else {
+            addText(this, x, y - 3, '‹', { fontSize: '44px', fontStyle: 'bold', color: SHELL_COLORS.text });
+        }
+        const backZone = this.add.zone(x, y, radius * 2 + 14, radius * 2 + 14).setInteractive({ useHandCursor: true });
+        backZone.on('pointerup', () => this.returnHome());
+
+        this.gameTitleText = addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Загрузка пазла…', {
+            fontSize: '20px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 360 },
+        });
+        this.gameBadgeText = addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
+            width: 150, height: 31, fontSize: '11px', color: '#f6d98d', fill: 0x36445d,
+        });
+    }
+
+    selectAnswer(answerId) {
+        if (!this.canAcceptInput()) return;
+        this.model.selectAnswer(answerId);
+        this.audioController?.play('select');
+        this.scheduleAttemptSave();
+        this.renderFromModel();
+    }
+
+    selectCell(answerId, letterIndex) {
+        if (!this.canAcceptInput()) return;
+        const result = this.model.selectCell(answerId, letterIndex);
+        if (!result.errors.some(({ code }) => code === 'CELL_LOCKED' || code === 'CELL_REVEALED')) {
+            this.audioController?.play('select');
+            this.recordInput();
+        }
+        this.scheduleAttemptSave();
+        this.renderFromModel();
+    }
+
+    enterLetter(letter, { physical = false } = {}) {
+        if (!this.canAcceptInput() || this.modalOpen || (!physical && !this.keyboardVisible)) return;
+        const normalized = String(letter).toUpperCase().replaceAll('Ё', 'Е');
+        if (this.model.getFiftyFiftyDisabledLetters(this.model.getState().selectedAnswerId).includes(normalized)) return;
+        const inputResult = this.model.inputLetter(letter);
+        if (inputResult.errors?.some(({ code }) => code === 'WRONG_LETTER')) this.audioController?.play('error');
+        else if (inputResult.completedAnswers?.length) this.audioController?.play('success');
+        else this.audioController?.play('select');
+        this.recordInput();
+        this.scheduleAttemptSave();
+        this.renderFromModel();
+    }
+
+    backspace({ physical = false } = {}) {
+        if (!this.canAcceptInput() || (!physical && !this.keyboardVisible)) return;
+        this.model.backspace();
+        this.recordInput();
+        this.scheduleAttemptSave();
+        this.renderFromModel();
+    }
+
+    selectNextAnswer({ physical = false } = {}) {
+        if (!this.canAcceptInput() || (!physical && !this.keyboardVisible)) return;
+        const state = this.model.getState();
+        const completed = new Set(state.completedAnswers);
+        const currentIndex = this.#puzzleDefinition.answers.findIndex(({ id }) => id === state.selectedAnswerId);
+        for (let step = 1; step <= this.#puzzleDefinition.answers.length; step += 1) {
+            const index = (currentIndex + step + this.#puzzleDefinition.answers.length) % this.#puzzleDefinition.answers.length;
+            const candidate = this.#puzzleDefinition.answers[index];
+            if (!completed.has(candidate.id)) {
+                this.model.selectAnswer(candidate.id);
+                this.recordInput();
+                this.scheduleAttemptSave();
+                this.renderFromModel();
+                return;
+            }
+        }
+    }
+
+    toggleKeyboard(visible = !this.keyboardVisible) {
+        this.keyboardVisible = Boolean(visible);
+        this.renderFromModel();
+    }
+
+    attachPhysicalKeyboard() {
+        const keyboard = this.input?.keyboard;
+        if (!keyboard) return;
+        this.physicalKeyboard = keyboard;
+        this.physicalKeyHandler = (event) => this.handlePhysicalKey(event);
+        keyboard.on('keydown', this.physicalKeyHandler);
+    }
+
+    handlePhysicalKey(event) {
+        if (!this.canAcceptInput()) return;
+        const mapped = mapPhysicalKey(event);
+        if (!mapped) return;
+        const keyEvent = event?.originalEvent ?? event;
+        if (mapped.preventDefault) keyEvent?.preventDefault?.();
+        if (mapped.type === 'letter') this.enterLetter(mapped.value, { physical: true });
+        else if (mapped.type === 'backspace') this.backspace({ physical: true });
+        else if (mapped.type === 'enter') this.selectNextAnswer({ physical: true });
+        else if (mapped.type === 'escape') this.toggleKeyboard();
+    }
+
+    recordInput() {
+        this.uiInputCount += 1;
+    }
+
+    canAcceptInput() {
+        if (!this.inputEnabled || this.modalOpen || this.transitionStarted || !this.model) return false;
+        const state = this.model.getState();
+        return !state.levelComplete;
+    }
+
+    handleShutdown() {
+        this.flushAttemptSave();
+        globalThis.window?.removeEventListener?.('pagehide', this.pageHideHandler);
+        globalThis.document?.removeEventListener?.('visibilitychange', this.visibilityHandler);
+        this.progressRepository?.dispose();
+        this.physicalKeyboard?.off('keydown', this.physicalKeyHandler);
+        this.physicalKeyboard = null;
+        this.physicalKeyHandler = null;
+        this.quoteView?.destroy();
+        this.answerRowsView?.destroy();
+        this.cluePanel?.destroy();
+        this.keyboard?.destroy();
+        this.modeTutorialCard?.destroy();
+        this.modeTutorialCard = null;
+        this.statusText?.destroy();
+    }
+
+    returnHome() {
+        if (this.transitionStarted || this.modalOpen) return;
+        this.transitionStarted = true;
+        this.inputEnabled = false;
+        this.flushAttemptSave();
+        startCrosswordScene(this, 'CrosswordHomeScene');
+    }
+}
+
+function formatRussianMistakeCount(count) {
+    const lastTwo = count % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return `${count} ошибок`;
+    const last = count % 10;
+    if (last === 1) return `${count} ошибка`;
+    if (last >= 2 && last <= 4) return `${count} ошибки`;
+    return `${count} ошибок`;
+}

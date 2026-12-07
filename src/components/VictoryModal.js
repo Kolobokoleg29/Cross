@@ -2,7 +2,7 @@
 import { devLog } from '../utils/logger.js';
 import { UIBuilder } from '../utils/UIBuilder.js';
 import { getChapterInfo } from '../data/campaign-chapters.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 
 export class VictoryModal {
@@ -122,7 +122,7 @@ export class VictoryModal {
                     if (this.isProcessing) return;
                     this.isProcessing = true;
 
-                    YandexManager.getInstance().showRewardedVideo(
+                    platform.showRewardedVideo(
                         // 1. onRewarded – награда получена
                         async () => {
                             AnalyticsManager.logAdImpression('rewarded', 'completed', 'victory_double');
@@ -135,7 +135,7 @@ export class VictoryModal {
 
                             // ✅ Немедленно синхронизируем с облаком
                             try {
-                                await YandexManager.getInstance().saveData();
+                                await platform.saveData();
                                 devLog('[VictoryModal] Бонус синхронизирован с облаком');
                             } catch (saveError) {
                                 console.warn('[VictoryModal] Не удалось синхронизировать бонус:', saveError);
@@ -167,7 +167,7 @@ export class VictoryModal {
             this.scene, 0, currentBtnY, 'ПОДЕЛИТЬСЯ',
             async () => {
                 if (this.isProcessing) return;
-                const success = await YandexManager.getInstance().shareResult(currentLevelNumber);
+                const success = await platform.shareResult(currentLevelNumber);
                 if (this.scene && typeof this.scene.showToast === 'function') {
                     if (success) {
                         this.scene.showToast('Спасибо за то, что поделились!');

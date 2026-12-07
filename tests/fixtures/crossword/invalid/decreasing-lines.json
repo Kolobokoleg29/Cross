@@ -1,0 +1,46 @@
+{
+  "id": "bad-lines",
+  "schemaVersion": 1,
+  "topicId": "dev-definition",
+  "topicTitle": "Dev fixtures",
+  "mode": "definition",
+  "title": "bad-lines",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "definition",
+      "clue": "Авторская подсказка.",
+      "answer": "КОТ",
+      "symbols": [
+        1,
+        2,
+        3
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1,
+      "line": 1
+    },
+    {
+      "symbol": 2,
+      "line": 0
+    },
+    {
+      "symbol": 3,
+      "line": 1
+    }
+  ],
+  "fact": {
+    "title": "Test fact",
+    "text": "Dev-only test fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

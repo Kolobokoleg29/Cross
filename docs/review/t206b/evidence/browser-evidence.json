@@ -1,0 +1,57 @@
+{
+  "task": "T-206B",
+  "baseSha": "b126288a045ad60eeb6054f78cde23c3de0aea29",
+  "date": "2026-12-07",
+  "scope": "Static production content only; no scene, UI, runtime loader, model, or persistence code changed.",
+  "tutorialRegression": {
+    "result": "pass-by-frozen-data-and-accepted-browser-baseline",
+    "tutorialGameDataSha256": "5e2e10b1f8d8a4b7c9cbf20375a9b9b07a0612341c669d79951fe91b9dacc2d3",
+    "comparison": "JSON.stringify(tutorial_ru) in T-206B equals the accepted control/base value at b126288.",
+    "acceptedBrowserReview": {
+      "review": "R-017 accepted",
+      "record": "docs/review/t206a/controller-r017.json",
+      "browserEvidence": "docs/review/t206a/controller-evidence/browser-evidence.json",
+      "productionCompletionEvidence": "docs/review/t206a/controller-evidence/production-completion-replay-evidence.json",
+      "firstUseScreenshot": "docs/review/t206a/controller-evidence/production-definition-first-use-390x844.png",
+      "postCloseScreenshot": "docs/review/t206a/controller-evidence/production-after-close-and-input-390x844.png",
+      "resumeCompletionReplayVideo": "docs/review/t206a/controller-evidence/production-first-use-resume-completion-replay.webm",
+      "results": {
+        "targetedAssertions": "52/52 pass",
+        "productionCompletionReplayAssertions": "11/11 pass",
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "failedRequests": 0,
+        "rawSaveAndUnrevealedAnswerPrivacy": "pass per accepted R-017 review"
+      }
+    },
+    "freshBrowserRun": false,
+    "reason": "T-206B changes only static content JSON; R-017's accepted tutorial UI/browser/privacy checks apply to unchanged T-206A runtime and exact tutorial data. No new-puzzle UI navigation is part of T-206B; it belongs to T-208."
+  },
+  "contentEvidence": {
+    "validatorAndModelAutoplay": "docs/review/t206b/autoplay-report.json",
+    "inventory": "docs/review/t206b/content-inventory.json",
+    "all13ProductionPuzzlesCompleted": true,
+    "newPuzzleUiFlows": "not applicable in T-206B; no new UI/progression navigation was added"
+  },
+  "productionBuildIsolation": {
+    "result": "pass",
+    "platforms": ["yandex", "vk", "ok", "web"],
+    "javascriptFilesScannedPerPlatform": 3,
+    "checks": {
+      "devFixtureIdsFound": [],
+      "serializedDevFixtureRecordsFound": [],
+      "devPuzzleQueryFlagPresent": false,
+      "networkLoaderAdded": false,
+      "externalUrlInNewProductionContent": false
+    },
+    "detail": "The production content is statically embedded from crossword-content.json. Dev fixture ids and records remain outside the production JavaScript assets."
+  },
+  "frozenFiles": {
+    "QuotePuzzleModel.js": "unchanged",
+    "QuoteContentValidator.js": "unchanged",
+    "T206A runtime and UI": "unchanged",
+    "T205 repository/save/economy semantics": "unchanged",
+    "tutorial_ru": "same serialized game data SHA-256 as control/base"
+  }
+}

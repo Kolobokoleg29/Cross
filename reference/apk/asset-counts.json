@@ -1,0 +1,17 @@
+{
+ "bundle": "assets/bin/Data/data.unity3d",
+ "objects": 25187,
+ "types": {
+  "MonoBehaviour": 7241,
+  "GameObject": 5187,
+  "Transform": 5167,
+  "RectTransform": 3166,
+  "MonoScript": 3151,
+  "CanvasRenderer": 589,
+  "Sprite": 274,
+  "Texture2D": 79,
+  "Material": 107,
+  "TextAsset": 29,
+  "AudioClip": 17
+ }
+}

@@ -1,0 +1,116 @@
+{
+  "task": "T-202",
+  "review": "R-007",
+  "workerCommit": "a844d10508dcba02265575070bec18b58e5af6d2",
+  "controllerRuntime": [
+    {
+      "viewport": "360x640-dpr1",
+      "devicePixelRatio": 1,
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        287.890625,
+        640
+      ],
+      "canvasOffset": [
+        36,
+        0
+      ],
+      "diagnosticResolution": 1,
+      "homeScene": "CrosswordHomeScene",
+      "gameScene": [
+        "CrosswordGameScene"
+      ],
+      "backScene": [
+        "CrosswordHomeScene"
+      ],
+      "notifyReadyCount": 1,
+      "consoleErrors": [],
+      "thirdPartyRequests": []
+    },
+    {
+      "viewport": "390x844-dpr2",
+      "devicePixelRatio": 2,
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        379.671875,
+        844
+      ],
+      "canvasOffset": [
+        5,
+        0
+      ],
+      "diagnosticResolution": 2,
+      "homeScene": "CrosswordHomeScene",
+      "gameScene": [
+        "CrosswordGameScene"
+      ],
+      "backScene": [
+        "CrosswordHomeScene"
+      ],
+      "notifyReadyCount": 1,
+      "consoleErrors": [],
+      "thirdPartyRequests": []
+    },
+    {
+      "viewport": "596x1280-dpr1",
+      "devicePixelRatio": 1,
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        575.796875,
+        1280
+      ],
+      "canvasOffset": [
+        10,
+        0
+      ],
+      "diagnosticResolution": 1,
+      "homeScene": "CrosswordHomeScene",
+      "gameScene": [
+        "CrosswordGameScene"
+      ],
+      "backScene": [
+        "CrosswordHomeScene"
+      ],
+      "notifyReadyCount": 1,
+      "consoleErrors": [],
+      "thirdPartyRequests": []
+    },
+    {
+      "viewport": "desktop-dpr2",
+      "devicePixelRatio": 2,
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        449.84375,
+        1000
+      ],
+      "canvasOffset": [
+        495,
+        0
+      ],
+      "diagnosticResolution": 2,
+      "homeScene": "CrosswordHomeScene",
+      "gameScene": [
+        "CrosswordGameScene"
+      ],
+      "backScene": [
+        "CrosswordHomeScene"
+      ],
+      "notifyReadyCount": 1,
+      "consoleErrors": [],
+      "thirdPartyRequests": []
+    }
+  ],
+  "defect": "At DPR 2 diagnosticResolution=2 but canvasBacking remains 610x1356. Phaser 3.90 ignores top-level resolution for canvas backing store; high-DPI requirement failed."
+}

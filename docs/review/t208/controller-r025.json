@@ -1,0 +1,64 @@
+{
+  "task": "T-208",
+  "review": "R-025",
+  "date": "2026-12-07",
+  "result": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "originalBaseSha": "40b0eef9bee783f4ea46c34260812f23fb758144",
+  "correctionBaseSha": "ebd326aed9b1e710f2b064ffa0767d4862d105d4",
+  "implementationSha": "841be5bf6eb69b1f2777544e92265371072d8922",
+  "reportHead": "a63f59fc79b041f17422ebfbbdacf69c37c27cc0",
+  "scope": {
+    "ordinaryFastForwardAndHistory": true,
+    "correctionCommits": 2,
+    "frozenModelValidatorContentEconomyUnchanged": true,
+    "t209Started": false,
+    "diffCheck": "pass",
+    "details": "Two ordinary correction commits over the R-024 report HEAD: Home resume selection, exact Fact heading, immediate next-by-order semantics, tests and worker report/evidence. QuotePuzzleModel, QuoteContentValidator, production content and EconomyService are unchanged. No T-209 assets or later-scope mechanics are included."
+  },
+  "cleanCheckout": {
+    "npmCi": "pass",
+    "npmTest": { "result": "pass", "passed": 125, "total": 125, "testFiles": 13 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+    "productionBundleIsolation": "pass: dev fixture IDs/devPuzzle absent in all four bundles",
+    "npmAudit": "5 pre-existing dev-tree advisories; no audit fix applied"
+  },
+  "r024Corrections": {
+    "homeResume": {
+      "result": "pass",
+      "runtime": "With tutorial completed and a saved nature-definition-01 attempt, returning Home now selects nature-definition-01 and displays exactly 'Продолжить'. Saved topic remains currentPuzzleByTopic.nature=nature-definition-01."
+    },
+    "factHeading": {
+      "result": "pass",
+      "runtime": "Order-1 Fact exposes a Text object exactly equal to 'Поздравляем!' and displays the earned +10 reward."
+    },
+    "nextByOrder": {
+      "result": "pass",
+      "runtime": "After tutorial and order 1 are completed, replaying tutorial yields nextPuzzleId=nature-definition-01, reward=0, coins=10. After all 13 are completed, replay still yields nature-definition-01, reward=0, coins=120; the final puzzle remains no-next.",
+      "unitCoverage": "Immediate next-by-order is asserted through sequential completion, replay after later completions, all-completed replay, unknown ID and final no-next."
+    }
+  },
+  "independentChecks": {
+    "passed": [
+      "All three R-024 defects were independently reproduced before correction and verified fixed against the correction HEAD.",
+      "Controller targeted browser probes recorded zero page errors and console errors.",
+      "Locked direct routing, settings persistence/modal blocking and production topic metadata remain covered by the R-024 checks and worker regressions.",
+      "Fact text/Q&A bounds for all 13 production puzzles remained within the logical canvas in the R-024 inspection; R-025 changes only the heading and CTA semantics.",
+      "The worker's updated report states a full 13-puzzle browser run, 120 coins/13 completions and zero browser/network errors; its WebM and new targeted screenshots are included in the worker evidence."
+    ],
+    "evidence": [
+      "docs/review/t208/controller-evidence/controller-r025.json",
+      "docs/review/t208/controller-evidence/home-return-resume.png",
+      "docs/review/t208/controller-evidence/fact-heading-order1.png",
+      "docs/review/t208/controller-evidence/replay-after-later-completion.png",
+      "docs/review/t208/controller-evidence/replay-all-completed-next-order1.png"
+    ]
+  },
+  "acceptedBoundaries": [
+    "T-209 is unblocked as the next separately scoped assignment; it is not started by this acceptance.",
+    "The controller did not claim an independent full 13-puzzle rerun in its software-rendering environment: the worker harness needs its Playwright ffmpeg binary and remains timing-sensitive under that renderer. Clean full tests/builds and direct production-state browser regressions passed.",
+    "Native partner ad playback and physical devices were not available; existing T-207 callback-only boundaries remain unchanged.",
+    "npm audit, dev-fixture validator and Vite chunk-size warnings remain non-blocking."
+  ]
+}

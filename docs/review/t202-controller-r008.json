@@ -1,0 +1,123 @@
+{
+  "review": "R-008",
+  "task": "T-202",
+  "date": "2026-12-07",
+  "workerCommit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+  "previousWorkerCommit": "a844d10508dcba02265575070bec18b58e5af6d2",
+  "acceptedT201IntegrationBase": "bec76ec9330fd4b4e9d1472ce775011232f834f2",
+  "result": "changes_requested",
+  "r007HighDpi": "resolved",
+  "t203": "blocked",
+  "history": {
+    "fixIsStrictDescendantOfRejectedCommit": true,
+    "fixCommitCount": 1,
+    "completeT202CommitCount": 2,
+    "forcePushUsed": false,
+    "diffCheck": "pass"
+  },
+  "cleanVerification": {
+    "npmCi": "pass; 80 packages; five existing dev-tree advisories",
+    "npmTest": "pass; 38/38",
+    "validateLevels": "pass; 1 production tutorial + 10 dev fixtures = 11 valid puzzles; expected dev-only warning",
+    "buildAll": "pass; Yandex, VK, OK, Web; existing Vite chunk-size warning"
+  },
+  "r007IndependentRuntime": {
+    "development": {
+      "mobile390x844Dpr2": {
+        "backing": [1220, 2712],
+        "webglDrawingBuffer": [1220, 2712],
+        "css": [379.671875, 844],
+        "offset": [5, 0],
+        "logicalGameSize": [610, 1356],
+        "cameraViewport": [1220, 2712],
+        "cameraZoom": 2,
+        "cameraWorldView": [0, 0, 610, 1356],
+        "ctaPointerWorld": [305, 1161.999991900548],
+        "backPointerWorld": [76.00000277306935, 83.99999712541774],
+        "homeGameBackHome": "pass",
+        "notifyReadyCount": 1,
+        "consoleErrors": 0,
+        "externalRequests": 0
+      },
+      "desktop1440x1000Dpr2": {
+        "backing": [1220, 2712],
+        "webglDrawingBuffer": [1220, 2712],
+        "css": [449.84375, 1000],
+        "offset": [495, 0],
+        "logicalGameSize": [610, 1356],
+        "cameraViewport": [1220, 2712],
+        "cameraZoom": 2,
+        "cameraWorldView": [0, 0, 610, 1356],
+        "ctaPointerWorld": [303.74991316429316, 1160.736],
+        "backPointerWorld": [75.93747829107329, 82.71600000000001],
+        "homeGameBackHome": "pass",
+        "notifyReadyCount": 1,
+        "consoleErrors": 0,
+        "externalRequests": 0
+      },
+      "dpr1Regression390x844": "pass; backing 610x1356, FIT and pointer mapping unchanged"
+    },
+    "productionWeb390x844Dpr2": {
+      "backing": [1220, 2712],
+      "webglDrawingBuffer": [1220, 2712],
+      "css": [379.671875, 844],
+      "offset": [5, 0],
+      "consoleErrors": 0,
+      "externalRequests": 0
+    },
+    "yandexSdkTimeout": {
+      "result": "pass",
+      "finalScene": "CrosswordHomeScene",
+      "platformInit": "timeout",
+      "notifyReadyCount": 1,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "severexRequests": 0,
+      "elapsedToHomeMs": 10124,
+      "timingNote": "Headless Chromium/SwiftShader DPR2 startup timing, not a live-device performance benchmark."
+    }
+  },
+  "blockingDefect": {
+    "id": "T-202-REENTRY",
+    "summary": "Home -> Game -> Back -> Home works once, but the second Play CTA is ignored and Home remains active.",
+    "cause": "Phaser reuses scene instances. transitionStarted is initialized only in the constructors and set true on the first transition; create() does not reset it on scene restart.",
+    "affectedLocations": [
+      "src/scenes/CrosswordHomeScene.js:12-17,136-140",
+      "src/scenes/CrosswordGameScene.js:8-14,69-73"
+    ],
+    "runtimeStates": [
+      {
+        "label": "initial Home",
+        "active": ["CrosswordHomeScene"],
+        "homeTransitionStarted": false,
+        "gameTransitionStarted": false
+      },
+      {
+        "label": "first Game",
+        "active": ["CrosswordGameScene"],
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": false
+      },
+      {
+        "label": "returned Home",
+        "active": ["CrosswordHomeScene"],
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": true
+      },
+      {
+        "label": "after second Play tap",
+        "active": ["CrosswordHomeScene"],
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": true,
+        "secondPlayOpenedGame": false
+      }
+    ],
+    "requiredCorrection": "Reset transitionStarted at the start of create() in both Home and Game (or use an equivalent restart-safe guard). Add regression coverage and prove at least two complete Home -> Game -> Back -> Home cycles, both entry points where applicable, rapid repeated input without duplicate transitions, and one-time notifyReady."
+  },
+  "scope": {
+    "t203Started": false,
+    "tutorialOrValidatorChanged": false,
+    "localControlDocsIncludedInWorkerDiff": false
+  },
+  "runtimeEvidence": "docs/review/t202-controller-r008-runtime.json"
+}

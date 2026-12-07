@@ -1,6 +1,6 @@
 // src/scenes/BootScene.js
 import Phaser from 'phaser';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { soundManager } from '../utils/SoundManager.js';
 import { DailyQuestsManager } from '../managers/DailyQuestsManager.js';
@@ -9,7 +9,7 @@ import { DailyQuestsManager } from '../managers/DailyQuestsManager.js';
 // а не создаются заново через `new XRepository()`. Раньше BootScene создавал ВТОРОЙ,
 // полностью независимый набор репозиториев и CloudRepository, отдельный от того, который
 // импортируют все остальные сцены/компоненты (GameScene, MapScene, ShopModal и т.д.).
-// Из-за этого YandexManager.saveData() и облачная синхронизация всегда читали и писали
+// Из-за этого PlatformManager.saveData() и облачная синхронизация всегда читали и писали
 // «замороженные» на момент старта значения, а не реальный текущий прогресс игрока.
 import {
     economy,
@@ -22,6 +22,7 @@ import {
 } from '../repositories/index.js';
 
 import { devLog } from '../utils/logger.js';
+import { readPlatformStorage, removePlatformStorage } from '../platform/storageKeys.js';
 
 export class BootScene extends Phaser.Scene {
     constructor() {
@@ -29,16 +30,16 @@ export class BootScene extends Phaser.Scene {
     }
 
     async create() {
-        devLog('🚀 [BootScene] Запуск инициализации Yandex и загрузка профиля...');
+        devLog('🚀 [BootScene] Запуск инициализации платформы и загрузка профиля...');
 
         soundManager.init(this);
 
         // 1. Миграция старых данных (репозитории уже созданы модулем repositories/index.js)
         await this.migrateOldData(economy, progress, daily, settings, purchases, quests);
 
-        // 2. Получаем YandexManager и внедряем ОБЩИЕ (singleton) репозитории
-        const yandexManager = YandexManager.getInstance();
-        yandexManager.setRepositories(economy, progress, daily, settings, purchases, cloudRepo, quests);
+        // 2. Получаем PlatformManager и внедряем ОБЩИЕ (singleton) репозитории
+        const platformManager = platform;
+        platformManager.setRepositories(economy, progress, daily, settings, purchases, cloudRepo, quests);
 
         // 3. Инициализируем DailyQuestsManager с тем же singleton-репозиторием квестов,
         // который использует весь остальной код (MapScene и т.д. читают его через getInstance()).
@@ -60,15 +61,18 @@ export class BootScene extends Phaser.Scene {
 
         try {
             // 5. Инициализация SDK (с таймаутом, чтобы не блокировать запуск игры навсегда)
-            const initPromise = yandexManager.init();
+            const initPromise = platformManager.init();
             const timeoutPromise = new Promise((resolve) => setTimeout(resolve, 1500));
             await Promise.race([initPromise, timeoutPromise]);
 
-            // 6. Загружаем облачные данные (best-effort, локальные данные — источник истины при сбое)
-            try {
-                await cloudRepo.load();
-            } catch (cloudError) {
-                console.warn('[BootScene] Ошибка загрузки облака, продолжаем с локальными данными:', cloudError);
+            // 6. Загружаем облачные данные, если платформа поддерживает облако
+            // (для web/OK остаёмся на локальных сохранениях, без лишних предупреждений).
+            if (platform.capabilities.cloud) {
+                try {
+                    await cloudRepo.load();
+                } catch (cloudError) {
+                    console.warn('[BootScene] Ошибка загрузки облака, продолжаем с локальными данными:', cloudError);
+                }
             }
 
             const playerData = this._buildPlayerData();
@@ -132,7 +136,7 @@ export class BootScene extends Phaser.Scene {
      */
     async migrateOldData(economy, progress, daily, settings, purchases, quests) {
         const OLD_KEY = 'game_data';
-        const raw = localStorage.getItem(OLD_KEY);
+        const raw = readPlatformStorage(OLD_KEY);
         if (!raw) return;
 
         try {
@@ -192,7 +196,7 @@ export class BootScene extends Phaser.Scene {
             // безусловно, даже если проверка "пусто ли" ошибочно не сработала — теперь, если
             // используемый адаптер вдруг снова сломается и данные "не пустые" по ошибке,
             // старый ключ хотя бы не потеряется молча.
-            localStorage.removeItem(OLD_KEY);
+            removePlatformStorage(OLD_KEY);
             devLog('[BootScene] Миграция данных завершена, старый ключ удалён. Перенесено полей:', migratedSomething);
         } catch (e) {
             console.warn('[BootScene] Ошибка миграции данных, старый ключ сохранён для повторной попытки:', e);

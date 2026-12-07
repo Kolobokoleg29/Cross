@@ -1,0 +1,52 @@
+{
+  "task": "T-206A",
+  "date": "2026-12-07",
+  "branch": "arena/b13eadef-cross",
+  "baseSha": "9e04ccd96a197e5b69a6156ee9e09fd65639901c",
+  "status": "partial-browser-evidence",
+  "automatedChecks": {
+    "npmCi": { "result": "pass", "detail": "Installed lockfile dependencies; npm reported the existing 5 advisories (2 moderate, 1 high, 2 critical)." },
+    "npmTest": { "result": "pass", "tests": 100, "testFiles": 8 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 1, "validDevFixtures": 10, "warning": "Existing allow-unused-dev unused-symbol warning." },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"], "warnings": ["Existing >500 kB minified chunk warning on each platform."] },
+    "diffCheck": { "result": "pass" },
+    "fixtureModelAutoplay": { "result": "pass", "fixtures": 10, "levelComplete": true },
+    "productionBundleIsolation": {
+      "result": "pass",
+      "platforms": ["yandex", "vk", "ok", "web"],
+      "checks": ["No fixture IDs in production JavaScript assets", "No compact serialized fixture records in production JavaScript assets", "No devPuzzle query flag in production JavaScript assets"]
+    }
+  },
+  "devServerHttpSmoke": {
+    "result": "pass",
+    "url": "http://127.0.0.1:3001/",
+    "routes": [
+      { "path": "/", "status": 200 },
+      { "path": "/?devPuzzle=dev-compose-01", "status": 200 },
+      { "path": "/src/scenes/CrosswordGameScene.js", "status": 200 },
+      { "path": "/src/data/crossword-runtime-content.js", "status": 200 },
+      { "path": "/src/components/crossword/ModeTutorialCard.js", "status": 200 },
+      { "path": "/src/data/crossword-dev-fixtures.js", "status": 200 }
+    ],
+    "detail": "Vite transforms expose the ten fixture JSON imports only in the development fixture registry. HTTP checks do not count as browser interaction evidence."
+  },
+  "browserScenarios": {
+    "result": "not-run",
+    "attempt": "Installed Playwright Core and an npm-packaged headless Chromium for scoped browser capture.",
+    "blocker": "Chromium could not start because the sandbox lacks system libraries libnspr4.so and libnss3.so.",
+    "missingEvidence": [
+      "Production tutorial first-use/close/refresh/resume screenshots and short video",
+      "390x844 screenshots for all four modes and 360x640/desktop layout captures",
+      "Browser-driven fixture completion flows",
+      "Page console, browser network, accessibility-tree, and raw-save inspection"
+    ],
+    "consoleErrors": null,
+    "externalRequests": null,
+    "screenshots": []
+  },
+  "privacy": {
+    "unitCoverage": "pass",
+    "browserInspection": "not-run",
+    "detail": "The view-model tests exclude expected answer text; repository snapshots serialize accepted model state only. Browser body/accessibility/raw-storage inspection remains unverified."
+  }
+}

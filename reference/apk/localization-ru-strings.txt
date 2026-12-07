@@ -1,0 +1,1075 @@
+bot_1
+bot_2
+bot_3
+1968
+bot_4
+bot_5
+bot_6
+bot_7
+bot_8
+bot_9
+bot_10
+bot_11
+bot_12
+bot_13
+bot_14
+bot_15
+bot_16
+bot_17
+bot_18
+bot_19
+bot_20
+bot_21
+bot_22
+bot_23
+bot_24
+bot_25
+bot_26
+bot_27
+bot_28
+bot_29
+bot_30
+bot_31
+bot_32
+bot_33
+bot_34
+bot_35
+bot_36
+bot_37
+bot_38
+bot_39
+bot_40
+bot_41
+bot_42
+bot_43
+bot_44
+bot_45
+7643
+bot_46
+bot_47
+bot_48
+bot_49
+bot_50
+bot_51
+bot_52
+bot_53
+bot_54
+bot_55
+bot_56
+bot_57
+bot_58
+bot_59
+bot_60
+bot_61
+2001
+bot_62
+1984
+bot_63
+bot_64
+bot_65
+bot_66
+bot_67
+bot_68
+bot_69
+bot_70
+bot_71
+bot_72
+1968
+bot_73
+bot_74
+bot_75
+bot_76
+bot_77
+bot_78
+bot_79
+bot_80
+bot_81
+bot_82
+bot_83
+bot_84
+bot_85
+bot_86
+bot_87
+1968
+bot_88
+bot_89
+bot_90
+bot_91
+bot_92
+bot_93
+000
+bot_94
+bot_95
+bot_96
+bot_97
+bot_98
+bot_99
+bot_100
+bot_101
+111
+bot_102
+bot_103
+bot_104
+bot_105
+bot_106
+bot_107
+bot_108
+bot_109
+bot_110
+bot_111
+bot_112
+bot_113
+bot_114
+1999
+bot_115
+bot_116
+bot_117
+bot_118
+bot_119
+bot_120
+bot_121
+bot_122
+bot_123
+bot_124
+bot_125
+bot_126
+bot_127
+bot_128
+bot_129
+bot_130
+bot_131
+bot_132
+bot_133
+bot_134
+bot_135
+bot_136
+bot_137
+bot_138
+bot_139
+bot_140
+bot_141
+bot_142
+bot_143
+bot_144
+bot_145
+bot_146
+bot_147
+bot_148
+bot_149
+bot_150
+user_1
+user_2
+user_3
+user_4
+user_5
+user_6
+user_7
+user_8
+user_9
+user_10
+user_11
+user_12
+user_13
+user_14
+user_15
+user_16
+user_17
+user_18
+user_19
+user_20
+user_21
+user_22
+user_23
+user_24
+user_25
+user_26
+user_27
+user_28
+user_29
+user_30
+user_31
+user_32
+user_33
+connection_title
+connection_text
+connection_but
+got_it
+	start_but
+continue_but
+mistakes_popup_title
+purchase_reviews
+{0} 
+mistakes_popup_watch
+watch_ad
+mistakes_many_with_choice
+ {0}. 
+mistakes_one_with_choice
+ {0}. 
+mistakes_many
+ {0}. 
+mistakes_one
+ {0}. 
+mistake
+mistakes
+restart_level
+review_level
+no_mistakes_popup_title
+no_mistakes_popup_text_1
+no_mistakes_popup_text_2
+purchase_reviews_title
+purchase_hints_title
+purchase_hints
+{0} 
+purchase_watch_hint
+purchase_remember
+delete_data_complete_title
+delete_data_complete_text
+delete_data_confirm_title
+delete_data_confirm_text
+delete_data_confirm_but
+cancel
+delete_data_no_connection
+delete_data_title
+delete_data_text
+", 
+delete
+settings_title
+settings_home
+settings_restart
+settings_sound
+settings_vibro
+settings_no_ads
+settings_restore
+settings_privacy
+settings_support
+privacy_policy
+privacy_terms
+privacy_delete
+tutorial_1
+tutorial_2
+tutorial_3
+ {0} 
+tutorial_3_updated
+ {0} 
+tutorial_4
+ {0}
+tutorial_4_highlighted
+tutorial_5
+ {0} 
+	win_title
+next_theme
+next_level
+classic_mode
+relax_mode
+level
+daily_levels
+levels_tab
+trophies_tab
+trophy_levels
+{0} 
+trophy_levels_1
+{0} 
+trophy_levels_2
+{0} 
+stats
+shop
+continue
+no_internet_title
+no_internet_text
+no_internet_but
+current_theme
+gdpr_title
+	gdpr_text
+ {0} 
+ {1}, 
+gdpr_terms
+gdpr_privacy
+accept
+clues_and_words
+today_goals_over
+done
+points
+nobody_there
+nobody_there_already
+enter_name
+save
+completed_levels
+solved_words
+thematic_levels
+month
+levels_completed
+day_0
+day_1
+day_2
+day_3
+day_4
+day_5
+day_6
+month_0
+month_1
+month_2
+month_3
+month_4
+month_5
+month_6
+month_7
+month_8
+month_9
+month_10
+month_11
+get
+	free_hint
+expert_pass
+cont_with_expert_pass
+benefit_points
+o50 
+benefit_hints
+<{0} 
+benefit_hints_and_reviews
+T{0} 
+ {1} 
+benefit_daily_hints
+ {0} 
+benefit_daily_hints_and_reviews
+ {0} 
+ {1} 
+benefit_unlock_days
+benefit_unlock_levels
+ 2 
+benefit_ads
+sub_description
+ {0} 
+sub_price_format
+{0} 
+special_offer
+special_offer_descr
+special_offer_ads_1
+special_offer_ads_2
+hints
+reviews
+claim
+trophy_text
+ {0} 
+ {1}! 
+unlock_extra_levels
+more_with_expert_pass
+daily_bonus
+daily_hints
+ {0} 
+daily_reviews
+ {0} 
+daily_hints_and_reviews
+ {0} 
+ {1} 
+relax
+classic
+notification_1_title
+notification_1_body
+notification_2_title
+notification_2_body
+... 
+notification_3_title
+notification_3_body
+notification_4_title
+notification_4_body
+promt_notification_1_title
+promt_notification_1_body
+ "{0}" 
+ "{1}" 
+promt_notification_2_title
+promt_notification_2_body
+j"{0}" 
+ "{1}" 
+promt_notification_3_title
+promt_notification_3_body
+ "{0}" 
+ "{1}" 
+promt_notification_4_title
+promt_notification_4_body
+ "{0}" 
+ "{1}" 
+notification_free_hint_title
+notification_free_hint_body
+settings_language
+apply
+lang_en
+lang_pt
+lang_switch_descr
+", 
+lang_switch_no_connection
+regular_title
+regular_tip_1
+ <b>
+</b> 
+ <b>
+.</b>
+regular_tip_2
+ <b>
+</b> 
+ <b>
+.</b>
+synonyms_title
+synonyms_tip_1
+ <b>
+</b> 
+ <b>
+e</b>.
+synonyms_tip_2
+<b>
+</b> 
+ <b>
+</b>.
+antonyms_title
+antonyms_tip_1
+ <b>
+</b> 
+ <b>
+</b>.
+antonyms_tip_2
+ <b>
+</b> 
+ <b>
+</b>.
+compose_3_title
+: T
+ + T
+ = 
+compose_4_title
+ + 
+ = 
+compose_4_tip_1
+ <b>
+</b> 
+ <b>
+</b>.
+compose_4_tip_2
+ <b>
+</b> 
+ <b>
+ + 
+</b>.
+compose_3_tip_2
+ <b>
+</b> 
+ <b>
+ + 
+</b>.
+new_lang_title
+new_lang_descr
+ Crostic 
+new_lang_descr_template
+ Crostic 
+: {0}! 
+new_lang_apply
+new_lang_skip
+new_lang_skip_template
+lang_fr
+lang_es
+lang_ru
+lang_de
+lang_it
+lang_sv
+lang_id
+select_language
+	plus_hint
++1 
+airplane_mode_levels_text
+no_connection_levels_text
+try_later_button
+loading_levels_title
+loading_levels_text
+airplane_mode_hint_text
+no_connection_hint_text
+no_video_title
+no_video_text
+airplane_mode_delete_text
+airplane_mode_language_text
+no_connection_delete_text
+no_connection_language_text
+font_size_title
+font_size_normal
+font_size_medium
+font_size_large
+save_and_close
+	free_pack
+pack_puzzles
+{0} 
+	pack_done
+see_all
+see_all_packs
+theme_packs
+your_packs
+	your_pack
+pack_levels
+pack_buy
+ {0}
+pack_buy_without_price
+	pack_more
+packs_tutor_title
+packs_tutor_clue
+packs_tutor_ads
+packs_tutor_ads_premium
+packs_tutor_picture
+basic_levels
+exit_level
+select_keyboard
+keyboard
+sync_progress
+sync_choose_progress_to_apply
+sync_apply
+sync_confirm
+sync_overwrite_icloud
+sync_overwrite_device
+sync_overwrite
+	sync_save
+sync_turn_icloud_drive_later
+ iCloud Drive 
+ Crostic 
+ iCloud Drive, 
+sync_turn_on
+sync_turn_icloud_drive
+ iCloud Drive 
+ Crostic 
+ iCloud Drive, 
+sync_turn_google_drive_later
+ Google 
+sync_turn_on_google_drive
+ Google 
+sync_turn_google_drive_to_save
+ Google 
+sync_saved
+increase_reward_title
+increase_reward_description_1
+increase_reward_description_2
+ {0} 
+increase_reward_description_2_1
+ {0} 
+increase_reward_description_2_2
+ {0} 
+increase_reward_description_3
+ {0}
+increase_reward_increase_hints
+ {0} 
+ increase_reward_increase_hints_1
+ {0} 
+increase_reward_get_1
+ 1 
+subscribe_from_shop_desc_1
+'{0} 
+, 50 
+subscribe_from_shop_desc_3
+{0} 
+subscribe_from_shop_desc_2
+sync_failed
+sync_unexpected_error
+sync_choose_progress
+sync_saved_progress
+sync_continue_form_cloud
+sync_start_from_beginning
+sync_are_u_sure_overwrite
+sync_confirm_and_save
+plus_hint_count
++{0} 
+plus_hint_count_1
++{0} 
+plus_hint_count_2
++{0} 
+hard
+hard_level
+you
+rate_us_title
+rate_us_description
+rate_us_yes
+rate_us_no
+quiz_notification_1_title
+quiz_notification_1_body
+quiz_notification_2_title
+quiz_notification_2_body
+ Crostic!
+quiz_notification_3_title
+ - 
+quiz_notification_3_body
+quiz_notification_4_title
+quiz_notification_4_body
+basic_levels_goal
+any_levels_goal
+daily_levels_goal
+themes_passed_goal
+words_solved_goal
+phrases_solved_goal
+facts_learned_goal
+hints_used_goal
+today_goals
+todays_goals
+quiz
+todays_goals_description
+	play_quiz
+challenge_of_the_day
+answer
+next_question
+mistake_description_1
+mistake_description_2
+	try_again
+restart_quiz
+quiz_completed
+fifty_fifty
+ 50/50
+quizzes
+completed_quizzes
+answered_quesions
+packs
+{0}
+ {1}
+{0}
+ {1}
+hms
+{0}
+ {1}
+ {2}
+in_progress
+achieved
+locked
+class_n
+ {0}
+candidate_expert
+expert
+senior_expert
+candidate_master
+master
+senior_master
+candidate_magister
+magister
+senior_magister
+senior_magister_achieved
+welcome_classes
+level_n
+ {0}
+more_games
+classes_title
+classes_progress_0
+ {0}, 
+ {1} 
+classes_progress_1
+ {0}, 
+ {1} 
+class_achieved_title
+$class_achieved_congratulation_mobile
+{0} 
+$class_achieved_congratulation_tablet
+! {0} 
+highest_class_achieved
+ - {0}! 
+class_tutor_1
+class_tutor_2
+class_tutor_3
+ {0}!
+class_achieved
+! {0} 
+lang_tr
+basic_levels_award
+ {0} 
+basic_levels_description
+proper_lettering_award
+ {N} 
+proper_lettering_description
+solved_words_award
+ {N} 
+solved_words_description
+perfect_levels_award
+%{N} 
+perfect_levels_description
+calendar_challange_award
+ {N} 
+calendar_challange_description
+calendar_challange_button
+solved_quizzes_award
+ {N} 
+solved_quizzes_description
+solved_quizzes_button
+days_wit_crostic_award
+ {N} 
+days_wit_crostic_description
+close
+hints_award
+ {N} 
+hints_description
+watched_videos_award
+ {N} 
+watched_videos_description
+awards_title
+award_notification
+awards_tutor_title
+awards_tutor_1_description
+awards_tutor_2_description
+awards_locked
+ {0} 
+awards_unlock_title
+awards_unlock_description
+ {0} 
+ - 
+awards_open_button
+home_bar
+statistics_bar
+	daily_bar
+classes_bar
+goals_unlocked
+classes_locked
+ {0} 
+classes_unlocked
+classes_description
+: {C}. 
+classes_short_description
+: {C}
+classes_open_button
+daily_locked
+ {0} 
+daily_unlocked
+daily_description
+daily_open_button
+daily_tutor_title
+daily_tutor_1_description
+daily_tutor_2_description
+packs_locked
+ {0} 
+packs_unlocked
+packs_description
+packs_short_description
+packs_open_button
+remove_ads_purchase
+gift_earn_more
+ x{0}
+gift_decline_more
+beginner_title
+advanced_title
+master_title
+awards_unlock_long_title
+keyboard_tutor_title
+keyboard_tutor_description
+quiz_level_title
+event_cristmas_title
+event_popup_points_title
+event_popup_points_text
+selected
+select
+event_cosmetics_thanks
+ {0} 
+event_finished_title
+event_cosmetics_tutorial_part1
+event_cosmetics_tutorial_part2
+event_cosmetics_tutorial_part3
+! {0} 
+event
+event_finished
+event_tutorial_title
+play_button
+privacy_preferences
+{0}
+ {1}
+tutorial_complete_title
+tutorial_complete_subtitle
+tutorial_gift_text
+tutorial_gift_button
+gift_title
+	gift_text
+gift_n_left
+ {0} 
+gift_button
+gift_ended_text
+gift_ended_subtext
+leaderboard_title
+achievements_title
+quize_title
+quize_subtitle
+notification_5_title
+notification_5_body
+notification_6_title
+notification_6_body
+notification_7_title
+notification_7_body
+notification_8_title
+notification_8_body
+pause_text
+	exit_text
+exit_app_title
+exit_no
+exit_yes_app
+exit_game_title
+exit_yes_game
+start_game_text
+continue_game_text
+clues_and_answers
+interesting_fact
+rank_points
+remove_ads_main
+leaderboard_tutor_1_step
+leaderboard_tutor_2_step
+leaderboard_tutor_3_step
+tap_to_continue
+offer_welcome_title
+offer_welcome_2_title
+offer_welcome_text
+buy_for
+share_text
+ https://crostic.com/
+lang_pl
+lang_ms
+goals_rank_points_annotation
+ {0} 
+earn_rank_points
+ {0} 
+tutorial_complete_subtitle_2
+lock_tutorial_1
+lock_tutorial_2
+lock_tutorial_3
+lock_tutorial_3_2
+lock_tutorial_4
+bundles_title
+bundles_collected
+{0} 
+ {1} 
+unlock_bundle
+bundles_questions_hidden
+bundles_boosters_description
+ 5 
+bundles_boosters_description_1
+bundles_boosters_description_2
+ 5 
+bundles_boosters_description_3
+bundles_hint_to_reveal
+bundles_hint_to_reveal_1
+bundles_hint_to_reveal_2
+bundles_hint_to_reveal_3
+level_completed
+bundles_levels
+: {0}/{1}
+bundle_completed
+bundles_welcome_title
+bundles_welcome_subtitle
+bundles_pick_bundle
+bundles_answers
+bundles_finish
+show_question
+	completed
+keyboard_android_turkish_q
+ Qwerty
+keyboard_android_turkish_f
+keyboard_android_turkish_qwerty
+Qwerty
+keyboard_ios_turkish_q
+ - Q
+keyboard_ios_turkish_f
+ - F
+keyboard_ios_turkish_qwerty
+QWERTY - 
+unlock_hint
+: {0}
+daily_opened_title
+daily_opened_text
+daily_opened_button
+bundles_banner_text
+racing_banner_text
+racing_banner_button
+racing_banner_button_prize
+racing_banner_button_open
+racing_banner_subtitle
+	shortDays
+shortHours
+shortMinutes
+racing_tooltip_text
+ {0}. 
+racing_challenge_popup_title
+racing_challenge_popup_desc
+ {0} 
+racing_challenge_popup_join
+racing_notification_title
+racing_notification_body
+racing_player_place_1
+racing_player_place_2
+racing_player_place_3
+racing_player_place_4
+racing_tutorial_title
+racing_tutorial_1_step_text
+ {0} 
+racing_tutorial_2_step_text
+racing_tutorial_3_step_text
+racing_reward_title
+!racing_reward_first_position_text
+"racing_reward_second_position_text
+racing_reward_button_text
+ racing_challenge_end_popup_title
+racing_end_popup_desc
+ {0}, 
+mistakesCounter
+need_more_mistakes
+restore_mistake
+restart
+tutorial_2_modal
+tutorial_1_guru
+keyboard_tip
+mistakes_tutorial
+full
+need_lives
+restore_lives
+restore_life
+live_notification_title
+live_notification_body
+one_hand_setting
+highlight_cells
+play_without_ads
+lang_new_en
+English
+lang_new_pt
+Portugu
+lang_new_fr
+	Fran
+ais
+lang_new_es
+Espa
+lang_new_ru
+lang_new_de
+Deutsch
+lang_new_it
+Italiano
+lang_new_sv
+Svenska
+lang_new_id
+Bahasa Indonesia
+lang_new_tr
+lang_new_pl
+Polski
+lang_new_ms
+Bahasa Melayu
+language
+new_lang_descr_text
+ Crostic 
+: {}! 
+according_to_what
+terms_title
+ <u><link="privacy">
+</link></u>
+notification_bonus_hints_title
+notification_bonus_hints_body
+claim_bonus_hints_txt
+plus_bonus_hints_count_0
+(+{0} 
+watching_video_bunus_hints
+claim_bonus_hints
+time_d
+{0}
+time_h
+{0}
+time_m
+{0}
+time_s
+{0}
+daily_mission_title_9
+iq_title
+iq_rank_desc
+iq_tasks_desc
+iq_cool_bnt
+coin
+reward_splash_quest_completed
+get_reward
+watching_video_bunus
+plus_bonus_coins_count_0
+ +{0} 
+plus_coin_count
++{0} 
+plus_coin_count_1
++{0} 
+plus_coin_count_2
++{0} 
+	free_coin
+$+{0} 
+claim_bonus_coins
+daily_iq_gift_bonus
+claim_free_iq_point
+ IQ-
+daily_claim_btn
+come_back_tommorow_iq
+ IQ
+	well_done
+tutorial_is_complete
+reward_splash_reward_title
+reward_splash_shop_title
+reward_splash_shop_description
+free_daily_hint
+,+{0} 
+shop_popuplar
+shop_best_value
+introducing_iq_title
+ IQ
+introducing_iq_description
+ IQ 
+daily_stamp_in_progress_title
+daily_stamp_completd_title
+tap_to_get_gift
+event_gf_window_no_move_desc
+ <color=#4F8FD9>{0}</color> 
+short_month_0
+short_month_1
+short_month_2
+short_month_3
+short_month_4
+short_month_5
+short_month_6
+short_month_7
+short_month_8
+short_month_9
+short_month_10
+short_month_11
+!event_sal_window_add_reward_title
+daily_wnd_title
+daily_task_title
+ {0}
+daily_bonus_task_locked_title
+ daily_bonus_task_locked_subtitle
+ daily_bonus_task_completed_title
+#daily_bonus_task_completed_subtitle
+daily_bonus_task_failed_title
+ daily_bonus_task_failed_subtitle
+daily_bonus_task_reroll_title
+daily_mission_title_0
+ {0}
+daily_mission_title_1
+ {0}
+daily_mission_title_2
+ {0}
+daily_mission_title_3
+ {0}
+daily_mission_title_4
+ {0}
+daily_mission_title_5
+ {0}
+daily_mission_title_6
+ {0} {1}-
+daily_mission_title_7
+ {0}
+daily_mission_title_8
+ {0}
+daily_reward_btn
+daily_btn_title_1
+daily_btn_title_2
+hexgame_wnd_continue_btn_2
+daily_task_short_title
+ {0} 
+daili_task_level_helper_title
+daily_mission_title_0_helper
+daily_mission_title_1_helper
+daily_mission_title_2_helper
+daily_mission_title_3_helper
+daily_mission_title_4_helper
+daily_mission_title_5_helper
+daily_mission_title_6_helper
+daily_mission_title_7_helper
+daily_mission_title_8_helper
+daily_home_icon_title
+daily_home_banner_title
+daily_btn_play
+daily_home_icon_locked_title
+<sprite=1> 
+.{0}
+ daily_home_banner_complete_title
+daily_home_banner_tooltip
+ {0} 
+daily_task_claim_title

@@ -1,0 +1,50 @@
+{
+  "id": "dev-yo-normalization",
+  "schemaVersion": 1,
+  "topicId": "dev-definition",
+  "topicTitle": "Dev fixtures",
+  "mode": "definition",
+  "title": "Ё нормализация",
+  "order": 2,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "definition",
+      "clue": "Ёж",
+      "answer": "ЁЖ",
+      "symbols": [
+        1,
+        2
+      ],
+      "locks": []
+    },
+    {
+      "id": "a2",
+      "type": "definition",
+      "clue": "Написание с Е.",
+      "answer": "ЕЖ",
+      "symbols": [
+        1,
+        2
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1
+    },
+    {
+      "symbol": 2
+    }
+  ],
+  "fact": {
+    "title": "Dev test",
+    "text": "Dev-only fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

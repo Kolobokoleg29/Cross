@@ -1,0 +1,124 @@
+{
+  "task": "T-206A",
+  "review": "R-017",
+  "date": "2026-12-07",
+  "result": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "baseSha": "9e04ccd96a197e5b69a6156ee9e09fd65639901c",
+  "implementationSha": "02843a9e5a12f5ddc70e8cc1ee3abfa3e452cc3f",
+  "reportHead": "01af1a0702dfe148fc6981f99f5ec281c6313578",
+  "changedFiles": [
+    "docs/review/t206a/DEV_FIXTURES.md",
+    "docs/review/t206a/T206A-WORKER-REPORT.md",
+    "docs/review/t206a/evidence/browser-evidence.json",
+    "src/components/crossword/ModeTutorialCard.js",
+    "src/data/crossword-dev-fixtures.js",
+    "src/data/crossword-runtime-content.js",
+    "src/game/crosswordModeTutorials.js",
+    "src/repositories/CrosswordProgressRepository.js",
+    "src/scenes/CrosswordGameScene.js",
+    "tests/crossword-progress-repository.test.js",
+    "tests/crossword-runtime-content.test.js",
+    "tests/crossword-scene-lifecycle.test.js",
+    "tests/crossword-ui-components.test.js",
+    "tests/crossword-ui-view-models.test.js"
+  ],
+  "scope": {
+    "ordinaryWorkerHistory": true,
+    "frozenFilesUnchanged": true,
+    "onlyAssignedRuntimeAndEvidence": true,
+    "t206bStarted": false,
+    "diffCheck": "pass",
+    "details": "14 files, 605 insertions, 10 deletions. QuotePuzzleModel.js, crossword-content.json, QuoteContentValidator.js, licenses and T-205 economy semantics unchanged. No T-206B/T-207 files or controls."
+  },
+  "cleanCheckout": {
+    "npmCi": "pass",
+    "npmTest": {
+      "result": "pass",
+      "passed": 100,
+      "total": 100,
+      "testFiles": 8
+    },
+    "validateLevels": {
+      "result": "pass",
+      "productionPuzzles": 1,
+      "devFixtures": 10,
+      "totalValid": 11,
+      "warning": "expected allow-unused-dev UNUSED_DEV_SYMBOL only"
+    },
+    "buildAll": {
+      "result": "pass",
+      "platforms": [
+        "yandex",
+        "vk",
+        "ok",
+        "web"
+      ]
+    },
+    "npmAudit": "5 pre-existing dev-tree advisories (2 moderate, 1 high, 2 critical); no dependency changes"
+  },
+  "independentLoaderChecks": {
+    "result": "pass",
+    "tests": 3,
+    "checks": [
+      "production default is deep-equal to exact tutorial_ru, cloned, not mutated",
+      "standard and unknown answer/puzzle values normalize once to definition with one dev warning per value and preserve locks/composeGroups/quote line metadata",
+      "unknown dev ID safely falls back to exact tutorial_ru with one warning"
+    ]
+  },
+  "productionBundleIsolation": {
+    "result": "pass",
+    "platforms": [
+      "yandex",
+      "vk",
+      "ok",
+      "web"
+    ],
+    "checks": [
+      "no ten fixture IDs",
+      "no devPuzzle query flag",
+      "no compact compose fixture records/АБАЖУР/ВИНОГРАД",
+      "embedded production registry remains tutorial_ru only"
+    ]
+  },
+  "browser": {
+    "result": "pass",
+    "engine": "Chromium 158 headless with supplied runtime libraries",
+    "targetedAssertions": {
+      "passed": 52,
+      "total": 52
+    },
+    "productionCompletionReplayAssertions": {
+      "passed": 11,
+      "total": 11
+    },
+    "screenshots": 18,
+    "video": "docs/review/t206a/controller-evidence/production-first-use-resume-completion-replay.webm",
+    "videoDurationSeconds": 41.72,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "failedRequests": 0,
+    "evidence": [
+      "docs/review/t206a/controller-evidence/browser-evidence.json",
+      "docs/review/t206a/controller-evidence/production-completion-replay-evidence.json"
+    ],
+    "scenarios": [
+      "production first-use definition card shown, input blocked only while open, Back works, Понятно closes and ordinary ЙЦУКЕН input works immediately",
+      "first-use flag persisted through cross profile; refresh and re-entry suppress card and exactly resume entered letter/caret",
+      "production completion records tutorial_ru once with tutorial reward 0; completed replay starts fresh and does not duplicate completion/reward/stats",
+      "all four modes load via documented ?devPuzzle=<id>; localized first-use cards, type-specific labels, compose groups and complete UI-keyboard flow verified",
+      "seen synonym mode suppressed across fixture change and refresh while other mode flags remain independent",
+      "dev attempts use dev topic cursor and never enter production completion/attempts after completion",
+      "390x844, 360x640 and desktop 1440x1000 layouts for all four modes fit without scroll overflow",
+      "compose uses ordinary ЙЦУКЕН keys and no drag/drop or new input rules",
+      "DOM/accessibility/raw save exclude unrevealed tutorial answers; first-use save contains no dev fixture IDs"
+    ]
+  },
+  "acceptedBoundaries": [
+    "T-206B, production content, Fact/Win/Next/unlock, hint/review/50-50 UI, shop/IAP/rewarded, lives/daily/settings and fake controls were not started",
+    "Worker browser limitation was not treated as a pass; independent controller Chromium checks closed the gap",
+    "Headless Chromium only; physical devices and other engines were not tested",
+    "Tutorial reward remains 0; economy regression covered by accepted T-205 tests and production completion/replay checks"
+  ]
+}

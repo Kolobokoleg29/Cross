@@ -1,0 +1,326 @@
+{
+ "de": {
+  "completion": "Sie haben die Spielregeln beherrscht! Die Lösung für Ihren ersten Figgerit ist klasse!",
+  "quote": "figgerit ist klasse",
+  "questions": [
+   {
+    "clue": "Synonym zu Fahrstuhl",
+    "answer": "lift"
+   },
+   {
+    "clue": "Antwort auf eine ___",
+    "answer": "frage"
+   },
+   {
+    "clue": "Sportlicher Erfolg",
+    "answer": "sieg"
+   },
+   {
+    "clue": "Männliche Katze",
+    "answer": "kater"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "en": {
+  "completion": "You have mastered the rules of the game! Congratulations on solving your first Figgerit!",
+  "quote": "rules of the game",
+  "questions": [
+   {
+    "clue": "A person who plays golf",
+    "answer": "golfer"
+   },
+   {
+    "clue": "Very large or extensive",
+    "answer": "hugest"
+   },
+   {
+    "clue": "All of the employees at a business",
+    "answer": "staff"
+   },
+   {
+    "clue": "A human upper limb",
+    "answer": "arm"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "es": {
+  "completion": "Has dominado las reglas del juego! ¡Felicitaciones por resolver tu primer Figgerit!",
+  "quote": "las reglas del juego",
+  "questions": [
+   {
+    "clue": "Confirmar sin duda",
+    "answer": "asegurar"
+   },
+   {
+    "clue": "Decir \"Hola\"",
+    "answer": "saludar"
+   },
+   {
+    "clue": "Flor roja",
+    "answer": "rosa"
+   },
+   {
+    "clue": "Muestra la hora",
+    "answer": "reloj"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "fr": {
+  "completion": "Vous avez maîtrisé les règles du jeu ! Félicitations pour la résolution de votre premier Figgerit !",
+  "quote": "votre premier Figgerit",
+  "questions": [
+   {
+    "clue": "Contraire de la perte",
+    "answer": "profit"
+   },
+   {
+    "clue": "Matériau transparent et fragile",
+    "answer": "verre"
+   },
+   {
+    "clue": "Plante à grains",
+    "answer": "orge"
+   },
+   {
+    "clue": "Efface les erreurs de crayon",
+    "answer": "gomme"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "id": {
+  "completion": "Kamu sudah menguasai aturan mainnya! Solusi yang sangat mengesankan untuk Figgerit pertamamu!",
+  "quote": "sangat mengesankan",
+  "questions": [
+   {
+    "clue": "Berbahagia, suka",
+    "answer": "senang"
+   },
+   {
+    "clue": "Amat, terlalu",
+    "answer": "sangat"
+   },
+   {
+    "clue": "Mengalahkan, unggul",
+    "answer": "menang"
+   },
+   {
+    "clue": "Ingin bertemu, rindu",
+    "answer": "kangen"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "it": {
+  "completion": "Hai imparato le regole del gioco! Soluzione favolosa per il tuo primo Figgerit!",
+  "quote": "Soluzione favolosa",
+  "questions": [
+   {
+    "clue": "Friuli-___ Giulia",
+    "answer": "venezia"
+   },
+   {
+    "clue": "Crepato, danneggiato",
+    "answer": "leso"
+   },
+   {
+    "clue": "Desiderio capriccioso",
+    "answer": "uzzolo"
+   },
+   {
+    "clue": "Di spessore sottile",
+    "answer": "fine"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "ms": {
+  "completion": "Anda telah kuasai peraturan permainan! Penyelesaian yang sangat hebat untuk Figgerit pertama anda!",
+  "quote": "peraturan permainan",
+  "questions": [
+   {
+    "clue": "Keadaan kemas dan teratur",
+    "answer": "rapi"
+   },
+   {
+    "clue": "Nombor satu",
+    "answer": "pertama"
+   },
+   {
+    "clue": "Orang yang bermain",
+    "answer": "pemain"
+   },
+   {
+    "clue": "Bersusun dengan baik",
+    "answer": "atur"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "pl": {
+  "completion": "Udało Ci się opanować zasady gry! To jest imponujące rozwiązanie dla Twojego pierwszego Figgerit!",
+  "quote": "imponujące rozwiązanie",
+  "questions": [
+   {
+    "clue": "Ogród, w którym rosną róże",
+    "answer": "rozarium"
+   },
+   {
+    "clue": "Miasto włoskich gondolierów",
+    "answer": "wenecja"
+   },
+   {
+    "clue": "Płochliwe zwierzę",
+    "answer": "zając"
+   },
+   {
+    "clue": "Pismo wszczynające proces",
+    "answer": "pozew"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "pt": {
+  "completion": "Você dominou as regras do jogo! Parabéns por resolver seu primeiro Figgerit!",
+  "quote": "regras do jogo",
+  "questions": [
+   {
+    "clue": "Uma das quatro que o carro tem",
+    "answer": "roda"
+   },
+   {
+    "clue": "Espaço bem ventilado",
+    "answer": "arejado"
+   },
+   {
+    "clue": "O Neymar ___ futebol",
+    "answer": "joga"
+   },
+   {
+    "clue": "Refrigerante com ácido carbónico",
+    "answer": "gasosa"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "ru": {
+  "completion": "Вы освоили правила игры! Поздравляем с решением вашего первого Кейворда!",
+  "quote": "правила игры",
+  "questions": [
+   {
+    "clue": "Раздел книги",
+    "answer": "глава"
+   },
+   {
+    "clue": "Инструмент для разрезания дерева",
+    "answer": "пила"
+   },
+   {
+    "clue": "Дерево, символ победы",
+    "answer": "лавр"
+   },
+   {
+    "clue": "Астерикс и Обеликс",
+    "answer": "галлы"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "sv": {
+  "completion": "Du har bemästrat spelets regler! Riktigt bra lösning för din första Figgerit!",
+  "quote": "riktigt bra",
+  "questions": [
+   {
+    "clue": "Se med ögonen",
+    "answer": "titta"
+   },
+   {
+    "clue": "Små delar av något",
+    "answer": "bitar"
+   },
+   {
+    "clue": "Vägra säga något",
+    "answer": "tiga"
+   },
+   {
+    "clue": "Ställa in mot mål",
+    "answer": "rikta"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ },
+ "tr": {
+  "completion": "Oyunun İkonu kurallar hakkında uslataştın! Tebrikler ilk Figgerit'inizi çözdünüz!",
+  "quote": "Oyunun İkonu kurallar",
+  "questions": [
+   {
+    "clue": "Derin vadi",
+    "answer": "kanyon"
+   },
+   {
+    "clue": "Islak olmayan",
+    "answer": "kuru"
+   },
+   {
+    "clue": "Yöresel, yerel",
+    "answer": "lokal"
+   },
+   {
+    "clue": "Bir çamur türü",
+    "answer": "kİl"
+   }
+  ],
+  "trailing": [
+   {
+    "1": 1765966115
+   }
+  ]
+ }
+}

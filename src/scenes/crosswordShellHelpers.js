@@ -1,0 +1,68 @@
+import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+
+export function drawShellBackground(scene) {
+    const height = scene.scale?.gameSize?.height ?? 1356;
+    scene.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
+    const graphics = scene.add.graphics();
+    graphics.fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1);
+    graphics.fillRect(0, 0, 610, height);
+    graphics.fillStyle(0xdce8f6, 0.42); graphics.fillCircle(535, 190, 220);
+    graphics.fillStyle(0xe0eee9, 0.48); graphics.fillCircle(55, height * 0.76, 250);
+    graphics.setDepth(-10); return graphics;
+}
+
+export function addText(scene, x, y, text, style = {}, originX = 0.5, originY = 0.5) {
+    return scene.add.text(x, y, text, {
+        fontFamily: 'Crossword Sans, sans-serif', color: SHELL_COLORS.text, fontSize: '24px', ...style,
+    }).setOrigin(originX, originY);
+}
+
+export function drawPanel(scene, x, y, width, height, options = {}) {
+    const graphics = scene.add.graphics();
+    graphics.fillStyle(options.fill ?? SHELL_COLORS.panel, options.alpha ?? 1);
+    graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, options.radius ?? 28);
+    if (options.stroke !== false) {
+        graphics.lineStyle(options.lineWidth ?? 2, options.strokeColor ?? SHELL_COLORS.outline, options.strokeAlpha ?? 0.65);
+        graphics.strokeRoundedRect(x - width / 2, y - height / 2, width, height, options.radius ?? 28);
+    }
+    return graphics;
+}
+
+export function drawButton(scene, { x, y, width, height, label, secondary = false, onPress }) {
+    const touchTarget = logicalTouchTarget(scene);
+    width = Math.max(width, touchTarget);
+    height = Math.max(height, touchTarget);
+    const graphics = scene.add.graphics();
+    const fill = secondary ? 0xffffff : SHELL_COLORS.accent;
+    const textColor = secondary ? SHELL_COLORS.text : SHELL_COLORS.ink;
+    const radius = Math.min(28, height / 2);
+    const spriteKey = secondary ? 'Button_Small_Secondary' : 'Button_Small';
+    const sprite = scene.textures?.exists?.(spriteKey) ? scene.add.image(x, y, spriteKey).setDisplaySize(width, height).setTint(fill) : null;
+    const paint = (hovered = false, pressed = false) => {
+        graphics.clear();
+        graphics.fillStyle(secondary ? 0x718096 : SHELL_COLORS.accentDark, secondary ? 0.1 : 0.2);
+        graphics.fillRoundedRect(x - width / 2, y - height / 2 + 6, width, height, radius);
+        if (sprite) sprite.setTint(hovered && !secondary ? 0x5595e9 : fill).setY(y + (pressed ? 3 : 0));
+        else {
+            graphics.fillStyle(hovered && !secondary ? 0x5595e9 : fill, 1);
+            graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 3 : 0), width, height, radius);
+            if (secondary) { graphics.lineStyle(2, SHELL_COLORS.outline, 1); graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 3 : 0), width, height, radius); }
+        }
+    };
+    paint();
+    const text = addText(scene, x, y - 1, label, { color: textColor, fontSize: secondary ? '23px' : '29px', fontStyle: 'bold' });
+    const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: true });
+    zone.setName?.(`shell-action:${label}`);
+    let transitioning = false;
+    zone.on('pointerover', () => paint(true)); zone.on('pointerout', () => paint()); zone.on('pointerdown', () => paint(true, true));
+    zone.on('pointerup', () => { paint(true); if (transitioning) return; transitioning = true; onPress?.(); });
+    zone.on('pointerupoutside', () => paint());
+    return { graphics, sprite, text, zone };
+}
+
+export function addPill(scene, x, y, label, options = {}) {
+    const width = options.width ?? Math.max(100, label.length * 13 + 34); const height = options.height ?? 38;
+    drawPanel(scene, x, y, width, height, { fill: options.fill ?? 0xf1f5fa, radius: height / 2, stroke: options.stroke !== false,
+        strokeColor: options.strokeColor ?? SHELL_COLORS.outline, strokeAlpha: 1 });
+    return addText(scene, x, y, label, { color: options.color ?? SHELL_COLORS.muted, fontSize: options.fontSize ?? '14px', fontStyle: 'bold', letterSpacing: 1.4 });
+}

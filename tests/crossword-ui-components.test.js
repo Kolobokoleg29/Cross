@@ -1,0 +1,185 @@
+import { describe, expect, it, vi } from 'vitest';
+import { AnswerRowsView } from '../src/components/crossword/AnswerRowsView.js';
+import { CluePanel } from '../src/components/crossword/CluePanel.js';
+import { CyrillicKeyboard } from '../src/components/crossword/CyrillicKeyboard.js';
+import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.js';
+
+class MockDisplayObject {
+    constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '', style = {}) {
+        Object.assign(this, { kind, x, y, width, height, text, style, name: '', handlers: {}, destroyed: false });
+    }
+    fillStyle() { return this; }
+    fillRoundedRect() { return this; }
+    fillRect() { return this; }
+    strokeRoundedRect() { return this; }
+    lineStyle() { return this; }
+    clear() { return this; }
+    strokeRect() { return this; }
+    strokeCircle() { return this; }
+    setOrigin() { return this; }
+    setMaxLines(value) { this.maxLines = value; return this; }
+    setInteractive(options) { this.interactiveOptions = options; return this; }
+    setName(name) { this.name = name; return this; }
+    on(name, handler) { this.handlers[name] = handler; return this; }
+    emit(name, ...args) { this.handlers[name]?.(...args); }
+    destroy() { this.destroyed = true; }
+}
+
+function createMockScene() {
+    const scene = { graphics: [], texts: [], zones: [] };
+    scene.add = {
+        graphics: () => {
+            const object = new MockDisplayObject('graphics');
+            scene.graphics.push(object);
+            return object;
+        },
+        text: (x, y, text, style = {}) => {
+            const object = new MockDisplayObject('text', x, y, 0, 0, text, style);
+            scene.texts.push(object);
+            return object;
+        },
+        zone: (x, y, width, height) => {
+            const object = new MockDisplayObject('zone', x, y, width, height);
+            scene.zones.push(object);
+            return object;
+        },
+    };
+    return scene;
+}
+
+const definition = {
+    answers: [{ id: 'a1', clue: 'Короткая подсказка', answer: 'КОТ', symbols: [1, 2, 3], locks: [] }],
+    quoteCells: [{ symbol: 1 }, { fixed: ' ' }, { symbol: 2 }],
+};
+const modelState = {
+    selectedAnswerId: 'a1',
+    selectedLetterIndex: 0,
+    completedAnswers: [],
+    entries: {
+        a1: [
+            { entered: null, correct: false, wrong: false, revealed: false, locked: false, lockKind: null },
+            { entered: null, correct: false, wrong: false, revealed: false, locked: true, lockKind: 'question' },
+            { entered: null, correct: false, wrong: false, revealed: false, locked: false, lockKind: null },
+        ],
+    },
+    quoteCells: [
+        { index: 0, symbol: 1, value: null, revealed: false, locked: true },
+        { index: 1, fixed: true, value: ' ', revealed: true, locked: false },
+        { index: 2, symbol: 2, value: null, revealed: false, locked: true },
+    ],
+};
+
+describe('T-204 Phaser UI components', () => {
+    it('mode tutorial card exposes one close action and destroys its overlay objects', () => {
+        const scene = createMockScene();
+        const onClose = vi.fn();
+        const card = new ModeTutorialCard(scene, {
+            mode: 'compose', title: 'Составьте: Четыре + Четыре = Один',
+            tips: ['Найдите ответ из букв.'],
+        }, onClose);
+        expect(scene.texts.some(({ text }) => text === 'Понятно')).toBe(true);
+        const close = scene.zones.find(({ width }) => width === 240);
+        close.emit('pointerdown');
+        expect(onClose).not.toHaveBeenCalled();
+        close.emit('pointerup');
+        expect(onClose).toHaveBeenCalledTimes(1);
+        card.destroy();
+        expect([...scene.graphics, ...scene.texts, ...scene.zones].every(({ destroyed }) => destroyed)).toBe(true);
+    });
+
+    it('a keyboard tap invokes one letter callback on pointerup, not pointerdown', () => {
+        const scene = createMockScene();
+        const onLetter = vi.fn();
+        const keyboard = new CyrillicKeyboard(scene, {
+            onLetter,
+            onBackspace: vi.fn(),
+            onEnter: vi.fn(),
+            onToggleVisibility: vi.fn(),
+        });
+        keyboard.render(modelState);
+        const firstKey = scene.zones.find(({ name }) => name === 'keyboard-key:Й');
+        expect(firstKey).toBeDefined();
+        firstKey.emit('pointerdown');
+        expect(onLetter).not.toHaveBeenCalled();
+        firstKey.emit('pointerup');
+        expect(onLetter).toHaveBeenCalledTimes(1);
+        expect(onLetter).toHaveBeenCalledWith('Й');
+    });
+
+    it('overrides prior wrong/correct key status with disabled styling and blocks callbacks', () => {
+        const scene = createMockScene();
+        const onLetter = vi.fn();
+        const keyboard = new CyrillicKeyboard(scene, { onLetter, onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn() });
+        keyboard.render(modelState, { disabledLetters: ['В', 'Г'] });
+        const zones = scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'));
+        const zoneFor = (letter) => zones.find(({ name }) => name === `keyboard-key:${letter}`);
+        for (const letter of ['В', 'Г']) {
+            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#9aa8b7');
+            zoneFor(letter).emit('pointerup');
+        }
+        expect(onLetter).not.toHaveBeenCalled();
+        zoneFor('Ц').emit('pointerup');
+        expect(onLetter).toHaveBeenCalledOnce();
+        expect(onLetter).toHaveBeenCalledWith('Ц');
+    });
+
+    it('keyboard hide/show and backspace/enter controls have one pointerup action each', () => {
+        const scene = createMockScene();
+        const onBackspace = vi.fn();
+        const onEnter = vi.fn();
+        const onToggleVisibility = vi.fn();
+        const keyboard = new CyrillicKeyboard(scene, {
+            onLetter: vi.fn(), onBackspace, onEnter, onToggleVisibility,
+        });
+        keyboard.render(modelState);
+        scene.zones.find(({ name }) => name === 'keyboard-hide').emit('pointerup');
+        expect(onToggleVisibility).toHaveBeenCalledWith(false);
+        scene.zones.find(({ name }) => name === 'keyboard-delete').emit('pointerup');
+        scene.zones.find(({ name }) => name === 'keyboard-next').emit('pointerup');
+        expect(onBackspace).toHaveBeenCalledTimes(1);
+        expect(onEnter).toHaveBeenCalledTimes(1);
+
+        const keyZoneCountBeforeHide = scene.zones.filter(({ name }) => name.startsWith('keyboard-key:')).length;
+        keyboard.render(modelState, { visible: false, enabled: true });
+        const show = scene.zones.find(({ name }) => name === 'keyboard-show');
+        show.emit('pointerup');
+        expect(onToggleVisibility).toHaveBeenCalledTimes(2);
+        expect(onToggleVisibility).toHaveBeenCalledWith(true);
+        expect(scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'))).toHaveLength(keyZoneCountBeforeHide);
+    });
+
+    it('editable answer cells select once while locked cells have no input callback', () => {
+        const scene = createMockScene();
+        const onSelectAnswer = vi.fn();
+        const onSelectCell = vi.fn();
+        const rows = new AnswerRowsView(scene, { onSelectAnswer, onSelectCell });
+        rows.render(definition, modelState);
+        const clueZone = scene.zones.find(({ width }) => width === 182);
+        clueZone.emit('pointerup');
+        expect(onSelectAnswer).toHaveBeenCalledTimes(1);
+        expect(onSelectAnswer).toHaveBeenCalledWith('a1');
+
+        const cellZones = scene.zones.filter(({ width }) => width === 33);
+        cellZones[0].emit('pointerup');
+        cellZones[1].emit('pointerup');
+        expect(onSelectCell).toHaveBeenCalledTimes(1);
+        expect(onSelectCell).toHaveBeenCalledWith('a1', 0);
+    });
+
+    it('long clue panel toggles expand/collapse with one tap and can be destroyed cleanly', () => {
+        const scene = createMockScene();
+        const onChange = vi.fn();
+        const cluePanel = new CluePanel(scene, { onChange });
+        const longAnswer = { type: 'definition', clue: 'Очень длинная подсказка. '.repeat(6) };
+        cluePanel.render(longAnswer);
+        expect(cluePanel.expanded).toBe(false);
+        const toggle = scene.zones.at(-1);
+        toggle.emit('pointerup');
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(cluePanel.expanded).toBe(true);
+        cluePanel.render(longAnswer);
+        expect(scene.texts.find(({ text }) => text === 'Свернуть')).toBeDefined();
+        cluePanel.destroy();
+        expect(cluePanel.objects).toHaveLength(0);
+    });
+});

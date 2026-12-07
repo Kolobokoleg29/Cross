@@ -1,0 +1,12 @@
+[
+ {
+  "type": "TextAsset",
+  "path_id": 27,
+  "name": "coins_counter_skin_path.atlas",
+  "script": "coins_counter_skin_path.png\nsize:108,116\nfilter:Linear,Linear\ncoin\nbounds:4,4,100,105\noffsets:5,2,110,110\n"
+ },
+ {
+  "type": "TextAsset",
+  "path_id": 28,
+  "name": "coins_counter_5x_tight.skel",
+  "script": 

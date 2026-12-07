@@ -1,0 +1,1106 @@
+{
+  "task": "T-206A",
+  "review": "R-017",
+  "baseSha": "9e04ccd96a197e5b69a6156ee9e09fd65639901c",
+  "reportHead": "01af1a0702dfe148fc6981f99f5ec281c6313578",
+  "startedAt": "2026-12-07T12:56:58.216Z",
+  "scenarios": {
+    "production": {
+      "net": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "warnings": [
+          "[.WebGL-0xf2c0036ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0xf2c0036ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0xf2c0036ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0xf2c0036ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        ],
+        "failedRequests": []
+      },
+      "storage": {
+        "key": "web:cross:save:v1",
+        "hashPresent": true,
+        "modeTutorials": {
+          "definition": true
+        },
+        "currentPuzzleByTopic": {
+          "tutorial": "tutorial_ru"
+        },
+        "completed": {}
+      },
+      "resumedEntry": "Г"
+    },
+    "devFlows": [
+      {
+        "id": "dev-synonym-01",
+        "mode": "synonym",
+        "firstUseCard": true,
+        "completed": true,
+        "label": "Вопрос:",
+        "composeGroups": null,
+        "productionCompletionAbsent": true
+      },
+      {
+        "id": "dev-antonym-01",
+        "mode": "antonym",
+        "firstUseCard": true,
+        "completed": true,
+        "label": "Вопрос:",
+        "composeGroups": null,
+        "productionCompletionAbsent": true
+      },
+      {
+        "id": "dev-compose-01",
+        "mode": "compose",
+        "firstUseCard": true,
+        "completed": true,
+        "label": "Загадка:",
+        "composeGroups": "ИНОВ  +  РДАГ",
+        "productionCompletionAbsent": true
+      },
+      {
+        "id": "dev-definition-01",
+        "mode": "definition",
+        "firstUseCard": true,
+        "completed": true,
+        "label": "Вопрос:",
+        "composeGroups": null,
+        "productionCompletionAbsent": true
+      },
+      {
+        "id": "dev-synonym-02",
+        "mode": "synonym",
+        "firstUseCard": false,
+        "refreshedSuppression": true
+      }
+    ],
+    "devStorage": {
+      "key": "web:cross:save:v1",
+      "modeTutorials": {
+        "synonym": true,
+        "antonym": true,
+        "compose": true,
+        "definition": true
+      },
+      "currentPuzzleByTopic": {
+        "dev": "dev-synonym-02"
+      },
+      "completed": {},
+      "attempts": [
+        "dev-synonym-02"
+      ]
+    },
+    "devNet": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "warnings": [],
+      "failedRequests": []
+    },
+    "layout-360x640": {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "modes": [
+        {
+          "id": "dev-definition-01",
+          "mode": "definition",
+          "canvas": {
+            "left": 36,
+            "top": 0,
+            "width": 287.890625,
+            "height": 640,
+            "viewportWidth": 360,
+            "viewportHeight": 640,
+            "scrollWidth": 360,
+            "scrollHeight": 640
+          },
+          "card": false
+        },
+        {
+          "id": "dev-synonym-01",
+          "mode": "synonym",
+          "canvas": {
+            "left": 36,
+            "top": 0,
+            "width": 287.890625,
+            "height": 640,
+            "viewportWidth": 360,
+            "viewportHeight": 640,
+            "scrollWidth": 360,
+            "scrollHeight": 640
+          },
+          "card": false
+        },
+        {
+          "id": "dev-antonym-01",
+          "mode": "antonym",
+          "canvas": {
+            "left": 36,
+            "top": 0,
+            "width": 287.890625,
+            "height": 640,
+            "viewportWidth": 360,
+            "viewportHeight": 640,
+            "scrollWidth": 360,
+            "scrollHeight": 640
+          },
+          "card": false
+        },
+        {
+          "id": "dev-compose-01",
+          "mode": "compose",
+          "canvas": {
+            "left": 36,
+            "top": 0,
+            "width": 287.890625,
+            "height": 640,
+            "viewportWidth": 360,
+            "viewportHeight": 640,
+            "scrollWidth": 360,
+            "scrollHeight": 640
+          },
+          "card": false
+        }
+      ],
+      "net": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "warnings": [],
+        "failedRequests": []
+      }
+    },
+    "layout-desktop-1440x1000": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "modes": [
+        {
+          "id": "dev-definition-01",
+          "mode": "definition",
+          "canvas": {
+            "left": 495,
+            "top": 0,
+            "width": 449.84375,
+            "height": 1000,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "scrollWidth": 1440,
+            "scrollHeight": 1000
+          },
+          "card": false
+        },
+        {
+          "id": "dev-synonym-01",
+          "mode": "synonym",
+          "canvas": {
+            "left": 495,
+            "top": 0,
+            "width": 449.84375,
+            "height": 1000,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "scrollWidth": 1440,
+            "scrollHeight": 1000
+          },
+          "card": false
+        },
+        {
+          "id": "dev-antonym-01",
+          "mode": "antonym",
+          "canvas": {
+            "left": 495,
+            "top": 0,
+            "width": 449.84375,
+            "height": 1000,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "scrollWidth": 1440,
+            "scrollHeight": 1000
+          },
+          "card": false
+        },
+        {
+          "id": "dev-compose-01",
+          "mode": "compose",
+          "canvas": {
+            "left": 495,
+            "top": 0,
+            "width": 449.84375,
+            "height": 1000,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "scrollWidth": 1440,
+            "scrollHeight": 1000
+          },
+          "card": false
+        }
+      ],
+      "net": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "warnings": [],
+        "failedRequests": []
+      }
+    }
+  },
+  "screenshots": [
+    "docs/review/t206a/controller-evidence/production-definition-first-use-390x844.png",
+    "docs/review/t206a/controller-evidence/production-after-close-and-input-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-synonym-01-first-use-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-synonym-01-complete-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-antonym-01-first-use-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-antonym-01-complete-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-compose-01-first-use-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-compose-01-complete-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-definition-01-first-use-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-definition-01-complete-390x844.png",
+    "docs/review/t206a/controller-evidence/dev-definition-01-360x640.png",
+    "docs/review/t206a/controller-evidence/dev-synonym-01-360x640.png",
+    "docs/review/t206a/controller-evidence/dev-antonym-01-360x640.png",
+    "docs/review/t206a/controller-evidence/dev-compose-01-360x640.png",
+    "docs/review/t206a/controller-evidence/dev-definition-01-desktop-1440x1000.png",
+    "docs/review/t206a/controller-evidence/dev-synonym-01-desktop-1440x1000.png",
+    "docs/review/t206a/controller-evidence/dev-antonym-01-desktop-1440x1000.png",
+    "docs/review/t206a/controller-evidence/dev-compose-01-desktop-1440x1000.png"
+  ],
+  "assertions": [
+    {
+      "name": "production loads exact tutorial mode",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "q1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "definition",
+        "devFixture": false
+      }
+    },
+    {
+      "name": "production first-use card shown",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "inputEnabled": false
+      }
+    },
+    {
+      "name": "definition card localized and compose label absent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "open card blocks game input",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "q1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "definition",
+        "devFixture": false
+      }
+    },
+    {
+      "name": "close immediately enables ordinary ЙЦУКЕН input",
+      "pass": true,
+      "detail": {
+        "inputEnabled": true,
+        "entered": "Г"
+      }
+    },
+    {
+      "name": "first-use flag persisted in cross profile",
+      "pass": true,
+      "detail": {
+        "definition": true
+      }
+    },
+    {
+      "name": "raw save excludes all tutorial answers",
+      "pass": true,
+      "detail": {
+        "bytes": 2323
+      }
+    },
+    {
+      "name": "raw save has no dev fixtures",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "refresh does not show card and preserves exact resume",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "input": true,
+        "entered": "Г"
+      }
+    },
+    {
+      "name": "DOM/accessibility expose no tutorial answers",
+      "pass": true,
+      "detail": {
+        "bodyText": "",
+        "a11y": null
+      }
+    },
+    {
+      "name": "dev-synonym-01 fixture loads through dev selector",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "a1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "synonym",
+        "devFixture": true
+      }
+    },
+    {
+      "name": "synonym first-use card shown once",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "input": false
+      }
+    },
+    {
+      "name": "synonym card localized",
+      "pass": true,
+      "detail": [
+        "Дальше  ↵",
+        "Выберите ответ и откройте цитату",
+        "Синонимы: Найти похожее",
+        "Найдите ответ, который является Синонимичным со словами в Вопросe.",
+        "Например, словоПростой является ответом к подсказке Явный, Легкий, Очевидный.",
+        "Понятно"
+      ]
+    },
+    {
+      "name": "synonym type-specific clue presentation",
+      "pass": true,
+      "detail": [
+        "1. Синоним к слову «скорый».",
+        "Вопрос:",
+        "Синоним к слову «скорый»."
+      ]
+    },
+    {
+      "name": "dev-synonym-01 completed through UI keyboard",
+      "pass": true,
+      "detail": {
+        "answer": "БЫСТРЫЙ",
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "dev-synonym-01 excluded from production completion",
+      "pass": true,
+      "detail": {
+        "completed": {},
+        "attempts": []
+      }
+    },
+    {
+      "name": "synonym first-use flag persisted",
+      "pass": true,
+      "detail": {
+        "synonym": true
+      }
+    },
+    {
+      "name": "dev-antonym-01 fixture loads through dev selector",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "a1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "antonym",
+        "devFixture": true
+      }
+    },
+    {
+      "name": "antonym first-use card shown once",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "input": false
+      }
+    },
+    {
+      "name": "antonym card localized",
+      "pass": true,
+      "detail": [
+        "Дальше  ↵",
+        "Выберите ответ и откройте цитату",
+        "Антонимы: Думать иначе",
+        "Найдите ответ, который является Антонимом со словами в Вопросе.",
+        "Например, слово Свет является ответом к подсказке Темнота, Тень, Ночь.",
+        "Понятно"
+      ]
+    },
+    {
+      "name": "antonym type-specific clue presentation",
+      "pass": true,
+      "detail": [
+        "1. Антоним к слову «свет».",
+        "Вопрос:",
+        "Антоним к слову «свет»."
+      ]
+    },
+    {
+      "name": "dev-antonym-01 completed through UI keyboard",
+      "pass": true,
+      "detail": {
+        "answer": "ТЕМНОТА",
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "dev-antonym-01 excluded from production completion",
+      "pass": true,
+      "detail": {
+        "completed": {},
+        "attempts": []
+      }
+    },
+    {
+      "name": "antonym first-use flag persisted",
+      "pass": true,
+      "detail": {
+        "synonym": true,
+        "antonym": true
+      }
+    },
+    {
+      "name": "dev-compose-01 fixture loads through dev selector",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "a1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "compose",
+        "devFixture": true
+      }
+    },
+    {
+      "name": "compose first-use card shown once",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "input": false
+      }
+    },
+    {
+      "name": "compose card localized",
+      "pass": true,
+      "detail": [
+        "⌫  Удалить",
+        "Дальше  ↵",
+        "Выберите ответ и откройте цитату",
+        "Составьте: Четыре + Четыре = Один",
+        "Например, слово Виноград это ответ на загадку ИНОВ + РДАГ.",
+        "Понятно"
+      ]
+    },
+    {
+      "name": "compose type-specific clue presentation",
+      "pass": true,
+      "detail": [
+        "1. Составьте слово.",
+        "Загадка:",
+        "ИНОВ  +  РДАГ",
+        "Составьте слово."
+      ]
+    },
+    {
+      "name": "compose uses visible ЙЦУКЕН keyboard",
+      "pass": true,
+      "detail": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "Загадка:",
+        "ИНОВ  +  РДАГ",
+        "Составьте слово.",
+        "КЛАВИАТУРА",
+        "Скрыть",
+        "Й",
+        "Ц",
+        "У",
+        "К",
+        "Е",
+        "Н",
+        "Г",
+        "Ш",
+        "Щ",
+        "З",
+        "Х",
+        "Ъ",
+        "Ф",
+        "Ы",
+        "В",
+        "А",
+        "П",
+        "Р",
+        "О",
+        "Л",
+        "Д",
+        "Ж",
+        "Э",
+        "Я",
+        "Ч"
+      ]
+    },
+    {
+      "name": "dev-compose-01 completed through UI keyboard",
+      "pass": true,
+      "detail": {
+        "answer": "ВИНОГРАД",
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "dev-compose-01 excluded from production completion",
+      "pass": true,
+      "detail": {
+        "completed": {},
+        "attempts": []
+      }
+    },
+    {
+      "name": "compose first-use flag persisted",
+      "pass": true,
+      "detail": {
+        "synonym": true,
+        "antonym": true,
+        "compose": true
+      }
+    },
+    {
+      "name": "dev-definition-01 fixture loads through dev selector",
+      "pass": true,
+      "detail": {
+        "scene": "CrosswordGameScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 1,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 1,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          610,
+          1356
+        ],
+        "platformInit": "ready",
+        "bootActive": true,
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ],
+        "gameProgress": {
+          "completedAnswers": [],
+          "levelComplete": false,
+          "selectedAnswerId": "a1",
+          "selectedLetterIndex": 0
+        },
+        "gameInputCount": 0,
+        "keyboardVisible": true,
+        "puzzleMode": "definition",
+        "devFixture": true
+      }
+    },
+    {
+      "name": "definition first-use card shown once",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "input": false
+      }
+    },
+    {
+      "name": "definition card localized",
+      "pass": true,
+      "detail": [
+        "Дальше  ↵",
+        "Выберите ответ и откройте цитату",
+        "Определения: Слова и Вопросы",
+        "Разгадайте Слово ответив на Вопрос.",
+        "Например, слово Эра является ответом на вопрос Длительный и отдельный период истории.",
+        "Понятно"
+      ]
+    },
+    {
+      "name": "definition type-specific clue presentation",
+      "pass": true,
+      "detail": [
+        "1. Авторская подсказка.",
+        "Вопрос:",
+        "Авторская подсказка."
+      ]
+    },
+    {
+      "name": "dev-definition-01 completed through UI keyboard",
+      "pass": true,
+      "detail": {
+        "answer": "КОТ",
+        "levelComplete": true
+      }
+    },
+    {
+      "name": "dev-definition-01 excluded from production completion",
+      "pass": true,
+      "detail": {
+        "completed": {},
+        "attempts": []
+      }
+    },
+    {
+      "name": "definition first-use flag persisted",
+      "pass": true,
+      "detail": {
+        "synonym": true,
+        "antonym": true,
+        "compose": true,
+        "definition": true
+      }
+    },
+    {
+      "name": "seen synonym mode suppressed cross-profile",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "input": true
+      }
+    },
+    {
+      "name": "seen mode remains suppressed after refresh",
+      "pass": true,
+      "detail": {
+        "card": false,
+        "input": true
+      }
+    },
+    {
+      "name": "dev fixture attempt uses separate dev topic cursor",
+      "pass": true,
+      "detail": {
+        "currentPuzzleByTopic": {
+          "dev": "dev-synonym-02"
+        },
+        "attempt": {
+          "snapshot": {
+            "schemaVersion": 1,
+            "puzzleId": "dev-synonym-02",
+            "entries": {
+              "a1": [
+                {
+                  "entered": "Б",
+                  "revealed": false,
+                  "locked": false
+                },
+                {
+                  "entered": null,
+                  "revealed": false,
+                  "locked": false
+                },
+                {
+                  "entered": null,
+                  "revealed": false,
+                  "locked": false
+                },
+                {
+                  "entered": null,
+                  "revealed": false,
+                  "locked": false
+                },
+                {
+                  "entered": null,
+                  "revealed": false,
+                  "locked": false
+                },
+                {
+                  "entered": null,
+                  "revealed": false,
+                  "locked": false
+                }
+              ]
+            },
+            "quoteCells": [
+              {
+                "revealed": false,
+                "locked": true
+              },
+              {
+                "revealed": false,
+                "locked": true
+              },
+              {
+                "revealed": false,
+                "locked": true
+              },
+              {
+                "revealed": false,
+                "locked": true
+              },
+              {
+                "revealed": false,
+                "locked": true
+              },
+              {
+                "revealed": false,
+                "locked": true
+              }
+            ],
+            "selectedAnswerId": "a1",
+            "selectedLetterIndex": 1,
+            "mistakes": 1,
+            "hintsUsed": 0,
+            "reviewsUsed": 0,
+            "fieldRevision": 1,
+            "lastReviewedRevision": null,
+            "fiftyFiftyAppliedByAnswer": {
+              "a1": false
+            },
+            "completedAnswers": [],
+            "levelComplete": false,
+            "elapsedMs": 0
+          },
+          "updatedAt": 1796648295179,
+          "metadata": {
+            "topic": "dev"
+          }
+        }
+      }
+    },
+    {
+      "name": "360x640 definition layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 36,
+          "top": 0,
+          "width": 287.890625,
+          "height": 640,
+          "viewportWidth": 360,
+          "viewportHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "360x640 synonym layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 36,
+          "top": 0,
+          "width": 287.890625,
+          "height": 640,
+          "viewportWidth": 360,
+          "viewportHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "360x640 antonym layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 36,
+          "top": 0,
+          "width": 287.890625,
+          "height": 640,
+          "viewportWidth": 360,
+          "viewportHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "360x640 compose layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 36,
+          "top": 0,
+          "width": 287.890625,
+          "height": 640,
+          "viewportWidth": 360,
+          "viewportHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "desktop-1440x1000 definition layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 495,
+          "top": 0,
+          "width": 449.84375,
+          "height": 1000,
+          "viewportWidth": 1440,
+          "viewportHeight": 1000,
+          "scrollWidth": 1440,
+          "scrollHeight": 1000
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "desktop-1440x1000 synonym layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 495,
+          "top": 0,
+          "width": 449.84375,
+          "height": 1000,
+          "viewportWidth": 1440,
+          "viewportHeight": 1000,
+          "scrollWidth": 1440,
+          "scrollHeight": 1000
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "desktop-1440x1000 antonym layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 495,
+          "top": 0,
+          "width": 449.84375,
+          "height": 1000,
+          "viewportWidth": 1440,
+          "viewportHeight": 1000,
+          "scrollWidth": 1440,
+          "scrollHeight": 1000
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "desktop-1440x1000 compose layout fits without card",
+      "pass": true,
+      "detail": {
+        "canvas": {
+          "left": 495,
+          "top": 0,
+          "width": 449.84375,
+          "height": 1000,
+          "viewportWidth": 1440,
+          "viewportHeight": 1000,
+          "scrollWidth": 1440,
+          "scrollHeight": 1000
+        },
+        "card": false
+      }
+    },
+    {
+      "name": "no browser console/page errors",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "no external browser requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "browserSummary": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [],
+    "failedRequests": []
+  },
+  "result": "pass",
+  "finishedAt": "2026-12-07T12:59:04.812Z"
+}

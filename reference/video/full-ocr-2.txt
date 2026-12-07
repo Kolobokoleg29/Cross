@@ -1,0 +1,178 @@
+
+### reference/video/full-keyframes/t060.jpg (1220, 2712)
+y=37 x=867 w=263 h=55 | 川50 | 0.79
+y=40 x=78 w=143 h=48 | 17:24 | 0.98
+y=318 x=159 w=892 h=64 | 《paTav》—naxapA.Ee cMbIcn B | 0.80
+y=399 x=154 w=700 h=66 | TOM, 4TO AaKe CNnbHbI | 0.81
+y=487 x=158 w=699 h=53 | YenOBeKHeCnpaBNTCAC | 0.78
+y=556 x=159 w=651 h=62 | 60bwo3aaye6e3 | 0.65
+y=640 x=155 w=765 h=68 | nOMOWN W nOAAePKKN. Co | 0.72
+y=727 x=159 w=844 h=51 | BpeMeHeMBbIpaKeHNeCTano | 0.84
+y=798 x=158 w=881 h=63 | CUMBOOMKOMAHAHO CNnbIN | 0.77
+y=879 x=162 w=734 h=63 | O6WENOTBeTCTBeHHOCTV. | 0.80
+y=1048 x=389 w=441 h=56 | Bonpocbl W oTBeTbl | 0.83
+y=1170 x=157 w=643 h=68 | CHMBOn KyXHN CpeAHev | 0.82
+y=1178 x=881 w=161 h=52 | nNOB | 0.72
+y=1244 x=154 w=151 h=56 | A3NИ | 0.72
+y=1352 x=791 w=252 h=64 | NOHAOH | 0.90
+y=1353 x=161 w=233 h=55 | CTOnNya | 0.73
+y=1423 x=161 w=474 h=55 | BenNKO6pNTaHNN | 0.78
+y=1530 x=890 w=154 h=63 | ABOE | 1.00
+y=1534 x=233 w=625 h=52 | N3napLa,OANHaKOBbIX | 0.70
+y=1603 x=157 w=181 h=55 | cnnua | 0.76
+y=1706 x=158 w=611 h=49 | TO,YTOOCTaeTCAnOCne | 0.75
+y=1706 x=861 w=182 h=55 | nEnEN | 0.77
+y=1882 x=159 w=515 h=53 | PonnkAnAYoutube | 0.81
+y=1882 x=846 w=196 h=64 | BNAEO | 0.85
+y=2101 x=332 w=596 h=67 | WHTepecHbIv 中aKT | 0.77
+y=2348 x=396 w=432 h=75 | npOAOnKUTb | 0.58
+y=2616 x=577 w=109 h=37 | KynNTb | 0.75
+y=2616 x=726 w=118 h=36 | ManIOTKa' | 0.70
+y=2642 x=726 w=87 h=26 | KoMPoprPRO | 0.74
+
+### reference/video/full-keyframes/t070.jpg (1220, 2712)
+y=179 x=69 w=193 h=33 | PEKIAMA··· | 0.84
+y=179 x=362 w=246 h=31 | ADV.NVM-EPOS.RU | 0.99
+y=575 x=174 w=876 h=90 | KBAPTVPbIB XKK | 0.88
+y=692 x=459 w=308 h=92 | OCE | 0.53
+y=883 x=152 w=916 h=44 | MNHyT M nOnyyNTe BbIrOnHbIeyCnOBNA npN | 0.72
+y=934 x=507 w=204 h=52 | nokynke! | 0.91
+y=2048 x=400 w=343 h=48 | HAYATbnOn6OP | 0.72
+y=2378 x=419 w=383 h=82 | onpo6hee | 0.78
+
+### reference/video/full-keyframes/t074.jpg (1220, 2712)
+y=37 x=859 w=264 h=53 | 49 | 0.81
+y=38 x=75 w=185 h=51 | 17:24 | 0.99
+y=164 x=56 w=110 h=75 | ARS | 0.85
+y=355 x=372 w=481 h=53 | COpeBHOBaHNe AHA | 0.85
+y=543 x=914 w=112 h=48 | +500 | 1.00
+y=588 x=379 w=128 h=48 | KNHO | 0.80
+y=604 x=877 w=188 h=37 | PAHrOBbIE | 0.90
+y=638 x=918 w=106 h=38 | OYKN | 0.55
+y=883 x=914 w=113 h=49 | +200 | 1.00
+y=927 x=379 w=195 h=52 | My3blka | 0.89
+y=945 x=876 w=189 h=37 | PAHTOBbIE | 0.90
+y=1223 x=912 w=113 h=48 | +100 | 1.00
+y=1267 x=377 w=157 h=49 | KHNrN | 0.60
+y=1286 x=878 w=184 h=33 | PAHTOBbIE | 0.89
+y=1319 x=918 w=106 h=38 | OYKN | 0.56
+y=1564 x=914 w=113 h=48 | +100 | 1.00
+y=1567 x=380 w=275 h=45 | nOCNOBNUbI | 0.68
+y=1624 x=876 w=188 h=37 | PAHTOBbIE | 0.90
+y=1662 x=919 w=103 h=34 | O4KM | 0.50
+y=1892 x=852 w=195 h=46 | 06:35:14 | 0.97
+y=1895 x=110 w=394 h=49 | LenNHaceroAHA | 0.76
+y=2015 x=688 w=101 h=55 | 0/1 | 1.00
+y=2016 x=428 w=102 h=56 | 0/1 | 1.00
+y=2018 x=167 w=132 h=53 | 0/20 | 1.00
+y=2102 x=109 w=221 h=42 | PeWeHHble | 0.88
+y=2121 x=368 w=227 h=51 | noACKa3KN | 0.70
+y=2121 x=679 w=123 h=46 | TeMbl | 0.89
+y=2121 x=946 w=113 h=46 | KBN3 | 0.84
+y=2150 x=158 w=123 h=37 | CnOBa | 0.84
+y=2317 x=399 w=422 h=75 | HayaTb nrpy | 0.86
+y=2385 x=492 w=241 h=51 | ypoBeHb3 | 0.90
+
+### reference/video/full-keyframes/t080.jpg (1220, 2712)
+y=37 x=859 w=264 h=53 | 49 | 0.79
+y=38 x=75 w=185 h=51 | 17:24 | 0.99
+y=163 x=56 w=112 h=78 | ADS | 0.76
+y=355 x=372 w=481 h=53 | COpeBHOBaHNe AHA | 0.84
+y=543 x=912 w=113 h=48 | +500 | 1.00
+y=588 x=379 w=128 h=48 | KNHO | 0.80
+y=604 x=876 w=189 h=37 | PAHTOBbIE | 0.89
+y=641 x=919 w=103 h=34 | OYKN | 0.52
+y=883 x=914 w=113 h=49 | +200 | 1.00
+y=927 x=379 w=195 h=52 | My3blka | 0.89
+y=945 x=876 w=189 h=37 | PAHTOBbIE | 0.90
+y=1223 x=914 w=113 h=48 | +100 | 1.00
+y=1267 x=377 w=157 h=49 | KHNrN | 0.60
+y=1286 x=878 w=184 h=33 | PAHTOBbIE | 0.89
+y=1319 x=918 w=106 h=38 | OYKN | 0.56
+y=1564 x=914 w=113 h=48 | +100 | 1.00
+y=1567 x=380 w=275 h=45 | nOCnOBNUbI | 0.69
+y=1624 x=876 w=188 h=37 | PAHTOBbIE | 0.89
+y=1662 x=919 w=103 h=34 | 04KM | 0.54
+y=1892 x=851 w=195 h=46 | 06:35:08 | 0.96
+y=1893 x=109 w=396 h=52 | LenN Ha ceroAHA | 0.78
+y=2018 x=169 w=131 h=53 | 9/20 | 1.00
+y=2019 x=690 w=98 h=51 | 0/1 | 1.00
+y=2102 x=109 w=221 h=41 | PeWeHHble | 0.85
+y=2121 x=366 w=230 h=51 | noACKa3KN | 0.68
+y=2121 x=679 w=123 h=46 | TeMbl | 0.89
+y=2121 x=946 w=113 h=46 | KBN3 | 0.83
+y=2150 x=158 w=123 h=37 | CnOBa | 0.83
+y=2317 x=399 w=422 h=75 | HayaTb nrpy | 0.86
+y=2385 x=492 w=241 h=51 | ypoBeHb3 | 0.90
+
+### reference/video/full-keyframes/t085.jpg (1220, 2712)
+y=38 x=75 w=132 h=52 | 17:24 | 0.99
+y=40 x=862 w=266 h=51 | 49 | 0.82
+y=593 x=388 w=109 h=37 | KNHO | 0.80
+y=1051 x=417 w=391 h=56 | CTaTNCTNKa | 0.79
+y=1171 x=400 w=422 h=55 | ba3OBbleypOBHN | 0.77
+y=1281 x=1012 w=38 h=51 | 2 | 1.00
+y=1282 x=208 w=581 h=57 | 3aBepWeHHbIeypOBHN | 0.83
+y=1439 x=207 w=513 h=60 | Pa3raAaHHblecnoBa | 0.83
+y=1448 x=1016 w=27 h=37 | 9 | 0.98
+y=1620 x=447 w=327 h=57 | ypOBeHbAHA | 0.88
+y=1731 x=208 w=581 h=57 | 3aBepWeHHbIeypOBHN | 0.83
+y=1890 x=207 w=513 h=56 | Pa3raAaHHblecnoBa | 0.81
+y=2068 x=524 w=174 h=53 | KBN3bI | 0.81
+y=2180 x=208 w=557 h=56 | 3aBepWeHHbleKBN3bl | 0.82
+y=2337 x=208 w=575 h=55 | OTBeyeHHbleBOnpOCbl | 0.82
+y=2559 x=244 w=291 h=57 | ono nuua | 0.84
+y=2607 x=863 w=151 h=51 | CkauaTb | 0.88
+y=2620 x=241 w=536 h=42 | 3aKaXNTeKOM6o c BbIrOnonnO | 0.66
+y=2657 x=236 w=99 h=51 | 22%! | 0.93
+
+### reference/video/full-keyframes/t090.jpg (1220, 2712)
+y=40 x=76 w=127 h=49 | 17:25 | 0.98
+y=40 x=861 w=267 h=51 | 49 | 0.76
+y=593 x=388 w=108 h=37 | KMHO | 0.79
+y=901 x=423 w=373 h=64 | HacTpovkn | 0.76
+y=1102 x=257 w=419 h=60 | TnaBHbINKpaH | 0.65
+y=1326 x=253 w=144 h=67 | 3ByK | 0.94
+y=1510 x=260 w=278 h=67 | Bn6payna | 0.79
+y=1740 x=256 w=151 h=56 | A3blK | 0.90
+y=1966 x=260 w=244 h=57 | Mara3NH | 0.86
+y=2152 x=261 w=607 h=63 | KoHdnAeHLNanbHoCTb | 0.68
+y=2335 x=257 w=681 h=62 | CBA3aTbCA CnOAAePKKO | 0.86
+y=2559 x=244 w=291 h=57 | ononuua | 0.76
+y=2607 x=862 w=154 h=53 | CkauaTb | 0.89
+y=2620 x=241 w=536 h=42 | 3aKaXNTeKoM6o cBbIrOnonO | 0.69
+y=2660 x=237 w=97 h=46 | 22%! | 0.85
+
+### reference/video/full-keyframes/t091.jpg (1220, 2712)
+y=40 x=76 w=127 h=49 | 17:25 | 0.98
+y=40 x=861 w=267 h=51 | 49 | 0.75
+y=593 x=388 w=108 h=37 | KMHO | 0.79
+y=901 x=423 w=373 h=64 | HacTpovkn | 0.76
+y=1102 x=257 w=419 h=60 | TnaBHbINKpaH | 0.67
+y=1326 x=253 w=144 h=67 | 3ByK | 0.94
+y=1510 x=260 w=278 h=67 | Bn6payna | 0.79
+y=1740 x=256 w=151 h=56 | A3blK | 0.90
+y=1964 x=260 w=244 h=59 | Mara3NH | 0.86
+y=2152 x=261 w=607 h=63 | KoHdnAeHLNanbHOCTb | 0.69
+y=2335 x=257 w=681 h=62 | CBA3aTbCA C nOAAeP>KKO | 0.85
+y=2559 x=244 w=291 h=57 | ono nuua | 0.75
+y=2607 x=861 w=158 h=53 | CkauaTb | 0.90
+y=2620 x=241 w=538 h=42 | 3aKaXNTeKoM6o c BbIrononO | 0.69
+y=2660 x=237 w=97 h=46 | 22%! | 0.85
+
+### reference/video/full-keyframes/t095.jpg (1220, 2712)
+y=40 x=76 w=127 h=49 | 17:25 | 0.98
+y=40 x=862 w=266 h=51 | 49 | 0.82
+y=595 x=389 w=106 h=34 | KMHO | 0.80
+y=901 x=423 w=372 h=64 | HacTpoMkn | 0.76
+y=1102 x=257 w=419 h=60 | TnaBHbI 3KpaH | 0.69
+y=1326 x=253 w=144 h=67 | 3ByK | 0.94
+y=1510 x=260 w=278 h=67 | Bn6payna | 0.79
+y=1740 x=256 w=151 h=56 | A3blK | 0.90
+y=1966 x=260 w=244 h=57 | Mara3NH | 0.86
+y=2152 x=261 w=607 h=63 | KoHdnAeHLNanbHOCTb | 0.69
+y=2335 x=257 w=681 h=62 | CBA3aTbCA C nOAAeP>KKO | 0.85
+y=2570 x=331 w=372 h=41 | poBepbTeTene中oH | 0.91
+y=2586 x=146 w=132 h=57 | Avito | 1.00
+y=2608 x=376 w=289 h=45 | nepenonnato | 0.83
+y=2664 x=449 w=150 h=27 | KyT-HeAO | 0.57

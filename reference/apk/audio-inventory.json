@@ -1,0 +1,155 @@
+[
+ {
+  "path_id": 29,
+  "name": "7_box_explosion",
+  "channels": 1,
+  "frequency": 32000,
+  "length": 1.3884687423706055,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 30,
+  "name": "5_win_reward",
+  "channels": 1,
+  "frequency": 32000,
+  "length": 1.6763437986373901,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 31,
+  "name": "correct",
+  "channels": 2,
+  "frequency": 44100,
+  "length": 1.322086215019226,
+  "compression_format": 2,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 32,
+  "name": "load_bar",
+  "channels": 1,
+  "frequency": 44100,
+  "length": 0.47603175044059753,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 33,
+  "name": "gem",
+  "channels": 1,
+  "frequency": 44100,
+  "length": 0.6497958898544312,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 34,
+  "name": "tap",
+  "channels": 2,
+  "frequency": 44100,
+  "length": 0.7575510144233704,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 35,
+  "name": "8_2_gems_fly_counter",
+  "channels": 1,
+  "frequency": 32000,
+  "length": 1.8648749589920044,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 36,
+  "name": "finishDay",
+  "channels": 2,
+  "frequency": 44100,
+  "length": 2.641995429992676,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 37,
+  "name": "level",
+  "channels": 2,
+  "frequency": 28045,
+  "length": 2.0059189796447754,
+  "compression_format": 2,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 38,
+  "name": "hint",
+  "channels": 2,
+  "frequency": 13275,
+  "length": 0.40979284048080444,
+  "compression_format": 2,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 39,
+  "name": "goalLevelCompleted",
+  "channels": 2,
+  "frequency": 44100,
+  "length": 0.9912018179893494,
+  "compression_format": 2,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 40,
+  "name": "shopHint",
+  "channels": 2,
+  "frequency": 32000,
+  "length": 2.7689688205718994,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 41,
+  "name": "tap2",
+  "channels": 2,
+  "frequency": 30614,
+  "length": 0.1254328042268753,
+  "compression_format": 2,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 42,
+  "name": "8_1_gems_appear",
+  "channels": 1,
+  "frequency": 32000,
+  "length": 0.9430000185966492,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 43,
+  "name": "click",
+  "channels": 2,
+  "frequency": 32000,
+  "length": 0.5224375128746033,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 44,
+  "name": "incorrect",
+  "channels": 2,
+  "frequency": 44100,
+  "length": 0.4287528395652771,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ },
+ {
+  "path_id": 45,
+  "name": "win",
+  "channels": 2,
+  "frequency": 32000,
+  "length": 2.832624912261963,
+  "compression_format": 1,
+  "audio_data_bytes": 0
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "viewport": "390x844 DPR2",
+  "debouncedWriteOneCommit": true,
+  "exactRefreshResume": true,
+  "immediateBackOneCommit": true,
+  "immediatePagehideOneCommit": true,
+  "consoleErrors": [],
+  "externalRequests": []
+}

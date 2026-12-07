@@ -1,0 +1,70 @@
+{
+  "review": "R-011",
+  "date": "2026-12-07",
+  "task": "T-203",
+  "decision": "changes_requested",
+  "workerBranch": "arena/b13eadef-cross",
+  "workerCommit": "8ad8dd5d2a16118580269af2c09e8b5d1791dcb6",
+  "baseCommit": "3cfc32575bbdc740c470a6c1320fdf4c376cfb8c",
+  "scope": {
+    "ancestry": "pass: base is the direct parent of the worker commit",
+    "changedFiles": [
+      "src/game/QuotePuzzleModel.js",
+      "tests/quote-puzzle-model.test.js"
+    ],
+    "diffCheck": "pass",
+    "modelImports": [],
+    "oncePerPuzzlePresent": false,
+    "t204Started": false
+  },
+  "independentVerification": {
+    "checkout": "detached clean checkout of 8ad8dd5d2a16118580269af2c09e8b5d1791dcb6",
+    "npmCi": "pass; 5 pre-existing dev-tree advisories",
+    "npmTest": "pass; 59/59 tests in 4 files",
+    "validateLevels": "pass; 11 valid puzzles; expected dev-only UNUSED_DEV_SYMBOL warning",
+    "buildAll": "pass; Yandex, VK, OK and Web; pre-existing Vite large-chunk warning"
+  },
+  "blockingFindings": [
+    {
+      "id": "T203-R011-1",
+      "area": "serialize/restore selection",
+      "summary": "A model-produced completed state cannot be restored by the same model.",
+      "reproduction": "Fill КОТ completely. getState() has levelComplete=true, selectedAnswerId=a1, selectedLetterIndex=null. serialize() emits that selection. restore(serialize()) returns INVALID_SNAPSHOT: Snapshot selection is invalid.",
+      "cause": "restore accepts only both selection fields null or a string answer id plus an integer editable cell index; it rejects the valid half-null selection produced when an answer is complete or has no editable caret target.",
+      "requiredCorrection": "Accept a known answer id with selectedLetterIndex=null as a valid selection. Preserve rejection of unknown answers and invalid cell indexes. Add level-complete serialize/restore and select-complete-answer round-trip tests."
+    },
+    {
+      "id": "T203-R011-2",
+      "area": "review consumption",
+      "summary": "A review after field changes is incorrectly treated as a duplicate when the field returns to the previously reviewed state.",
+      "reproduction": "review wrong state A -> reviewsUsed=1. Change A to B, then back to A. review() returns reviewDuplicate=true and reviewsUsed remains 1.",
+      "expected": "reviewDuplicate=false and reviewsUsed=2 because the field changed since the previous review; an immediate repeated review without a field change remains a duplicate.",
+      "requiredCorrection": "Track whether the field changed since the last review (or use an equivalent monotonic mutation revision), not only equality with the last reviewed signature. Preserve duplicate protection across serialize/restore and add change/revert plus immediate-repeat tests."
+    },
+    {
+      "id": "T203-R011-3",
+      "area": "caret after end of answer",
+      "summary": "The caret does not move to the next unfinished answer when that answer has no empty editable cell.",
+      "reproduction": "With a1=А and a2=Б, fill a2 with wrong В, then select a1 and enter А. a1 is complete, a2 remains unfinished and fully filled with a wrong editable cell, but selection stays a1/null.",
+      "expected": "Selection moves to the next unfinished answer a2, using its first editable/wrong caret target when no empty cell exists.",
+      "requiredCorrection": "Select the next unfinished answer independently of empty-only lookup, with a deterministic editable caret target. Add a regression where the next unfinished answer is fully filled with wrong letters."
+    },
+    {
+      "id": "T203-R011-4",
+      "area": "50/50 read-only selector",
+      "summary": "getFiftyFiftyDisabledLetters exposes the elimination set before 50/50 has been applied.",
+      "reproduction": "For a fresh model with fiftyFiftyAppliedByAnswer.a1=false, getFiftyFiftyDisabledLetters(a1) already returns 29 letters; complementing that set reveals the answer's required letters.",
+      "requiredCorrection": "Make the read-only selector reflect current applied state (empty/not applied before applyFiftyFifty, the stable elimination set after it), or remove/replace the selector with an equivalent safe API. Add before/after/repeated-apply/restore tests."
+    }
+  ],
+  "requiredVerification": [
+    "ordinary correction commit from 8ad8dd5d2a16118580269af2c09e8b5d1791dcb6; no rebase or force-push",
+    "npm ci",
+    "npm test",
+    "npm run validate:levels",
+    "npm run build:all",
+    "git diff --check",
+    "targeted regression tests for all four findings"
+  ],
+  "nextAction": "Worker fixes T-203 only. T-204+ remains blocked until a new controller review accepts the correction."
+}

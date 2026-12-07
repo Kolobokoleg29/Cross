@@ -1,0 +1,130 @@
+{
+  "base": "http://127.0.0.1:3004/",
+  "checks": [
+    {
+      "name": "initial inventory and help controls",
+      "pass": true,
+      "inventory": {
+        "hints": 3,
+        "reviews": 1,
+        "fiftyFifty": 0
+      }
+    },
+    {
+      "name": "hint consumes exactly one and persists one reveal",
+      "pass": true,
+      "revealed": 1,
+      "inventory": {
+        "hints": 2,
+        "reviews": 1,
+        "fiftyFifty": 0
+      }
+    },
+    {
+      "name": "rapid hint double tap consumes once",
+      "pass": true,
+      "inventory": {
+        "hints": 1,
+        "reviews": 1,
+        "fiftyFifty": 0
+      },
+      "hintsUsed": 2
+    },
+    {
+      "name": "review consumes once, exact error modal, blocks input, correction works",
+      "pass": true,
+      "reviewText": "В этом уровне есть 1 ошибка. Проверьте уровень и найдите ошибку."
+    },
+    {
+      "name": "duplicate review is rejected without consumption",
+      "pass": true
+    },
+    {
+      "name": "50/50 applied once, exact model exclusions and required keys remain",
+      "pass": true,
+      "yColor": "#ffe9e9"
+    },
+    {
+      "name": "refresh restores 50/50, input, inventory without duplication",
+      "pass": true,
+      "inventory": {
+        "hints": 1,
+        "reviews": 1,
+        "fiftyFifty": 0
+      }
+    },
+    {
+      "name": "zero 50/50 opens truthful unavailable acquisition without grant",
+      "pass": true
+    },
+    {
+      "name": "360x640 help controls fit and invoke hint",
+      "pass": true,
+      "canvas": [
+        610,
+        1356
+      ],
+      "help": [
+        {
+          "x": 153,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        },
+        {
+          "x": 305,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        },
+        {
+          "x": 457,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        }
+      ]
+    },
+    {
+      "name": "desktop help controls fit and invoke hint",
+      "pass": true,
+      "canvas": [
+        610,
+        1356
+      ],
+      "help": [
+        {
+          "x": 153,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        },
+        {
+          "x": 305,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        },
+        {
+          "x": 457,
+          "y": 1019,
+          "w": 144,
+          "h": 40
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "name": "50/50 disabled key retains prior wrong style",
+      "letter": "Ю",
+      "actualColor": "#ffe9e9",
+      "expected": "#718098"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "result": "defects-found"
+}

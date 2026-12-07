@@ -1,0 +1,1142 @@
+{
+  "review": "R-008",
+  "commit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+  "web": {
+    "commit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "browser": "Chromium headless via Playwright",
+    "baseUrl": "http://127.0.0.1:5173/",
+    "results": [
+      {
+        "name": "390x844-dpr1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "touch": true,
+        "home": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 1,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 1,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              610,
+              1356
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 1,
+          "canvas": {
+            "backing": [
+              610,
+              1356
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 610,
+            "height": 1356,
+            "drawingBuffer": [
+              610,
+              1356
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            610,
+            1356
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              610,
+              1356
+            ],
+            "zoom": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "ctaPointer": {
+          "world": [
+            305,
+            1161.999991900548
+          ],
+          "position": [
+            305,
+            1161.999991900548
+          ],
+          "scene": "CrosswordGameScene"
+        },
+        "game": {
+          "scene": "CrosswordGameScene",
+          "activeScenes": [
+            "CrosswordGameScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordGameScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 1,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 1,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              610,
+              1356
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 1,
+          "canvas": {
+            "backing": [
+              610,
+              1356
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 610,
+            "height": 1356,
+            "drawingBuffer": [
+              610,
+              1356
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            610,
+            1356
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              610,
+              1356
+            ],
+            "zoom": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "backPointer": {
+          "world": [
+            76.00000277306937,
+            83.9999971254177
+          ],
+          "position": [
+            76.00000277306937,
+            83.9999971254177
+          ],
+          "scene": "CrosswordHomeScene"
+        },
+        "returnedHome": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 1,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 1,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              610,
+              1356
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 1,
+          "canvas": {
+            "backing": [
+              610,
+              1356
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 610,
+            "height": 1356,
+            "drawingBuffer": [
+              610,
+              1356
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            610,
+            1356
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              610,
+              1356
+            ],
+            "zoom": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "externalRequests": [],
+        "severexRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "result": "pass"
+      },
+      {
+        "name": "390x844-dpr2",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "touch": true,
+        "home": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "ctaPointer": {
+          "world": [
+            305,
+            1161.999991900548
+          ],
+          "position": [
+            610,
+            2323.999983801096
+          ],
+          "scene": "CrosswordGameScene"
+        },
+        "game": {
+          "scene": "CrosswordGameScene",
+          "activeScenes": [
+            "CrosswordGameScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordGameScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "backPointer": {
+          "world": [
+            76.00000277306935,
+            83.99999712541774
+          ],
+          "position": [
+            152.00000554613874,
+            167.9999942508354
+          ],
+          "scene": "CrosswordHomeScene"
+        },
+        "returnedHome": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              379.671875,
+              844
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              379.671875,
+              844
+            ],
+            "offset": [
+              5,
+              0
+            ],
+            "client": [
+              379.671875,
+              844
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            379.6755162241888,
+            844
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "externalRequests": [],
+        "severexRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "result": "pass"
+      },
+      {
+        "name": "desktop-1440x1000-dpr2",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "touch": false,
+        "home": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              449.84375,
+              1000
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "client": [
+              449.84375,
+              1000
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            449.8525073746313,
+            1000
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "ctaPointer": {
+          "world": [
+            303.74991316429316,
+            1160.736
+          ],
+          "position": [
+            607.4998263285863,
+            2321.472
+          ],
+          "scene": "CrosswordGameScene"
+        },
+        "game": {
+          "scene": "CrosswordGameScene",
+          "activeScenes": [
+            "CrosswordGameScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordGameScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              449.84375,
+              1000
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "client": [
+              449.84375,
+              1000
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            449.8525073746313,
+            1000
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "backPointer": {
+          "world": [
+            75.93747829107329,
+            82.71600000000001
+          ],
+          "position": [
+            151.87495658214658,
+            165.43200000000002
+          ],
+          "scene": "CrosswordHomeScene"
+        },
+        "returnedHome": {
+          "scene": "CrosswordHomeScene",
+          "activeScenes": [
+            "CrosswordHomeScene"
+          ],
+          "diagnostics": {
+            "scene": "CrosswordHomeScene",
+            "canvas": "610x1356",
+            "devicePixelRatio": 2,
+            "registeredScenes": [
+              "CrosswordBootScene",
+              "CrosswordPreloadScene",
+              "CrosswordHomeScene",
+              "CrosswordGameScene",
+              "CrosswordFactScene"
+            ],
+            "notifyReadyCount": 1,
+            "dpr": 2,
+            "logicalCanvas": [
+              610,
+              1356
+            ],
+            "canvasBacking": [
+              1220,
+              2712
+            ],
+            "platformInit": "ready",
+            "bootActive": true,
+            "preload": "complete",
+            "canvasCss": [
+              449.84375,
+              1000
+            ]
+          },
+          "devicePixelRatio": 2,
+          "canvas": {
+            "backing": [
+              1220,
+              2712
+            ],
+            "css": [
+              449.84375,
+              1000
+            ],
+            "offset": [
+              495,
+              0
+            ],
+            "client": [
+              449.84375,
+              1000
+            ]
+          },
+          "renderer": {
+            "type": 2,
+            "width": 1220,
+            "height": 2712,
+            "drawingBuffer": [
+              1220,
+              2712
+            ]
+          },
+          "gameSize": [
+            610,
+            1356
+          ],
+          "baseSize": [
+            1220,
+            2712
+          ],
+          "displaySize": [
+            449.8525073746313,
+            1000
+          ],
+          "camera": {
+            "viewport": [
+              1220,
+              2712
+            ],
+            "zoom": 2,
+            "scroll": [
+              -305,
+              -678
+            ],
+            "worldView": [
+              0,
+              0,
+              610,
+              1356
+            ]
+          }
+        },
+        "externalRequests": [],
+        "severexRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "result": "pass"
+      }
+    ]
+  },
+  "yandexTimeout": {
+    "commit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "platform": "yandex",
+    "scenario": "SDK response delayed beyond 1800 ms platform timeout",
+    "elapsedToHomeMs": 10124,
+    "home": {
+      "scene": "CrosswordHomeScene",
+      "activeScenes": [
+        "CrosswordHomeScene"
+      ],
+      "diagnostics": {
+        "scene": "CrosswordHomeScene",
+        "canvas": "610x1356",
+        "devicePixelRatio": 2,
+        "registeredScenes": [
+          "CrosswordBootScene",
+          "CrosswordPreloadScene",
+          "CrosswordHomeScene",
+          "CrosswordGameScene",
+          "CrosswordFactScene"
+        ],
+        "notifyReadyCount": 1,
+        "dpr": 2,
+        "logicalCanvas": [
+          610,
+          1356
+        ],
+        "canvasBacking": [
+          1220,
+          2712
+        ],
+        "platformInit": "timeout",
+        "preload": "complete",
+        "canvasCss": [
+          379.671875,
+          844
+        ]
+      },
+      "backing": [
+        1220,
+        2712
+      ],
+      "logical": [
+        610,
+        1356
+      ],
+      "cameraZoom": 2
+    },
+    "returned": {
+      "scene": "CrosswordHomeScene",
+      "notifyReadyCount": 1
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "expectedWarnings": [
+      {
+        "type": "warning",
+        "text": "[Word Cross] Platform SDK timeout; continuing in offline mode."
+      },
+      {
+        "type": "warning",
+        "text": "[sdkLoader] Таймаут загрузки https://yandex.ru/games/sdk/v2"
+      }
+    ],
+    "requests": [
+      "http://127.0.0.1:5174/",
+      "http://127.0.0.1:5174/@vite/client",
+      "http://127.0.0.1:5174/src/main.js",
+      "http://127.0.0.1:5174/node_modules/vite/dist/client/env.mjs",
+      "http://127.0.0.1:5174/node_modules/.vite/deps/phaser.js?v=f35fcc58",
+      "http://127.0.0.1:5174/src/game/crosswordShellLayout.js",
+      "http://127.0.0.1:5174/src/game/crosswordDpi.js",
+      "http://127.0.0.1:5174/src/game/crosswordRuntime.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordBootScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordPreloadScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordHomeScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordGameScene.js",
+      "http://127.0.0.1:5174/src/scenes/CrosswordFactScene.js",
+      "http://127.0.0.1:5174/src/data/crossword-assets.js",
+      "http://127.0.0.1:5174/src/scenes/crosswordShellHelpers.js",
+      "http://127.0.0.1:5174/src/platform/index.js",
+      "http://127.0.0.1:5174/src/platform/config.js",
+      "http://127.0.0.1:5174/src/platform/PlatformManager.js",
+      "http://127.0.0.1:5174/src/platform/sdkLoader.js",
+      "http://127.0.0.1:5174/src/platform/storageKeys.js",
+      "http://127.0.0.1:5174/src/platform/adapters/WebAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/YandexAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/VkAdapter.js",
+      "http://127.0.0.1:5174/src/platform/adapters/OkAdapter.js",
+      "http://127.0.0.1:5174/src/utils/logger.js",
+      "http://127.0.0.1:5174/src/platform/adapters/BasePlatformAdapter.js",
+      "http://127.0.0.1:5174/src/managers/YandexManager.js",
+      "http://127.0.0.1:5174/src/managers/AnalyticsManager.js",
+      "http://127.0.0.1:5174/src/repositories/EventBus.js",
+      "http://127.0.0.1:5174/node_modules/.vite/deps/chunk-BUSYA2B4.js?v=f35fcc58",
+      "https://yandex.ru/games/sdk/v2",
+      "http://127.0.0.1:5174/assets/crossword/BackButtonIcon.png"
+    ],
+    "severexRequests": [],
+    "result": "pass"
+  },
+  "productionWeb": {
+    "commit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "mode": "production web build",
+    "viewport": [
+      390,
+      844
+    ],
+    "backing": [
+      1220,
+      2712
+    ],
+    "css": [
+      379.671875,
+      844
+    ],
+    "offset": [
+      5,
+      0
+    ],
+    "devicePixelRatio": 2,
+    "webglDrawingBuffer": [
+      1220,
+      2712
+    ],
+    "externalRequests": [],
+    "errors": [],
+    "result": "pass"
+  },
+  "repeatNavigation": {
+    "commit": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "viewport": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 2,
+    "states": [
+      {
+        "label": "initial Home",
+        "active": [
+          "CrosswordHomeScene"
+        ],
+        "diagScene": "CrosswordHomeScene",
+        "notifyReadyCount": 1,
+        "homeTransitionStarted": false,
+        "gameTransitionStarted": false,
+        "backing": [
+          1220,
+          2712
+        ]
+      },
+      {
+        "label": "first Game",
+        "active": [
+          "CrosswordGameScene"
+        ],
+        "diagScene": "CrosswordGameScene",
+        "notifyReadyCount": 1,
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": false,
+        "backing": [
+          1220,
+          2712
+        ]
+      },
+      {
+        "label": "returned Home",
+        "active": [
+          "CrosswordHomeScene"
+        ],
+        "diagScene": "CrosswordHomeScene",
+        "notifyReadyCount": 1,
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": true,
+        "backing": [
+          1220,
+          2712
+        ]
+      },
+      {
+        "label": "after second Play tap",
+        "active": [
+          "CrosswordHomeScene"
+        ],
+        "diagScene": "CrosswordHomeScene",
+        "notifyReadyCount": 1,
+        "homeTransitionStarted": true,
+        "gameTransitionStarted": true,
+        "backing": [
+          1220,
+          2712
+        ]
+      }
+    ],
+    "secondPlayOpenedGame": false,
+    "errors": [],
+    "result": "fail: Home remains stuck after Back"
+  }
+}

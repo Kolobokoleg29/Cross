@@ -1,0 +1,205 @@
+[
+ {
+  "path_id": 27,
+  "name": "coins_counter_skin_path.atlas",
+  "bytes": 106,
+  "file": "reference/apk/textassets/coins_counter_skin_path.atlas.bin",
+  "utf8_preview": "coins_counter_skin_path.png\nsize:108,116\nfilter:Linear,Linear\ncoin\nbounds:4,4,100,105\noffsets:5,2,110,110\n"
+ },
+ {
+  "path_id": 28,
+  "name": "coins_counter_5x_tight.skel",
+  "bytes": 5247,
+  "file": "reference/apk/textassets/coins_counter_5x_tight.skel.bin",
+  "utf8_preview": "{���4������0jc\u00074.2.43���rV������a#vC\u0012V���C\u0012V���B���\u0000\u0000\u0001A���\u0000\u0000&../export_project_upd_07/figma_skins/\b./audio\r\u0005coin\u0005coin\u0005coin\u0005coin\u0005coin\u0005coin\u000ecoin_fly_path\nitem_icon\nitem_icon\nitem_icon\nitem_icon\nitem_icon\nitem_icon\r\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u000ffly_path_start\u0000\u0000\u0000\u0000\u0000AI���D���N�"
+ },
+ {
+  "path_id": 107,
+  "name": "hat.atlas",
+  "bytes": 217,
+  "file": "reference/apk/textassets/hat.atlas.bin",
+  "utf8_preview": "hat.png\nsize:596,368\nfilter:Linear,Linear\nbbox\nbounds:381,48,14,14\ncircle\nbounds:4,4,359,359\nhat1\nbounds:367,66,297,125\nrotate:90\nhat2\nbounds:496,181,182,96\nrotate:90\nhat3\nbounds:367,4,10,58\nhat4\nbounds:496,149,18,28\n"
+ },
+ {
+  "path_id": 108,
+  "name": "gift_animation_rays.skel",
+  "bytes": 453,
+  "file": "reference/apk/textassets/gift_animation_rays.skel.bin",
+  "utf8_preview": "\u000b���\u0001������8������\u00074.2.43Ç���\u0012È���5D\b@\u0000D\b@\u0000B���\u0000\u0000\u0001A���\u0000\u0000\u0018../../01 Source/images/\\E:/01 Work/02 Severex/x_SPINE_TASKS/14_Modul Template_Animations/02_Gift_Reward/./01 Source\u0001\u000brays_white\u0002\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0005rays\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������"
+ },
+ {
+  "path_id": 109,
+  "name": "small_box.skel",
+  "bytes": 94320,
+  "file": "reference/apk/textassets/small_box.skel.bin",
+  "utf8_preview": "lvv}\u000f���\u0017\u0012\u00074.2.43���\u000b\u0000\u0000���\u0002���+C���\u0000\u0000C���\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\n./images/\b./audioA\u0005bbox\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0004box\u0010firework_glow_3\u0010firework_glow_3\u0010firework_glow_3\u0010firework_glow_3\bgreen_1\bgreen_1\bgreen_1\bgreen_1\bgreen_1\bgreen_1\bgreen_1\bgreen_1\bgreen_2\bgreen_2\bg"
+ },
+ {
+  "path_id": 110,
+  "name": "gift_explosion.skel",
+  "bytes": 4678,
+  "file": "reference/apk/textassets/gift_explosion.skel.bin",
+  "utf8_preview": "���xv8���qZ���\u00074.2.43���\t\u0000\u0000���\u000b\u0000\u0000C���\u0000\u0000C���\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\"../01_Source/Reward_Up_01/images/���\u0001E:/01 Work/02 Severex/x_SPINE_TASKS/14_Modul Template_Animations/02_Gift_Reward/000 UPDATE STYLE (13-05)/./01_Source/Reward_Up_01\u0007\tbow_full\u000bbow_shadow\u000bbox_bottom\u0012box_bottom_shadow\bbox_top\ffield_shine\finsi"
+ },
+ {
+  "path_id": 111,
+  "name": "module_template_confetti.atlas",
+  "bytes": 499,
+  "file": "reference/apk/textassets/module_template_confetti.atlas.bin",
+  "utf8_preview": "module_template_confetti.png\nsize:296,52\nfilter:Linear,Linear\nBlue\nbounds:95,5,41,40\noffsets:1,1,43,42\nGreen\nbounds:4,4,42,41\noffsets:1,1,44,43\nPurple\nbounds:50,4,41,41\noffsets:1,1,43,43\nRed\nbounds:140,5,41,40\noffsets:1,1,43,42\nYellow\nbounds:185,5,41,40\noffsets:1,1,43,42\nblue_p\nbounds:230,28,17,17\no"
+ },
+ {
+  "path_id": 112,
+  "name": "no_wifi.skel",
+  "bytes": 1451,
+  "file": "reference/apk/textassets/no_wifi.skel.bin",
+  "utf8_preview": "���h\u001a[���o���~\u00074.2.43Æ���\u0000���8������D\u0006���\u0000C������\u0014B���\u0000\u0000\u0001A���\u0000\u0000\n./images/\b./audio\u0005\nno_video2\u0006wifi1\u0006wifi2\u0006wifi3\u0006wifi4\u0004\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\nno_video2\u0000���4\u0003���CI������C<n?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0004end\u0001\u0000\u0000\u0000\u00007\u0000\u0000\u0000>\u001b&\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000�����������"
+ },
+ {
+  "path_id": 113,
+  "name": "IAPProductCatalog",
+  "bytes": 609,
+  "file": "reference/apk/textassets/IAPProductCatalog.bin",
+  "utf8_preview": "{\"appleSKU\":\"\",\"appleTeamID\":\"\",\"enableCodelessAutoInitialization\":false,\"enableUnityGamingServicesAutoInitialization\":false,\"products\":[{\"id\":\"remove_ads\",\"type\":1,\"storeIDs\":[{\"store\":\"AppleAppStore\",\"id\":\"com.severex.wood.puzzle.sort.bottle.water.color.noads\"},{\"store\":\"GooglePlay\",\"id\":\"com.seve"
+ },
+ {
+  "path_id": 114,
+  "name": "no_wifi.atlas",
+  "bytes": 223,
+  "file": "reference/apk/textassets/no_wifi.atlas.bin",
+  "utf8_preview": "no_wifi.png\nsize:352,548\nfilter:Linear,Linear\nno_video2\nbounds:272,105,49,93\nwifi1\nbounds:272,24,79,78\nrotate:90\nwifi2\nbounds:2,8,538,184\nrotate:90\nwifi3\nbounds:188,200,346,130\nrotate:90\nwifi4\nbounds:188,2,196,82\nrotate:90\n"
+ },
+ {
+  "path_id": 115,
+  "name": "PerformanceTestRunSettings",
+  "bytes": 23,
+  "file": "reference/apk/textassets/PerformanceTestRunSettings.bin",
+  "utf8_preview": "{\"MeasurementCount\":-1}"
+ },
+ {
+  "path_id": 116,
+  "name": "PerformanceTestRunInfo",
+  "bytes": 5814,
+  "file": "reference/apk/textassets/PerformanceTestRunInfo.bin",
+  "utf8_preview": "{\"TestSuite\":\"\",\"Date\":0,\"Player\":{\"Development\":false,\"ScreenWidth\":0,\"ScreenHeight\":0,\"ScreenRefreshRate\":0,\"Fullscreen\":false,\"Vsync\":0,\"AntiAliasing\":0,\"Batchmode\":false,\"RenderThreadingMode\":\"MultiThreaded\",\"MtRendering\":false,\"GraphicsJobs\":false,\"GpuSkinning\":false,\"Platform\":\"\",\"ColorSpace\":"
+ },
+ {
+  "path_id": 117,
+  "name": "flags.skel",
+  "bytes": 6916,
+  "file": "reference/apk/textassets/flags.skel.bin",
+  "utf8_preview": "���#���ى/\u001d���\u00074.2.43���LX������ݠ\u0014C���\"���Cp\u0000\u0001B���\u0000\u0000\u0001A���\u0000\u0000\n./images/\u0001\u0001\u0006flags\u0007\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0006flags\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0007flags2\u0001¨Rl��� ���\u0012���\u0015̄?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000B-x\u0018\u0000\u0000������������\u0000\u0001\u0007flags3\u0001������©���<������������?���\u0000"
+ },
+ {
+  "path_id": 118,
+  "name": "firework_upd_1.skel",
+  "bytes": 173222,
+  "file": "reference/apk/textassets/firework_upd_1.skel.bin",
+  "utf8_preview": "G?���\\\u000f���\b���\u00074.2.43Ý���\u0000Ý���\u0000D\u001d���\u0000D\u001d���\u0000B���\u0000\u0000\u0001A���\u0000\u0000\u000b../images/\b./audio���\u0001\u0005bbox\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_1\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0007blue_2\u0010firework_glow_3\u0010firework_glow_3\u0010firework_glow"
+ },
+ {
+  "path_id": 119,
+  "name": "BillingMode",
+  "bytes": 29,
+  "file": "reference/apk/textassets/BillingMode.bin",
+  "utf8_preview": "{\"androidStore\":\"GooglePlay\"}"
+ },
+ {
+  "path_id": 120,
+  "name": "firework_upd_1.atlas",
+  "bytes": 433,
+  "file": "reference/apk/textassets/firework_upd_1.atlas.bin",
+  "utf8_preview": "firework_upd_1.png\nsize:244,256\nfilter:Linear,Linear\nbbox\nbounds:106,129,14,14\nblue_1\nbounds:98,4,74,55\nblue_2\nbounds:4,128,98,124\nfirework_glow_3\nbounds:201,104,56,36\nrotate:90\nfirework_glow_purple\nbounds:173,136,24,24\nfirework_star\nbounds:106,192,66,60\ngreen_1\nbounds:176,164,88,48\nrotate:90\ngreen_"
+ },
+ {
+  "path_id": 121,
+  "name": "gift_reward.atlas",
+  "bytes": 810,
+  "file": "reference/apk/textassets/gift_reward.atlas.bin",
+  "utf8_preview": "gift_reward.png\nsize:1460,556\nfilter:Linear,Linear\nbow_full\nbounds:1343,230,238,113\nrotate:90\nbow_shadow\nbounds:1305,303,165,34\noffsets:1,1,167,36\nrotate:90\nbox_bottom\nbounds:1047,254,254,214\noffsets:1,1,256,216\nbox_bottom_shadow\nbounds:1047,28,247,75\noffsets:1,1,249,77\nbox_top\nbounds:1047,107,272,1"
+ },
+ {
+  "path_id": 122,
+  "name": "hint_word_FX.skel",
+  "bytes": 26732,
+  "file": "reference/apk/textassets/hint_word_FX.skel.bin",
+  "utf8_preview": "5w���������A\u000b^\u00074.2.43������\u0000\u0000���\u0004\u0000\u0000Bp\u0000\u0000B���\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\u0001\b./audioH\u0005bbox\u0004box\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circle\u0007Circl"
+ },
+ {
+  "path_id": 123,
+  "name": "no_video.atlas",
+  "bytes": 127,
+  "file": "reference/apk/textassets/no_video.atlas.bin",
+  "utf8_preview": "no_video.png\nsize:556,376\nfilter:Linear,Linear\nno_video1\nbounds:2,2,501,372\noffsets:1,0,502,373\nno_video2\nbounds:505,281,49,93\n"
+ },
+ {
+  "path_id": 124,
+  "name": "hat.skel",
+  "bytes": 3133,
+  "file": "reference/apk/textassets/hat.skel.bin",
+  "utf8_preview": "���I*������j������\u00074.2.43���3���\u0000���3���\u0000C������\u0000C������\u0000B���\u0000\u0000\u0001A���\u0000\u0000\t./images\b./audio\u0007\u0005bbox\u0004box\u0007circle\u0005hat1\u0005hat2\u0005hat3\u0005hat4\n\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0005main\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0005hat1\u0001\u0000\u0000\u0000\u0000(E.\u000eC\u0007\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0005h"
+ },
+ {
+  "path_id": 125,
+  "name": "flags.atlas",
+  "bytes": 89,
+  "file": "reference/apk/textassets/flags.atlas.bin",
+  "utf8_preview": "flags.png\nsize:420,248\nfilter:Linear,Linear\nflags\nbounds:4,4,411,240\noffsets:0,0,414,240\n"
+ },
+ {
+  "path_id": 126,
+  "name": "gift_animation.skel",
+  "bytes": 8204,
+  "file": "reference/apk/textassets/gift_animation.skel.bin",
+  "utf8_preview": "8������\u001e\u001a���\fJ\u00074.2.43���\t\u0000\u0000���\u000b\u0000\u0000C���\u0000\u0000C���\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\"../01_Source/Reward_Up_01/images/���\u0001E:/01 Work/02 Severex/x_SPINE_TASKS/14_Modul Template_Animations/02_Gift_Reward/000 UPDATE STYLE (13-05)/./01_Source/Reward_Up_01\t\tbow_full\u000bbow_shadow\u000bbox_bottom\u0012box_bottom_shadow\bbox_top\ffield_shine\finsi"
+ },
+ {
+  "path_id": 127,
+  "name": "word_FX.atlas",
+  "bytes": 91,
+  "file": "reference/apk/textassets/word_FX.atlas.bin",
+  "utf8_preview": "word_FX.png\nsize:32,20\nfilter:Linear,Linear\nCircle\nbounds:18,4,12,12\nbbox\nbounds:2,2,14,14\n"
+ },
+ {
+  "path_id": 128,
+  "name": "particles_explosion.skel",
+  "bytes": 9420,
+  "file": "reference/apk/textassets/particles_explosion.skel.bin",
+  "utf8_preview": "���,���\u000b���~������\u00074.2.43\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\u0018../../01 Source/images/\\E:/01 Work/02 Severex/x_SPINE_TASKS/14_Modul Template_Animations/02_Gift_Reward/./01 Source\u0017\tpartic_2\tpartic_2\tpartic_2\tpartic_2\tpartic_2\tpartic_2\tpartic_2\tpartic_2\fradial_glow\u000eribbon_partic\u000eribbon_partic\u000eribbon_partic\u000eri"
+ },
+ {
+  "path_id": 129,
+  "name": "small_box.atlas",
+  "bytes": 522,
+  "file": "reference/apk/textassets/small_box.atlas.bin",
+  "utf8_preview": "small_box.png\nsize:148,632\nfilter:Linear,Linear\nbbox\nbounds:95,613,14,14\nblue_1\nbounds:74,614,17,13\nblue_2\nbounds:63,585,24,30\nrotate:90\nfirework_glow_3\nbounds:4,594,28,18\ngreen_1\nbounds:48,615,22,12\ngreen_2\nbounds:4,616,20,11\nmedal_4\nbounds:4,553,36,36\norange_2\nbounds:28,616,16,11\noffsets:0,1,16,12"
+ },
+ {
+  "path_id": 130,
+  "name": "LineBreaking Leading Characters",
+  "bytes": 95,
+  "file": "reference/apk/textassets/LineBreaking_Leading_Characters.bin",
+  "utf8_preview": "﻿([｛〔〈《「『【〘〖〝‘“｟«$—…‥〳〴〵\\［（{£¥\"々〇＄￥￦ #"
+ },
+ {
+  "path_id": 131,
+  "name": "confetti_fountain.skel",
+  "bytes": 29529,
+  "file": "reference/apk/textassets/confetti_fountain.skel.bin",
+  "utf8_preview": "E)3\u001e���������3\u00074.2.43\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\u000b../images/\b./audio5\u0005Blue\u0005Blue\u0005Blue\u0005Blue\u0005Blue\u0005Blue\u0005Blue\u0007blue_p\u0007blue_p\u0006Green\u0006Green\u0006Green\u0006Green\u0006Green\u0006Green\bgreen_p\bgreen_p\bgreen_p\bgreen_p\bgreen_p\u0010particle_path_1\u0010particle_path_2\u0010particle_path_3\u0010particle_path_4\u0010particle_path_5\u0010particle_path_6\u0010particle"
+ },
+ {
+  "path_id": 132,
+  "name": "no_video.skel",
+  "bytes": 1033,
+  "file": "reference/apk/textassets/no_video.skel.bin",
+  "utf8_preview": "������\u0014���T���Bx\u00074.2.43\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000B���\u0000\u0000\u0001A���\u0000\u0000\n./images/\b./audio\u0002\nno_video1\nno_video2\u0004\u0005root\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\nno_video2\u0000���4\u0003���C\u0000������C3O���?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0004end\u0001\u0000\u0000\u0000\u00007\u0000\u0000\u0000>\u001b&\u0000?���\u0000\u0000?���\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000������������\u0000\u0001\u0006start\u0001\u0000\u0000\u0000\u0000���\u0000\u0000\u0000B:g�"
+ },
+ {
+  "path_id": 133,
+  "name": "LineBreaking Following Characters",
+  "bytes": 269,
+  "file": "reference/apk/textassets/LineBreaking_Following_Characters.bin",
+  "utf8_preview": "﻿)]｝〕〉》」』】〙〗〟’”｠»ヽヾーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々〻‐゠–〜?!‼⁇⁈⁉・、%,.:;。！？］）：；＝}¢°\"†‡℃〆％，．"
+ }
+]

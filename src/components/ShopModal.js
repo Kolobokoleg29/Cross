@@ -2,7 +2,7 @@
 import Phaser from 'phaser';
 import { devLog } from '../utils/logger.js';
 import { UIBuilder } from '../utils/UIBuilder.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { soundManager } from '../utils/SoundManager.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { economy, purchases } from '../repositories/index.js';
@@ -174,13 +174,17 @@ export default class ShopModal {
         this.isProcessing = true;
         this.showBlockingOverlay();
 
-        const yandex = YandexManager.getInstance();
+        const platformManager = platform;
         this.showToast('Открытие кассы...');
 
         AnalyticsManager.logEvent('purchase_started', { product_id: product.id, product_type: product.type });
 
         try {
-            const purchase = await yandex.purchaseProduct(product.id);
+            if (!platform.capabilities.purchases) {
+                throw new Error('Покупки на этой платформе пока не настроены');
+            }
+
+            const purchase = await platformManager.purchaseProduct(product.id);
 
             AnalyticsManager.logEvent('purchase_success', { product_id: product.id });
 
@@ -192,7 +196,7 @@ export default class ShopModal {
             // покупка оставалась непотреблённой и могла быть засчитана повторно при следующем
             // restorePurchases(), задваивая награду.
             if (product.consumable) {
-                const consumed = await yandex.consumePurchase(purchase.purchaseToken);
+                const consumed = await platformManager.consumePurchase(purchase.purchaseToken);
                 if (!consumed) {
                     throw new Error('Не удалось подтвердить покупку (consumePurchase). Попробуйте ещё раз.');
                 }
@@ -203,7 +207,7 @@ export default class ShopModal {
 
             // Синхронизация с облаком
             try {
-                await yandex.saveData();
+                await platformManager.saveData();
                 devLog('[ShopModal] Данные синхронизированы с облаком после покупки');
             } catch (saveError) {
                 console.warn('[ShopModal] Не удалось синхронизировать с облаком:', saveError);

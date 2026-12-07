@@ -1,0 +1,23 @@
+{
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "runs": [
+    {
+      "scenario": "desktop-physical-keyboard-save-restore",
+      "restored": true,
+      "letter": "Г",
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    },
+    {
+      "scenario": "desktop-mouse-one-tap",
+      "oneTapOneLetter": true,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "severexRequests": []
+}

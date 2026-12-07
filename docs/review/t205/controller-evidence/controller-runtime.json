@@ -1,0 +1,197 @@
+{
+  "review": "R-016",
+  "task": "T-205",
+  "kind": "independent-controller-verification",
+  "date": "2026-12-07",
+  "workerHead": "b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3",
+  "implementationEvidence": "59e1716148b695b46db51485f975281c02951fe2",
+  "browser": "Chromium 158.0.8127.0 via Playwright 1.58.2, direct CDP touch/keyboard",
+  "baseUrl": "http://127.0.0.1:3003/",
+  "touchPersistence": {
+    "debounceMs": 300,
+    "debounceOneCommit": true,
+    "exactRefreshResume": true,
+    "immediateBackOneCommit": true,
+    "exactBackResume": true,
+    "pagehideOneCommit": true,
+    "exactPagehideResume": true,
+    "completed": {
+      "levelComplete": true,
+      "rewardClaimed": true,
+      "rewardCoins": 0,
+      "statsLevelsCompleted": 1,
+      "attemptClosed": true,
+      "repeatedRenderNoWrite": true,
+      "refreshNoDuplicate": true,
+      "replayStartsClean": true
+    },
+    "repeatedCycles": [
+      {
+        "cycle": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ],
+        "notifyReadyCount": 1,
+        "cleanReplay": true
+      },
+      {
+        "cycle": 2,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ],
+        "notifyReadyCount": 1,
+        "cleanReplay": true
+      },
+      {
+        "cycle": 3,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ],
+        "notifyReadyCount": 1,
+        "cleanReplay": true
+      },
+      {
+        "cycle": 4,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ],
+        "notifyReadyCount": 1,
+        "cleanReplay": true
+      },
+      {
+        "cycle": 5,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ],
+        "notifyReadyCount": 1,
+        "cleanReplay": true
+      }
+    ],
+    "finalActiveScenes": [
+      "CrosswordHomeScene"
+    ],
+    "notifyReadyCount": 1,
+    "legacyGameEconomy": "{\"coins\":100,\"marker\":\"sentinel\"}",
+    "bodyText": "",
+    "canvasText": "",
+    "expectedAnswersAbsentFromAccessibility": true,
+    "expectedAnswersAbsentFromUnrevealedSave": true,
+    "screenshots": [
+      "controller-initial-390x844.png",
+      "controller-midword-before-refresh-390x844.png",
+      "controller-midword-after-refresh-390x844.png",
+      "controller-complete-390x844.png",
+      "controller-cycles-home-390x844.png"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "externalRequests": [],
+    "severexRequests": [],
+    "immediateBackSameBrowserTask": true,
+    "backAutomationWallMs": 578,
+    "backTimingNote": "Input and returnHome ran in one page.evaluate task, so the 300 ms timer could not fire first; wall time includes Playwright/WebGL overhead."
+  },
+  "desktop": {
+    "physicalCyrillicKey": "Г",
+    "physicalSaveRestore": true,
+    "mouseNavigation": true,
+    "activeScenes": [
+      "CrosswordGameScene"
+    ],
+    "notifyReadyCount": 1,
+    "screenshots": [
+      "controller-desktop-physical-before-refresh.png",
+      "controller-desktop-physical-restored.png"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": []
+  },
+  "corruption": {
+    "safeDefaults": true,
+    "backupReason": "invalid-json",
+    "boundedBackup": true,
+    "gameplayContinued": true,
+    "laterValidCommit": true,
+    "backWorked": true,
+    "pageErrors": [],
+    "intentionalStorageErrorLogs": 0
+  },
+  "quota": {
+    "simulated": "QuotaExceededError on web:cross:save:v1",
+    "status": "memory-only",
+    "inMemoryAttemptRetained": true,
+    "gameplayContinued": true,
+    "backWorked": true,
+    "pageErrors": [],
+    "intentionalStorageErrorLogs": 1
+  },
+  "twoTab": {
+    "liveSequentialStorageEvents": true,
+    "actualRepositoryInBothTabs": true,
+    "tabAtoB": true,
+    "tabBtoA": true,
+    "invalidEventIgnored": true,
+    "finalCoinsInBothTabs": 5,
+    "durableDocumentValidJson": true,
+    "simultaneousConflictStress": false,
+    "policy": "documented last-write-wins; no merge/CRDT/cloud guarantee"
+  },
+  "decision": "accepted",
+  "commands": {
+    "checkout": "detached clean checkout of b0107a2f6c02fb0a830b1ac6663c0fb73fbba3a3",
+    "npmCi": "pass; 80 packages; 5 pre-existing dev-tree advisories (2 moderate, 1 high, 2 critical)",
+    "npmTest": "pass; 92/92 tests in 7 files",
+    "validateLevels": "pass; 1 production puzzle + 10 dev fixtures, 11 total; expected UNUSED_DEV_SYMBOL warning",
+    "buildAll": "pass; Yandex, VK, OK, Web; expected large-chunk warning",
+    "diffCheck": "pass"
+  },
+  "scope": {
+    "ancestry": "pass: control base 95f05ce and T-204 implementation/report are ancestors; worker HEAD b0107a2",
+    "changedFileCount": 32,
+    "productionFiles": [
+      "src/repositories/CrosswordProgressRepository.js",
+      "src/game/EconomyService.js",
+      "src/repositories/StorageAdapter.js",
+      "src/scenes/CrosswordGameScene.js"
+    ],
+    "testFiles": [
+      "tests/crossword-progress-repository.test.js",
+      "tests/crossword-scene-lifecycle.test.js",
+      "tests/crossword-ui-view-models.test.js"
+    ],
+    "quotePuzzleModelChanged": false,
+    "quotePuzzleModelImports": [],
+    "oncePerPuzzlePresent": false,
+    "t206aStartedByWorker": false,
+    "legacySavesReadOrModifiedAsCrossState": false,
+    "scanwordOrIntersectionMechanicsAdded": false
+  },
+  "artifactVerification": {
+    "workerArtifactCount": 24,
+    "workerArtifacts": "all 24 files present; all 5 JSON parsed; all 9 PNG and 10 WebM signatures valid",
+    "controllerArtifactCount": 12,
+    "controllerArtifacts": [
+      "controller-runtime.json",
+      "controller-initial-390x844.png",
+      "controller-midword-before-refresh-390x844.png",
+      "controller-midword-after-refresh-390x844.png",
+      "controller-complete-390x844.png",
+      "controller-cycles-home-390x844.png",
+      "controller-desktop-physical-before-refresh.png",
+      "controller-desktop-physical-restored.png",
+      "controller-corruption-recovered-home.png",
+      "controller-quota-home.png",
+      "controller-two-tab-a.png",
+      "controller-two-tab-b.png"
+    ]
+  },
+  "knownNonBlockingNotes": [
+    "Chromium-only headless verification; physical handsets and other engines were not available.",
+    "Two-tab live verification covered sequential storage events, not simultaneous stale-write stress; documented policy is last-write-wins without merge/CRDT/cloud.",
+    "Quota/SecurityError behavior was simulated; no physically exhausted browser profile was used.",
+    "Tutorial reward is authored as 0; nonzero economy is covered through transaction tests/service probes, not a production reward UI.",
+    "Five dev-tree npm advisories, expected UNUSED_DEV_SYMBOL validator warning and Vite large-chunk warning remain unchanged."
+  ]
+}

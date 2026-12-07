@@ -1,0 +1,360 @@
+{
+  "review": "R-014",
+  "date": "2026-12-07",
+  "workerHead": "2c67709fbbf458a8eedb6312c08ea71ee01690f3",
+  "implementation": "b04ed92392cc10b955f0975475cac0c0c1fe68cb",
+  "browser": "Chromium 158.0.8127.0 via Playwright Core, independent controller run",
+  "baseUrl": "http://localhost:3003/",
+  "viewports": [
+    {
+      "viewport": "360x640",
+      "pointer": "mouse",
+      "dpr": 2,
+      "initialCanvas": {
+        "logical": [
+          610,
+          1356
+        ],
+        "backing": [
+          1220,
+          2712
+        ],
+        "css": [
+          287.890625,
+          640
+        ]
+      },
+      "homeToGame": true,
+      "wrongCorrection": true,
+      "wrongPixels": {
+        "key": 1052,
+        "cell": 963
+      },
+      "correctedPixels": {
+        "key": 0,
+        "cell": 0
+      },
+      "backspace": true,
+      "next": true,
+      "completion": true,
+      "inputAfterCompletionIgnored": true,
+      "oneTapOneInput": true,
+      "touchProbe": {
+        "homeToGameByTouch": true,
+        "oneTouchOneInput": true,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г"
+      },
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "bodyText": "",
+      "canvasText": "",
+      "accessibilityExpectedAnswers": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalRequests": [],
+      "severexRequests": [],
+      "screenshots": [
+        "controller-game-360x640.png",
+        "controller-complete-360x640.png"
+      ],
+      "video": null
+    },
+    {
+      "viewport": "390x844",
+      "pointer": "touch",
+      "dpr": 2,
+      "initialCanvas": {
+        "logical": [
+          610,
+          1356
+        ],
+        "backing": [
+          1220,
+          2712
+        ],
+        "css": [
+          379.671875,
+          844
+        ]
+      },
+      "homeToGame": true,
+      "wrongCorrection": true,
+      "wrongPixels": {
+        "key": 1813,
+        "cell": 1636
+      },
+      "correctedPixels": {
+        "key": 0,
+        "cell": 0
+      },
+      "backspace": true,
+      "next": true,
+      "completion": true,
+      "inputAfterCompletionIgnored": true,
+      "oneTapOneInput": true,
+      "touchProbe": {
+        "homeToGameByTouch": true,
+        "oneTouchOneInput": true,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г"
+      },
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "bodyText": "",
+      "canvasText": "",
+      "accessibilityExpectedAnswers": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalRequests": [],
+      "severexRequests": [],
+      "screenshots": [
+        "controller-game-390x844.png",
+        "controller-complete-390x844.png"
+      ],
+      "video": "controller-flow-390x844.webm"
+    },
+    {
+      "viewport": "596x1280",
+      "pointer": "mouse",
+      "dpr": 1,
+      "initialCanvas": {
+        "logical": [
+          610,
+          1356
+        ],
+        "backing": [
+          610,
+          1356
+        ],
+        "css": [
+          575.796875,
+          1280
+        ]
+      },
+      "homeToGame": true,
+      "wrongCorrection": true,
+      "wrongPixels": {
+        "key": 853,
+        "cell": 742
+      },
+      "correctedPixels": {
+        "key": 0,
+        "cell": 0
+      },
+      "backspace": true,
+      "next": true,
+      "completion": true,
+      "inputAfterCompletionIgnored": true,
+      "oneTapOneInput": true,
+      "touchProbe": {
+        "homeToGameByTouch": true,
+        "oneTouchOneInput": true,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г"
+      },
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "bodyText": "",
+      "canvasText": "",
+      "accessibilityExpectedAnswers": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalRequests": [],
+      "severexRequests": [],
+      "screenshots": [
+        "controller-game-596x1280.png",
+        "controller-complete-596x1280.png"
+      ],
+      "video": null
+    },
+    {
+      "viewport": "desktop-1440x1000",
+      "pointer": "mouse",
+      "dpr": 1,
+      "initialCanvas": {
+        "logical": [
+          610,
+          1356
+        ],
+        "backing": [
+          610,
+          1356
+        ],
+        "css": [
+          449.84375,
+          1000
+        ]
+      },
+      "homeToGame": true,
+      "wrongCorrection": true,
+      "wrongPixels": {
+        "key": 659,
+        "cell": 568
+      },
+      "correctedPixels": {
+        "key": 0,
+        "cell": 0
+      },
+      "backspace": true,
+      "next": true,
+      "completion": true,
+      "inputAfterCompletionIgnored": true,
+      "oneTapOneInput": true,
+      "touchProbe": null,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "bodyText": "",
+      "canvasText": "",
+      "accessibilityExpectedAnswers": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalRequests": [],
+      "severexRequests": [],
+      "screenshots": [
+        "controller-game-desktop-1440x1000.png",
+        "controller-complete-desktop-1440x1000.png"
+      ],
+      "video": null
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "externalRequests": [],
+  "severexRequests": [],
+  "repeatedNavigation": {
+    "virtualCycles": [
+      {
+        "cycle": 1,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г",
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 2,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г",
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 3,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г",
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 4,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г",
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 5,
+        "revision": 1,
+        "uiInputCount": 1,
+        "entered": "Г",
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      }
+    ],
+    "physicalCycles": [
+      {
+        "cycle": 1,
+        "revisionAfterOnePhysicalLetter": 1,
+        "inputAfterOnePhysicalLetter": 1,
+        "physicalLetterWhileHidden": true,
+        "physicalEnterWhileHidden": true,
+        "escapeRestoresKeyboard": true,
+        "notifyReadyCount": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 2,
+        "revisionAfterOnePhysicalLetter": 1,
+        "inputAfterOnePhysicalLetter": 1,
+        "physicalLetterWhileHidden": true,
+        "physicalEnterWhileHidden": true,
+        "escapeRestoresKeyboard": true,
+        "notifyReadyCount": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 3,
+        "revisionAfterOnePhysicalLetter": 1,
+        "inputAfterOnePhysicalLetter": 1,
+        "physicalLetterWhileHidden": true,
+        "physicalEnterWhileHidden": true,
+        "escapeRestoresKeyboard": true,
+        "notifyReadyCount": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 4,
+        "revisionAfterOnePhysicalLetter": 1,
+        "inputAfterOnePhysicalLetter": 1,
+        "physicalLetterWhileHidden": true,
+        "physicalEnterWhileHidden": true,
+        "escapeRestoresKeyboard": true,
+        "notifyReadyCount": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      },
+      {
+        "cycle": 5,
+        "revisionAfterOnePhysicalLetter": 1,
+        "inputAfterOnePhysicalLetter": 1,
+        "physicalLetterWhileHidden": true,
+        "physicalEnterWhileHidden": true,
+        "escapeRestoresKeyboard": true,
+        "notifyReadyCount": 1,
+        "activeScenes": [
+          "CrosswordGameScene"
+        ]
+      }
+    ],
+    "finalNotifyReadyCount": 1,
+    "finalActiveScenes": [
+      "CrosswordHomeScene"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "externalRequests": []
+  }
+}

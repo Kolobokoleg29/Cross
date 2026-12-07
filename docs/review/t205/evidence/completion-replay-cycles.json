@@ -1,0 +1,19 @@
+{
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "viewport": "390x844 DPR2",
+  "touchComplete": true,
+  "completedWritten": true,
+  "rewardClaimed": true,
+  "rewardCoins": 0,
+  "attemptClosed": true,
+  "replayFresh": true,
+  "replayRewardNotDuplicated": true,
+  "legacyGameEconomyUnchanged": true,
+  "fiveNavigationCycles": true,
+  "activeScenes": [
+    "CrosswordHomeScene"
+  ],
+  "notifyReadyCount": 1,
+  "consoleErrors": [],
+  "externalRequests": []
+}

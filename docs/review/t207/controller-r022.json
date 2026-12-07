@@ -1,0 +1,56 @@
+{
+  "task": "T-207",
+  "review": "R-022",
+  "date": "2026-12-07",
+  "result": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "previousReviewHead": "08a6287058f280c596e5e408b24e6740128a58e3",
+  "implementationSha": "69b85c14283382714bcd52f4274570ca72b4ff4e",
+  "reportHead": "69de0794b03db9542bc78f77ae205f33e6b98a46",
+  "scope": {
+    "ordinaryFastForwardAndHistory": true,
+    "commitsAfterPreviousReviewHead": 4,
+    "frozenFilesUnchanged": true,
+    "t208Started": false,
+    "diffCheck": "pass",
+    "details": "Exactly four ordinary commits over R-021 HEAD: 50/50 disabled-state precedence, base rewarded fallback, Russian review pluralization, and worker report/evidence. QuotePuzzleModel, validator, production content/runtime content and EconomyService remain byte-identical to the R-021 base."
+  },
+  "cleanCheckout": {
+    "npmCi": "pass",
+    "npmTest": { "result": "pass", "passed": 116, "total": 116, "testFiles": 11 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+    "productionBundleIsolation": "pass: dev fixture IDs/devPuzzle absent in all four bundles",
+    "npmAudit": "5 pre-existing dev-tree advisories; no dependency changes"
+  },
+  "r021Corrections": {
+    "fiftyFiftyDisabledPrecedence": {
+      "result": "pass",
+      "source": "CyrillicKeyboard applies keyState.set(letter, disabled) for every disabled letter, overriding prior wrong/correct states.",
+      "componentTest": "Previously wrong and correct excluded keys now resolve to disabled #718098 and their callbacks are blocked.",
+      "runtime": "In a fresh controller browser context, П (correct in q2) and Ю (wrong in q3) were both gray #718098 after applying q1 50/50. Entries, exclusions and disabled colors survived refresh; inventory remained 3/1/0 and the applied answer remained consumed exactly once."
+    },
+    "basePlatformRewardFallback": {
+      "result": "pass",
+      "source": "BasePlatformAdapter.showRewardedVideo now calls only onError/onClose and never onReward.",
+      "directRuntimeProbe": { "rewardCalls": 0, "closeCalls": 1, "errorCalls": 1 }
+    },
+    "reviewPluralization": {
+      "result": "pass",
+      "unitCoverage": "Pluralization returns 1 ошибка, 2–4 ошибки, 5+ ошибок, with 11–14 treated as ошибок.",
+      "runtime": "A fresh production tutorial attempt with five wrong cells consumed one review and rendered exactly: В этом уровне есть 5 ошибок. Проверьте уровень и найдите все ошибки."
+    }
+  },
+  "controllerEvidence": [
+    "docs/review/t207/controller-evidence/controller-r022.json",
+    "docs/review/t207/controller-evidence/controller-r022-5050-prior-states.png",
+    "docs/review/t207/controller-evidence/controller-r022-5050-refresh.png",
+    "docs/review/t207/controller-evidence/controller-r022-review-five.png"
+  ],
+  "acceptedBoundaries": [
+    "T-208 is unblocked as the next separately scoped assignment; it is not started by this acceptance.",
+    "Native partner ad playback was not available; callback paths were exercised with mocks/direct adapter probes.",
+    "T-207 HelpService and repository additions are accepted as scoped. The R-020 full browser evidence remains valid for unaffected paths; R-022 independently rechecks all three corrected defects.",
+    "Existing chunk-size, dev-fixture validator and npm audit warnings remain non-blocking."
+  ]
+}

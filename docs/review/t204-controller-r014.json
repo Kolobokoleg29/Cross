@@ -1,0 +1,172 @@
+{
+  "review": "R-014",
+  "date": "2026-12-07",
+  "task": "T-204",
+  "decision": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "workerHead": "2c67709fbbf458a8eedb6312c08ea71ee01690f3",
+  "implementationCommit": "b04ed92392cc10b955f0975475cac0c0c1fe68cb",
+  "workerReportCommit": "2c67709fbbf458a8eedb6312c08ea71ee01690f3",
+  "baseCommit": "b4282fd4db3e156185e78520054314e2d74627fc",
+  "controlMergeCommit": "d77426febead5295ab0f106e410bac57d5c5e7f6",
+  "scope": {
+    "ancestry": "pass: b4282fd is the direct base of b04ed92; 2c67709 is its direct report child; the published worker branch descends from the control assignment; merge completed without force-push",
+    "changedFileCount": 22,
+    "diffCheck": "pass",
+    "productionFiles": [
+      "src/scenes/CrosswordGameScene.js",
+      "src/components/crossword/QuoteView.js",
+      "src/components/crossword/AnswerRowsView.js",
+      "src/components/crossword/CluePanel.js",
+      "src/components/crossword/CyrillicKeyboard.js",
+      "src/game/crosswordUiViewModels.js"
+    ],
+    "testFiles": [
+      "tests/crossword-scene-lifecycle.test.js",
+      "tests/crossword-ui-components.test.js",
+      "tests/crossword-ui-view-models.test.js"
+    ],
+    "workerReportAndEvidenceFiles": 13,
+    "quotePuzzleModelChanged": false,
+    "quotePuzzleModelImports": [],
+    "oncePerPuzzlePresent": false,
+    "t205StartedByWorker": false,
+    "scanwordOrIntersectionMechanicsAdded": false,
+    "devRuntimeFixturesAdded": false
+  },
+  "independentVerification": {
+    "checkout": "detached clean checkout of 2c67709fbbf458a8eedb6312c08ea71ee01690f3",
+    "npmCi": "pass; 5 pre-existing dev-tree advisories (2 moderate, 1 high, 2 critical)",
+    "npmTest": "pass; 76/76 tests in 6 files",
+    "validateLevels": "pass; 1 production puzzle and 10 valid dev fixtures, 11 total; expected dev-only UNUSED_DEV_SYMBOL warning",
+    "buildAll": "pass; Yandex, VK, OK and Web; pre-existing Vite large-chunk warning",
+    "diffCheck": "pass",
+    "sourceBoundary": "pass: UI calls selectAnswer/selectCell/inputLetter/backspace/getState; no hint/review/50-50/restore calls, no expected-answer access, no storage/platform/SDK/analytics/network imports, no legacy scene activation",
+    "modelVerification": "pass: QuotePuzzleModel.js is byte-identical to the accepted T-203 version and remains import-free"
+  },
+  "browserAcceptance": {
+    "browser": "Chromium 158.0.8127.0 via Playwright Core, independent controller run",
+    "url": "http://localhost:3003/",
+    "runtimeEvidence": "docs/review/t204/controller-evidence/controller-runtime.json",
+    "viewports": [
+      {
+        "viewport": "360x640",
+        "dpr": 2,
+        "fullFlow": "mouse; touch Home/Game and one-touch/one-input probe",
+        "logicalCanvas": [610, 1356],
+        "canvasBacking": [1220, 2712],
+        "canvasCss": [287.890625, 640],
+        "completion": true,
+        "wrongCorrection": true,
+        "backspace": true,
+        "next": true,
+        "oneInputPerAction": true,
+        "notifyReadyCount": 1,
+        "activeScenesAtGameCheckpoint": ["CrosswordGameScene"]
+      },
+      {
+        "viewport": "390x844",
+        "dpr": 2,
+        "fullFlow": "touch, with video; additional touch Home/Game and one-touch/one-input probe",
+        "logicalCanvas": [610, 1356],
+        "canvasBacking": [1220, 2712],
+        "canvasCss": [379.671875, 844],
+        "completion": true,
+        "wrongCorrection": true,
+        "backspace": true,
+        "next": true,
+        "oneInputPerAction": true,
+        "notifyReadyCount": 1,
+        "activeScenesAtGameCheckpoint": ["CrosswordGameScene"]
+      },
+      {
+        "viewport": "596x1280",
+        "dpr": 1,
+        "fullFlow": "mouse; touch Home/Game and one-touch/one-input probe",
+        "logicalCanvas": [610, 1356],
+        "canvasBacking": [610, 1356],
+        "canvasCss": [575.796875, 1280],
+        "completion": true,
+        "wrongCorrection": true,
+        "backspace": true,
+        "next": true,
+        "oneInputPerAction": true,
+        "notifyReadyCount": 1,
+        "activeScenesAtGameCheckpoint": ["CrosswordGameScene"]
+      },
+      {
+        "viewport": "desktop-1440x1000",
+        "dpr": 1,
+        "fullFlow": "mouse",
+        "logicalCanvas": [610, 1356],
+        "canvasBacking": [610, 1356],
+        "canvasCss": [449.84375, 1000],
+        "completion": true,
+        "wrongCorrection": true,
+        "backspace": true,
+        "next": true,
+        "oneInputPerAction": true,
+        "notifyReadyCount": 1,
+        "activeScenesAtGameCheckpoint": ["CrosswordGameScene"]
+      }
+    ],
+    "visualWrongState": "pass: independent pixel checks found red wrong-key/wrong-cell regions after a wrong letter and zero corresponding red pixels after correction",
+    "completionInputGuard": "pass: after levelComplete, a further key tap left fieldRevision and uiInputCount unchanged",
+    "repeatedVirtualNavigation": "pass: 5/5 Home -> Game -> Home cycles; each fresh game accepted exactly one virtual-key input, fieldRevision=1, uiInputCount=1, one active scene",
+    "repeatedPhysicalNavigation": "pass: 5/5 cycles; physical letter while screen keyboard hidden, physical Enter while hidden, Escape show/hide, one letter produced fieldRevision=1/uiInputCount=1",
+    "finalActiveScenes": ["CrosswordHomeScene"],
+    "notifyReadyCount": 1,
+    "bodyText": "",
+    "canvasText": "",
+    "expectedAnswersInAccessibilityTree": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "externalRequests": [],
+    "severexRequests": []
+  },
+  "artifactVerification": {
+    "workerArtifactCount": 12,
+    "workerArtifacts": "all 12 files present under docs/review/t204/evidence; all PNG/WebM files have valid signatures; browser and physical-keyboard JSON parsed",
+    "controllerArtifactCount": 12,
+    "controllerArtifacts": [
+      "docs/review/t204/controller-evidence/controller-runtime.json",
+      "docs/review/t204/controller-evidence/controller-flow-390x844.webm",
+      "docs/review/t204/controller-evidence/controller-game-360x640.png",
+      "docs/review/t204/controller-evidence/controller-complete-360x640.png",
+      "docs/review/t204/controller-evidence/controller-game-390x844.png",
+      "docs/review/t204/controller-evidence/controller-complete-390x844.png",
+      "docs/review/t204/controller-evidence/controller-game-596x1280.png",
+      "docs/review/t204/controller-evidence/controller-complete-596x1280.png",
+      "docs/review/t204/controller-evidence/controller-game-desktop-1440x1000.png",
+      "docs/review/t204/controller-evidence/controller-complete-desktop-1440x1000.png",
+      "docs/review/t204/controller-evidence/controller-wrong-390x844.png",
+      "docs/review/t204/controller-evidence/controller-cycles-home-390x844.png"
+    ],
+    "deterministicScreenshotMatches": {
+      "game-390x844.png": "controller-game-390x844.png is byte-identical to worker evidence; sha256 461ff4cf4e6f33418af87f3e1cc3c692dfc5bd3444cdf0019f350d29140ab8e5",
+      "complete-390x844.png": "controller-complete-390x844.png is byte-identical to worker evidence; sha256 a7ca32d5ccfabc0b9017581d437502d4f3672556f97d46b202231ed517cd387e"
+    }
+  },
+  "acceptedScope": {
+    "ui": "QuoteView, AnswerRowsView, CluePanel and full ЙЦУКЕН keyboard driven only by accepted QuotePuzzleModel state",
+    "input": "touch/mouse pointerup actions without double input, physical Cyrillic/Backspace/Enter/Escape, hidden-screen-keyboard physical input",
+    "data": "production tutorial_ru loaded by id; presentation line/compose metadata kept outside the frozen model",
+    "notIncluded": [
+      "storage/saves/progress/economy/inventory",
+      "hint/review/50-50 controls or acquisition",
+      "Fact/Win/rewards/Next/unlock logic",
+      "production content pack or four-mode runtime loader",
+      "legacy scenes/WordWheel/VictoryModal",
+      "scanword grids/intersections/new rules",
+      "T-205 or later work"
+    ]
+  },
+  "knownNonBlockingNotes": [
+    "Headless Chromium with emulated touch/mouse was used; physical handsets and other browser engines were not available.",
+    "Only the embedded production tutorial is playable; production packs and the four-mode runtime remain later tasks.",
+    "The tutorial clues are short; long-clue expand/collapse is covered by synthetic component/view-model tests.",
+    "Five dev-tree npm advisories, the expected dev-only UNUSED_DEV_SYMBOL warning and Vite's large-chunk warning remain unchanged."
+  ],
+  "next": "T-204 is accepted and integrated. T-205 is assigned separately as R-015; the worker must fast-forward to the control HEAD containing R-014/R-015 before starting."
+}

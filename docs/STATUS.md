@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. Сейчас ожидается публикация worker branch и первый commit T-201.
+Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 официально назначен:** worker синхронизируется с control HEAD, содержащим R-003, и публикует implementation commit. T-202+ заблокированы до приёмки.
 
 ### Факты, изменившие план
 
@@ -18,7 +18,7 @@
 
 | Задача | Статус | Следующее действие |
 |---|---|---|
-| T-201: content schema, tutorial fixture, validator, asset manifest | 📋 готово к назначению / ⛔ ожидание явного назначения | Worker branch готова; контролёр уточнил validator, далее выдать старт |
+| T-201: content schema, tutorial fixture, validator, asset manifest | 📌 assigned / ⛔ worker implementation pending | Worker fast-forward до control HEAD с R-003, затем implementation commit и отчёт по `WORKER_BRIEF.md` |
 | T-202–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |

@@ -4,6 +4,23 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-003 — T-201 assigned
+
+**Worker report:** исправил ошибочную посылку по `В=4`, подтвердил strict tutorial validation и правило `Ё → Е`; блокирующих вопросов не осталось. Локальные старые документы/`.gitignore` не входят в опубликованный коммит.
+
+**Controller verification перед назначением:**
+
+- `origin/arena/b13eadef-cross` = `30b49ceaded66c81b485123f1ea7d54db8a190da`;
+- worker-only commits отсутствуют, реализация не начата;
+- control branch на момент назначения ушла вперёд на docs-only commit `3a44a2b3be99f9a9f1c1c964caf387ad43f505e7`, содержащий ответы R-002;
+- отклонений от control tree, кроме отсутствующих control-only docs, нет.
+
+**Решение:** `T-201 = ASSIGNED`. Scope — только `WORKER_BRIEF.md`. До начала реализации worker синхронизирует `arena/b13eadef-cross` fast-forward с control HEAD, который содержит R-003/явное назначение. Несвязанные локальные docs/`.gitignore` в T-201 не коммитить. Если локальные изменения мешают fast-forward, остановиться и сообщить контролёру; не делать force-push и не подмешивать их в worker commit.
+
+**Доказательства для review:** worker commit SHA, base SHA, изменённые файлы, `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:web`, known gaps/license notes. Контролёр отдельно проверяет, что T-201 не затронул legacy scenes/UI/platform/economy.
+
+**Следующее действие:** worker публикует implementation commit T-201; контролёр переводит задачу в `review`, проверяет diff/tests/build и выносит `accepted` либо `changes_requested`. T-202 остаётся запрещён до `accepted`.
+
 ## 07.12.2026 — R-002 — Worker branch verified, уточнение validator contract
 
 **Результат:** `arena/b13eadef-cross` опубликована; HEAD `30b49ceaded66c81b485123f1ea7d54db8a190da` совпадает с control HEAD. `git diff control...worker` пустой; T-201 не реализовывался. Это `ready_to_assign`, не `accepted`.

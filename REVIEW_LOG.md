@@ -4,6 +4,23 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-025 — T-208 accepted
+
+**Correction implementation:** `841be5bf6eb69b1f2777544e92265371072d8922`. **Report/HEAD:** `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. **Correction base:** `ebd326aed9b1e710f2b064ffa0767d4862d105d4`.
+
+**Решение:** `accepted`. Два обычных correction commits поверх R-024 report HEAD, без force-push/rebase. Frozen model/validator/content/EconomyService unchanged; T-209 не начат.
+
+### Независимо подтверждено
+
+- Clean checkout: `npm ci` PASS; `npm test` **125/125** в 13 files; validator 13/87; build:all Yandex/VK/OK/Web PASS; fixture isolation и diff-check PASS.
+- Home: saved order-1 attempt overrides stale tutorial selection; Home selects `nature-definition-01`, показывает `Продолжить`; currentPuzzleByTopic.nature и attempt сохраняются.
+- Fact: exact Text `Поздравляем!` присутствует, награда +10 фактическая.
+- Replay: tutorial after later completions ведёт на immediate next `nature-definition-01`, reward 0/coins 10. При всех 13 completed replay tutorial также ведёт на order 1, reward 0/coins 120; final puzzle остаётся no-next.
+- Targeted console/page errors = 0. Worker full 13-puzzle run/WebM приложен; controller не повторяет его в software renderer из-за ffmpeg/таймингов, но clean full checks и direct regression probes PASS.
+- Evidence: `docs/review/t208/controller-r025.json`, `docs/review/t208/controller-evidence/`.
+
+**Следующее действие:** T-209 остаётся отдельным назначением; реализация T-209 не начата.
+
 ## 07.12.2026 — R-024 — T-208 changes requested
 
 **Worker implementation:** `691d117f8c2f061d2f298e5173fdb8b9587c270b`. **Report/HEAD:** `ebd326aed9b1e710f2b064ffa0767d4862d105d4`. **Base:** `40b0eef9bee783f4ea46c34260812f23fb758144`.

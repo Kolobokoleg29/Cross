@@ -29,7 +29,7 @@
 - **T-206B — ✅ accepted (R-019).** Worker implementation `de006204c22efa719997c92e83bd6ad05477165e`, report/HEAD `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`; интегрирован в control merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`. Exact tutorial + 12 authored production puzzles, quotas 4/3/3/2, orders 1–12, four topics, 13/87 production answers, editorial review и independent 146/146 content audit/autoplay подтверждены; 104/104 tests. Evidence: `docs/review/t206b/controller-r019.json`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
 - **T-207 — ✅ accepted (R-022).** Worker implementation `69b85c14283382714bcd52f4274570ca72b4ff4e`, report/HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`; интегрирован в control merge `4b47244653217d648ada3be189af7dd01467a539`. Исправления 50/50 disabled precedence, BasePlatformAdapter fake reward и review pluralization независимо проверены; 116/116 tests, validator 13/87, build:all и targeted browser PASS. Evidence: `docs/review/t207/controller-r022.json`.
-- **T-208 — 🔄 changes_requested (R-024).** Base implementation `691d117f8c2f061d2f298e5173fdb8b9587c270b`, report/HEAD `ebd326aed9b1e710f2b064ffa0767d4862d105d4`. Worker исправляет stale Home selection/Continue, отсутствующий заголовок `Поздравляем!` и replay next-level skip. Merge не выполнялся; T-209+ остаются запрещены.
+- **T-208 — ✅ accepted (R-025).** R-024 correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, final report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Home resume/Continue, exact `Поздравляем!` heading и immediate next-by-order независимо проверены; 125/125 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t208/controller-r025.json`.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -250,7 +250,7 @@
 
 ## T-208 — Home, progression, fact/win and coin loop
 
-**Зависимости:** accepted T-204/T-205/T-206A/T-206B/T-207. **Приоритет:** P0. **Статус:** 🔄 changes_requested (R-024).
+**Зависимости:** accepted T-204/T-205/T-206A/T-206B/T-207. **Приоритет:** P0. **Статус:** ✅ accepted (R-025).
 
 Сделать:
 - [ ] Home: тема, пазл, прогресс, play/continue, inventory, settings; список тем/пазлов с lock/completed states.

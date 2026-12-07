@@ -1,6 +1,12 @@
 # Активное задание T-208 — Home, progression, Fact/Win and coin loop
 
-**Статус:** 🔄 changes_requested (R-024) после accepted/integrated T-201…T-207. Worker реализует только подключение контента к Home/progression, Fact/Win и честный coin loop. T-209 visual/audio pass, T-210 shop/daily/stats, T-211 lives/quests и T-212 release hardening не начинать.
+**Статус:** ✅ accepted/integrated (R-025). T-208 завершён; T-209 будет отдельным заданием и этой acceptance не начинается. после accepted/integrated T-201…T-207. Worker реализует только подключение контента к Home/progression, Fact/Win и честный coin loop. T-209 visual/audio pass, T-210 shop/daily/stats, T-211 lives/quests и T-212 release hardening не начинать.
+
+## ✅ R-025: accepted
+
+Controller verified all three R-024 corrections over `ebd326aed9b1e710f2b064ffa0767d4862d105d4`: Home now resumes the current saved attempt with `Продолжить`, Fact has the exact `Поздравляем!` heading, and replay routes to the immediate next puzzle by `order` without level skips. Clean checkout: 125/125 tests, validator 13/87, all four builds, fixture isolation and diff-check passed. Targeted browser probes passed with zero page/console errors. Decision/evidence: `docs/review/t208/controller-r025.json`.
+
+---
 
 ## Обязательная коррекция R-024
 

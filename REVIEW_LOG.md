@@ -4,6 +4,16 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-013 — T-204 assigned
+
+**Решение:** `T-204 = ASSIGNED` после accepted/integrated T-203. Постоянное рабочее правило владельца: после завершения и приёмки задачи контролёр сразу готовит следующий рабочий handoff, не ожидая отдельного напоминания. T-203 закрыт; worker получает T-204.
+
+**Scope:** QuoteView, AnswerRowsView, CluePanel, полная ЙЦУКЕН-клавиатура, physical keyboard, touch/mouse tutorial и синхронизация UI только через accepted `QuotePuzzleModel`. Saves/progress/economy, hint/review/50-50 acquisition, Fact/Win/rewards, production content и mode loader остаются T-205+; model API frozen.
+
+**Старт worker:** strict fast-forward на control HEAD, содержащий R-013, без force-push; реализация новым обычным commit. Активное задание переписано в `WORKER_BRIEF.md`; T-203 brief сохранён как `WORKER_BRIEF_T-203.md`. Обязательные команды: clean `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, `git diff --check`, browser runtime и screenshots/video.
+
+**Следующее действие:** worker публикует T-204 commit и report с SHA/API/data flow/tests/imports/known gaps, screenshots/video и console/network evidence. Контролёр проверяет diff, clean install, model boundary, реальный tutorial touch/mouse, wrong/backspace/next/locks, keyboard double-input, physical keyboard, responsive layout, repeated navigation и отсутствие ответов в page text/accessibility tree. Только после accepted назначается T-205.
+
 ## 07.12.2026 — R-012 — T-203 accepted and integrated
 
 **Original worker commit:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **R-011 correction:** `fc02cb253170b501aa2a4479ce24754b35b3fb56`. **Base correction:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **Result:** `accepted`. Worker history обычная, correction — прямой child; force-push/rebase не использовались. Код интегрирован в control merge commit `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`.

@@ -1,6 +1,18 @@
 # Активное задание T-208 — Home, progression, Fact/Win and coin loop
 
-**Статус:** 📌 assigned (R-023) после accepted/integrated T-201…T-207. Worker реализует только подключение контента к Home/progression, Fact/Win и честный coin loop. T-209 visual/audio pass, T-210 shop/daily/stats, T-211 lives/quests и T-212 release hardening не начинать.
+**Статус:** 🔄 changes_requested (R-024) после accepted/integrated T-201…T-207. Worker реализует только подключение контента к Home/progression, Fact/Win и честный coin loop. T-209 visual/audio pass, T-210 shop/daily/stats, T-211 lives/quests и T-212 release hardening не начинать.
+
+## Обязательная коррекция R-024
+
+R-024: **changes_requested**, merge не выполнялся. Base/report history, 122 tests, validator, builds и fixture isolation проверены. Исправить тот же T-208 scope тремя обычными commits поверх report HEAD `ebd326aed9b1e710f2b064ffa0767d4862d105d4`, без force-push/rebase:
+
+1. **Home stale selection / Continue:** после tutorial → Fact/next → order 1 → Back Home выбирается старый `tutorial_ru` и показывается `Повторить`, хотя `current=nature-definition-01` и есть сохранённый attempt. Возвращаемая/текущая попытка должна иметь приоритет над устаревшим selection Home instance; добавить regression.
+2. **Fact heading:** сейчас `ПАЗЛ РЕШЁН!`, обязательного заголовка `Поздравляем!` нет. Добавить точный заголовок и scene/browser assertion.
+3. **Replay next skip:** `getNextPuzzle()` возвращает следующий unlocked+incomplete, поэтому после completion tutorial+order 1 replay tutorial ведёт на order 2 и перескакивает order 1. Нужен следующий по `order`, независимо от completion; no-next только у последнего. Отдельный next-incomplete selector — только под другим именем. Добавить replay-after-later-completion/all-completed replay tests.
+
+Decision/evidence: `docs/review/t208/controller-r024.json`. После correction повторить targeted browser и полный `npm ci`/tests/validator/build:all/diff-check/fixture scans. T-209+ остаётся запрещён.
+
+---
 
 ## Обязательный старт
 

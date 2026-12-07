@@ -1,0 +1,84 @@
+{
+  "task": "T-208",
+  "review": "R-024",
+  "date": "2026-12-07",
+  "result": "changes_requested",
+  "workerBranch": "arena/b13eadef-cross",
+  "baseSha": "40b0eef9bee783f4ea46c34260812f23fb758144",
+  "implementationSha": "691d117f8c2f061d2f298e5173fdb8b9587c270b",
+  "reportHead": "ebd326aed9b1e710f2b064ffa0767d4862d105d4",
+  "scope": {
+    "ordinaryFastForwardAndHistory": true,
+    "commitsAfterBase": 2,
+    "frozenModelValidatorContentEconomyUnchanged": true,
+    "t209Started": false,
+    "diffCheck": "pass",
+    "details": "Two ordinary commits over the assigned control HEAD: T-208 implementation and worker report/evidence. QuotePuzzleModel, QuoteContentValidator, production content and EconomyService are unchanged. Runtime loader changes are within the T-208 production-loading scope. No audio assets, shop, IAP, daily, stats, lives or unrelated files were added."
+  },
+  "cleanCheckout": {
+    "npmCi": "pass",
+    "npmTest": { "result": "pass", "passed": 122, "total": 122, "testFiles": 13 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+    "productionBundleIsolation": "pass: dev fixture IDs/devPuzzle absent in all four bundles",
+    "npmAudit": "5 pre-existing dev-tree advisories; no audit fix applied"
+  },
+  "independentChecks": {
+    "passed": [
+      "Locked direct scene route is rejected before attempt/model creation; unknown production route is not loaded.",
+      "Settings values persist in the cross profile and reduced-motion navigation is exercised by unit tests.",
+      "Settings modal blocks an actual underlying Home CTA pointer tap; the modal remains open and Home remains active.",
+      "Production topic metadata is written on attempts; currentPuzzleByTopic.nature resolves to nature-definition-01.",
+      "Seeded first completion and replay preserve coins and return replay reward 0; completion does not grant a second reward.",
+      "Fact text/Q&A bounds were inspected for all 13 production puzzles; no text extends beyond the logical canvas.",
+      "Targeted controller probes recorded zero page errors and console errors."
+    ],
+    "evidence": [
+      "docs/review/t208/controller-evidence/controller-r024-probes.json",
+      "docs/review/t208/controller-evidence/home-return-probe.json",
+      "docs/review/t208/controller-evidence/home-return-stale-selection.png",
+      "docs/review/t208/controller-evidence/fact-heading.json",
+      "docs/review/t208/controller-evidence/fact-heading-order1.png",
+      "docs/review/t208/controller-evidence/replay-after-later-completion.png"
+    ],
+    "harnessNote": "The worker-provided test:e2e requires a Playwright-compatible Chromium and its ffmpeg binary. The controller environment lacked that binary. A temporary no-video controller copy of the harness was also unstable under the software renderer's severely throttled scene fades; therefore the controller does not claim a full independent 13-puzzle browser rerun. The accepted targeted probes are direct state/route checks and do not depend on video timing."
+  },
+  "defects": [
+    {
+      "id": "T208-HOME-STALE-SELECTION",
+      "severity": "acceptance-blocking",
+      "file": "src/scenes/CrosswordHomeScene.js",
+      "summary": "Returning Home from an in-progress non-tutorial puzzle can show the stale previous Home selection instead of the puzzle just played, so Continue is not offered.",
+      "reproduction": "Start on Home with tutorial_ru selected. Complete tutorial, enter nature-definition-01 through Fact/next, enter a letter so its attempt saves, then use Back/returnHome(). Home reuses its scene instance and keeps selectedPuzzleId=tutorial_ru because that old selection is still unlocked.",
+      "actual": "Home selects tutorial_ru and shows 'Повторить' even though progression.current is nature-definition-01 and profile.currentPuzzleByTopic.nature plus an attempt point to nature-definition-01.",
+      "expected": "Home must select the puzzle just played/current attempt and show 'Продолжить' for nature-definition-01. Safe back must not strand the player on an unrelated replay CTA.",
+      "requiredFix": "Make the returned/current attempt authoritative over stale Home-instance selection (or pass the launched/returned puzzle ID explicitly). Preserve intentional user selection where appropriate, but do not let an older completed selection override a saved in-progress attempt. Add a scene/browser regression for tutorial -> Fact next -> order 1 -> Back -> Home shows order 1 and Continue."
+    },
+    {
+      "id": "T208-FACT-HEADING",
+      "severity": "acceptance-blocking",
+      "file": "src/scenes/CrosswordFactScene.js",
+      "summary": "The required Fact/Win heading 'Поздравляем!' is missing.",
+      "reproduction": "Complete or seed nature-definition-01 and open its Fact scene.",
+      "actual": "The heading is 'ПАЗЛ РЕШЁН!'; no Text object with the exact title 'Поздравляем!' exists.",
+      "expected": "The Fact/Win heading must be 'Поздравляем!' as required by GAME_SPEC and the T-208 brief.",
+      "requiredFix": "Render the exact heading 'Поздравляем!' (a secondary 'Пазл решён!' label is optional only if the required heading remains present). Add a Fact scene/browser assertion."
+    },
+    {
+      "id": "T208-REPLAY-NEXT-SKIP",
+      "severity": "acceptance-blocking",
+      "file": "src/game/ProgressionModel.js",
+      "summary": "getNextPuzzle returns the next unlocked incomplete puzzle rather than the next puzzle by stable content order, so replay Fact/CTA can skip levels.",
+      "reproduction": "Seed tutorial_ru and nature-definition-01 as completed (10 coins), then replay tutorial_ru and open Fact. progression.getNextPuzzle('tutorial_ru') is inspected.",
+      "actual": "nextPuzzleId is history-definition-01 (order 2) and the CTA says 'Следующая тема'. The immediate next puzzle by order, nature-definition-01, is skipped because it is completed.",
+      "expected": "The next puzzle after tutorial_ru remains nature-definition-01 by order, independent of completion; only the actual last puzzle has no next. Replay must not jump over one or more already completed levels.",
+      "requiredFix": "Change getNextPuzzle to return the immediate next production puzzle by order. If a next-incomplete selector is needed elsewhere, expose it as a separate explicitly named API. Add replay-after-later-completion and all-completed replay tests; first-time sequential completion must continue to pass."
+    }
+  ],
+  "acceptedBoundaries": [
+    "T-209 remains blocked until these corrections are accepted.",
+    "The base implementation is not merged. The 122 tests, validator, builds and bundle isolation pass, but the three defects above block acceptance.",
+    "Native partner ad playback and physical devices were not available. Existing T-207 callback-only boundaries remain unchanged.",
+    "npm audit, dev-fixture validator and Vite chunk-size warnings remain non-blocking."
+  ]
+}

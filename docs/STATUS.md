@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-207 приняты и интегрированы**. Текущая задача — **T-208 / R-023**: Home/progression, Fact/Win и честный coin loop. T-209+ остаются заблокированы до accepted T-208.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-207 приняты и интегрированы**. Текущая задача — **T-208 / R-024 correction**: Home/progression, Fact/Win и честный coin loop. Найдены stale Home selection/Continue, отсутствующий заголовок `Поздравляем!` и replay next-level skip. T-209+ остаются заблокированы.
 
 ### Факты, изменившие план
 
@@ -26,12 +26,14 @@
 | T-206A: four-mode runtime/tutorial | ✅ accepted (R-017) | Merge `ee3dcff`; 100/100 tests, independent 63 browser assertions + video |
 | T-206B: authored production content | ✅ accepted (R-019) | Merge `fd5b0d0`; 104/104 tests, 13/87 production, content audit 146/146 |
 | T-207: hints/review/locks/50-50/acquisition | ✅ accepted (R-022) | Merge `4b47244`; 116/116 tests, targeted browser/base adapter/pluralization PASS |
-| T-208: Home/progression/Fact/Win/coin loop | 📌 assigned (R-023) | Полный путь tutorial/level 1 → Fact/Win → next; locks/replay/settings |
+| T-208: Home/progression/Fact/Win/coin loop | 🔄 changes_requested (R-024) | Worker fixes Home Continue, Fact heading и replay next; merge не выполнялся |
 | T-209: visual/audio/responsive pass | 🔲 backlog | После accepted T-208 |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-207/R-022 accepted: worker report HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`, integration merge `4b47244653217d648ada3be189af7dd01467a539`. Clean 116/116 tests, validator 13/87, build:all/bundle scans PASS; 50/50 prior wrong/correct keys, base adapter no-reward fallback, review pluralization и refresh независимо подтверждены. Evidence: `docs/review/t207/controller-r022.json`.
+**Последняя проверка T-208/R-024:** worker HEAD `ebd326aed9b1e710f2b064ffa0767d4862d105d4`; clean 122/122 tests, validator 13/87, build:all/bundle scans PASS. Независимые probes подтвердили три acceptance-blocking defects: stale Home selection/Continue, missing `Поздравляем!`, replay next-level skip. Evidence: `docs/review/t208/controller-r024.json`.
+
+**Последняя принятая проверка T-207/R-022:** accepted: worker report HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`, integration merge `4b47244653217d648ada3be189af7dd01467a539`. Clean 116/116 tests, validator 13/87, build:all/bundle scans PASS; 50/50 prior wrong/correct keys, base adapter no-reward fallback, review pluralization и refresh независимо подтверждены. Evidence: `docs/review/t207/controller-r022.json`.
 
 ## Что сохраняем из прежней работы
 

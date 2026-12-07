@@ -1,0 +1,114 @@
+{
+  "blockerPassed": true,
+  "afterUnderlyingTap": {
+    "scene": "CrosswordHomeScene",
+    "modalOpen": true,
+    "active": [
+      "CrosswordHomeScene"
+    ]
+  },
+  "seeded": {
+    "r0": {
+      "ok": true,
+      "code": "completed",
+      "reward": 0,
+      "coins": 0
+    },
+    "r1": {
+      "ok": true,
+      "code": "completed",
+      "reward": 10,
+      "coins": 10
+    },
+    "coins": 10,
+    "completed": [
+      "tutorial_ru",
+      "nature-definition-01"
+    ]
+  },
+  "replayFact": {
+    "levelComplete": true,
+    "reward": {
+      "completedAt": 1796655694659,
+      "bestMistakes": 0,
+      "bestTimeMs": 1000,
+      "rewardClaimed": true
+    },
+    "coins": 10
+  },
+  "replayRoute": {
+    "next": "history-definition-01",
+    "reward": 0,
+    "coins": 10,
+    "cta": "Следующая тема"
+  },
+  "expectedReplayNext": "nature-definition-01",
+  "factFit": [
+    {
+      "puzzleId": "tutorial_ru",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "nature-definition-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "history-definition-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "science-definition-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "science-definition-02",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "nature-synonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "culture-synonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "history-synonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "nature-antonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "history-antonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "culture-antonym-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "science-compose-01",
+      "maxBottom": 1306,
+      "overflow": []
+    },
+    {
+      "puzzleId": "culture-compose-01",
+      "maxBottom": 1306,
+      "overflow": []
+    }
+  ],
+  "errors": []
+}

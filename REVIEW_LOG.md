@@ -4,6 +4,27 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-024 — T-208 changes requested
+
+**Worker implementation:** `691d117f8c2f061d2f298e5173fdb8b9587c270b`. **Report/HEAD:** `ebd326aed9b1e710f2b064ffa0767d4862d105d4`. **Base:** `40b0eef9bee783f4ea46c34260812f23fb758144`.
+
+**Решение:** `changes_requested`. History обычный, два commits; frozen model/validator/content/EconomyService unchanged, T-209 не начат. Merge не выполнялся.
+
+### Независимо подтверждено
+
+- Clean checkout: `npm ci` PASS; `npm test` **122/122** в 13 files; validator 13/87; build:all Yandex/VK/OK/Web PASS; fixture isolation и diff-check PASS.
+- Locked direct route не создаёт attempt; settings persistence и modal pointer-blocking прошли; production topic metadata и replay reward 0 подтверждены; Fact text bounds всех 13 пазлов в пределах canvas; targeted console/page errors = 0.
+- Полный worker E2E в controller environment не принят как независимо повторённый: отсутствует Playwright ffmpeg binary, а software renderer даёт нестабильные scene-fade тайминги. Targeted probes выполнялись напрямую через production model/scene state.
+- Evidence: `docs/review/t208/controller-r024.json`, `docs/review/t208/controller-evidence/`.
+
+### Блокирующие замечания
+
+1. **Home stale selection:** после tutorial → Fact/next → order 1 → Back Home остаётся `selectedPuzzleId=tutorial_ru`, CTA `Повторить`, хотя saved attempt/current — `nature-definition-01`. Continue для текущего пазла не показывается.
+2. **Fact heading:** обязательный `Поздравляем!` отсутствует; отображается только `ПАЗЛ РЕШЁН!`.
+3. **Replay next skip:** `getNextPuzzle()` ищет следующий unlocked+incomplete. После completion tutorial+order 1 replay tutorial ведёт на order 2 (`Следующая тема`), перескакивая order 1. По контракту next должен быть следующим по `order`, независимо от completion; no-next только у последнего.
+
+**Следующее действие:** worker исправляет три defects обычными commits поверх report HEAD, добавляет targeted regressions, повторяет full checks и публикует новый HEAD. T-208 остаётся active correction; T-209+ запрещены.
+
 ## 07.12.2026 — R-022 — T-207 accepted and integrated
 
 **Worker implementation:** `69b85c14283382714bcd52f4274570ca72b4ff4e`. **Report/HEAD:** `69de0794b03db9542bc78f77ae205f33e6b98a46`. **Base:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Control merge:** `4b47244653217d648ada3be189af7dd01467a539`.

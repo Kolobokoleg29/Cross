@@ -1,0 +1,16 @@
+{
+  "before": "tutorial_ru",
+  "saved": {
+    "topic": {
+      "nature": "nature-definition-01"
+    },
+    "attempt": true
+  },
+  "after": {
+    "selected": "tutorial_ru",
+    "current": "nature-definition-01",
+    "texts": [
+      "Повторить"
+    ]
+  }
+}

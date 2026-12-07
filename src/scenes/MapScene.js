@@ -11,7 +11,7 @@ import { LeaderboardModal } from '../components/LeaderboardModal.js';
 import { DailyQuestsManager } from '../managers/DailyQuestsManager.js';
 import { dailyRewardManager } from '../managers/DailyRewardManager.js';
 import { safeImage } from '../utils/safeImage.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { soundManager } from '../utils/SoundManager.js';
 import { economy, progress, eventBus } from '../repositories/index.js';
 
@@ -92,7 +92,7 @@ export class MapScene extends Phaser.Scene {
 
         const inviteBtn = UIBuilder.createWoodenButton(this, 90, height - 50, 'ПРИГЛАСИТЬ', async () => {
             soundManager.playClick?.(this);
-            const success = await YandexManager.getInstance().inviteFriend();
+            const success = await platform.inviteFriend();
             if (success) {
                 this.showToast('Приглашение отправлено! +50 🪙');
                 economy.addCoins(50);

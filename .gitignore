@@ -5,6 +5,7 @@ yarn.lock
 
 # Сборка
 dist/
+dist-*/
 build/
 .vite/
 
@@ -29,3 +30,31 @@ yarn-error.log*
 *.swp
 *.swo
 *~
+
+# Reference study: large originals/splits
+reference/reference-gameplay.mp4
+reference/com.severex.cross.word.puzzle.logic_75046.xapk
+reference/apk/xapk/
+reference/apk/*.apk
+reference/apk/native/
+reference/apk/arm64/
+reference/apk/base-assets/
+reference/apk/unity-export/
+reference/apk/assets/
+reference/apk/textures/
+reference/frames/
+reference/frames-full/
+reference/video/frames1/
+reference/video/full-keyframes/
+reference/video/contact-sheet-*.jpg
+reference/video/contact-sheet-full.jpg
+google_drive/*.part*
+
+# Keep small reference evidence (JSON/TXT/MD/selected-assets/evidence-frames)
+!reference/apk/selected-assets/
+!reference/apk/selected-assets/**
+!reference/video/evidence-frames/
+!reference/video/evidence-frames/**
+!reference/video/contact-sheet-5s.jpg
+!reference/video/contact-sheet-10s.jpg
+!reference/video/contact-sheet-full.jpg

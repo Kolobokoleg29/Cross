@@ -1,6 +1,6 @@
 // src/components/AdRewardModal.js
 import { UIBuilder } from '../utils/UIBuilder.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { soundManager } from '../utils/SoundManager.js';
 
@@ -73,7 +73,7 @@ export class AdRewardModal {
                 if (this.isProcessing) return;
                 this.isProcessing = true;
 
-                YandexManager.getInstance().showRewardedVideo(
+                platform.showRewardedVideo(
                     // 1. Колбэк успешной награды
                     () => {
                         AnalyticsManager.logAdImpression('rewarded', 'completed', 'no_coins_modal');

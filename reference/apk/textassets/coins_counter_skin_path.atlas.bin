@@ -1,0 +1,6 @@
+coins_counter_skin_path.png
+size:108,116
+filter:Linear,Linear
+coin
+bounds:4,4,100,105
+offsets:5,2,110,110

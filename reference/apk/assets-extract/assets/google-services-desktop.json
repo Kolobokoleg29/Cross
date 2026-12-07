@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "24574706444",
+    "project_id": "figgerits-b2019",
+    "storage_bucket": "figgerits-b2019.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:24574706444:android:d1286120b7f45c56e33f29",
+        "android_client_info": {
+          "package_name": "com.severex.cross.word.puzzle.logic"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "24574706444-1lordd7gpd734frpffu3umre5e494q4b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.severex.cross.word.puzzle.logic",
+            "certificate_hash": "8d223b1fe75f5a39ef71d3fe2386a363fbe74f91"
+          }
+        },
+        {
+          "client_id": "24574706444-9k73lcrnf9fm2a6dqd7djegj28aj00gu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.severex.cross.word.puzzle.logic",
+            "certificate_hash": "fe225a0302f39a2ace8b56912d74060949849a33"
+          }
+        },
+        {
+          "client_id": "24574706444-v1coatq4ijk5hfebtdeb74t2j55ut3pe.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.severex.cross.word.puzzle.logic",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "24574706444-d0df275v42jujp0rcab7d05mncsoks7m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB01dNREjRbGwnJitaDGgyrLgPo5uANly8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "24574706444-d0df275v42jujp0rcab7d05mncsoks7m.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "24574706444-hmbd5a1uemjb11f1e9g8g0dkgqrrcon2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.europosit.figgerits.words.logic.puzzle",
+                "app_store_id": "1636821805"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

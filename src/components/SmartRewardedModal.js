@@ -1,7 +1,7 @@
 // src/components/SmartRewardedModal.js
 import Phaser from 'phaser';
 import { soundManager } from '../utils/SoundManager.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { economy } from '../repositories/index.js';
 
 export class SmartRewardedModal {
@@ -89,7 +89,7 @@ export class SmartRewardedModal {
         if (this.isProcessing) return;
         this.isProcessing = true;
 
-        YandexManager.getInstance().showRewardedVideo(
+        platform.showRewardedVideo(
             // 1. onReward
             () => {
                 economy.addCoins(50);

@@ -62,10 +62,14 @@ export class YandexManager {
     }
 
     get isLocalhost() {
-        return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        return typeof window !== 'undefined' && (
+            window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        );
     }
 
     setupLocalErrorFilter() {
+        if (typeof window === 'undefined') return;
+
         if (this.isLocalhost) {
             window.addEventListener('unhandledrejection', (event) => {
                 const reason = event.reason ? String(event.reason) : '';
@@ -104,7 +108,7 @@ export class YandexManager {
             return;
         }
 
-        if (typeof window.YaGames !== 'undefined') {
+        if (typeof window !== 'undefined' && typeof window.YaGames !== 'undefined') {
             try {
                 this.ysdk = await window.YaGames.init();
                 if (this.ysdk) {

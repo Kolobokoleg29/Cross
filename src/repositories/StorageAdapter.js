@@ -4,6 +4,12 @@
 // ВАЖНО: каждый инстанс изолирован по storageKey — не удалять этот параметр из конструктора
 // и не создавать больше дублирующих копий этого файла в других папках (см. аудит: было 3 версии).
 
+import {
+    getPlatformStorageKey,
+    readStorageKey,
+    getLegacyStorageKey,
+} from '../platform/storageKeys.js';
+
 /**
  * Адаптер для безопасного хранения данных в localStorage
  * Каждый экземпляр использует свой ключ и соль для хэширования
@@ -15,7 +21,8 @@ export class StorageAdapter {
      * @param {string} salt - соль для хэширования (по умолчанию из переменной окружения)
      */
     constructor(storageKey, salt = import.meta.env.VITE_STORAGE_SALT || 'YOUR_UNIQUE_SALT') {
-        this.storageKey = storageKey;
+        this.storageKey = getPlatformStorageKey(storageKey);
+        this.legacyStorageKey = getLegacyStorageKey(this.storageKey);
         this._inMemoryFallback = {}; // fallback при ошибках localStorage
 
         // Если соль не задана, используем дефолтную (но лучше задать в .env)
@@ -65,9 +72,10 @@ export class StorageAdapter {
             }
         }
 
-        // 2. Если fallback пуст – загружаем из localStorage
+        // 2. Если fallback пуст – загружаем из localStorage (с одноразовой миграцией
+        // старого ключа без платформенного префикса)
         try {
-            const raw = localStorage.getItem(this.storageKey);
+            const raw = readStorageKey(this.storageKey);
             if (!raw) return {};
 
             const parsed = JSON.parse(raw);
@@ -187,6 +195,9 @@ export class StorageAdapter {
      */
     clear() {
         localStorage.removeItem(this.storageKey);
+        if (this.legacyStorageKey !== this.storageKey) {
+            localStorage.removeItem(this.legacyStorageKey);
+        }
         delete this._inMemoryFallback[this.storageKey];
         this.data = {};
         this.save(); // сохранит пустые данные
@@ -197,7 +208,7 @@ export class StorageAdapter {
      * @returns {boolean}
      */
     exists() {
-        return localStorage.getItem(this.storageKey) !== null;
+        return readStorageKey(this.storageKey) !== null;
     }
 
     /**
@@ -206,7 +217,7 @@ export class StorageAdapter {
      */
     getRaw() {
         try {
-            const raw = localStorage.getItem(this.storageKey);
+            const raw = readStorageKey(this.storageKey);
             if (!raw) return null;
             return JSON.parse(raw);
         } catch {

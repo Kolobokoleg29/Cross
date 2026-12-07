@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Slova Game</title>
+    <title>Экспедиция Ребусов</title>
 
     <style>
         * {
@@ -36,46 +36,16 @@
         }
     </style>
 
-    <!-- Подавляем системные ошибки Yandex SDK v2 локально (до загрузки скриптов) -->
-    <script>
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            window.addEventListener('unhandledrejection', function(e) {
-                if (e.reason && (String(e.reason).includes('No parent to post message') || e.reason.message?.includes('No parent'))) {
-                    e.stopImmediatePropagation();
-                    e.preventDefault();
-                }
-            }, true);
-        }
-    </script>
-
-    <!-- 1. Yandex Games SDK v2 -->
-    <script src="https://yandex.ru/games/sdk/v2"></script>
-
-    <!-- 2. Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-        ym(111028773, "init", {
-            clickmap: true,
-            trackLinks: true,
-            accurateTrackBounce: true,
-            webvisor: true
-        });
-    </script>
+    <!--
+        SDK платформы больше НЕ подключается здесь безусловно.
+        src/platform/sdkLoader.js загружает только нужный SDK:
+        Yandex Games SDK / OK FAPI / VK Bridge (npm) / ничего для web.
+        Это позволяет собирать независимые dist-yandex, dist-vk, dist-ok.
+    -->
 </head>
 <body>
 
     <div id="game-container"></div>
-
-    <noscript>
-        <div>
-            <img src="https://mc.yandex.ru/watch/111028773" style="position:absolute; left:-9999px;" alt="" />
-        </div>
-    </noscript>
 
     <script type="module" src="./src/main.js"></script>
 

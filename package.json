@@ -4,10 +4,19 @@
   "description": "Игра 'Ребусы: Угадай слово' на Phaser 3",
   "scripts": {
     "dev": "vite",
+    "dev:yandex": "vite --mode yandex",
+    "dev:vk": "vite --mode vk",
+    "dev:ok": "vite --mode ok",
     "build": "vite build",
+    "build:yandex": "vite build --mode yandex",
+    "build:vk": "vite build --mode vk",
+    "build:ok": "vite build --mode ok",
+    "build:web": "vite build --mode web",
+    "build:all": "npm run build:yandex && npm run build:vk && npm run build:ok && npm run build:web",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@vkontakte/vk-bridge": "^3.1.0",
     "phaser": "^3.90.0"
   },
   "devDependencies": {

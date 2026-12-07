@@ -4,7 +4,7 @@ import { DailyRewardModal } from '../components/DailyRewardModal.js';
 import ShopModal from '../components/ShopModal.js';
 import { LeaderboardModal } from '../components/LeaderboardModal.js';
 import { soundManager } from '../utils/SoundManager.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { UIBuilder } from '../utils/UIBuilder.js';
 import { economy, progress, eventBus } from '../repositories/index.js';
 
@@ -22,7 +22,7 @@ export class MenuScene extends Phaser.Scene {
         this.events.once('shutdown', this.cleanup, this);
 
         // ✅ Переносим notifyReady() сюда (после полной загрузки ресурсов и готовности UI)
-        YandexManager.getInstance().notifyReady();
+        platform.notifyReady();
 
         this.onCoinsUpdatedHandler = (coins) => this.updateCoinsUI(coins);
         eventBus.on('coinsUpdated', this.onCoinsUpdatedHandler);
@@ -73,7 +73,7 @@ export class MenuScene extends Phaser.Scene {
 
         UIBuilder.createWoodenButton(this, width / 2, height / 2 + 130, 'ПРИГЛАСИТЬ ДРУГА', async () => {
             soundManager.playClick?.(this);
-            const success = await YandexManager.getInstance().inviteFriend();
+            const success = await platform.inviteFriend();
             if (success) {
                 this.showToast('Приглашение отправлено! +50 🪙');
                 economy.addCoins(50);

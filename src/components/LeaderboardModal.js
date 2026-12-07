@@ -1,7 +1,7 @@
 // src/components/LeaderboardModal.js
 import Phaser from 'phaser';
 import { UIBuilder } from '../utils/UIBuilder.js';
-import { YandexManager } from '../managers/YandexManager.js';
+import { platform } from '../platform/index.js';
 import { soundManager } from '../utils/SoundManager.js';
 
 export class LeaderboardModal {
@@ -136,7 +136,7 @@ export class LeaderboardModal {
         this.renderLoading();
 
         try {
-            const data = await YandexManager.getInstance().getLeaderboardEntries(this.currentTab);
+            const data = await platform.getLeaderboardEntries(this.currentTab);
             if (data) {
                 this.entries = data.entries || [];
                 this.userRank = data.userRank;

@@ -1,0 +1,17 @@
+hat.png
+size:596,368
+filter:Linear,Linear
+bbox
+bounds:381,48,14,14
+circle
+bounds:4,4,359,359
+hat1
+bounds:367,66,297,125
+rotate:90
+hat2
+bounds:496,181,182,96
+rotate:90
+hat3
+bounds:367,4,10,58
+hat4
+bounds:496,149,18,28

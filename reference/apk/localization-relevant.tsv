@@ -1,0 +1,373 @@
+connection_title	Потеря соединения 
+connection_text	Пожалуйста, проверьте интернет-соединение 
+connection_but	Продолжить
+mistakes_popup_title	Некоторые слова некорректны
+purchase_reviews	{0} Проверки
+mistakes_popup_watch	1 Проверка
+mistakes_many_with_choice	В этом уровне есть {0}. Выберите наилучший вариант, чтобы просмотреть уровень и найти все ошибки.
+mistakes_one_with_choice	В этом уровне есть {0}. Выберите лучший вариант, чтобы просмотреть уровень и найти ошибку.
+mistakes_many	В этом уровне есть {0}. Проверьте уровень и найдите все ошибки.
+mistakes_one	В этом уровне есть {0}. Проверьте уровень и найдите ошибку.
+mistake	Ошибка
+mistakes	ошибки
+restart_level	Перезапустить уровень
+review_level	Проверить уровень
+no_mistakes_popup_title	Проверка завершена
+no_mistakes_popup_text_1	Все верно! Так держать!
+no_mistakes_popup_text_2	Ошибок не обнаружено!
+purchase_reviews_title	Пополнить проверки
+purchase_hints_title	Пополнить подсказки
+purchase_hints	{0} Подсказки
+purchase_watch_hint	1 Подсказка
+delete_data_no_connection	Ваша учетная запись не может быть удалена из-за непредвиденной ошибки. Пожалуйста, проверьте соединение и повторите попытку.
+settings_no_ads	Убрать рекламу
+tutorial_1	Ответьте на вопросы, чтобы расшифровать код и разгадать цитату из интересного факта
+tutorial_2	Введите слово в ячейки
+tutorial_3	Введите слово {0} в качестве второго ответа 
+tutorial_3_updated	Введите слово {0} в качестве второго ответа 
+tutorial_4	Если Вам нужна помощь, попробуйте нажать кнопку {0}
+tutorial_4_highlighted	Подсказка
+tutorial_5	Дополните слово {0} прямо в Решении
+win_title	Поздравляем!
+next_theme	Следующая тема
+next_level	Далее
+classic_mode	Классический режим
+relax_mode	Спокойный режим
+level	Уровень
+daily_levels	Уровень дня
+levels_tab	Уровни
+trophy_levels	{0} уровень
+trophy_levels_1	{0} уровня
+trophy_levels_2	{0} уровней
+shop	Магазин
+current_theme	Тема:
+clues_and_words	Слова и Вопросы
+today_goals_over	До Луны!
+completed_levels	Завершенные уровни
+solved_words	Разгаданные слова
+thematic_levels	Тематические уровни
+levels_completed	Пройденные уровни
+free_hint	Бесплатная подсказка
+expert_pass	Пропуск Эксперта
+cont_with_expert_pass	Продолжить с Пропуском Эксперта
+benefit_points	50 дополнительных баллов за выполнение тем "Соревнование дня"
+benefit_hints	{0} подсказок для Вас прямо сейчас
+benefit_hints_and_reviews	{0} подсказок и {1} проверок для Вас прямо сейчас
+benefit_daily_hints	Каждый день игры предоставляется до {0} подсказок
+benefit_daily_hints_and_reviews	Каждый день игры предоставляется до {0} подсказок и {1} проверок.
+benefit_unlock_days	Наслаждайтесь разблокированными ежедневными уровнями без рекламы
+benefit_unlock_levels	Получайте 2 дополнительных уровня за каждый день в Ежедневных уровнях
+benefit_ads	Убрать рекламу
+special_offer	Специальное предложение
+special_offer_descr	Реклама позволяет нам оставлять игру бесплатной и продолжать создавать новый контент. 
+
+Приобретая специальное предложение, Вы отключаете рекламу в игре, а также помогаете нам регулярно обновлять и поддерживать игру.
+special_offer_ads_1	Убрать 
+special_offer_ads_2	Рекламу
+hints	Подсказок
+reviews	Проверки
+unlock_extra_levels	Разблокировать
+дополнительные уровни
+more_with_expert_pass	Получить больше
+с Пропуском Эксперта
+daily_bonus	Ежедневный бонус
+daily_hints	На сегодня у вас есть {0} подсказок. Воспользуйтесь ими прямо сейчас!
+daily_reviews	На сегодня у вас есть {0} проверок. Воспользуйтесь ими прямо сейчас!
+daily_hints_and_reviews	На сегодня у вас есть {0} подсказок и {1} проверок. Воспользуйтесь ими прямо сейчас!
+relax	спокойный
+classic	классический
+notification_free_hint_title	Ваша Бесплатная Подсказка уже здесь! 🎁
+notification_free_hint_body	Поспешите и получите прямо сейчас! 💥
+lang_switch_no_connection	Для обновления языка уровней необходимо подключение к сети. Пожалуйста, проверьте соединение и повторите попытку.
+regular_title	Определения: Слова и Вопросы
+regular_tip_1	Разгадайте <b>Слово</b> ответив на <b>Вопрос.</b>
+regular_tip_2	Например, слово <b>Эра</b> является ответом на вопрос <b>Длительный и отдельный период истории.</b>
+synonyms_title	Синонимы: Найти похожее
+synonyms_tip_1	Найдите ответ, который является <b>Синонимичным</b> со словами в <b>Вопросe</b>.
+synonyms_tip_2	Например, слово<b>Простой</b> является ответом к подсказке <b>Явный, Легкий, Очевидный</b>.
+antonyms_title	Антонимы: Думать иначе
+antonyms_tip_1	Найдите ответ, который является <b>Антонимом</b> со словами в <b>Вопросе</b>.
+antonyms_tip_2	Например, слово <b>Свет</b> является ответом к подсказке <b>Темнота, Тень, Ночь</b>.
+compose_3_title	Составьте: Tри + Tри = Один
+compose_4_title	Составьте: Четыре + Четыре = Один
+compose_4_tip_1	Найдите ответ, который является <b>Составленным</b> из букв из <b>Вопросительных слов</b>.
+compose_4_tip_2	Например, слово <b>Виноград</b> это ответ на загадку <b>ИНОВ + РДАГ</b>.
+compose_3_tip_2	Например, слово <b>Абажур</b> это ответ на загадку <b>АБА + РЖУ</b>.
+plus_hint	+1 Подсказка
+airplane_mode_levels_text	Для загрузки следующих уровней отключите режим полета.
+no_connection_levels_text	Для загрузки следующих уровней необходимо подключение к Интернету. Пожалуйста, проверьте интернет-соединение или отключите режим полета, повторите попытку.
+loading_levels_title	Загрузка уровней
+loading_levels_text	Идет загрузка следующих уровней. Пожалуйста, подождите несколько секунд для завершения загрузки.
+airplane_mode_hint_text	Пожалуйста, отключите Авиарежим, чтобы посмотреть видео и получить подсказку.
+no_connection_hint_text	Для просмотра видео с подсказками необходимо подключиться к Интернету. Пожалуйста, проверьте интернет-соединение или отключите Авиарежим, повторите попытку.
+no_connection_delete_text	Для продолжения удаления учетной записи необходимо быть в сети. Пожалуйста, проверьте подключение к Интернету или отключите Авиарежим, повторите попытку.
+no_connection_language_text	Для обновления языка уровней необходимо подключение к Интернету. Пожалуйста, проверьте подключение к Интернету или отключите Авиарежим, повторите попытку.
+free_pack	Бесплатно
+pack_puzzles	{0} уровней
+pack_done	Готово
+see_all_packs	Посмотреть все книги
+theme_packs	Книги
+your_packs	Ваши книги
+your_pack	Ваша книга
+pack_levels	Уровни книги
+pack_buy	Купить сейчас за {0}
+pack_buy_without_price	Купить сейчас
+pack_more	Получить больше
+packs_tutor_title	Добро пожаловать в Книги
+packs_tutor_clue	Отвечайте на тематические вопросы для каждого уровня
+packs_tutor_ads	Без рекламы во время игры
+packs_tutor_ads_premium	Без рекламы на премиальных уровнях
+packs_tutor_picture	Наслаждайтесь тематической картинкой для каждого факта
+basic_levels	Базовые уровни
+exit_level	Выйти из уровня 
+increase_reward_increase_hints	Получить {0} подсказки
+increase_reward_increase_hints_1	Получить {0} подсказок
+subscribe_from_shop_desc_1	{0} подсказок, 50 баллов
+subscribe_from_shop_desc_3	{0} подсказок
+subscribe_from_shop_desc_2	и больше с Пропуском Эксперта
+plus_hint_count	+{0} Подсказка
+plus_hint_count_1	+{0} Подсказки
+plus_hint_count_2	+{0} Подсказок
+hard_level	Сложный уровень
+quiz_notification_1_title	Вы заслужили квиз 🎁 Начните прямо сейчас и получайте удовольствие!
+quiz_notification_1_body	Вы отлично решаете головоломки!
+quiz_notification_2_title	Сыграйте в интересный квиз для тренировки мозга! 🎁
+quiz_notification_2_body	Хорошая работа над развивающими пазлами Crostic!
+quiz_notification_3_title	Вы - мастер кроссвордов! Ваш квиз ждет Вас 🎁
+quiz_notification_3_body	Ух ты. Ваш прогресс впечатляет 🤩
+quiz_notification_4_title	Вы должны быть награждены специальным квизом 🎁
+quiz_notification_4_body	Потрясающая работа с головоломками!
+basic_levels_goal	Уровни
+any_levels_goal	Любые уровни
+daily_levels_goal	Уровни дня
+themes_passed_goal	Темы
+words_solved_goal	Решенные слова
+phrases_solved_goal	Решенные фразы
+facts_learned_goal	Изученные факты
+hints_used_goal	Подсказки
+today_goals	Цели на сегодня
+todays_goals	Цели на сегодня
+quiz	Квиз
+todays_goals_description	Завершите цели на сегодня, чтобы разблокировать уникальный Квиз
+play_quiz	Играть в Квиз
+next_question	Следующий вопрос
+mistake_description_1	Вы выбрали неверный ответ. Посмотрите видео, чтобы продолжить квиз, или начните его заново.
+mistake_description_2	После перезапуска квиза Вы потеряете свой прогресс.
+restart_quiz	Перезапустить квиз
+quiz_completed	Вы завершили квиз!
+fifty_fifty	подсказок 50/50
+quizzes	Квизы
+completed_quizzes	Завершенные квизы
+packs	Книги
+class_n	Класс {0}
+candidate_expert	Кандидат в Эксперты
+expert	Эксперт
+senior_expert	Старший Эксперт
+welcome_classes	Добро пожаловать в Классы знаний
+level_n	Уровень {0}
+classes_title	Классы знаний
+classes_progress_0	Получите {0}, завершив {1} ежедневных квизов
+classes_progress_1	Получите {0}, завершив {1} ежедневный квиз
+class_achieved_title	Класс достигнут
+class_achieved_congratulation_mobile	Поздравляем!
+{0} достигнут. Продолжайте свое путешествие к еще большим высотам мудрости!
+class_achieved_congratulation_tablet	Поздравляем! {0} достигнут. Продолжайте свое путешествие к еще большим высотам мудрости!
+highest_class_achieved	Вау, вы сделали это! Вы достигли вершины классов знаний - {0}! С этого момента вы являетесь частью элиты, и ваше путешествие к вершине мастерства действительно вдохновляет.
+
+Но не забывайте, что вы можете улучшать свои знания решая больше квизов!
+class_tutor_1	Продемонстрируйте свои знания при решении квизов и получайте классы знаний!
+class_tutor_2	Завершайте цели на сегодня, чтобы разблокировать Квизы и решайте их, чтобы поднять свой Класс
+class_tutor_3	Продолжайте решать квизы, чтобы получить наивысший класс знаний {0}!
+class_achieved	Поздравляем! {0} достигнут!
+basic_levels_award	Завершите {0} основных уровней
+basic_levels_description	Завершайте основные уровни на различные темы
+proper_lettering_award	Введите {N} букв
+solved_words_award	Разгадайте {N} слов
+solved_words_description	Разгадывайте слова в ответах на вопросы или во фразе
+perfect_levels_award	{N} идеальных уровней
+perfect_levels_description	Завершайте любые уровни без ошибок
+calendar_challange_award	Заполните {N} календарных дней
+solved_quizzes_award	Решите {N} квизов
+solved_quizzes_description	Выполняйте Цели на сегодня, чтобы разблокировать и решить Квиз
+solved_quizzes_button	Показать Цели на сегодня
+days_wit_crostic_award	Сыграйте {N} дней
+hints_award	Используйте {N} подсказок
+hints_description	Используйте несколько любых подсказок
+watched_videos_award	Просмотрите {N} видео
+awards_title	Достижения
+award_notification	Вы получили достижение!
+awards_tutor_title	Добро пожаловать в Достижения
+awards_tutor_1_description	Выполняйте задачи и получайте достижения по мере прогресса
+awards_tutor_2_description	Завершите все задачи, чтобы собрать коллекцию достижений высшего уровня!
+awards_locked	Завершите {0} уровней, чтобы разблокировать Достижения
+awards_unlock_title	Получено достижение
+awards_unlock_description	Отличная работа! Вы получили свое первое достижение за завершение {0} уровней - поздравляем!
+awards_open_button	Просмотреть Достижения
+daily_bar	Уровни дня
+classes_bar	Класс
+goals_unlocked	Цели на сегодня разблокированы! Выполните их всех, чтобы получить уникальный Квиз
+classes_locked	Завершите {0} любых уровней, чтобы открыть Классы мастерства
+classes_unlocked	Классы мастерства
+classes_description	Поздравляем! Вы открыли первый Класс мастерства: {C}. Продолжайте свое путешествие к еще большим высотам мудрости!
+classes_short_description	Поздравляем! Вы открыли первый Класс мастерства: {C}
+classes_open_button	Просмотреть Классы
+daily_locked	Завершите {0} любых уровней, чтобы открыть трофеи и Уровни дня
+daily_unlocked	Уровни дня
+daily_description	Вам доступны Уровни дня! Наслаждайтесь уникальными уровнями и получайте трофеи
+daily_open_button	Просмотреть Уровни дня
+daily_tutor_title	Добро пожаловать в Уровни дня
+daily_tutor_1_description	Завершайте Уровни дня и получайте трофеи
+daily_tutor_2_description	Соберите коллекцию из наивысших трофеев для каждого месяца!
+packs_locked	Завершите {0} любых уровней, чтобы открыть Книги с тематическими вопросами
+packs_unlocked	Книги доступны
+packs_description	Попробуйте новые уровни в Книгах! Играйте и наслаждайтесь тематическими вопросами
+packs_short_description	Попробуйте новые уровни в Книгах!
+packs_open_button	Просмотреть Книги
+remove_ads_purchase	Навсегда без рекламы
+gift_earn_more	Получить x{0}
+gift_decline_more	Нет, спасибо
+awards_unlock_long_title	Вы получили Достижение! Исследуйте всю коллекцию
+quiz_level_title	Вопрос
+event_cosmetics_tutorial_part1	Получайте звезды играя в уровни
+event_cosmetics_tutorial_part2	Выбирайте восхитительные украшения для комнаты, покупая их за звезды
+event_cosmetics_tutorial_part3	Поторопитесь! {0} приближается, и событие ограничено по времени!
+event_tutorial_title	Как работает Событие?
+tutorial_complete_title	Обучение завершено!
+tutorial_complete_subtitle	У Вас отлично получается
+tutorial_gift_text	Нажмите для подарка!
+tutorial_gift_button	Удвоить награду
+gift_title	Особенный подарок!
+gift_text	Заберите Ваш особенный подарок
+gift_n_left	Только {0} осталось на сегодня
+gift_button	Получить подарок
+gift_ended_text	Подарки на сегодня закончились
+gift_ended_subtext	Возвращайтесь завтра
+leaderboard_title	Лидерборд
+quize_title	Квиз на сегодня
+quize_subtitle	Завершите, чтобы повысить свой Класс
+interesting_fact	Интересный факт
+remove_ads_main	Играйте без рекламы
+leaderboard_tutor_1_step	Завершайте темы
+leaderboard_tutor_2_step	Зарабатывайте очки
+leaderboard_tutor_3_step	Соревнуйтесь с другими игроками!
+offer_welcome_title	Специальное предложение
+offer_welcome_2_title	Ограниченное предложение
+offer_welcome_text	Получите дополнительные подсказки!
+goals_rank_points_annotation	Выполните сегодняшние цели, чтобы заработать {0} РАНГОВЫХ ОЧКОВ
+tutorial_complete_subtitle_2	Для вас есть подарок
+lock_tutorial_1	Замок скрывает ячейку. Разместите правильную букву рядом для открытия замка
+lock_tutorial_2	Двойной замок открывается, когда с обеих сторон находится правильная буква
+lock_tutorial_3	Замок с вопросительным знаком скрывает ячейку и ее индекс
+lock_tutorial_3_2	Разместите правильную букву рядом для открытия замка
+lock_tutorial_4	Двойной замок с вопросительным знаком открывается, когда с обеих сторон находится правильная буква
+bundles_hint_to_reveal	Используйте подсказку,
+bundles_hint_to_reveal_1	Используйте
+bundles_hint_to_reveal_2	подсказку,
+bundles_hint_to_reveal_3	чтобы раскрыть выбранный вопрос
+level_completed	Уровень пройден
+bundles_levels	Уровни: {0}/{1}
+unlock_hint	Количество уровней для открытия: {0}
+daily_opened_title	Ежедневные уровни открыты!
+daily_opened_text	Наслаждайтесь уникальными уровнями и выигрывайте трофеи
+daily_opened_button	Исследуйте ежедневные уровни
+racing_banner_text	Гонки
+racing_banner_button	Старт
+racing_banner_button_prize	Приз
+racing_banner_button_open	Открыть
+racing_banner_subtitle	Начать!
+racing_tooltip_text	Следующая гонка начнется через {0}. Приготовьтесь!
+racing_challenge_popup_title	Гонки
+racing_challenge_popup_desc	Пройдите {0} уровней раньше других и получите отличные призы!
+racing_challenge_popup_join	Присоединиться к гонке
+racing_notification_title	Гонка вот-вот начнется 🏎
+racing_notification_body	Выиграйте крутые призы раньше других!
+racing_player_place_1	1-й
+racing_player_place_2	2-й
+racing_player_place_3	3-й
+racing_player_place_4	4-й
+racing_tutorial_title	Гонки
+racing_tutorial_1_step_text	Завершите {0} уровней
+racing_tutorial_2_step_text	Опережайте других
+racing_tutorial_3_step_text	Выиграйте классные призы!
+racing_reward_title	Отлично!
+racing_reward_first_position_text	Вы на первом месте
+racing_reward_second_position_text	Вы на втором месте
+racing_reward_button_text	Нажмите, чтобы получить
+racing_challenge_end_popup_title	Гонка завершена
+racing_end_popup_desc	Победители завершили гонку. Вы можете снова присоединиться через {0}, чтобы получить еще один шанс выиграть
+mistakesCounter	
+need_more_mistakes	
+restore_mistake	
+tutorial_2_modal	
+tutorial_1_guru	
+mistakes_tutorial	
+need_lives	
+restore_lives	
+restore_life	
+live_notification_title	
+live_notification_body	
+notification_bonus_hints_title	Ваши бонусные подсказки готовы! 🎁
+notification_bonus_hints_body	Поторопитесь и получите их прямо сейчас! 💥
+claim_bonus_hints_txt	Получите бонусные подсказки!
+plus_bonus_hints_count_0	+{0} бонусные подсказки
+watching_video_bunus_hints	за просмотр видео
+claim_bonus_hints	Забрать
+daily_mission_title_9	Бонус-уровень
+coin	Монеты
+plus_bonus_coins_count_0	+{0} бонусных монет
+plus_coin_count	+{0} монет
+plus_coin_count_1	+{0} монет
+plus_coin_count_2	+{0} монет
+free_coin	+{0} бесплатных монет
+claim_bonus_coins	Получить бонусные монеты!
+daily_iq_gift_bonus	Ежедневный бонус!
+claim_free_iq_point	Получите IQ-очки бесплатно
+daily_claim_btn	Забрать
+tutorial_is_complete	Обучение завершено
+reward_splash_shop_title	Награды!
+reward_splash_shop_description	Получить награду!
+free_daily_hint	+{0} бесплатных подсказок
+shop_popuplar	Популярное
+shop_best_value	Выгодное предложение
+daily_stamp_in_progress_title	Завершите бонус и получите шапку мыслителя!
+daily_stamp_completd_title	Сбор шапок завершен! Заберите свою награду!
+tap_to_get_gift	Нажмите, чтобы получить подарок!
+daily_wnd_title	Задание дня
+daily_task_title	Завершите {0}
+daily_bonus_task_locked_title	Бонусное задание
+daily_bonus_task_locked_subtitle	Завершите все задания, чтобы открыть бонус
+daily_bonus_task_completed_title	Отличная работа!
+daily_bonus_task_completed_subtitle	Возвращайтесь завтра за новыми испытаниями!
+daily_bonus_task_failed_title	Время вышло
+daily_bonus_task_failed_subtitle	До встречи завтра!
+daily_bonus_task_reroll_title	Сменить задание:
+daily_mission_title_0	Пройдите {0}
+daily_mission_title_1	Используйте {0}
+daily_mission_title_2	Активируйте {0}
+daily_mission_title_3	Используйте {0}
+daily_mission_title_4	Завершите {0}
+daily_mission_title_5	Решите {0}
+daily_mission_title_6	Найдите {0} {1}-
+daily_mission_title_7	Сделайте {0}
+daily_mission_title_8	Восстановите {0}
+daily_reward_btn	Забрать
+daily_btn_title_1	Продолжить
+daily_btn_title_2	Закрыть
+daily_task_short_title	Завершите {0} ур.
+daili_task_level_helper_title	уровень/уровня/уровней
+daily_mission_title_0_helper	уровень/уровня/уровней
+daily_mission_title_1_helper	подсказку/подсказки/подсказок
+daily_mission_title_2_helper	подсветку/подсветки/подсветок
+daily_mission_title_3_helper	бустер/бустера/бустеров
+daily_mission_title_4_helper	тему/темы/тем
+daily_mission_title_5_helper	слово/слова/слов
+daily_mission_title_6_helper	буквенное слово/буквенных слова/буквенных слов
+daily_mission_title_7_helper	покупку/покупки/покупок
+daily_mission_title_8_helper	жизнь/жизни/жизней
+daily_home_icon_title	Задание
+daily_home_banner_title	Задание дня
+daily_btn_play	Играть
+daily_home_icon_locked_title	<sprite=1> Ур.{0}
+daily_home_banner_complete_title	Следующий через:
+daily_home_banner_tooltip	Завершите {0} ур.
+daily_task_claim_title	Готово!

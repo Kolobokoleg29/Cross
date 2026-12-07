@@ -9,6 +9,11 @@ import { soundManager } from './utils/SoundManager.js';
 import { devLog } from './utils/logger.js';
 import { AnalyticsManager } from './managers/AnalyticsManager.js';
 import { eventBus } from './repositories/index.js';
+import { loadPlatformSdk } from './platform/index.js';
+
+// Загружаем SDK только текущей платформы. Phaser стартует сразу,
+// адаптер платформы при init() дождётся готовности SDK.
+loadPlatformSdk();
 
 const config = {
     type: Phaser.AUTO,

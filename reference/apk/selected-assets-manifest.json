@@ -1,0 +1,642 @@
+[
+ {
+  "name": "keyboard_tooltip_arrow_0",
+  "kind": "Sprite",
+  "path_id": 46,
+  "source": "reference/apk/unity-export/Sprite/keyboard_tooltip_arrow_0.png",
+  "selected": "reference/apk/selected-assets/keyboard_tooltip_arrow_0.png",
+  "sha256": "2bb740c576d3255c78eabf8b85811eb503766d254f16800a6a7031b90ea2fc4f"
+ },
+ {
+  "name": "claime_icon_0",
+  "kind": "Sprite",
+  "path_id": 48,
+  "source": "reference/apk/unity-export/Sprite/claime_icon_0.png",
+  "selected": "reference/apk/selected-assets/claime_icon_0.png",
+  "sha256": "b235f631e87a4e8de83b63b6f35d67b1f75c56fc9f184787031886b923c1087b"
+ },
+ {
+  "name": "Border_r48_w3_0",
+  "kind": "Sprite",
+  "path_id": 49,
+  "source": "reference/apk/unity-export/Sprite/Border_r48_w3_0.png",
+  "selected": "reference/apk/selected-assets/Border_r48_w3_0.png",
+  "sha256": "3d177376d787bc7fc5a3c24ecac02c0a96b8f36f1915d900559128706c1999b6"
+ },
+ {
+  "name": "rounded_6_0",
+  "kind": "Sprite",
+  "path_id": 50,
+  "source": "reference/apk/unity-export/Sprite/rounded_6_0.png",
+  "selected": "reference/apk/selected-assets/rounded_6_0.png",
+  "sha256": "aeae09b558b92f45a049929da37dc96e425a7562ec2ce36f3b23b9cfb50cbe99"
+ },
+ {
+  "name": "shop_coin_icon_0",
+  "kind": "Sprite",
+  "path_id": 52,
+  "source": "reference/apk/unity-export/Sprite/shop_coin_icon_0.png",
+  "selected": "reference/apk/selected-assets/shop_coin_icon_0.png",
+  "sha256": "1decdf754024571e7e6e7fa40d498f50b7b8bf09221ddc7c8db38f65898a9559"
+ },
+ {
+  "name": "shop_gift_0",
+  "kind": "Sprite",
+  "path_id": 58,
+  "source": "reference/apk/unity-export/Sprite/shop_gift_0.png",
+  "selected": "reference/apk/selected-assets/shop_gift_0.png",
+  "sha256": "79fa3c607c62e10f02c86346252a83828f8f9fb14fae71f8470a69f1d1e2a9aa"
+ },
+ {
+  "name": "Lock",
+  "kind": "Sprite",
+  "path_id": 59,
+  "source": "reference/apk/unity-export/Sprite/Lock.png",
+  "selected": "reference/apk/selected-assets/Lock.png",
+  "sha256": "c79762cab3c931d7c09a788fb4b54a275ab332dbd5515ac471030679e8e69ebd"
+ },
+ {
+  "name": "backspace_icon",
+  "kind": "Sprite",
+  "path_id": 60,
+  "source": "reference/apk/unity-export/Sprite/backspace_icon.png",
+  "selected": "reference/apk/selected-assets/backspace_icon.png",
+  "sha256": "0bec31988b7c1b098e1919f89aab06c1c5ffff8bc7a085b524ff650961e5d228"
+ },
+ {
+  "name": "Hint",
+  "kind": "Sprite",
+  "path_id": 61,
+  "source": "reference/apk/unity-export/Sprite/Hint.png",
+  "selected": "reference/apk/selected-assets/Hint.png",
+  "sha256": "d2048fd8fbc44855ea9b137298b169ee93663666a7ea4ec17d13366aaca54a49"
+ },
+ {
+  "name": "trophy1",
+  "kind": "Sprite",
+  "path_id": 65,
+  "source": "reference/apk/unity-export/Sprite/trophy1.png",
+  "selected": "reference/apk/selected-assets/trophy1.png",
+  "sha256": "a791dd9a454210b75a8ed31ecad0b934b71c11df8995ea0e5c7eb50fd893e056"
+ },
+ {
+  "name": "Ads",
+  "kind": "Sprite",
+  "path_id": 69,
+  "source": "reference/apk/unity-export/Sprite/Ads.png",
+  "selected": "reference/apk/selected-assets/Ads.png",
+  "sha256": "6691869c03f2a665a7e8d03d88abdc460ddc155fefa93466f3338a3fbb4ad102"
+ },
+ {
+  "name": "Change Task Background",
+  "kind": "Sprite",
+  "path_id": 70,
+  "source": "reference/apk/unity-export/Sprite/Change Task Background.png",
+  "selected": "reference/apk/selected-assets/Change_Task_Background.png",
+  "sha256": "f19da7a53e31af1543837eba8273e75621136d8d39391678c3c2feeaae371360"
+ },
+ {
+  "name": "cross_icon",
+  "kind": "Sprite",
+  "path_id": 73,
+  "source": "reference/apk/unity-export/Sprite/cross_icon.png",
+  "selected": "reference/apk/selected-assets/cross_icon.png",
+  "sha256": "6fde7f2fe589eb78badd279b2c380cfef0671851d734dfb95d07387dc3da422c"
+ },
+ {
+  "name": "checkmark",
+  "kind": "Sprite",
+  "path_id": 75,
+  "source": "reference/apk/unity-export/Sprite/checkmark.png",
+  "selected": "reference/apk/selected-assets/checkmark.png",
+  "sha256": "8869c8bd47aeca0ff1806ced2650008e6fd9872fb6956619a1463805b0b78240"
+ },
+ {
+  "name": "shop_icon",
+  "kind": "Sprite",
+  "path_id": 77,
+  "source": "reference/apk/unity-export/Sprite/shop_icon.png",
+  "selected": "reference/apk/selected-assets/shop_icon.png",
+  "sha256": "703f2a6753fec28619a2bb4b1f6a686d9452dc7421d67762af778dd13cf8dc5e"
+ },
+ {
+  "name": "StatisticButtonIcon",
+  "kind": "Sprite",
+  "path_id": 84,
+  "source": "reference/apk/unity-export/Sprite/StatisticButtonIcon.png",
+  "selected": "reference/apk/selected-assets/StatisticButtonIcon.png",
+  "sha256": "0c6a172409c4237d6a6c4e52a2932ef006038c908f18fc259992676c7e8e63c9"
+ },
+ {
+  "name": "question_orange",
+  "kind": "Sprite",
+  "path_id": 86,
+  "source": "reference/apk/unity-export/Sprite/question_orange.png",
+  "selected": "reference/apk/selected-assets/question_orange.png",
+  "sha256": "f9a1c731484f1c0d919a8958a7df34381d6d3b46f16eaa9cc7554213626866cc"
+ },
+ {
+  "name": "keyboard_button_T",
+  "kind": "Sprite",
+  "path_id": 89,
+  "source": "reference/apk/unity-export/Sprite/keyboard_button_T.png",
+  "selected": "reference/apk/selected-assets/keyboard_button_T.png",
+  "sha256": "6c9aa1c2c85e776255a5dacf86b9a6ed94baa72a157031a64c8ccb20966c7d66"
+ },
+ {
+  "name": "rounded_20",
+  "kind": "Sprite",
+  "path_id": 90,
+  "source": "reference/apk/unity-export/Sprite/rounded_20.png",
+  "selected": "reference/apk/selected-assets/rounded_20.png",
+  "sha256": "a6a7a60d4f63a666bf0ca00a53a2956d9b3695a7e1d29f979b9722abc8c17ca6"
+ },
+ {
+  "name": "home_icon",
+  "kind": "Sprite",
+  "path_id": 93,
+  "source": "reference/apk/unity-export/Sprite/home_icon.png",
+  "selected": "reference/apk/selected-assets/home_icon.png",
+  "sha256": "33ceb6eaabc6d2cb7cde97f96d5cd69237d255b9e723578652ba741de39f0f14"
+ },
+ {
+  "name": "AdsButtonIcon",
+  "kind": "Sprite",
+  "path_id": 95,
+  "source": "reference/apk/unity-export/Sprite/AdsButtonIcon.png",
+  "selected": "reference/apk/selected-assets/AdsButtonIcon.png",
+  "sha256": "1151d3df2dfcfa1dccdb5e64098ec831c72d4fed65d67515cfbc3b69251b61c0"
+ },
+ {
+  "name": "circle126_main",
+  "kind": "Sprite",
+  "path_id": 96,
+  "source": "reference/apk/unity-export/Sprite/circle126_main.png",
+  "selected": "reference/apk/selected-assets/circle126_main.png",
+  "sha256": "bd963980d39d5270cfb7f9d1b9e86bd43db8e2735cbee97f03556e79d2d5d316"
+ },
+ {
+  "name": "menu_timer_icon",
+  "kind": "Sprite",
+  "path_id": 100,
+  "source": "reference/apk/unity-export/Sprite/menu_timer_icon.png",
+  "selected": "reference/apk/selected-assets/menu_timer_icon.png",
+  "sha256": "c2427eb33e3e38e6683fa295bb1079f531574d1103166723ccc6106cf19a6dae"
+ },
+ {
+  "name": "settings_button_icon",
+  "kind": "Sprite",
+  "path_id": 101,
+  "source": "reference/apk/unity-export/Sprite/settings_button_icon.png",
+  "selected": "reference/apk/selected-assets/settings_button_icon.png",
+  "sha256": "7eb067822662670c6f60253af9e37c4c8e83d0697300ef6a156435791a838df8"
+ },
+ {
+  "name": "keyboard_icon",
+  "kind": "Sprite",
+  "path_id": 106,
+  "source": "reference/apk/unity-export/Sprite/keyboard_icon.png",
+  "selected": "reference/apk/selected-assets/keyboard_icon.png",
+  "sha256": "3969bf38e28789656986553e13bb4049030d96d642ab877498a4813b4985e56a"
+ },
+ {
+  "name": "menu_icon_daily_active",
+  "kind": "Sprite",
+  "path_id": 108,
+  "source": "reference/apk/unity-export/Sprite/menu_icon_daily_active.png",
+  "selected": "reference/apk/selected-assets/menu_icon_daily_active.png",
+  "sha256": "8bbec6cdfc67f8f45be9214ca0bb371c85a45897d40e1cf91d5478b8cec88119"
+ },
+ {
+  "name": "rounded_12",
+  "kind": "Sprite",
+  "path_id": 110,
+  "source": "reference/apk/unity-export/Sprite/rounded_12.png",
+  "selected": "reference/apk/selected-assets/rounded_12.png",
+  "sha256": "052bb8b662754d9c04b82b7cfc34eb87be0279610b65f294fd7a6a74622b96f9"
+ },
+ {
+  "name": "sound_icon",
+  "kind": "Sprite",
+  "path_id": 113,
+  "source": "reference/apk/unity-export/Sprite/sound_icon.png",
+  "selected": "reference/apk/selected-assets/sound_icon.png",
+  "sha256": "954d20026c7a49561c2c381f59acf6ddb6a94719ab45a5f5b8ca131c61f4598b"
+ },
+ {
+  "name": "phrase_bg",
+  "kind": "Sprite",
+  "path_id": 115,
+  "source": "reference/apk/unity-export/Sprite/phrase_bg.png",
+  "selected": "reference/apk/selected-assets/phrase_bg.png",
+  "sha256": "d410c48d58b352e318a2eab4ce6d4dcf2e895aa0c695e63e02263d0d591c636e"
+ },
+ {
+  "name": "Timer",
+  "kind": "Sprite",
+  "path_id": 116,
+  "source": "reference/apk/unity-export/Sprite/Timer.png",
+  "selected": "reference/apk/selected-assets/Timer.png",
+  "sha256": "7827cd8ec9007d0936dc2534b9e14d6153ba4c4d63c2f452987d7bd3f69bf16a"
+ },
+ {
+  "name": "Fifty_in",
+  "kind": "Sprite",
+  "path_id": 118,
+  "source": "reference/apk/unity-export/Sprite/Fifty_in.png",
+  "selected": "reference/apk/selected-assets/Fifty_in.png",
+  "sha256": "ff96d6db39916b4a4c54394483fb2457611c8194fa5c2f2d4aec64f9424f8d43"
+ },
+ {
+  "name": "cell_background",
+  "kind": "Sprite",
+  "path_id": 119,
+  "source": "reference/apk/unity-export/Sprite/cell_background.png",
+  "selected": "reference/apk/selected-assets/cell_background.png",
+  "sha256": "ad0c98f2b369a7fe7065fe8f2c87a00b587e1a13f3107a876bca6d4fa4aeeab7"
+ },
+ {
+  "name": "question_white",
+  "kind": "Sprite",
+  "path_id": 121,
+  "source": "reference/apk/unity-export/Sprite/question_white.png",
+  "selected": "reference/apk/selected-assets/question_white.png",
+  "sha256": "f3af36b620d2dcb8d53fb7dafd6cfdabaf5f29886b819981a10c54e8246662df"
+ },
+ {
+  "name": "white_main",
+  "kind": "Sprite",
+  "path_id": 124,
+  "source": "reference/apk/unity-export/Sprite/white_main.png",
+  "selected": "reference/apk/selected-assets/white_main.png",
+  "sha256": "d0fb55b22cf2ca0488497f2b25e99ae529aba7fa8c57b3d7615efd7b5c24746a"
+ },
+ {
+  "name": "SplashLogo",
+  "kind": "Sprite",
+  "path_id": 127,
+  "source": "reference/apk/unity-export/Sprite/SplashLogo.png",
+  "selected": "reference/apk/selected-assets/SplashLogo.png",
+  "sha256": "d048df96daa34104267165236549b7a8231e3d3cdc69f282ea23acd61ca0eff9"
+ },
+ {
+  "name": "cell_select_frame",
+  "kind": "Sprite",
+  "path_id": 128,
+  "source": "reference/apk/unity-export/Sprite/cell_select_frame.png",
+  "selected": "reference/apk/selected-assets/cell_select_frame.png",
+  "sha256": "fbde5f6e3e061cbe870a8c43cbe1e42c04a331ba15d6e72128d3ec1c664edfed"
+ },
+ {
+  "name": "trophy3",
+  "kind": "Sprite",
+  "path_id": 129,
+  "source": "reference/apk/unity-export/Sprite/trophy3.png",
+  "selected": "reference/apk/selected-assets/trophy3.png",
+  "sha256": "13d3b8f1893194b47d9ed01dcb8db8ee7ff4d132b5c461eb9a8af1f38c8db252"
+ },
+ {
+  "name": "phrase_bottom_shadow",
+  "kind": "Sprite",
+  "path_id": 130,
+  "source": "reference/apk/unity-export/Sprite/phrase_bottom_shadow.png",
+  "selected": "reference/apk/selected-assets/phrase_bottom_shadow.png",
+  "sha256": "9b8b4561d41d61625026f4f05f435aa700a6c540146127848f4c0598a15fa07d"
+ },
+ {
+  "name": "daily_unlocked_icon",
+  "kind": "Sprite",
+  "path_id": 138,
+  "source": "reference/apk/unity-export/Sprite/daily_unlocked_icon.png",
+  "selected": "reference/apk/selected-assets/daily_unlocked_icon.png",
+  "sha256": "2edaf528548869703b45a5af1b2e0df1e543dfe4f27a878b3df5def176ab695c"
+ },
+ {
+  "name": "question",
+  "kind": "Sprite",
+  "path_id": 139,
+  "source": "reference/apk/unity-export/Sprite/question.png",
+  "selected": "reference/apk/selected-assets/question.png",
+  "sha256": "87a0787916ff6c624573f765cf464e526b8e9812765336c7908fc11e1ba94f35"
+ },
+ {
+  "name": "menu_icon_daily",
+  "kind": "Sprite",
+  "path_id": 149,
+  "source": "reference/apk/unity-export/Sprite/menu_icon_daily.png",
+  "selected": "reference/apk/selected-assets/menu_icon_daily.png",
+  "sha256": "ec1c0192160c08c0aed8918ab13267f82709968c7e51fd78ca76c61dfcf87fec"
+ },
+ {
+  "name": "Lock small",
+  "kind": "Sprite",
+  "path_id": 151,
+  "source": "reference/apk/unity-export/Sprite/Lock small.png",
+  "selected": "reference/apk/selected-assets/Lock_small.png",
+  "sha256": "2a06b4eb5fe520727b827f186abe8709506e7bf7e1cef6e7234a49a81ed3ef10"
+ },
+ {
+  "name": "expert_pass_icon",
+  "kind": "Sprite",
+  "path_id": 152,
+  "source": "reference/apk/unity-export/Sprite/expert_pass_icon.png",
+  "selected": "reference/apk/selected-assets/expert_pass_icon.png",
+  "sha256": "a47f0a7b479590a5227d3d5e2933a64411b151483770fd37a16cd4ac3ff4079b"
+ },
+ {
+  "name": "keyboard_button_M",
+  "kind": "Sprite",
+  "path_id": 154,
+  "source": "reference/apk/unity-export/Sprite/keyboard_button_M.png",
+  "selected": "reference/apk/selected-assets/keyboard_button_M.png",
+  "sha256": "af313c74bf0e77e28dd4fca4735f5c20a8d0ec75264f3d3e15f12a99aa719b4a"
+ },
+ {
+  "name": "vertical cross",
+  "kind": "Sprite",
+  "path_id": 155,
+  "source": "reference/apk/unity-export/Sprite/vertical cross.png",
+  "selected": "reference/apk/selected-assets/vertical_cross.png",
+  "sha256": "e35aa7b664545100204886f510012acb99fb91f9865bdb377e64ce73a7072a21"
+ },
+ {
+  "name": "delete_icon",
+  "kind": "Sprite",
+  "path_id": 156,
+  "source": "reference/apk/unity-export/Sprite/delete_icon.png",
+  "selected": "reference/apk/selected-assets/delete_icon.png",
+  "sha256": "382adb031c6885bd85123ed4d2c016962d93f0fc6e6ff51c695d590780d5c46d"
+ },
+ {
+  "name": "rounded_16",
+  "kind": "Sprite",
+  "path_id": 158,
+  "source": "reference/apk/unity-export/Sprite/rounded_16.png",
+  "selected": "reference/apk/selected-assets/rounded_16.png",
+  "sha256": "897cba3b9dd5ccf9d728a90bbd6dfbb4c329c6e96cc5e47ad26d389d5caa1eaa"
+ },
+ {
+  "name": "checkmark_2",
+  "kind": "Sprite",
+  "path_id": 162,
+  "source": "reference/apk/unity-export/Sprite/checkmark_2.png",
+  "selected": "reference/apk/selected-assets/checkmark_2.png",
+  "sha256": "c98b95d11370403e4a741b63b2f883b84391df9bf6ed435661140bba63c9d604"
+ },
+ {
+  "name": "play_icon",
+  "kind": "Sprite",
+  "path_id": 166,
+  "source": "reference/apk/unity-export/Sprite/play_icon.png",
+  "selected": "reference/apk/selected-assets/play_icon.png",
+  "sha256": "85a36ff39a7481a9e3541b1c3afcb4d529e10dafd37feb609a59b3a5023711c2"
+ },
+ {
+  "name": "cell_shadow",
+  "kind": "Sprite",
+  "path_id": 169,
+  "source": "reference/apk/unity-export/Sprite/cell_shadow.png",
+  "selected": "reference/apk/selected-assets/cell_shadow.png",
+  "sha256": "4c07d0f4c426bd3772e339fe924496392dbccc5a89bd7432c9ea4222b4b232fd"
+ },
+ {
+  "name": "Shop",
+  "kind": "Sprite",
+  "path_id": 170,
+  "source": "reference/apk/unity-export/Sprite/Shop.png",
+  "selected": "reference/apk/selected-assets/Shop.png",
+  "sha256": "4b83a422e2bdef0182c8475bb8efaf8aa4373469491755056844d3f4a3a57556"
+ },
+ {
+  "name": "language_icon",
+  "kind": "Sprite",
+  "path_id": 171,
+  "source": "reference/apk/unity-export/Sprite/language_icon.png",
+  "selected": "reference/apk/selected-assets/language_icon.png",
+  "sha256": "dd6f8001863e52dda02aee963176a9945847cd2e1ae668d46e2b879364fc5ab8"
+ },
+ {
+  "name": "Change Task",
+  "kind": "Sprite",
+  "path_id": 173,
+  "source": "reference/apk/unity-export/Sprite/Change Task.png",
+  "selected": "reference/apk/selected-assets/Change_Task.png",
+  "sha256": "6cde6b47e4364fb3ca2192aeded6396168365bde75582328532d0052ebee8bb4"
+ },
+ {
+  "name": "trophy2",
+  "kind": "Sprite",
+  "path_id": 174,
+  "source": "reference/apk/unity-export/Sprite/trophy2.png",
+  "selected": "reference/apk/selected-assets/trophy2.png",
+  "sha256": "3a9f3ffebadf54347e547de22ea45791154ded7c290f7b929f5beca6d594f3c2"
+ },
+ {
+  "name": "Lives",
+  "kind": "Sprite",
+  "path_id": 176,
+  "source": "reference/apk/unity-export/Sprite/Lives.png",
+  "selected": "reference/apk/selected-assets/Lives.png",
+  "sha256": "7bb16be22c96370f4c3b71c6c43f21621cd144fbc75fe9efef9cc2509495e7dc"
+ },
+ {
+  "name": "Hint Sale",
+  "kind": "Sprite",
+  "path_id": 177,
+  "source": "reference/apk/unity-export/Sprite/Hint Sale.png",
+  "selected": "reference/apk/selected-assets/Hint_Sale.png",
+  "sha256": "abb2718611bb32e47068d012a8ce352129d80663c98246247dcd82c09e2f0fcc"
+ },
+ {
+  "name": "daily_locked_icon",
+  "kind": "Sprite",
+  "path_id": 179,
+  "source": "reference/apk/unity-export/Sprite/daily_locked_icon.png",
+  "selected": "reference/apk/selected-assets/daily_locked_icon.png",
+  "sha256": "c0b2aad7cb39930128ad775091828e962c355e243bca3ef79cdfc4320c0acd9c"
+ },
+ {
+  "name": "cell_frame_tutorial",
+  "kind": "Sprite",
+  "path_id": 182,
+  "source": "reference/apk/unity-export/Sprite/cell_frame_tutorial.png",
+  "selected": "reference/apk/selected-assets/cell_frame_tutorial.png",
+  "sha256": "af7fde27cbdb11d57620c0c002d11a938af7047572ab3b792d55b8a407de13c7"
+ },
+ {
+  "name": "FiftyFifty",
+  "kind": "Sprite",
+  "path_id": 191,
+  "source": "reference/apk/unity-export/Sprite/FiftyFifty.png",
+  "selected": "reference/apk/selected-assets/FiftyFifty.png",
+  "sha256": "128bfee8fe3c5ee5bfcc59a2340badde251dab716c3169c4dade1dc3081f0572"
+ },
+ {
+  "name": "hide_keyboard_icon",
+  "kind": "Sprite",
+  "path_id": 193,
+  "source": "reference/apk/unity-export/Sprite/hide_keyboard_icon.png",
+  "selected": "reference/apk/selected-assets/hide_keyboard_icon.png",
+  "sha256": "4b2a23a55e7654f26061613b46eb45c8e10884fd3cec28b4a8576ec3d264fcb6"
+ },
+ {
+  "name": "double_circle",
+  "kind": "Sprite",
+  "path_id": 194,
+  "source": "reference/apk/unity-export/Sprite/double_circle.png",
+  "selected": "reference/apk/selected-assets/double_circle.png",
+  "sha256": "a56eaf28b7df788b4b67616ed119d7edcac6256753ae22ad8962de1c5cf7c844"
+ },
+ {
+  "name": "vibro_icon",
+  "kind": "Sprite",
+  "path_id": 204,
+  "source": "reference/apk/unity-export/Sprite/vibro_icon.png",
+  "selected": "reference/apk/selected-assets/vibro_icon.png",
+  "sha256": "17207833cc6c8593679e84c3700c56ecc0f5a7d826c1dae582dd3417d6211ebb"
+ },
+ {
+  "name": "solved_words_icon",
+  "kind": "Sprite",
+  "path_id": 205,
+  "source": "reference/apk/unity-export/Sprite/solved_words_icon.png",
+  "selected": "reference/apk/selected-assets/solved_words_icon.png",
+  "sha256": "cad227fa14b8356588aa543bbae974c43b1ba998beb0cd30563ff2ac132cbfea"
+ },
+ {
+  "name": "home",
+  "kind": "Sprite",
+  "path_id": 209,
+  "source": "reference/apk/unity-export/Sprite/home.png",
+  "selected": "reference/apk/selected-assets/home.png",
+  "sha256": "39d4f4ad80d066c17e51772d5f606f6cf08867de85e921cfdb9d8421ca22d5c6"
+ },
+ {
+  "name": "Coin",
+  "kind": "Sprite",
+  "path_id": 211,
+  "source": "reference/apk/unity-export/Sprite/Coin.png",
+  "selected": "reference/apk/selected-assets/Coin.png",
+  "sha256": "4973e7f8198758b6b2bc4eabc159942482444beb3b581de1d83655bc8b53866b"
+ },
+ {
+  "name": "MenuBaseBackground",
+  "kind": "Sprite",
+  "path_id": 214,
+  "source": "reference/apk/unity-export/Sprite/MenuBaseBackground.png",
+  "selected": "reference/apk/selected-assets/MenuBaseBackground.png",
+  "sha256": "79722da86fa2121acdb56258edeabebe83fba1912a635e01d745874fea755b2f"
+ },
+ {
+  "name": "cell_circle_shadow",
+  "kind": "Sprite",
+  "path_id": 216,
+  "source": "reference/apk/unity-export/Sprite/cell_circle_shadow.png",
+  "selected": "reference/apk/selected-assets/cell_circle_shadow.png",
+  "sha256": "b3b672839dc487309e460e6b2e0cda6f9430627c60befad34595ef524d20ea55"
+ },
+ {
+  "name": "Button Small",
+  "kind": "Sprite",
+  "path_id": 217,
+  "source": "reference/apk/unity-export/Sprite/Button Small.png",
+  "selected": "reference/apk/selected-assets/Button_Small.png",
+  "sha256": "f96757f96e07fed6257ae1457aac443b0f1562dbfcfadd164a9d9355e8d38b7d"
+ },
+ {
+  "name": "start_game_icon",
+  "kind": "Sprite",
+  "path_id": 218,
+  "source": "reference/apk/unity-export/Sprite/start_game_icon.png",
+  "selected": "reference/apk/selected-assets/start_game_icon.png",
+  "sha256": "f75ae927735ab9e10accf62f69a5c9165550e50ba8661fc7890d36bfd3c4c658"
+ },
+ {
+  "name": "BackButtonIcon",
+  "kind": "Sprite",
+  "path_id": 221,
+  "source": "reference/apk/unity-export/Sprite/BackButtonIcon.png",
+  "selected": "reference/apk/selected-assets/BackButtonIcon.png",
+  "sha256": "267102fd9d07243664b2d09be8ad22991bd7369bda14b51a64d0daa7f7139de2"
+ },
+ {
+  "name": "Button Small Secondary",
+  "kind": "Sprite",
+  "path_id": 224,
+  "source": "reference/apk/unity-export/Sprite/Button Small Secondary.png",
+  "selected": "reference/apk/selected-assets/Button_Small_Secondary.png",
+  "sha256": "fb77b367729c697881407787130ea4638ffa6e304ad0e175b2d961af1253425c"
+ },
+ {
+  "name": "hint_icon",
+  "kind": "Sprite",
+  "path_id": 226,
+  "source": "reference/apk/unity-export/Sprite/hint_icon.png",
+  "selected": "reference/apk/selected-assets/hint_icon.png",
+  "sha256": "fd2c59c5cf099e32d66fededb8806863f7318fb27adb471c4f64371a4330678a"
+ },
+ {
+  "name": "Hint_d",
+  "kind": "Sprite",
+  "path_id": 229,
+  "source": "reference/apk/unity-export/Sprite/Hint_d.png",
+  "selected": "reference/apk/selected-assets/Hint_d.png",
+  "sha256": "9077a9ceaa110c22443c5fe4babbac78149ff60777126971937d63ec6597be2a"
+ },
+ {
+  "name": "restart_icon",
+  "kind": "Sprite",
+  "path_id": 237,
+  "source": "reference/apk/unity-export/Sprite/restart_icon.png",
+  "selected": "reference/apk/selected-assets/restart_icon.png",
+  "sha256": "92d3a2ba87a27d858dd7bf4e91c1fdcfc3b0fabf8677faa372dd721d944a10f4"
+ },
+ {
+  "name": "ad_icon",
+  "kind": "Sprite",
+  "path_id": 238,
+  "source": "reference/apk/unity-export/Sprite/ad_icon.png",
+  "selected": "reference/apk/selected-assets/ad_icon.png",
+  "sha256": "708a1a88901140c3a5857d6f4e77d3faa4bff0ec44b84bdbc7cfa5892d9194d5"
+ },
+ {
+  "name": "Coins",
+  "kind": "Sprite",
+  "path_id": 240,
+  "source": "reference/apk/unity-export/Sprite/Coins.png",
+  "selected": "reference/apk/selected-assets/Coins.png",
+  "sha256": "51f3cb2f9ca79f963369770cd887d8503255e99e18abfdee2bd19c0636c63704"
+ },
+ {
+  "name": "cell_frame",
+  "kind": "Sprite",
+  "path_id": 242,
+  "source": "reference/apk/unity-export/Sprite/cell_frame.png",
+  "selected": "reference/apk/selected-assets/cell_frame.png",
+  "sha256": "36467e00db6c64668636657362aa71c2d16bda575ed4ca9721e67b131654fdd5"
+ },
+ {
+  "name": "bonus_hints_icon_0",
+  "kind": "Sprite",
+  "path_id": 247,
+  "source": "reference/apk/unity-export/Sprite/bonus_hints_icon_0.png",
+  "selected": "reference/apk/selected-assets/bonus_hints_icon_0.png",
+  "sha256": "6f625021823fe23c5598ab429c2d2773c007848b9204ef1bed90444c5761abce"
+ },
+ {
+  "name": "logo",
+  "kind": "Sprite",
+  "path_id": 183,
+  "source": "reference/apk/unity-export/Sprite/logo.png",
+  "selected": "reference/apk/selected-assets/logo.png",
+  "sha256": "c7b2cdc9cd751c451ffdeefd3e7fdcc85f8fbb6947f428938e4a7a3748797551"
+ },
+ {
+  "name": "bg_game",
+  "kind": "Texture2D",
+  "path_id": 43,
+  "source": "reference/apk/unity-export/Texture2D/bg_game.png",
+  "selected": "reference/apk/selected-assets/bg_game.png",
+  "sha256": "e718cf3a1f1330d263b71c958db16563ee0356bec5fb34bd0dc32234d8a9471a"
+ }
+]

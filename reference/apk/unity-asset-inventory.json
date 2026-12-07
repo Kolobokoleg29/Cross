@@ -1,0 +1,1606 @@
+{
+ "Texture2D": [
+  {
+   "name": "OpenSans-SemiBold SDF Atlas",
+   "path_id": 7
+  },
+  {
+   "name": "Bg(Pic)",
+   "path_id": 8
+  },
+  {
+   "name": "Exclamation Mark",
+   "path_id": 9
+  },
+  {
+   "name": "Close Small",
+   "path_id": 10
+  },
+  {
+   "name": "SplashLogo",
+   "path_id": 11
+  },
+  {
+   "name": "Sharp",
+   "path_id": 12
+  },
+  {
+   "name": "Badge",
+   "path_id": 13
+  },
+  {
+   "name": "coins_counter_skin_path",
+   "path_id": 14
+  },
+  {
+   "name": "Tail",
+   "path_id": 15
+  },
+  {
+   "name": "Radius 12",
+   "path_id": 16
+  },
+  {
+   "name": "Radius 12 Blur 10",
+   "path_id": 17
+  },
+  {
+   "name": "TMP Asset",
+   "path_id": 18
+  },
+  {
+   "name": "TMP_Placeholder_Bold Atlas",
+   "path_id": 19
+  },
+  {
+   "name": "sactx-0-1024x1024-Crunch-Classes-1ea18f07",
+   "path_id": 20
+  },
+  {
+   "name": "sactx-0-2048x2048-ETC2-MainAtlas-c07ff423",
+   "path_id": 21
+  },
+  {
+   "name": "sactx-0-1024x2048-ETC2-DailyQuest-cda88766",
+   "path_id": 22
+  },
+  {
+   "name": "Roboto-Regular SDF Atlas",
+   "path_id": 22
+  },
+  {
+   "name": "sactx-0-1024x512-Crunch-Cross Promo Atlas-3432955c",
+   "path_id": 23
+  },
+  {
+   "name": "UISprite",
+   "path_id": 24
+  },
+  {
+   "name": "Background",
+   "path_id": 25
+  },
+  {
+   "name": "UIMask",
+   "path_id": 26
+  },
+  {
+   "name": "Circle",
+   "path_id": 27
+  },
+  {
+   "name": "background_81",
+   "path_id": 28
+  },
+  {
+   "name": "error_icon",
+   "path_id": 29
+  },
+  {
+   "name": "map",
+   "path_id": 30
+  },
+  {
+   "name": "Button Shadow",
+   "path_id": 31
+  },
+  {
+   "name": "Bank Background",
+   "path_id": 32
+  },
+  {
+   "name": "Ellipse 180",
+   "path_id": 33
+  },
+  {
+   "name": "scroll_shadow",
+   "path_id": 34
+  },
+  {
+   "name": "hat",
+   "path_id": 35
+  },
+  {
+   "name": "info_icon",
+   "path_id": 36
+  },
+  {
+   "name": "Loading Big",
+   "path_id": 37
+  },
+  {
+   "name": "Life",
+   "path_id": 38
+  },
+  {
+   "name": "Radius 12 (1 pt)",
+   "path_id": 39
+  },
+  {
+   "name": "Coin",
+   "path_id": 40
+  },
+  {
+   "name": "flags",
+   "path_id": 41
+  },
+  {
+   "name": "gift_reward",
+   "path_id": 42
+  },
+  {
+   "name": "bg_game",
+   "path_id": 43
+  },
+  {
+   "name": "word_FX",
+   "path_id": 44
+  },
+  {
+   "name": "module_template_confetti",
+   "path_id": 45
+  },
+  {
+   "name": "uninstall_icon",
+   "path_id": 46
+  },
+  {
+   "name": "play",
+   "path_id": 47
+  },
+  {
+   "name": "white_main",
+   "path_id": 48
+  },
+  {
+   "name": "warning_icon",
+   "path_id": 49
+  },
+  {
+   "name": "Rectangle 2068",
+   "path_id": 50
+  },
+  {
+   "name": "Radius Full (H 36)",
+   "path_id": 51
+  },
+  {
+   "name": "Radius 10",
+   "path_id": 52
+  },
+  {
+   "name": "Radius 16",
+   "path_id": 53
+  },
+  {
+   "name": "Radius 6",
+   "path_id": 54
+  },
+  {
+   "name": "Radius Full (H 14)",
+   "path_id": 55
+  },
+  {
+   "name": "noads",
+   "path_id": 56
+  },
+  {
+   "name": "Radius 16 (1 pt)",
+   "path_id": 57
+  },
+  {
+   "name": "Ray",
+   "path_id": 58
+  },
+  {
+   "name": "Toggle",
+   "path_id": 59
+  },
+  {
+   "name": "circle_r16",
+   "path_id": 60
+  },
+  {
+   "name": "coin",
+   "path_id": 61
+  },
+  {
+   "name": "BestValue",
+   "path_id": 62
+  },
+  {
+   "name": "Rectangle_1",
+   "path_id": 63
+  },
+  {
+   "name": "Popular",
+   "path_id": 64
+  },
+  {
+   "name": "Round Button Background",
+   "path_id": 65
+  },
+  {
+   "name": "TutorShadow",
+   "path_id": 66
+  },
+  {
+   "name": "Rectangle",
+   "path_id": 67
+  },
+  {
+   "name": "Rate Us",
+   "path_id": 68
+  },
+  {
+   "name": "button",
+   "path_id": 69
+  },
+  {
+   "name": "no_video",
+   "path_id": 70
+  },
+  {
+   "name": "small_box",
+   "path_id": 71
+  },
+  {
+   "name": "AD",
+   "path_id": 72
+  },
+  {
+   "name": "Radius 20",
+   "path_id": 73
+  },
+  {
+   "name": "like 1",
+   "path_id": 74
+  },
+  {
+   "name": "no_wifi",
+   "path_id": 75
+  },
+  {
+   "name": "circle_r20",
+   "path_id": 76
+  },
+  {
+   "name": "Unlim",
+   "path_id": 77
+  },
+  {
+   "name": "tutorial_hand",
+   "path_id": 78
+  },
+  {
+   "name": "daily_unlock_icon",
+   "path_id": 79
+  },
+  {
+   "name": "firework_upd_1",
+   "path_id": 80
+  },
+  {
+   "name": "image",
+   "path_id": 81
+  },
+  {
+   "name": "Toggle Bg",
+   "path_id": 82
+  },
+  {
+   "name": "Add Token Button",
+   "path_id": 83
+  },
+  {
+   "name": "sactx-0-512x512-Crunch-Atlas2-95cc965b",
+   "path_id": 84
+  }
+ ],
+ "TextAsset": [
+  {
+   "name": "coins_counter_skin_path.atlas",
+   "path_id": 27
+  },
+  {
+   "name": "coins_counter_5x_tight.skel",
+   "path_id": 28
+  },
+  {
+   "name": "hat.atlas",
+   "path_id": 107
+  },
+  {
+   "name": "gift_animation_rays.skel",
+   "path_id": 108
+  },
+  {
+   "name": "small_box.skel",
+   "path_id": 109
+  },
+  {
+   "name": "gift_explosion.skel",
+   "path_id": 110
+  },
+  {
+   "name": "module_template_confetti.atlas",
+   "path_id": 111
+  },
+  {
+   "name": "no_wifi.skel",
+   "path_id": 112
+  },
+  {
+   "name": "IAPProductCatalog",
+   "path_id": 113
+  },
+  {
+   "name": "no_wifi.atlas",
+   "path_id": 114
+  },
+  {
+   "name": "PerformanceTestRunSettings",
+   "path_id": 115
+  },
+  {
+   "name": "PerformanceTestRunInfo",
+   "path_id": 116
+  },
+  {
+   "name": "flags.skel",
+   "path_id": 117
+  },
+  {
+   "name": "firework_upd_1.skel",
+   "path_id": 118
+  },
+  {
+   "name": "BillingMode",
+   "path_id": 119
+  },
+  {
+   "name": "firework_upd_1.atlas",
+   "path_id": 120
+  },
+  {
+   "name": "gift_reward.atlas",
+   "path_id": 121
+  },
+  {
+   "name": "hint_word_FX.skel",
+   "path_id": 122
+  },
+  {
+   "name": "no_video.atlas",
+   "path_id": 123
+  },
+  {
+   "name": "hat.skel",
+   "path_id": 124
+  },
+  {
+   "name": "flags.atlas",
+   "path_id": 125
+  },
+  {
+   "name": "gift_animation.skel",
+   "path_id": 126
+  },
+  {
+   "name": "word_FX.atlas",
+   "path_id": 127
+  },
+  {
+   "name": "particles_explosion.skel",
+   "path_id": 128
+  },
+  {
+   "name": "small_box.atlas",
+   "path_id": 129
+  },
+  {
+   "name": "LineBreaking Leading Characters",
+   "path_id": 130
+  },
+  {
+   "name": "confetti_fountain.skel",
+   "path_id": 131
+  },
+  {
+   "name": "no_video.skel",
+   "path_id": 132
+  },
+  {
+   "name": "LineBreaking Following Characters",
+   "path_id": 133
+  }
+ ],
+ "AudioClip": [
+  {
+   "name": "7_box_explosion",
+   "path_id": 29
+  },
+  {
+   "name": "5_win_reward",
+   "path_id": 30
+  },
+  {
+   "name": "correct",
+   "path_id": 31
+  },
+  {
+   "name": "load_bar",
+   "path_id": 32
+  },
+  {
+   "name": "gem",
+   "path_id": 33
+  },
+  {
+   "name": "tap",
+   "path_id": 34
+  },
+  {
+   "name": "8_2_gems_fly_counter",
+   "path_id": 35
+  },
+  {
+   "name": "finishDay",
+   "path_id": 36
+  },
+  {
+   "name": "level",
+   "path_id": 37
+  },
+  {
+   "name": "hint",
+   "path_id": 38
+  },
+  {
+   "name": "goalLevelCompleted",
+   "path_id": 39
+  },
+  {
+   "name": "shopHint",
+   "path_id": 40
+  },
+  {
+   "name": "tap2",
+   "path_id": 41
+  },
+  {
+   "name": "8_1_gems_appear",
+   "path_id": 42
+  },
+  {
+   "name": "click",
+   "path_id": 43
+  },
+  {
+   "name": "incorrect",
+   "path_id": 44
+  },
+  {
+   "name": "win",
+   "path_id": 45
+  }
+ ],
+ "Sprite": [
+  {
+   "name": "keyboard_tooltip_arrow_0",
+   "path_id": 46
+  },
+  {
+   "name": "shop_more_coins_0",
+   "path_id": 47
+  },
+  {
+   "name": "claime_icon_0",
+   "path_id": 48
+  },
+  {
+   "name": "Border_r48_w3_0",
+   "path_id": 49
+  },
+  {
+   "name": "rounded_6_0",
+   "path_id": 50
+  },
+  {
+   "name": "Quest Small_0",
+   "path_id": 51
+  },
+  {
+   "name": "shop_coin_icon_0",
+   "path_id": 52
+  },
+  {
+   "name": "Medal_Gold_0",
+   "path_id": 53
+  },
+  {
+   "name": "Medal_Bronze_0",
+   "path_id": 54
+  },
+  {
+   "name": "no_ads_expert_pass_0",
+   "path_id": 55
+  },
+  {
+   "name": "Quest Large_0",
+   "path_id": 56
+  },
+  {
+   "name": "Add Token Button_0",
+   "path_id": 57
+  },
+  {
+   "name": "shop_gift_0",
+   "path_id": 58
+  },
+  {
+   "name": "Lock",
+   "path_id": 59
+  },
+  {
+   "name": "backspace_icon",
+   "path_id": 60
+  },
+  {
+   "name": "Hint",
+   "path_id": 61
+  },
+  {
+   "name": "shadow_rounded_12",
+   "path_id": 62
+  },
+  {
+   "name": "privacy",
+   "path_id": 63
+  },
+  {
+   "name": "RewardTitle",
+   "path_id": 64
+  },
+  {
+   "name": "trophy1",
+   "path_id": 65
+  },
+  {
+   "name": "SettingsButtonIcon",
+   "path_id": 66
+  },
+  {
+   "name": "17_1_magister",
+   "path_id": 67
+  },
+  {
+   "name": "rounded_12_shadow",
+   "path_id": 68
+  },
+  {
+   "name": "Ads",
+   "path_id": 69
+  },
+  {
+   "name": "Change Task Background",
+   "path_id": 70
+  },
+  {
+   "name": "progress_live",
+   "path_id": 71
+  },
+  {
+   "name": "16_1_candidate_magister",
+   "path_id": 72
+  },
+  {
+   "name": "cross_icon",
+   "path_id": 73
+  },
+  {
+   "name": "Counter BG",
+   "path_id": 74
+  },
+  {
+   "name": "checkmark",
+   "path_id": 75
+  },
+  {
+   "name": "tooltip_arrow",
+   "path_id": 76
+  },
+  {
+   "name": "shop_icon",
+   "path_id": 77
+  },
+  {
+   "name": "border_rounded_12",
+   "path_id": 78
+  },
+  {
+   "name": "10_1_candidate_expert",
+   "path_id": 79
+  },
+  {
+   "name": "Bg(Pic)",
+   "path_id": 80
+  },
+  {
+   "name": "11_0_expert",
+   "path_id": 81
+  },
+  {
+   "name": "rounded_5",
+   "path_id": 82
+  },
+  {
+   "name": "11_1_expert",
+   "path_id": 83
+  },
+  {
+   "name": "StatisticButtonIcon",
+   "path_id": 84
+  },
+  {
+   "name": "Ad Sale",
+   "path_id": 85
+  },
+  {
+   "name": "question_orange",
+   "path_id": 86
+  },
+  {
+   "name": "shadow",
+   "path_id": 87
+  },
+  {
+   "name": "trophy2_inactive",
+   "path_id": 88
+  },
+  {
+   "name": "keyboard_button_T",
+   "path_id": 89
+  },
+  {
+   "name": "rounded_20",
+   "path_id": 90
+  },
+  {
+   "name": "Button Small Shadow",
+   "path_id": 91
+  },
+  {
+   "name": "Glow",
+   "path_id": 92
+  },
+  {
+   "name": "home_icon",
+   "path_id": 93
+  },
+  {
+   "name": "Daily Small",
+   "path_id": 94
+  },
+  {
+   "name": "AdsButtonIcon",
+   "path_id": 95
+  },
+  {
+   "name": "circle126_main",
+   "path_id": 96
+  },
+  {
+   "name": "Exclamation Mark",
+   "path_id": 97
+  },
+  {
+   "name": "pensil_icon",
+   "path_id": 98
+  },
+  {
+   "name": "10_0_candidate_expert",
+   "path_id": 99
+  },
+  {
+   "name": "menu_timer_icon",
+   "path_id": 100
+  },
+  {
+   "name": "settings_button_icon",
+   "path_id": 101
+  },
+  {
+   "name": "Racing Challenge",
+   "path_id": 102
+  },
+  {
+   "name": "Reward Glow",
+   "path_id": 103
+  },
+  {
+   "name": "04_1_F",
+   "path_id": 104
+  },
+  {
+   "name": "ray_white",
+   "path_id": 105
+  },
+  {
+   "name": "keyboard_icon",
+   "path_id": 106
+  },
+  {
+   "name": "18_1_senior_magister",
+   "path_id": 107
+  },
+  {
+   "name": "menu_icon_daily_active",
+   "path_id": 108
+  },
+  {
+   "name": "сompleted_levels_icon",
+   "path_id": 109
+  },
+  {
+   "name": "rounded_12",
+   "path_id": 110
+  },
+  {
+   "name": "15_0_senior_master",
+   "path_id": 111
+  },
+  {
+   "name": "09_1_A",
+   "path_id": 112
+  },
+  {
+   "name": "sound_icon",
+   "path_id": 113
+  },
+  {
+   "name": "quiz_done_choose_icon",
+   "path_id": 114
+  },
+  {
+   "name": "phrase_bg",
+   "path_id": 115
+  },
+  {
+   "name": "Timer",
+   "path_id": 116
+  },
+  {
+   "name": "Close Small",
+   "path_id": 117
+  },
+  {
+   "name": "Fifty_in",
+   "path_id": 118
+  },
+  {
+   "name": "cell_background",
+   "path_id": 119
+  },
+  {
+   "name": "resore_purchases_icon",
+   "path_id": 120
+  },
+  {
+   "name": "question_white",
+   "path_id": 121
+  },
+  {
+   "name": "lb-edit",
+   "path_id": 122
+  },
+  {
+   "name": "share_icon",
+   "path_id": 123
+  },
+  {
+   "name": "white_main",
+   "path_id": 124
+  },
+  {
+   "name": "Radius Full (H 28)",
+   "path_id": 125
+  },
+  {
+   "name": "achieved_icon_class",
+   "path_id": 126
+  },
+  {
+   "name": "SplashLogo",
+   "path_id": 127
+  },
+  {
+   "name": "cell_select_frame",
+   "path_id": 128
+  },
+  {
+   "name": "trophy3",
+   "path_id": 129
+  },
+  {
+   "name": "phrase_bottom_shadow",
+   "path_id": 130
+  },
+  {
+   "name": "Sharp",
+   "path_id": 131
+  },
+  {
+   "name": "Badge",
+   "path_id": 132
+  },
+  {
+   "name": "18_0_senior_magister",
+   "path_id": 133
+  },
+  {
+   "name": "03_1_G",
+   "path_id": 134
+  },
+  {
+   "name": "classes_cup",
+   "path_id": 135
+  },
+  {
+   "name": "IQButtonIcon",
+   "path_id": 136
+  },
+  {
+   "name": "13_0_candidate_master",
+   "path_id": 137
+  },
+  {
+   "name": "daily_unlocked_icon",
+   "path_id": 138
+  },
+  {
+   "name": "question",
+   "path_id": 139
+  },
+  {
+   "name": "Daily Large",
+   "path_id": 140
+  },
+  {
+   "name": "Progress Point",
+   "path_id": 141
+  },
+  {
+   "name": "exit_game_icon",
+   "path_id": 142
+  },
+  {
+   "name": "02_1_H",
+   "path_id": 143
+  },
+  {
+   "name": "12_0_senior_expert",
+   "path_id": 144
+  },
+  {
+   "name": "Bonus Task Completed",
+   "path_id": 145
+  },
+  {
+   "name": "05_1_E",
+   "path_id": 146
+  },
+  {
+   "name": "08_1_B",
+   "path_id": 147
+  },
+  {
+   "name": "lb-mask",
+   "path_id": 148
+  },
+  {
+   "name": "menu_icon_daily",
+   "path_id": 149
+  },
+  {
+   "name": "shadowTODO_compress",
+   "path_id": 150
+  },
+  {
+   "name": "Lock small",
+   "path_id": 151
+  },
+  {
+   "name": "expert_pass_icon",
+   "path_id": 152
+  },
+  {
+   "name": "ray",
+   "path_id": 153
+  },
+  {
+   "name": "keyboard_button_M",
+   "path_id": 154
+  },
+  {
+   "name": "vertical cross",
+   "path_id": 155
+  },
+  {
+   "name": "delete_icon",
+   "path_id": 156
+  },
+  {
+   "name": "progressBarEnd",
+   "path_id": 157
+  },
+  {
+   "name": "rounded_16",
+   "path_id": 158
+  },
+  {
+   "name": "quiz_select_icon",
+   "path_id": 159
+  },
+  {
+   "name": "Daily Large",
+   "path_id": 160
+  },
+  {
+   "name": "17_0_magister",
+   "path_id": 161
+  },
+  {
+   "name": "checkmark_2",
+   "path_id": 162
+  },
+  {
+   "name": "Tail",
+   "path_id": 163
+  },
+  {
+   "name": "trophy1_inactive",
+   "path_id": 164
+  },
+  {
+   "name": "trophy3_inactive",
+   "path_id": 165
+  },
+  {
+   "name": "play_icon",
+   "path_id": 166
+  },
+  {
+   "name": "quiz_progress_faile",
+   "path_id": 167
+  },
+  {
+   "name": "horizontal_triangle",
+   "path_id": 168
+  },
+  {
+   "name": "cell_shadow",
+   "path_id": 169
+  },
+  {
+   "name": "Shop",
+   "path_id": 170
+  },
+  {
+   "name": "language_icon",
+   "path_id": 171
+  },
+  {
+   "name": "IQ_BIG_Icon",
+   "path_id": 172
+  },
+  {
+   "name": "Change Task",
+   "path_id": 173
+  },
+  {
+   "name": "trophy2",
+   "path_id": 174
+  },
+  {
+   "name": "Bonus Task Background",
+   "path_id": 175
+  },
+  {
+   "name": "Lives",
+   "path_id": 176
+  },
+  {
+   "name": "Hint Sale",
+   "path_id": 177
+  },
+  {
+   "name": "13_1_candidate_master",
+   "path_id": 178
+  },
+  {
+   "name": "daily_locked_icon",
+   "path_id": 179
+  },
+  {
+   "name": "Progress Point Inner",
+   "path_id": 180
+  },
+  {
+   "name": "12_1_senior_expert",
+   "path_id": 181
+  },
+  {
+   "name": "cell_frame_tutorial",
+   "path_id": 182
+  },
+  {
+   "name": "Bonus Task",
+   "path_id": 183
+  },
+  {
+   "name": "Daily Time Completed",
+   "path_id": 184
+  },
+  {
+   "name": "06_1_D",
+   "path_id": 185
+  },
+  {
+   "name": "menu_info_icon",
+   "path_id": 186
+  },
+  {
+   "name": "07_1_C",
+   "path_id": 187
+  },
+  {
+   "name": "petal",
+   "path_id": 188
+  },
+  {
+   "name": "Hint",
+   "path_id": 189
+  },
+  {
+   "name": "theme_checkpoint",
+   "path_id": 190
+  },
+  {
+   "name": "FiftyFifty",
+   "path_id": 191
+  },
+  {
+   "name": "Radius 12",
+   "path_id": 192
+  },
+  {
+   "name": "hide_keyboard_icon",
+   "path_id": 193
+  },
+  {
+   "name": "double_circle",
+   "path_id": 194
+  },
+  {
+   "name": "close_button_icon",
+   "path_id": 195
+  },
+  {
+   "name": "Gift",
+   "path_id": 196
+  },
+  {
+   "name": "personal",
+   "path_id": 197
+  },
+  {
+   "name": "00_1_J",
+   "path_id": 198
+  },
+  {
+   "name": "close_button",
+   "path_id": 199
+  },
+  {
+   "name": "14_1_master",
+   "path_id": 200
+  },
+  {
+   "name": "NegativeRounding",
+   "path_id": 201
+  },
+  {
+   "name": "rounded_30",
+   "path_id": 202
+  },
+  {
+   "name": "circle",
+   "path_id": 203
+  },
+  {
+   "name": "vibro_icon",
+   "path_id": 204
+  },
+  {
+   "name": "solved_words_icon",
+   "path_id": 205
+  },
+  {
+   "name": "font_size_icon",
+   "path_id": 206
+  },
+  {
+   "name": "shop_icon",
+   "path_id": 207
+  },
+  {
+   "name": "15_1_senior_master",
+   "path_id": 208
+  },
+  {
+   "name": "home",
+   "path_id": 209
+  },
+  {
+   "name": "terms",
+   "path_id": 210
+  },
+  {
+   "name": "Coin",
+   "path_id": 211
+  },
+  {
+   "name": "14_0_master",
+   "path_id": 212
+  },
+  {
+   "name": "16_0_candidate_magister",
+   "path_id": 213
+  },
+  {
+   "name": "MenuBaseBackground",
+   "path_id": 214
+  },
+  {
+   "name": "Radius 12 Blur 10",
+   "path_id": 215
+  },
+  {
+   "name": "cell_circle_shadow",
+   "path_id": 216
+  },
+  {
+   "name": "Button Small",
+   "path_id": 217
+  },
+  {
+   "name": "start_game_icon",
+   "path_id": 218
+  },
+  {
+   "name": "contact_support_icon",
+   "path_id": 219
+  },
+  {
+   "name": "Checkmark",
+   "path_id": 220
+  },
+  {
+   "name": "BackButtonIcon",
+   "path_id": 221
+  },
+  {
+   "name": "IQ",
+   "path_id": 222
+  },
+  {
+   "name": "classes_back_icon",
+   "path_id": 223
+  },
+  {
+   "name": "Button Small Secondary",
+   "path_id": 224
+  },
+  {
+   "name": "shadow_rounded_5",
+   "path_id": 225
+  },
+  {
+   "name": "hint_icon",
+   "path_id": 226
+  },
+  {
+   "name": "scroll_handle",
+   "path_id": 227
+  },
+  {
+   "name": "Play",
+   "path_id": 228
+  },
+  {
+   "name": "Hint_d",
+   "path_id": 229
+  },
+  {
+   "name": "back_button_icon",
+   "path_id": 230
+  },
+  {
+   "name": "quiz_error_icon",
+   "path_id": 231
+  },
+  {
+   "name": "01_1_I",
+   "path_id": 232
+  },
+  {
+   "name": "quiz_done_correct_icon",
+   "path_id": 233
+  },
+  {
+   "name": "HomeButtonIcon",
+   "path_id": 234
+  },
+  {
+   "name": "classes_progress_icon",
+   "path_id": 235
+  },
+  {
+   "name": "Daily Small",
+   "path_id": 236
+  },
+  {
+   "name": "restart_icon",
+   "path_id": 237
+  },
+  {
+   "name": "ad_icon",
+   "path_id": 238
+  },
+  {
+   "name": "Radius 12 (1 pt)",
+   "path_id": 239
+  },
+  {
+   "name": "Coins",
+   "path_id": 240
+  },
+  {
+   "name": "education",
+   "path_id": 241
+  },
+  {
+   "name": "cell_frame",
+   "path_id": 242
+  },
+  {
+   "name": "Timer",
+   "path_id": 243
+  },
+  {
+   "name": "star_icon_1",
+   "path_id": 244
+  },
+  {
+   "name": "circle_r40_0",
+   "path_id": 245
+  },
+  {
+   "name": "quiz_border",
+   "path_id": 246
+  },
+  {
+   "name": "bonus_hints_icon_0",
+   "path_id": 247
+  },
+  {
+   "name": "border_r40_w1_0",
+   "path_id": 248
+  },
+  {
+   "name": "Border_r48_w3-1_0",
+   "path_id": 249
+  },
+  {
+   "name": "star_icon_0",
+   "path_id": 250
+  },
+  {
+   "name": "rounded_8_0",
+   "path_id": 251
+  },
+  {
+   "name": "find_icon_0",
+   "path_id": 252
+  },
+  {
+   "name": "expert_pass_icon_button_0",
+   "path_id": 253
+  },
+  {
+   "name": "cup_expert_pass_icon_0",
+   "path_id": 254
+  },
+  {
+   "name": "icon Play (2)_0",
+   "path_id": 255
+  },
+  {
+   "name": "bonus_hints_menu_icon_0",
+   "path_id": 256
+  },
+  {
+   "name": "daily_quests_hat_0",
+   "path_id": 257
+  },
+  {
+   "name": "Medal_Silver_0",
+   "path_id": 258
+  },
+  {
+   "name": "quiz_card",
+   "path_id": 259
+  },
+  {
+   "name": "shop_vertical_cross_0",
+   "path_id": 260
+  },
+  {
+   "name": "Radius_Full_h32_0",
+   "path_id": 261
+  },
+  {
+   "name": "Circle_r48_0",
+   "path_id": 262
+  },
+  {
+   "name": "Rectangle 19956914 (2)_0",
+   "path_id": 146
+  },
+  {
+   "name": "UISprite",
+   "path_id": 147
+  },
+  {
+   "name": "Background",
+   "path_id": 148
+  },
+  {
+   "name": "UIMask",
+   "path_id": 149
+  },
+  {
+   "name": "Circle",
+   "path_id": 150
+  },
+  {
+   "name": "Btn 58_3x",
+   "path_id": 151
+  },
+  {
+   "name": "map",
+   "path_id": 152
+  },
+  {
+   "name": "Button Shadow",
+   "path_id": 153
+  },
+  {
+   "name": "Bank Background",
+   "path_id": 154
+  },
+  {
+   "name": "Ellipse 180",
+   "path_id": 155
+  },
+  {
+   "name": "scroll_shadow",
+   "path_id": 156
+  },
+  {
+   "name": "Loading Big",
+   "path_id": 157
+  },
+  {
+   "name": "medal",
+   "path_id": 158
+  },
+  {
+   "name": "Life",
+   "path_id": 159
+  },
+  {
+   "name": "Radius 12 (1 pt)",
+   "path_id": 160
+  },
+  {
+   "name": "Coin",
+   "path_id": 161
+  },
+  {
+   "name": "cross",
+   "path_id": 162
+  },
+  {
+   "name": "play",
+   "path_id": 163
+  },
+  {
+   "name": "Btn 58 shadow_3x",
+   "path_id": 164
+  },
+  {
+   "name": "Rectangle 2068",
+   "path_id": 165
+  },
+  {
+   "name": "timer",
+   "path_id": 166
+  },
+  {
+   "name": "timer_small",
+   "path_id": 167
+  },
+  {
+   "name": "Radius Full (H 36)",
+   "path_id": 168
+  },
+  {
+   "name": "Radius 10",
+   "path_id": 169
+  },
+  {
+   "name": "Radius 16",
+   "path_id": 170
+  },
+  {
+   "name": "Radius 6",
+   "path_id": 171
+  },
+  {
+   "name": "pixel",
+   "path_id": 172
+  },
+  {
+   "name": "Radius Full (H 14)",
+   "path_id": 173
+  },
+  {
+   "name": "noads",
+   "path_id": 174
+  },
+  {
+   "name": "circle_22_x3",
+   "path_id": 175
+  },
+  {
+   "name": "Radius 16 (1 pt)",
+   "path_id": 176
+  },
+  {
+   "name": "border_map",
+   "path_id": 177
+  },
+  {
+   "name": "Ray",
+   "path_id": 178
+  },
+  {
+   "name": "Toggle",
+   "path_id": 179
+  },
+  {
+   "name": "circle_r16",
+   "path_id": 180
+  },
+  {
+   "name": "coin",
+   "path_id": 181
+  },
+  {
+   "name": "Rectangle_1",
+   "path_id": 182
+  },
+  {
+   "name": "logo",
+   "path_id": 183
+  },
+  {
+   "name": "star",
+   "path_id": 184
+  },
+  {
+   "name": "Round Button Background",
+   "path_id": 185
+  },
+  {
+   "name": "TutorShadow",
+   "path_id": 186
+  },
+  {
+   "name": "Rectangle",
+   "path_id": 187
+  },
+  {
+   "name": "Rate Us",
+   "path_id": 188
+  },
+  {
+   "name": "button",
+   "path_id": 189
+  },
+  {
+   "name": "AD",
+   "path_id": 190
+  },
+  {
+   "name": "Radius 20",
+   "path_id": 191
+  },
+  {
+   "name": "like 1",
+   "path_id": 192
+  },
+  {
+   "name": "circle_r20",
+   "path_id": 193
+  },
+  {
+   "name": "circle_6",
+   "path_id": 194
+  },
+  {
+   "name": "Unlim",
+   "path_id": 195
+  },
+  {
+   "name": "tutorial_hand",
+   "path_id": 196
+  },
+  {
+   "name": "daily_unlock_icon",
+   "path_id": 197
+  },
+  {
+   "name": "image",
+   "path_id": 198
+  },
+  {
+   "name": "Toggle Bg",
+   "path_id": 199
+  },
+  {
+   "name": "Add Token Button",
+   "path_id": 200
+  },
+  {
+   "name": "Rectangle 19956914 (3)_0",
+   "path_id": 201
+  },
+  {
+   "name": "bg_game_0",
+   "path_id": 202
+  }
+ ]
+}

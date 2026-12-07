@@ -1,0 +1,101 @@
+// src/platform/adapters/WebAdapter.js
+// Локальная разработка и обычный HTTPS-хостинг. Игра должна работать без SDK.
+
+import { BasePlatformAdapter } from './BasePlatformAdapter.js';
+import { devLog } from '../../utils/logger.js';
+import { isLocalhost } from '../config.js';
+
+export class WebAdapter extends BasePlatformAdapter {
+    constructor() {
+        super();
+        this.isLocalMode = isLocalhost();
+    }
+
+    get capabilities() {
+        return { ...super.capabilities, purchases: this.isLocalMode };
+    }
+
+    async init() {
+        devLog('💻 [Platform:web] Запуск без платформенного SDK');
+        this.isInitialized = true;
+    }
+
+    async restorePurchases() {}
+
+    async getLeaderboardEntries(leaderboardName) {
+        devLog(`🏆 [Platform:web] Mock лидерборд: ${leaderboardName}`);
+        return {
+            userRank: 1,
+            entries: Array.from({ length: 10 }, (_, i) => ({
+                rank: i + 1,
+                score: Math.max(100 - i * 10, 10),
+                player: { publicName: `Игрок ${i + 1}` },
+            })),
+        };
+    }
+
+    async shareResult(levelNumber) {
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+            try {
+                await navigator.share({
+                    title: 'Экспедиция Ребусов',
+                    text: `Я прошёл уровень ${levelNumber} в игре "Экспедиция Ребусов"! Попробуй и ты! 🧩`,
+                    url: window.location.href,
+                });
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    async inviteFriend() {
+        if (!this.isLocalMode) return false;
+        devLog('🤝 [Platform:web] Mock приглашение друга');
+        return true;
+    }
+
+    async initializePayments() {
+        if (this.isLocalMode) this.payments = 'mock';
+    }
+
+    async purchaseProduct(productId) {
+        if (!this.isLocalMode) {
+            throw new Error('Покупки доступны только внутри VK/OK/Yandex');
+        }
+        return { purchaseToken: `web_mock_${Date.now()}`, productId };
+    }
+
+    async getPurchasedProducts() {
+        return [];
+    }
+
+    async consumePurchase() {
+        return this.isLocalMode;
+    }
+
+    async checkNonConsumable() {
+        return false;
+    }
+
+    notifyReady() {
+        this._readyNotified = true;
+        devLog('✅ [Platform:web] Игра готова');
+    }
+
+    showFullscreenAd(onCloseCallback) {
+        if (this.purchases?.adsRemoved) {
+            if (onCloseCallback) onCloseCallback();
+            return;
+        }
+        // В web-режиме нет рекламного SDK — сразу продолжаем игру.
+        if (onCloseCallback) onCloseCallback();
+    }
+
+    showRewardedVideo(onRewardCallback, onCloseCallback) {
+        // В локальной разработке сохраняем прежнее поведение YandexManager: награда выдаётся.
+        if (onRewardCallback) onRewardCallback();
+        if (onCloseCallback) onCloseCallback();
+    }
+}

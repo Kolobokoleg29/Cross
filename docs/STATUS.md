@@ -1,0 +1,61 @@
+# 📊 Статус проекта — воспроизведение Crostic/Cross
+
+**Дата обновления:** 07.12.2026 · **Ветка контролёра:** `arena/ff832f70-cross` · **Worker:** `arena/b13eadef-cross` · **Роль ассистента:** director/controller
+
+## Текущий этап
+
+Исследование референса завершено. Подготовлены `REFERENCE_ANALYSIS.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md` и `REVIEW_LOG.md` на фактической основе. Идёт подготовка к реализации воспроизведения; worker-код ещё не принят.
+
+### Факты, изменившие план
+
+- Референс: `com.severex.cross.word.puzzle.logic`, versionCode `75046`, Unity; XAPK прошёл `unzip -t`.
+- Видео: 336.537 с, 1220×2712; старый таймлайн 10:51 не относится к этому файлу.
+- Механика: числовой код связывает ответы на вопросы с буквами цитаты. Пересекающийся кроссворд не подтверждён.
+- В пакете найден локальный tutorial и служебные данные, но нет production-каталога уровней, 161 слова или 18 фраз из старого черновика. Сетевой контент референса не воспроизводится.
+- Для первого playable нужны authored/licensed 12+ пазлов и validator/autoplay. Это контентная задача, а не конвертер APK.
+
+## Назначение worker
+
+| Задача | Статус | Следующее действие |
+|---|---|---|
+| T-201: content schema, tutorial fixture, validator, asset manifest | 📌 assigned / ⛔ ожидание worker branch | Worker публикует `arena/b13eadef-cross` и commit |
+| T-202–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
+| T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
+| T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
+
+**Последняя проверка:** `arena/b13eadef-cross` отсутствует локально и в `origin`. Worker commit ещё не существует/не опубликован, review невозможен. Подробности — `REVIEW_LOG.md` R-000.
+
+## Что сохраняем из прежней работы
+
+- Phaser 3.90 + Vite 5, платформенный слой `src/platform/`.
+- Web/Yandex/VK/OK сборки, динамические SDK, platform-prefixed saves.
+- VK/OK/Web ad fallbacks; VK/OK purchases remain disabled until accepted server validation.
+- Публикационные инструкции `docs/PUBLISH_VK_OK.md`.
+
+## Новая последовательность
+
+1. Исследовать APK/видео, зафиксировать механику и неопределённости. ✅
+2. Сформировать требования, worker backlog и независимые критерии. ✅
+3. Ожидать worker commit T-201, затем review/test/fixes или acceptance.
+4. Последовательно принять T-202…T-209 и T-212 core: tutorial, quote-decoding, 4 режима, progression, saves, helps, fact/win, visual/platform hardening.
+5. Достичь M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+
+## Блокеры и риски
+
+| Риск | Влияние | Митигация |
+|---|---|---|
+| Worker branch ещё не опубликована | Реализация/ревью не начались | Контролёр проверяет повторно; до commit статус BLOCKED |
+| В APK нет production уровней | Нечего автоматически конвертировать | Authored/licensed 12+ пазлов, validator и autoplay в T-201/T-206 |
+| Права на extracted assets не подтверждены | Нельзя безопасно публиковать | Provenance manifest; own brand; asset replacement до релиза |
+| Live VK/OK требуют HTTPS/кабинеты/legal | Нельзя проверить iframe, payments, модерацию | Сначала Web/offline P0; T-103/T-104 остаются BLOCKED |
+| Референс использует Unity/сетевые API | Копирование клиента/backend не требуется | Phaser local-first; PlatformManager; no SEVEREX runtime dependency |
+
+## Контрольные документы
+
+- `REFERENCE_ANALYSIS.md` — фактический разбор APK/MP4, evidence/unknowns.
+- `GAME_SPEC.md` — механика, UX, контент, экономика, архитектура, P0/P1/P2.
+- `TASKS.md` — новый worker backlog T-201…T-213 и legacy-задачи.
+- `ACCEPTANCE.md` — матрица приёмки и stop-условия.
+- `REVIEW_LOG.md` — журнал проверки worker commits.
+
+Старый `docs/TASKS.md` сохраняет платформенный legacy backlog; новые игровые задачи находятся в корневом `TASKS.md`.

@@ -1,11 +1,11 @@
 ```markdown
 # 🧩 Экспедиция Ребусов (Word Crossword Game)
 
-Казуальная HTML5 словесная игра-кроссворд на **Phaser 3** и **Vite**, разработанная под платформу **Яндекс Игры**.
+Казуальная HTML5 словесная игра-кроссворд на **Phaser 3** и **Vite**. Одна кодовая база собирается под **VK**, **Одноклассники (OK)** и **Яндекс Игры**.
 
 ![Phaser 3](https://img.shields.io/badge/Phaser-v3.90.0-blue)
 ![Vite](https://img.shields.io/badge/Vite-v5.4-purple)
-![Platform](https://img.shields.io/badge/Platform-Yandex%20Games-red)
+![Platforms](https://img.shields.io/badge/Platforms-VK%20%7C%20OK%20%7C%20Yandex-blue)
 
 ---
 
@@ -36,7 +36,8 @@ tab/
 │   ├── controllers/         # Контроллеры ввода и воркера (InputController, LevelWorkerManager)
 │   ├── data/                # Конфиги глав, туториалов и артефактов (campaign-chapters.js, TutorialLevels.js)
 │   ├── fx/                  # Визуальные эффекты (VictoryFX)
-│   ├── managers/            # Singleton-менеджеры (YandexManager, AnalyticsManager, DailyQuestsManager)
+│   ├── managers/            # Singleton-менеджеры (AnalyticsManager, DailyQuestsManager, YandexManager)
+│   ├── platform/            # Платформенный слой: VK / OK / Yandex / Web адаптеры, SDK loader
 │   ├── scenes/              # Сцены Phaser (BootScene, PreloadScene, MenuScene, MapScene, GameScene)
 │   ├── utils/               # Утилиты и атомарный сторадж (Storage.js, SoundManager.js, UIBuilder.js)
 │   ├── workers/             # Фоновые процессы (levelWorker.js)
@@ -71,16 +72,19 @@ npm run dev
 
 Игра запустится по адресу: `http://localhost:3000/`
 
-*(В локальном режиме `YandexManager` автоматически включает Mock-режим с имитацией LocalStorage).*
+*(В локальном режиме используется `WebAdapter` — игра работает без SDK и с Mock-сохранениями).*
 
 ### 3. Сборка для Продакшена (Production Build)
 
 ```bash
-npm run build
-
+npm run build:vk       # dist-vk/  — VK Mini Apps / Direct Games
+npm run build:ok      # dist-ok/   — Одноклассники (HTML Mobile)
+npm run build:yandex  # dist-yandex/ — Яндекс Игры
+npm run build:web     # dist-web/  — обычный HTTPS-хостинг
+npm run build         # dist/     — обычная production-сборка (Yandex по умолчанию)
 ```
 
-Итоговый бандл для загрузки в консоль Яндекс Игр будет в папке `/dist`.
+Итоговые бандлы загружаются в кабинеты платформ из соответствующих папок. Подробная инструкция по публикации и монетизации: [`docs/PUBLISH_VK_OK.md`](docs/PUBLISH_VK_OK.md).
 
 ---
 

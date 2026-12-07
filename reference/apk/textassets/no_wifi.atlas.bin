@@ -1,0 +1,17 @@
+no_wifi.png
+size:352,548
+filter:Linear,Linear
+no_video2
+bounds:272,105,49,93
+wifi1
+bounds:272,24,79,78
+rotate:90
+wifi2
+bounds:2,8,538,184
+rotate:90
+wifi3
+bounds:188,200,346,130
+rotate:90
+wifi4
+bounds:188,2,196,82
+rotate:90

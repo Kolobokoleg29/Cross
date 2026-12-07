@@ -1,0 +1,224 @@
+
+### reference/video/full-keyframes/t182.jpg (1220, 2712)
+y=179 x=68 w=193 h=33 | PEKSIAMA·· | 0.80
+y=1196 x=418 w=460 h=60 | adv.nvm-epos.ru | 1.00
+y=1368 x=419 w=383 h=85 | onpo6hee | 0.75
+
+### reference/video/full-keyframes/t194.jpg (1220, 2712)
+y=10 x=79 w=128 h=48 | 17:26 | 0.99
+y=10 x=865 w=268 h=51 | 49 | 0.90
+y=370 x=162 w=739 h=55 | 中pa3eonorn3M《AnneTnT | 0.82
+y=454 x=162 w=765 h=55 | npNXOANTBOBpeMAeAbI> | 0.77
+y=530 x=157 w=541 h=56 | yXOANTKOPHAMNB | 0.82
+y=606 x=159 w=689 h=62 | eBpOneMCKyOKHN>KHyo | 0.72
+y=682 x=158 w=897 h=68 | TpaANLNIoXVI BeKa W BnepBble | 0.77
+y=764 x=155 w=840 h=64 | nOABNnCABpOMaHe中paHCya | 0.79
+y=845 x=161 w=594 h=63 | Pa6ne《apraHToa  | 0.88
+y=925 x=161 w=438 h=62 | aHtarpb. | 0.55
+y=1005 x=158 w=792 h=62 | BKHNreOHynOTpe6nAnCAB | 0.83
+y=1087 x=163 w=813 h=55 | 6yKBanbHOM3HaYeHNN:YeM | 0.76
+y=1163 x=159 w=773 h=63 | 6onbWeeWb,TeMcWnbHee | 0.80
+y=1243 x=154 w=833 h=60 | xoyeTca.o3keΦpa3acTana | 0.80
+y=1323 x=161 w=649 h=59 | MeTaΦopooTOm,4TO | 0.76
+y=1411 x=161 w=795 h=55 | WHTepeCKAEnynOABnAeTCA | 0.70
+y=1490 x=157 w=471 h=53 | ykeBnpoLecce. | 0.90
+y=1653 x=391 w=441 h=49 | BonpocbI N OTBeTbI | 0.79
+y=1780 x=159 w=374 h=53 | NCTbACOCHbI | 0.76
+y=1781 x=886 w=155 h=53 | XBOA | 0.95
+y=1955 x=161 w=878 h=53 | AHTOHNM CnOBa 《rpOMKO》 TVXO | 0.78
+y=2105 x=331 w=594 h=64 | BonpoCbIWOTBeTbl | 0.78
+y=2348 x=396 w=432 h=75 | npOAOnKnTb | 0.58
+
+### reference/video/full-keyframes/t198.jpg (1220, 2712)
+y=34 x=881 w=246 h=52 | 川49 | 0.80
+y=36 x=80 w=140 h=48 | 17:26 | 0.98
+y=370 x=162 w=738 h=55 | 中pa3eonorn3M《AnneTnT | 0.82
+y=454 x=162 w=765 h=55 | npNXOANTBOBpeMAeAbI》 | 0.77
+y=530 x=157 w=539 h=56 | YXOANTKOPHAMNB | 0.81
+y=606 x=158 w=690 h=62 | eBpOneMCKyOKHN>KHyo | 0.71
+y=682 x=158 w=896 h=68 | TpaANLNIoXVI BeKa W BnepBble | 0.75
+y=764 x=155 w=840 h=64 | nOABNnCA B pOMaHe 中paHCya | 0.79
+y=845 x=161 w=592 h=63 | Pa6ne《apraHToaN | 0.83
+y=1005 x=158 w=792 h=62 | BKHNreOHynOTpe6nAnCAB | 0.82
+y=1087 x=163 w=814 h=55 | 6yKBanbHOM3HaYeHNN:YeM | 0.76
+y=1163 x=159 w=773 h=63 | 6onbWeeWb,TeMcWnbHee | 0.80
+y=1244 x=154 w=833 h=59 | xoyeTca.o3keΦpa3acTana | 0.80
+y=1326 x=162 w=647 h=55 | MeTaΦoponoTOm,YTO | 0.63
+y=1411 x=161 w=795 h=55 | WHTepeCKAenynOABnAeTCA | 0.71
+y=1493 x=158 w=470 h=49 | ykeBnpouecce. | 0.92
+y=1651 x=389 w=443 h=56 | Bonpocbl V OTBeTbl | 0.82
+y=1780 x=159 w=374 h=53 | MCTbACOCHbI | 0.81
+y=1781 x=885 w=155 h=52 | XBOA | 0.96
+y=1955 x=161 w=878 h=53 | AHTOHNM CnOBa 《rpOMKO》 TVXO | 0.79
+y=2105 x=331 w=594 h=64 | BonpoCbIWoTBeTbl | 0.77
+y=2348 x=396 w=432 h=75 | pOAOnKUTb | 0.63
+y=2547 x=97 w=113 h=46 | Avito | 0.89
+y=2601 x=97 w=542 h=41 | BbibHpaiTeBNAeOKapTbnoMoWHee | 0.69
+y=2623 x=686 w=181 h=22 | CMoTprToDPt | 0.53
+y=2637 x=97 w=278 h=31 | HapeceMneABMTo | 0.83
+
+### reference/video/full-keyframes/t200.jpg (1220, 2712)
+y=33 x=865 w=267 h=55 | 49 | 0.83
+y=34 x=79 w=181 h=51 | 17:26 | 0.98
+y=164 x=56 w=110 h=75 | ARS | 0.85
+y=355 x=372 w=481 h=56 | COpeBHOBaHNe AHA | 0.84
+y=543 x=914 w=113 h=48 | +500 | 1.00
+y=588 x=379 w=128 h=48 | KNHO | 0.78
+y=604 x=877 w=188 h=37 | PAHrOBbIE | 0.90
+y=638 x=918 w=106 h=38 | OYKN | 0.54
+y=883 x=914 w=113 h=49 | +200 | 1.00
+y=927 x=379 w=195 h=52 | My3blka | 0.89
+y=945 x=876 w=189 h=37 | PAHTOBbIE | 0.90
+y=1223 x=912 w=113 h=48 | +100 | 1.00
+y=1267 x=379 w=155 h=49 | KHNrN | 0.61
+y=1285 x=877 w=187 h=37 | PAHTOBbIE | 0.90
+y=1319 x=918 w=106 h=38 | OYKN | 0.57
+y=1564 x=914 w=113 h=48 | +100 | 1.00
+y=1567 x=380 w=275 h=45 | nOCnOBNUbI | 0.66
+y=1625 x=878 w=187 h=37 | PAHTOBbIE | 0.89
+y=1892 x=852 w=193 h=46 | 06:33:08 | 0.95
+y=1896 x=113 w=389 h=45 | LenNHaceroAHA | 0.69
+y=2018 x=169 w=131 h=53 | 9/20 | 1.00
+y=2019 x=690 w=98 h=51 | 0/1 | 1.00
+y=2102 x=109 w=221 h=41 | PeWeHHble | 0.87
+y=2119 x=678 w=125 h=51 | TeMbl | 0.88
+y=2121 x=366 w=230 h=51 | noAcKa3KN | 0.69
+y=2121 x=946 w=113 h=46 | KBN3 | 0.83
+y=2150 x=158 w=123 h=37 | CnOBa | 0.82
+y=2317 x=399 w=422 h=75 | HayaTb nrpy | 0.86
+y=2385 x=492 w=244 h=51 | ypoBeHb4 | 0.92
+y=2549 x=97 w=114 h=42 | Avito | 0.99
+y=2601 x=97 w=542 h=41 | Bbi6HpaiTeBneOKapTbnoMowHee | 0.68
+y=2637 x=97 w=278 h=31 | HapeceMne ABMTo | 0.81
+
+### reference/video/full-keyframes/t260.jpg (1220, 2712)
+y=38 x=80 w=181 h=51 | 17:27 | 1.00
+y=38 x=865 w=268 h=51 | 48 | 0.81
+y=180 x=463 w=295 h=52 | nOCNOBNUbI | 0.73
+y=317 x=52 w=407 h=70 | CTAPbIИ | 0.83
+y=321 x=512 w=266 h=64 | APyr | 0.94
+y=327 x=833 w=331 h=51 | nyywE | 0.83
+y=485 x=673 w=266 h=63 | AByX | 0.87
+y=489 x=283 w=335 h=51 | HOBbIX | 0.97
+y=693 x=50 w=417 h=55 | BpeMA OTnycKOB | 0.84
+y=696 x=611 w=263 h=55 | NETO | 0.86
+y=887 x=613 w=332 h=68 | TAVHA | 0.83
+y=889 x=147 w=223 h=63 | TpeTben | 0.87
+y=908 x=52 w=30 h=31 | 《 | 0.88
+y=968 x=48 w=276 h=44 | aHeTbI》, | 0.76
+y=1032 x=49 w=344 h=51 | MynbtbM | 0.51
+y=1166 x=48 w=338 h=55 | UEMEHTAIA | 0.57
+y=1169 x=610 w=259 h=56 | XnOP | 0.86
+y=1236 x=49 w=521 h=55 | Ae3NH中eKLNN BOAbI | 0.74
+y=1370 x=50 w=423 h=53 | WeCTaA nnaHeTa | 0.70
+y=1377 x=618 w=396 h=51 | CATYPH | 0.94
+y=1434 x=46 w=295 h=56 | COnHeYHON | 0.73
+y=1512 x=48 w=231 h=41 | CMCTeMbl | 0.73
+y=1640 x=49 w=492 h=55 | MeCAL,Ha3BaHHbI | 0.79
+y=1649 x=615 w=395 h=51 | ABryCT | 0.85
+y=1716 x=48 w=458 h=48 | B yecTbpnMcKoro | 0.81
+y=1782 x=45 w=328 h=49 | nmnenatopa | 0.76
+y=1915 x=602 w=347 h=57 | WOPTbI | 0.86
+y=1922 x=178 w=227 h=37 | OyeHHble | 0.77
+y=2057 x=255 w=53 h=56 | y | 1.00
+y=2057 x=368 w=52 h=56 | K | 1.00
+y=2057 x=479 w=44 h=55 | E | 1.00
+y=2057 x=584 w=54 h=56 | H | 1.00
+y=2057 x=701 w=39 h=48 | 厂 | 0.98
+y=2059 x=144 w=57 h=56 | L | 0.92
+y=2059 x=1027 w=46 h=53 | 3 | 1.00
+y=2060 x=803 w=53 h=46 | E | 0.72
+y=2060 x=915 w=53 h=48 | 三I | 0.53
+y=2060 x=1134 w=48 h=52 | X | 0.90
+y=2219 x=140 w=65 h=60 | bl | 0.99
+y=2219 x=366 w=49 h=62 | A | 1.00
+y=2219 x=1133 w=50 h=60 | E | 0.87
+y=2220 x=260 w=45 h=57 | B | 1.00
+y=2220 x=588 w=46 h=56 | P | 1.00
+y=2220 x=805 w=52 h=57 | 几 | 0.90
+y=2227 x=705 w=33 h=42 | O | 0.51
+y=2378 x=693 w=57 h=62 | T | 1.00
+y=2383 x=148 w=49 h=62 | B | 1.00
+y=2383 x=259 w=49 h=52 | h | 1.00
+y=2383 x=470 w=65 h=59 | M | 1.00
+y=2384 x=369 w=46 h=53 | C | 0.99
+y=2384 x=920 w=41 h=55 | 6 | 0.93
+y=2391 x=810 w=39 h=46 | b | 0.98
+y=2403 x=1160 w=25 h=25 | X | 0.64
+y=2578 x=192 w=15 h=12 | B | 0.99
+y=2597 x=263 w=475 h=45 | WneanbHaA TpeHNpoBKa A... | 0.82
+y=2605 x=113 w=16 h=12 | M | 0.99
+y=2616 x=877 w=150 h=41 | KnowMore | 1.00
+y=2634 x=222 w=7 h=8 | Y | 0.64
+y=2648 x=263 w=266 h=36 | Taptolearnmore | 0.99
+y=2655 x=212 w=26 h=23 | M | 0.99
+y=2679 x=155 w=84 h=27 | ATb | 0.80
+
+### reference/video/full-keyframes/t265.jpg (1220, 2712)
+y=40 x=82 w=121 h=49 | 17:27 | 0.99
+y=40 x=866 w=266 h=51 | 48 | 0.71
+y=383 x=161 w=681 h=57 | BpeMeHeM Apyr LeHHee | 0.87
+y=466 x=159 w=546 h=44 | HOBOrO 3HaKOMOrO | 0.85
+y=689 x=385 w=455 h=67 | CneLnanbHoe | 0.83
+y=775 x=377 w=471 h=59 | npeAnokeHne | 0.83
+y=1007 x=817 w=91 h=52 | +20 | 0.99
+y=1062 x=353 w=159 h=118 | ARS | 0.90
+y=1251 x=327 w=207 h=75 | y6paTb | 0.97
+y=1259 x=648 w=298 h=63 | noAcKa30K | 0.77
+y=1330 x=312 w=237 h=59 | PeknaMy | 0.89
+y=1538 x=132 w=854 h=51 | PeKnaManO3BOnAeTHAMOCTaBnATb | 0.77
+y=1606 x=133 w=779 h=53 | nrpy6ecnnatHonnpoAonKatb | 0.68
+y=1672 x=132 w=655 h=55 | CO3AaBaTbHOBbINKOHTeHT. | 0.89
+y=1810 x=136 w=639 h=53 | npno6peTa9cneunanbHoe | 0.78
+y=1877 x=132 w=749 h=57 | npeAnoxeHNe,BbIoTKnIoyaeTe | 0.69
+y=1948 x=133 w=869 h=52 | peknaMyBrpe,aTaKkenoMoraeTe | 0.81
+y=2015 x=131 w=694 h=55 | HAMperynApHOO6HOBnATb | 0.71
+y=2085 x=131 w=507 h=55 | nOAAepKNBaTb Wrpy. | 0.81
+y=2276 x=505 w=211 h=66 | 319,00 | 0.96
+y=2597 x=263 w=479 h=46 | VneanbHaA TpeHNpoBKa A... | 0.82
+y=2603 x=112 w=20 h=18 | M | 0.99
+y=2618 x=877 w=150 h=40 | KnowMore | 1.00
+y=2626 x=133 w=79 h=25 | YMA | 0.88
+y=2648 x=263 w=266 h=36 | Taptolearnmore | 0.99
+y=2655 x=212 w=26 h=23 | M | 0.99
+y=2679 x=155 w=83 h=27 | ATb | 0.78
+
+### reference/video/full-keyframes/t268.jpg (1220, 2712)
+y=37 x=78 w=181 h=51 | 17:27 | 0.98
+y=37 x=865 w=270 h=55 | 48 | 0.58
+y=164 x=56 w=110 h=75 | ARS | 0.87
+y=355 x=372 w=481 h=53 | COpeBHOBaHNe AHA | 0.83
+y=543 x=912 w=113 h=48 | +500 | 1.00
+y=588 x=379 w=129 h=48 | KNHO | 0.80
+y=604 x=876 w=189 h=37 | PAHTOBbIE | 0.89
+y=641 x=919 w=103 h=34 | O4KN | 0.51
+y=883 x=914 w=113 h=49 | +200 | 1.00
+y=927 x=379 w=195 h=52 | My3blka | 0.88
+y=945 x=876 w=189 h=37 | PAHTOBbIE | 0.90
+y=1223 x=914 w=113 h=48 | +100 | 1.00
+y=1267 x=377 w=157 h=49 | KHNrN | 0.60
+y=1285 x=877 w=187 h=37 | PAHTOBbIE | 0.89
+y=1319 x=918 w=106 h=38 | OYKN | 0.59
+y=1564 x=914 w=113 h=48 | +100 | 1.00
+y=1567 x=380 w=276 h=45 | nOCnOBNUbI | 0.70
+y=1625 x=877 w=188 h=37 | PAHTOBbIE | 0.90
+y=1662 x=919 w=103 h=34 | O4KM | 0.53
+y=1892 x=852 w=193 h=46 | 06:32:00 | 0.96
+y=1897 x=112 w=392 h=45 | LenNHacerOAHA | 0.73
+y=2019 x=142 w=158 h=52 | 13/20 | 1.00
+y=2019 x=690 w=98 h=51 | 0/1 | 1.00
+y=2102 x=109 w=221 h=42 | PeWeHHble | 0.89
+y=2121 x=366 w=230 h=51 | noACKa3KN | 0.67
+y=2121 x=679 w=123 h=46 | TeMbl | 0.91
+y=2121 x=946 w=113 h=46 | KBN3 | 0.83
+y=2150 x=158 w=123 h=37 | CnOBa | 0.82
+y=2316 x=398 w=425 h=77 | Hayatb Wrpy | 0.85
+y=2381 x=490 w=242 h=57 | ypoBeHb5 | 0.90
+y=2597 x=263 w=478 h=46 | ИneaJbHaA TpeHNpoBKa ... | 0.81
+y=2603 x=112 w=20 h=18 | M | 0.99
+y=2618 x=878 w=148 h=40 | KnowMore | 1.00
+y=2626 x=133 w=78 h=25 | YMA | 0.91
+y=2631 x=112 w=18 h=16 | O | 0.61
+y=2648 x=263 w=266 h=36 | Taptolearnmore | 0.99
+y=2655 x=212 w=26 h=22 | M | 0.99
+y=2679 x=155 w=84 h=27 | ATb | 0.82

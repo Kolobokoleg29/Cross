@@ -1,25 +1,31 @@
 // src/managers/AnalyticsManager.js
 import { devLog } from '../utils/logger.js';
+import { PLATFORM } from '../platform/config.js';
 
 export class AnalyticsManager {
-    static METRIKA_ID = 111028773;
+    static METRIKA_ID = Number(import.meta.env.VITE_METRIKA_ID || 111028773);
+    static PLATFORM = PLATFORM;
 
     /**
-     * Отправка события в Яндекс Метрику
+     * Отправка события в аналитику текущей платформы.
+     * На VK/OK события не теряются: они остаются в devLog и могут быть
+     * перенаправлены в платформенную аналитику адаптером.
      * @param {string} eventName - название события
      * @param {Object} params - параметры события
      */
     static sendEvent(eventName, params = {}) {
-        if (typeof window.ym === 'function') {
+        const enrichedParams = { platform: this.PLATFORM, ...params };
+
+        if (this.PLATFORM === 'yandex' && typeof window.ym === 'function') {
             try {
-                window.ym(this.METRIKA_ID, 'params', { [eventName]: params });
-                window.ym(this.METRIKA_ID, 'reachGoal', eventName, params);
-                devLog(`📊 [Analytics] Event: ${eventName}`, params);
+                window.ym(this.METRIKA_ID, 'params', { [eventName]: enrichedParams });
+                window.ym(this.METRIKA_ID, 'reachGoal', eventName, enrichedParams);
+                devLog(`📊 [Analytics] Event: ${eventName}`, enrichedParams);
             } catch (e) {
                 console.warn('⚠️ [Analytics] Ошибка Метрики:', e);
             }
         } else {
-            devLog(`📡 [Analytics Dev] ${eventName}:`, params);
+            devLog(`📡 [Analytics:${this.PLATFORM}] ${eventName}:`, enrichedParams);
         }
     }
 

@@ -285,7 +285,7 @@ export class CrosswordGameScene extends Phaser.Scene {
             this.showInfoModal('Проверка завершена', 'Все верно! Так держать!');
             return;
         }
-        const countText = wrongCount === 1 ? '1 ошибка' : `${wrongCount} ошибки`;
+        const countText = formatRussianMistakeCount(wrongCount);
         const text = wrongCount === 1
             ? `В этом уровне есть ${countText}. Проверьте уровень и найдите ошибку.`
             : `В этом уровне есть ${countText}. Проверьте уровень и найдите все ошибки.`;
@@ -530,4 +530,13 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.flushAttemptSave();
         this.scene.start('CrosswordHomeScene');
     }
+}
+
+function formatRussianMistakeCount(count) {
+    const lastTwo = count % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return `${count} ошибок`;
+    const last = count % 10;
+    if (last === 1) return `${count} ошибка`;
+    if (last >= 2 && last <= 4) return `${count} ошибки`;
+    return `${count} ошибок`;
 }

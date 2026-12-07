@@ -26,6 +26,14 @@ export const CROSSWORD_ASSETS = Object.freeze({
     "BackButtonIcon": "assets/crossword/BackButtonIcon.png",
     "StatisticButtonIcon": "assets/crossword/StatisticButtonIcon.png",
     "Border_r48_w3_0": "assets/crossword/Border_r48_w3_0.png",
+    "home_icon": "assets/crossword/home_icon.png",
+    "play_icon": "assets/crossword/play_icon.png",
+    "settings_button_icon": "assets/crossword/settings_button_icon.png",
+    "logo": "assets/crossword/logo.png",
+    "home": "assets/crossword/home.png",
+    "question_white": "assets/crossword/question_white.png",
+    "delete_icon": "assets/crossword/delete_icon.png",
+    "keyboard_icon": "assets/crossword/keyboard_icon.png",
 });
 
 export function getCrosswordAssetPath(key) {

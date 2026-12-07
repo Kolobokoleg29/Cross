@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0c1222">
+    <meta name="theme-color" content="#eaf0f7">
     <title>Word Cross</title>
 
     <style>
+        @font-face { font-family: 'Crossword Sans'; src: url('./assets/fonts/DejaVuSans.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+        @font-face { font-family: 'Crossword Sans'; src: url('./assets/fonts/DejaVuSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
         * {
             margin: 0;
             padding: 0;
@@ -19,8 +21,8 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #1a1a2e;
-            font-family: Arial, sans-serif;
+            background-color: #eaf0f7;
+            font-family: 'Crossword Sans', sans-serif;
         }
 
         #game-container {
@@ -29,6 +31,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
         }
 
         canvas {

@@ -1,41 +1,97 @@
-// Logical layout for the T-202 portrait shell (610 × 1356).
-// T-204 will replace the reserved GameScene zones with gameplay views.
-export const CROSSWORD_CANVAS = Object.freeze({ width: 610, height: 1356 });
+// Shared light UI tokens and viewport-aware game zones. The 610px logical width
+// is kept stable; the logical height is selected at boot to match the host aspect.
+export const CROSSWORD_CANVAS = Object.freeze({ width: 610, height: responsiveHeight() });
 
-export const SHELL_LAYOUT = Object.freeze({
-    safe: Object.freeze({ left: 34, right: 576, top: 54, bottom: 1302 }),
-    home: Object.freeze({
-        brandY: 151,
-        eyebrowY: 276,
-        titleY: 376,
-        subtitleY: 510,
-        illustration: Object.freeze({ x: 305, y: 694, radius: 142 }),
-        tutorialCard: Object.freeze({ x: 305, y: 930, width: 518, height: 176 }),
-        primaryButton: Object.freeze({ x: 305, y: 1162, width: 518, height: 112 }),
-        footerY: 1285,
-    }),
-    game: Object.freeze({
-        back: Object.freeze({ x: 76, y: 84, radius: 38 }),
-        title: Object.freeze({ x: 305, y: 91 }),
-        badge: Object.freeze({ x: 305, y: 160 }),
-        quote: Object.freeze({ x: 305, y: 350, width: 530, height: 220 }),
-        answers: Object.freeze({ x: 305, y: 620, width: 530, height: 258 }),
-        clue: Object.freeze({ x: 305, y: 927, width: 530, height: 132 }),
-        keyboard: Object.freeze({ x: 305, y: 1166, width: 530, height: 214 }),
-        actions: Object.freeze({ x: 305, y: 1294 }),
-    }),
-});
+function responsiveHeight() {
+    if (typeof window === 'undefined' || !window.innerWidth || !window.innerHeight) return 1356;
+    return Math.max(1084, Math.min(1356, Math.round(610 * window.innerHeight / window.innerWidth)));
+}
 
 export const SHELL_COLORS = Object.freeze({
-    background: 0x11182b,
-    backgroundDeep: 0x0c1222,
-    panel: 0x1c2740,
-    panelSoft: 0x202c47,
-    outline: 0x344361,
-    accent: 0xf6c65b,
-    accentDark: 0xd69e34,
-    text: '#f8f5ed',
-    muted: '#aeb9ce',
-    subtle: '#77849c',
-    ink: '#11182b',
+    background: 0xf3f6fa,
+    backgroundDeep: 0xeaf0f7,
+    panel: 0xffffff,
+    panelSoft: 0xf6f8fb,
+    outline: 0xd5dfeb,
+    accent: 0x3978d4,
+    accentDark: 0x245eae,
+    text: '#172538',
+    muted: '#53657b',
+    subtle: '#75869a',
+    ink: '#ffffff',
+    success: 0x2f9b78,
+    error: 0xd95858,
+    warning: 0xe09b36,
+    selection: 0xe8f1ff,
 });
+
+export function createGameLayout(height = 1356, compactTouch = false, compactTouchTarget = undefined) {
+    const h = Math.max(1000, Number(height) || 1356);
+    const back = Object.freeze({ x: 58, y: 63, radius: 34 });
+    const title = Object.freeze({ x: 305, y: 61 });
+    const badge = Object.freeze({ x: 305, y: 108 });
+    if (compactTouch) {
+        // Mobile touch-first stacking: quote → clue → one answer card → keyboard drawer.
+        // The 522-unit drawer is sized for five 44 CSS px key rows plus help/actions.
+        const scale = h / 1084;
+        const keyboardHeight = Math.round(522 * scale);
+        const touchTarget = Number.isFinite(compactTouchTarget) ? compactTouchTarget
+            : (typeof window !== 'undefined' && window.innerHeight ? Math.ceil(44 * h / window.innerHeight) : 75);
+        const keyboard = Object.freeze({ x: 305, y: h - keyboardHeight / 2, width: 570, height: keyboardHeight });
+        return Object.freeze({
+            compactTouch: true, back, title, badge,
+            quote: Object.freeze({ x: 305, y: Math.round(220 * scale), width: 570, height: Math.round(180 * scale) }),
+            clue: Object.freeze({ x: 305, y: Math.round(342 * scale), width: 570, height: Math.round(64 * scale) }),
+            answers: Object.freeze({ x: 305, y: Math.round(467 * scale), width: 570, height: Math.round(186 * scale) }),
+            keyboard,
+            help: Object.freeze({ x: 305, y: keyboard.y - keyboard.height / 2 + Math.round(30 * scale), width: 570, height: touchTarget }),
+            actions: Object.freeze({ x: 305, y: h - touchTarget / 2 }),
+            keyGrid: Object.freeze({ top: keyboard.y - keyboard.height / 2 + Math.round(105 * scale), rowGap: Math.round(76 * scale) }),
+        });
+    }
+    return Object.freeze({
+        compactTouch: false, back, title, badge,
+        quote: Object.freeze({ x: 305, y: Math.round(h * 0.255), width: 570, height: Math.round(h * 0.22) }),
+        answers: Object.freeze({ x: 305, y: Math.round(h * 0.49), width: 570, height: Math.round(h * 0.205) }),
+        clue: Object.freeze({ x: 305, y: Math.round(h * 0.675), width: 570, height: Math.round(h * 0.09) }),
+        help: Object.freeze({ x: 305, y: Math.round(h * 0.75), width: 570, height: 74 }),
+        keyboard: Object.freeze({ x: 305, y: Math.round(h * 0.895), width: 570, height: Math.round(h * 0.205) }),
+        actions: Object.freeze({ x: 305, y: h - 2 }),
+    });
+}
+
+export function isCompactTouchViewport() {
+    return typeof window !== 'undefined' && window.innerWidth <= 420;
+}
+
+/** Logical square target that maps to at least minCssPixels on the actual CSS canvas. */
+export function logicalTouchTarget(scene, minCssPixels = 44) {
+    const width = scene?.scale?.gameSize?.width ?? 610;
+    const height = scene?.scale?.gameSize?.height ?? 1356;
+    const rect = (scene?.game?.canvas ?? scene?.sys?.game?.canvas)?.getBoundingClientRect?.();
+    const scaleX = rect?.width ? rect.width / width : (scene?.scale?.displayScale?.x || 1);
+    const scaleY = rect?.height ? rect.height / height : (scene?.scale?.displayScale?.y || scaleX);
+    const cssScale = Math.min(scaleX, scaleY);
+    return Math.ceil(minCssPixels / Math.max(0.01, cssScale));
+}
+
+
+export const SHELL_LAYOUT = Object.freeze({
+    safe: Object.freeze({ left: 24, right: 586, top: 24, bottom: CROSSWORD_CANVAS.height - 24 }),
+    home: Object.freeze({ brandY: 58, heroY: 155, selectedY: 255, listTop: 350, primaryY: CROSSWORD_CANVAS.height - 112, footerY: CROSSWORD_CANVAS.height - 25 }),
+    game: createGameLayout(CROSSWORD_CANVAS.height, isCompactTouchViewport()),
+});
+
+export function responsiveCanvasSize(width, height) {
+    const logicalHeight = Math.max(1084, Math.min(1356, Math.round(610 * height / Math.max(1, width))));
+    return { width: 610, height: logicalHeight };
+}
+
+export function responsiveBounds(width, height, viewportWidth, viewportHeight) {
+    const sx = viewportWidth / width;
+    const sy = viewportHeight / height;
+    const scale = Math.min(sx, sy);
+    return { left: 0, top: 0, right: width, bottom: height, cssScale: scale,
+        cssWidth: width * scale, cssHeight: height * scale,
+        marginX: (viewportWidth - width * scale) / 2, marginY: (viewportHeight - height * scale) / 2 };
+}

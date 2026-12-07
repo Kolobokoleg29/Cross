@@ -15,10 +15,10 @@ export class CrosswordBootScene extends Phaser.Scene {
         configureCrosswordCamera(this);
         this.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
         const graphics = this.add.graphics();
-        graphics.fillGradientStyle(0x192640, 0x192640, 0x0e1526, 0x0e1526, 1);
+        graphics.fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1);
         graphics.fillRect(0, 0, CROSSWORD_CANVAS.width, CROSSWORD_CANVAS.height);
         addText(this, 305, 565, 'WORD CROSS', {
-            fontSize: '28px', fontStyle: 'bold', letterSpacing: 5, color: '#f6c65b',
+            fontSize: '28px', fontStyle: 'bold', letterSpacing: 5, color: '#2869ae',
         });
         addText(this, 305, 632, 'Готовим поле…', { fontSize: '21px', color: '#aeb9ce' });
         graphics.fillStyle(0xf6c65b, 0.2);

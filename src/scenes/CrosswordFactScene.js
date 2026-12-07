@@ -10,57 +10,63 @@ import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 
 export class CrosswordFactScene extends Phaser.Scene {
     constructor() { super({ key: 'CrosswordFactScene' }); }
-
     init(data = {}) { this.routeData = data ?? {}; }
 
     create() {
         this.transitionStarted = false;
-        configureCrosswordCamera(this);
-        drawShellBackground(this);
-        this.repository = new CrosswordProgressRepository();
-        enterCrosswordScene(this);
-        const puzzle = getPuzzleById(this.routeData?.puzzleId);
-        const result = this.routeData?.completionResult;
+        configureCrosswordCamera(this); drawShellBackground(this);
+        this.repository = new CrosswordProgressRepository(); enterCrosswordScene(this);
+        const puzzle = getPuzzleById(this.routeData?.puzzleId); const result = this.routeData?.completionResult;
         const profile = this.repository.getProfile();
         if (!puzzle || !profile.completed[puzzle.id]?.rewardClaimed || !result?.ok) {
-            this.repository.dispose();
-            startCrosswordScene(this, 'CrosswordHomeScene');
-            return;
+            this.repository.dispose(); startCrosswordScene(this, 'CrosswordHomeScene'); return;
         }
-        this.puzzle = puzzle;
-        const progression = createProgressionModel(profile);
+        this.puzzle = puzzle; const progression = createProgressionModel(profile);
         this.nextPuzzle = progression.getNextPuzzle(puzzle.id);
-        addText(this, 305, 88, 'Поздравляем!', { fontSize: '24px', fontStyle: 'bold', color: '#f6c65b' });
-        addText(this, 305, 142, puzzle.title, { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 520 } });
-        addText(this, 305, 190, puzzle.topicTitle, { fontSize: '16px', color: SHELL_COLORS.muted });
-        drawPanel(this, 305, 260, 280, 66, { fill: 0x283651, radius: 19, strokeAlpha: 0.7 });
-        addText(this, 305, 260, `+${result.reward ?? 0} монет`, { fontSize: '20px', fontStyle: 'bold', color: '#f6c65b' });
-
-        drawPanel(this, 305, 464, 530, 310, { fill: 0x1b2740, radius: 24, strokeAlpha: 0.7 });
-        addText(this, 305, 337, puzzle.fact?.title ?? puzzle.title, { fontSize: '21px', fontStyle: 'bold', color: '#f6d98d', wordWrap: { width: 480 } });
-        addText(this, 305, 442, puzzle.fact?.text ?? '', { fontSize: '19px', color: SHELL_COLORS.text, align: 'center', lineSpacing: 7, wordWrap: { width: 470 } });
-        addText(this, 305, 668, puzzle.completionText ?? '', { fontSize: '17px', color: SHELL_COLORS.muted, align: 'center', lineSpacing: 4, wordWrap: { width: 475 } });
-
-        drawPanel(this, 305, 1000, 530, 450, { fill: 0x19243a, radius: 22, strokeAlpha: 0.55 });
-        addText(this, 305, 750, 'СЛОВА И ПОДСКАЗКИ', { fontSize: '12px', fontStyle: 'bold', letterSpacing: 1.2, color: SHELL_COLORS.subtle });
-        const clues = puzzle.answers.map((answer, index) => `${index + 1}. ${answer.clue} — ${answer.answer}`).join('\n');
-        addText(this, 305, 1000, clues, { fontSize: '14px', color: '#d7deeb', align: 'left', lineSpacing: 4, wordWrap: { width: 480 } }, 0.5, 0.5);
-
-        const label = !this.nextPuzzle ? 'К списку пазлов'
-            : (this.nextPuzzle.topicId === puzzle.topicId ? 'Далее' : 'Следующая тема');
-        drawButton(this, {
-            x: 305, y: 1290, width: 520, height: 78, label,
-            onPress: () => this.continueProgression(),
+        this.viewportHeight = this.scale.gameSize.height;
+        this.page = 0; this.scrollOffset = 0; this.objects = [];
+        const title = addText(this, 305, 48, 'Поздравляем!', { fontSize: '28px', fontStyle: 'bold', color: '#2869ae' });
+        addText(this, 305, 94, puzzle.title, { fontSize: '23px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 510 } });
+        addText(this, 305, 128, `${puzzle.topicTitle} · ${result.reward > 0 ? `+${result.reward} монет` : 'Повторное прохождение · без награды'}`, {
+            fontSize: '15px', fontStyle: 'bold', color: result.reward > 0 ? '#9a6a12' : SHELL_COLORS.muted,
         });
-        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.repository?.dispose());
-        setShellDiagnostic({ scene: 'CrosswordFactScene', puzzleId: puzzle.id, nextPuzzleId: this.nextPuzzle?.id ?? null });
+        if (result.reward > 0 && this.textures.exists('Coin')) this.add.image(112, 128, 'Coin').setDisplaySize(25, 25);
+        const bodyTop = 164; const bodyBottom = this.viewportHeight - 119;
+        this.bodyBounds = { x: 34, y: bodyTop, width: 542, height: bodyBottom - bodyTop };
+        drawPanel(this, 305, (bodyTop + bodyBottom) / 2, 554, bodyBottom - bodyTop, { fill: 0xffffff, radius: 24, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
+        const breakdown = puzzle.answers.map((answer, index) => `${index + 1}. ${answer.clue}\n   ${answer.answer}`).join('\n\n');
+        const body = `ВОПРОСЫ И ОТВЕТЫ\n${breakdown}\n\nРАЗГАДКА\n${puzzle.completionText ?? ''}\n\nИНТЕРЕСНЫЙ ФАКТ · ${puzzle.fact?.title ?? puzzle.title}\n${puzzle.fact?.text ?? ''}`;
+        this.bodyText = this.add.text(this.bodyBounds.x + 18, this.bodyBounds.y + 18, body, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', color: '#30445b',
+            lineSpacing: 4, wordWrap: { width: this.bodyBounds.width - 36 },
+        }).setOrigin(0, 0);
+        const mask = this.make.graphics({ x: 0, y: 0, add: false });
+        mask.fillStyle(0xffffff); mask.fillRect(this.bodyBounds.x, this.bodyBounds.y, this.bodyBounds.width, this.bodyBounds.height);
+        this.bodyMask = mask.createGeometryMask(); this.bodyText.setMask(this.bodyMask); this.bodyMaskGraphics = mask;
+        this.scrollZone = this.add.zone(305, (bodyTop + bodyBottom) / 2, 554, bodyBottom - bodyTop).setInteractive();
+        this.scrollZone.on('wheel', (_pointer, _deltaX, deltaY) => this.scrollBody(deltaY));
+        this.scrollZone.on('pointerdown', (pointer) => { this.dragStartY = pointer.y; this.dragStartOffset = this.scrollOffset; });
+        this.scrollZone.on('pointermove', (pointer) => { if (pointer.isDown && this.dragStartY !== undefined) this.setScrollOffset(this.dragStartOffset + (this.dragStartY - pointer.y) / (this.scale.displayScale?.y || 1)); });
+        this.scrollZone.on('pointerup', () => { this.dragStartY = undefined; });
+        this.scrollZone.setDepth(2);
+        addText(this, 305, bodyBottom - 14, 'ПРОКРУТИТЕ, ЧТОБЫ ПРОЧИТАТЬ ВСЁ', { fontSize: '10px', fontStyle: 'bold', color: SHELL_COLORS.subtle });
+        const ctaY = this.viewportHeight - 60;
+        const label = !this.nextPuzzle ? 'К списку пазлов' : (this.nextPuzzle.topicId === puzzle.topicId ? 'Далее' : 'Следующая тема');
+        drawButton(this, { x: 305, y: ctaY, width: 550, height: 56, label, onPress: () => this.continueProgression() });
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.bodyMask?.destroy(); this.bodyMaskGraphics?.destroy(); this.repository?.dispose(); });
+        setShellDiagnostic({ scene: 'CrosswordFactScene', puzzleId: puzzle.id, nextPuzzleId: this.nextPuzzle?.id ?? null, factScrollContentHeight: this.bodyText.height });
+    }
+
+    scrollBody(delta) { this.setScrollOffset(this.scrollOffset + Number(delta || 0)); }
+    setScrollOffset(value) {
+        const max = Math.max(0, this.bodyText.height - this.bodyBounds.height + 40);
+        this.scrollOffset = Math.max(0, Math.min(max, value));
+        this.bodyText.y = this.bodyBounds.y + 18 - this.scrollOffset;
     }
 
     continueProgression() {
-        if (this.transitionStarted) return;
-        this.transitionStarted = true;
-        if (this.nextPuzzle) {
-            startCrosswordScene(this, 'CrosswordGameScene', { puzzleId: this.nextPuzzle.id });
-        } else startCrosswordScene(this, 'CrosswordHomeScene');
+        if (this.transitionStarted) return; this.transitionStarted = true;
+        if (this.nextPuzzle) startCrosswordScene(this, 'CrosswordGameScene', { puzzleId: this.nextPuzzle.id });
+        else startCrosswordScene(this, 'CrosswordHomeScene');
     }
 }

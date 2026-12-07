@@ -6,7 +6,7 @@ import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.j
 
 class MockDisplayObject {
     constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '', style = {}) {
-        Object.assign(this, { kind, x, y, width, height, text, style, handlers: {}, destroyed: false });
+        Object.assign(this, { kind, x, y, width, height, text, style, name: '', handlers: {}, destroyed: false });
     }
     fillStyle() { return this; }
     fillRoundedRect() { return this; }
@@ -19,6 +19,7 @@ class MockDisplayObject {
     setOrigin() { return this; }
     setMaxLines(value) { this.maxLines = value; return this; }
     setInteractive(options) { this.interactiveOptions = options; return this; }
+    setName(name) { this.name = name; return this; }
     on(name, handler) { this.handlers[name] = handler; return this; }
     emit(name, ...args) { this.handlers[name]?.(...args); }
     destroy() { this.destroyed = true; }
@@ -77,7 +78,7 @@ describe('T-204 Phaser UI components', () => {
             tips: ['Найдите ответ из букв.'],
         }, onClose);
         expect(scene.texts.some(({ text }) => text === 'Понятно')).toBe(true);
-        const close = scene.zones.find(({ width }) => width === 230);
+        const close = scene.zones.find(({ width }) => width === 240);
         close.emit('pointerdown');
         expect(onClose).not.toHaveBeenCalled();
         close.emit('pointerup');
@@ -96,7 +97,7 @@ describe('T-204 Phaser UI components', () => {
             onToggleVisibility: vi.fn(),
         });
         keyboard.render(modelState);
-        const firstKey = scene.zones.find(({ width }) => width === 41);
+        const firstKey = scene.zones.find(({ name }) => name === 'keyboard-key:Й');
         expect(firstKey).toBeDefined();
         firstKey.emit('pointerdown');
         expect(onLetter).not.toHaveBeenCalled();
@@ -110,15 +111,14 @@ describe('T-204 Phaser UI components', () => {
         const onLetter = vi.fn();
         const keyboard = new CyrillicKeyboard(scene, { onLetter, onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn() });
         keyboard.render(modelState, { disabledLetters: ['В', 'Г'] });
-        const zones = scene.zones.filter(({ width }) => width === 41);
-        const indexOf = (letter) => ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'].join('').indexOf(letter);
+        const zones = scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'));
+        const zoneFor = (letter) => zones.find(({ name }) => name === `keyboard-key:${letter}`);
         for (const letter of ['В', 'Г']) {
-            const keyIndex = indexOf(letter);
-            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#718098');
-            zones[keyIndex].emit('pointerup');
+            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#9aa8b7');
+            zoneFor(letter).emit('pointerup');
         }
         expect(onLetter).not.toHaveBeenCalled();
-        zones[indexOf('Ц')].emit('pointerup');
+        zoneFor('Ц').emit('pointerup');
         expect(onLetter).toHaveBeenCalledOnce();
         expect(onLetter).toHaveBeenCalledWith('Ц');
     });
@@ -132,20 +132,20 @@ describe('T-204 Phaser UI components', () => {
             onLetter: vi.fn(), onBackspace, onEnter, onToggleVisibility,
         });
         keyboard.render(modelState);
-        scene.zones.find(({ width }) => width === 74).emit('pointerup');
+        scene.zones.find(({ name }) => name === 'keyboard-hide').emit('pointerup');
         expect(onToggleVisibility).toHaveBeenCalledWith(false);
-        scene.zones.find(({ width }) => width === 94).emit('pointerup');
-        scene.zones.find(({ width }) => width === 116).emit('pointerup');
+        scene.zones.find(({ name }) => name === 'keyboard-delete').emit('pointerup');
+        scene.zones.find(({ name }) => name === 'keyboard-next').emit('pointerup');
         expect(onBackspace).toHaveBeenCalledTimes(1);
         expect(onEnter).toHaveBeenCalledTimes(1);
 
-        const keyZoneCountBeforeHide = scene.zones.filter(({ width }) => width === 41).length;
+        const keyZoneCountBeforeHide = scene.zones.filter(({ name }) => name.startsWith('keyboard-key:')).length;
         keyboard.render(modelState, { visible: false, enabled: true });
-        const show = scene.zones.filter(({ width }) => width === 230).at(-1);
+        const show = scene.zones.find(({ name }) => name === 'keyboard-show');
         show.emit('pointerup');
         expect(onToggleVisibility).toHaveBeenCalledTimes(2);
         expect(onToggleVisibility).toHaveBeenCalledWith(true);
-        expect(scene.zones.filter(({ width }) => width === 41)).toHaveLength(keyZoneCountBeforeHide);
+        expect(scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'))).toHaveLength(keyZoneCountBeforeHide);
     });
 
     it('editable answer cells select once while locked cells have no input callback', () => {
@@ -154,12 +154,12 @@ describe('T-204 Phaser UI components', () => {
         const onSelectCell = vi.fn();
         const rows = new AnswerRowsView(scene, { onSelectAnswer, onSelectCell });
         rows.render(definition, modelState);
-        const clueZone = scene.zones.find(({ width }) => width === 165);
+        const clueZone = scene.zones.find(({ width }) => width === 182);
         clueZone.emit('pointerup');
         expect(onSelectAnswer).toHaveBeenCalledTimes(1);
         expect(onSelectAnswer).toHaveBeenCalledWith('a1');
 
-        const cellZones = scene.zones.filter(({ width }) => width === 40);
+        const cellZones = scene.zones.filter(({ width }) => width === 33);
         cellZones[0].emit('pointerup');
         cellZones[1].emit('pointerup');
         expect(onSelectCell).toHaveBeenCalledTimes(1);
@@ -178,7 +178,7 @@ describe('T-204 Phaser UI components', () => {
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(cluePanel.expanded).toBe(true);
         cluePanel.render(longAnswer);
-        expect(scene.texts.find(({ text }) => text === 'Свернуть −')).toBeDefined();
+        expect(scene.texts.find(({ text }) => text === 'Свернуть')).toBeDefined();
         cluePanel.destroy();
         expect(cluePanel.objects).toHaveLength(0);
     });

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { createReadyNotifier, setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { platform } from '../platform/index.js';
@@ -7,9 +7,9 @@ import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRe
 import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNavigation.js';
 import { createProgressionModel } from '../game/ProgressionModel.js';
 import { addText, drawButton, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
+import { getCrosswordAudio } from '../game/crosswordAudio.js';
 
 const notifyReadyOnce = createReadyNotifier(() => platform.notifyReady());
-const rowY = (index) => 340 + index * 56;
 
 export class CrosswordHomeScene extends Phaser.Scene {
     constructor() {
@@ -23,7 +23,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
         drawShellBackground(this);
         this.repository = new CrosswordProgressRepository();
         this.progression = createProgressionModel(this.repository.getProfile());
-        this.applyAudioSettings(this.repository.getSettings());
+        this.audioController = getCrosswordAudio(this, this.repository.getSettings());
+        this.listPage ??= 0;
         enterCrosswordScene(this);
         const profile = this.repository.getProfile();
         const currentAttempt = this.progression.current && this.repository.getAttempt(this.progression.current.id)
@@ -59,55 +60,78 @@ export class CrosswordHomeScene extends Phaser.Scene {
         }
     }
 
+    get sceneHeight() { return this.scale?.gameSize?.height ?? 1356; }
+
     drawBrand() {
-        addText(this, 305, 76, 'WORD CROSS', { fontSize: '20px', fontStyle: 'bold', letterSpacing: 4, color: '#f4f0e7' });
-        addText(this, 485, 76, `◈ ${this.repository.getProfile().coins}`, { fontSize: '17px', fontStyle: 'bold', color: '#f6c65b' });
-        const settings = this.add.text(556, 76, '⚙', { fontFamily: 'Arial', fontSize: '27px', color: '#d7deeb' }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-        settings.on('pointerup', () => this.openSettings());
+        const y = 54;
+        this.uiObjects.push(addText(this, 148, y, 'WORD CROSS', { fontSize: '21px', fontStyle: 'bold', letterSpacing: 1.4, color: '#285b94' }));
+        if (this.textures.exists('logo')) this.uiObjects.push(this.add.image(222, y, 'logo').setDisplaySize(32, 28).setTint(0xe0a33b));
+        const profile = this.repository.getProfile();
+        if (this.textures.exists('Coin')) this.uiObjects.push(this.add.image(428, y, 'Coin').setDisplaySize(27, 27));
+        this.uiObjects.push(addText(this, 456, y, String(profile.coins), { fontSize: '18px', fontStyle: 'bold', color: '#9a6a12' }));
+        let icon;
+        if (this.textures.exists('settings_button_icon')) icon = this.add.image(548, y, 'settings_button_icon').setDisplaySize(34, 34).setTint(0x496780);
+        else {
+            icon = this.add.graphics(); icon.lineStyle(2, 0x496780, 1); icon.strokeCircle(548, y, 8); icon.strokeCircle(548, y, 3);
+            for (let i = 0; i < 8; i += 1) { const a = i * Math.PI / 4; icon.lineBetween(548 + Math.cos(a) * 10, y + Math.sin(a) * 10, 548 + Math.cos(a) * 14, y + Math.sin(a) * 14); }
+        }
+        this.uiObjects.push(icon);
+        const settingsZone = this.add.zone(548, y, 76, 76).setInteractive({ useHandCursor: true });
+        settingsZone.on('pointerup', () => this.openSettings()); this.uiObjects.push(settingsZone);
     }
 
     drawHero() {
-        this.selectionObjects.push(addText(this, 305, 137, 'Собери слова. Открой историю.', { fontSize: '32px', fontStyle: 'bold', color: SHELL_COLORS.text }));
-        this.selectionObjects.push(addText(this, 305, 184, `Решено ${this.progression.solved} из ${this.progression.total}`, { fontSize: '22px', color: SHELL_COLORS.muted }));
-        const hints = this.repository.getProfile().inventory;
-        this.selectionObjects.push(addText(this, 305, 220, `Подсказки ${hints.hints}   ·   Проверки ${hints.reviews}`, { fontSize: '17px', color: SHELL_COLORS.subtle }));
         const selected = this.progression.getPuzzle(this.selectedPuzzleId);
-        this.selectionObjects.push(addText(this, 305, 267, selected ? `${selected.topicTitle}  ·  ${selected.title}` : 'Все пазлы решены', {
-            fontSize: '20px', fontStyle: 'bold', color: '#f6d98d', wordWrap: { width: 520 },
+        this.selectionObjects.push(addText(this, 305, 125, 'Собери слова. Открой историю.', { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 560 } }));
+        this.selectionObjects.push(addText(this, 305, 165, `Решено ${this.progression.solved} из ${this.progression.total}`, { fontSize: '18px', color: SHELL_COLORS.muted }));
+        const inventory = this.repository.getProfile().inventory;
+        this.selectionObjects.push(addText(this, 305, 198, `Подсказки ${inventory.hints}     Проверки ${inventory.reviews}`, { fontSize: '14px', color: SHELL_COLORS.subtle }));
+        const card = drawPanel(this, 305, 254, 550, 88, { fill: 0xffffff, radius: 20, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
+        this.selectionObjects.push(card);
+        this.selectionObjects.push(addText(this, 305, 236, selected ? `${selected.topicTitle} · ${selected.title}` : 'Все пазлы решены', {
+            fontSize: '20px', fontStyle: 'bold', color: '#315f92', wordWrap: { width: 500 },
         }));
-        const current = this.progression.current;
-        this.selectionObjects.push(addText(this, 305, 298, current ? `Открыт следующий: ${current.title}` : 'Поздравляем! Вы прошли все пазлы.', {
-            fontSize: '15px', color: SHELL_COLORS.muted,
+        const attempt = selected ? this.repository.getAttempt(selected.id) : null;
+        this.selectionObjects.push(addText(this, 305, 274, selected?.completed ? 'Пазл пройден · можно повторить' : (attempt ? 'Есть сохранённая попытка' : 'Готовы продолжить?'), {
+            fontSize: '14px', color: SHELL_COLORS.muted,
+        }));
+        this.selectionObjects.push(addText(this, 305, 313, this.progression.current ? 'ВЫБЕРИТЕ ОТКРЫТЫЙ ПАЗЛ' : 'ПОЗДРАВЛЯЕМ · ПРОЙДЕНЫ ВСЕ ПАЗЛЫ', {
+            fontSize: '12px', fontStyle: 'bold', color: SHELL_COLORS.subtle, letterSpacing: 1,
         }));
     }
 
-    drawTutorialCard() {
-        // Retained as a small summary row; the actual selectable progression list is drawn below.
-        addText(this, 305, 324, 'ПАЗЛЫ  ·  Нажмите, чтобы выбрать', { fontSize: '12px', fontStyle: 'bold', color: SHELL_COLORS.subtle, letterSpacing: 1.2 });
-    }
+    drawTutorialCard() { /* selected-puzzle hero now contains the primary context */ }
 
     drawPuzzleList() {
         const puzzles = this.selectedTopic === 'all' ? this.progression.puzzles
             : (this.progression.topics.find(({ id }) => id === this.selectedTopic)?.puzzles ?? []);
-        const start = puzzles.length > 12 ? 0 : Math.max(0, puzzles.length - 12);
-        const shown = puzzles.slice(start, start + 13);
+        const compact = this.sceneHeight < 1160;
+        const pitch = compact ? 78 : 70;
+        const visibleCount = Math.min(puzzles.length, compact ? 5 : 9);
+        const maxPage = Math.max(0, Math.ceil(puzzles.length / visibleCount) - 1);
+        this.listPage = Math.max(0, Math.min(this.listPage ?? 0, maxPage));
+        const firstIndex = this.listPage * visibleCount;
+        const shown = puzzles.slice(firstIndex, firstIndex + visibleCount);
         for (let index = 0; index < shown.length; index += 1) {
             const puzzle = shown[index];
-            const y = rowY(index);
+            const y = 365 + index * pitch;
             const selected = puzzle.id === this.selectedPuzzleId;
-            const fill = selected ? 0x344563 : (puzzle.locked ? 0x151e31 : 0x202c42);
-            const panel = drawPanel(this, 305, y, 520, 48, { fill, radius: 13, strokeAlpha: selected ? 1 : 0.38, lineWidth: selected ? 2 : 1 });
-            const indicator = puzzle.completed ? '✓' : (puzzle.locked ? '🔒' : (puzzle.current ? '●' : '○'));
-            const color = puzzle.locked ? '#7c8799' : (puzzle.completed ? '#9dd3bf' : (puzzle.current ? '#f6c65b' : '#d7deeb'));
+            const fill = selected ? 0xe6f1ff : (puzzle.locked ? 0xf1f4f7 : 0xffffff);
+            const panel = drawPanel(this, 305, y, 550, pitch - 4, { fill, radius: 13, strokeColor: selected ? 0x78a3d0 : SHELL_COLORS.outline, strokeAlpha: 1, lineWidth: selected ? 2 : 1 });
+            const indicator = puzzle.locked ? '' : (puzzle.completed ? '✓' : '●');
+            const color = puzzle.locked ? '#9ba8b6' : (puzzle.completed ? '#318366' : (puzzle.current ? '#2869ae' : '#405870'));
             const prefix = puzzle.isTutorial ? 'ОБУЧЕНИЕ' : puzzle.topicTitle.toUpperCase();
-            const rowTitle = puzzle.title.length > 22 ? `${puzzle.title.slice(0, 21)}…` : puzzle.title;
-            const main = this.add.text(80, y - 1, `${indicator}  ${rowTitle}`, {
-                fontFamily: 'Arial, sans-serif', fontSize: '19px', fontStyle: selected ? 'bold' : 'normal', color,
+            const rowTitle = puzzle.title.length > 24 ? `${puzzle.title.slice(0, 23)}…` : puzzle.title;
+            if (puzzle.locked && this.textures.exists('Lock')) this.uiObjects.push(this.add.image(43, y, 'Lock').setDisplaySize(17, 20).setTint(0x9ba8b6));
+            else if (puzzle.completed && this.textures.exists('checkmark')) this.uiObjects.push(this.add.image(43, y, 'checkmark').setDisplaySize(18, 18).setTint(0x318366));
+            const main = this.add.text(54, y - 1, `${indicator}  ${rowTitle}`, {
+                fontFamily: 'Crossword Sans, sans-serif', fontSize: '21px', fontStyle: selected ? 'bold' : 'normal', color,
             }).setOrigin(0, 0.5);
-            const detail = this.add.text(526, y - 1, `${prefix}  ·  ${puzzle.completed ? 'Решён' : (puzzle.locked ? 'Закрыт' : (puzzle.current ? 'Доступен' : 'Открыт'))}`, {
-                fontFamily: 'Arial, sans-serif', fontSize: '12px', color: puzzle.locked ? '#7c8799' : '#aeb9ce', align: 'right',
+            const detail = this.add.text(558, y - 1, `${prefix} · ${puzzle.completed ? 'Решён' : (puzzle.locked ? 'Закрыт' : (puzzle.current ? 'Доступен' : 'Открыт'))}`, {
+                fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', color: puzzle.locked ? '#9ba8b6' : '#75869a', align: 'right',
             }).setOrigin(1, 0.5);
-            const zone = this.add.zone(305, y, 520, 50).setInteractive({ useHandCursor: !puzzle.locked });
+            const zone = this.add.zone(305, y, 550, Math.max(pitch - 2, logicalTouchTarget(this))).setInteractive({ useHandCursor: !puzzle.locked });
+            zone.setName?.(`home-level:${puzzle.id}`);
             zone.on('pointerup', () => {
                 if (puzzle.locked || this.transitionStarted) return;
                 this.selectedPuzzleId = puzzle.id;
@@ -115,76 +139,84 @@ export class CrosswordHomeScene extends Phaser.Scene {
             });
             this.uiObjects.push(panel, main, detail, zone);
         }
+        if (puzzles.length > visibleCount) {
+            const pagerY = Math.min(this.sceneHeight - 160, 365 + visibleCount * pitch + 20);
+            this.uiObjects.push(addText(this, 305, pagerY + 23, `${firstIndex + 1}–${Math.min(firstIndex + visibleCount, puzzles.length)} из ${puzzles.length}`, { fontSize: '16px', color: SHELL_COLORS.muted }));
+            for (const [direction, x] of [['prev', 224], ['next', 386]]) {
+                const enabled = direction === 'prev' ? this.listPage > 0 : this.listPage < maxPage;
+                const label = direction === 'prev' ? '‹' : '›';
+                const button = this.add.graphics(); button.fillStyle(enabled ? 0xe6eef8 : 0xf3f6f9, 1); button.fillRoundedRect(x - 36, pagerY - 36, 72, 72, 16); button.lineStyle(1, SHELL_COLORS.outline, 1); button.strokeRoundedRect(x - 36, pagerY - 36, 72, 72, 16); this.uiObjects.push(button);
+                this.uiObjects.push(addText(this, x, pagerY - 1, label, { fontSize: '34px', fontStyle: 'bold', color: enabled ? '#356aa7' : '#bac5d0' }));
+                const zone = this.add.zone(x, pagerY, 76, 76).setInteractive({ useHandCursor: enabled });
+                zone.on('pointerup', () => { if (enabled) { this.listPage += direction === 'next' ? 1 : -1; this.refreshHome(); } }); this.uiObjects.push(zone);
+            }
+        }
     }
 
     drawPrimaryAction() {
         const selected = this.progression.getPuzzle(this.selectedPuzzleId);
         const action = selected?.completed ? 'Повторить' : (selected && this.repository.getAttempt(selected.id) ? 'Продолжить' : 'Играть');
         const button = drawButton(this, {
-            x: 305, y: 1260, width: 520, height: 82, label: selected ? action : 'Все пазлы пройдены',
+            x: 305, y: this.sceneHeight - 78, width: 550, height: 76, label: selected ? action : 'Все пазлы пройдены',
             onPress: () => this.openGame(),
         });
         this.selectionObjects.push(button.graphics, button.text, button.zone);
+        if (button.sprite) this.selectionObjects.push(button.sprite);
     }
 
     drawFooter() {
-        addText(this, 305, 1330, 'Выбирайте только открытые пазлы · прогресс сохраняется автоматически', { fontSize: '11px', color: SHELL_COLORS.subtle });
+        this.uiObjects.push(addText(this, 305, this.sceneHeight - 22, 'Только открытые пазлы · прогресс сохраняется', { fontSize: '10px', color: SHELL_COLORS.subtle }));
     }
 
     refreshHome() {
         for (const object of this.uiObjects.splice(0)) object.destroy?.();
         for (const object of this.selectionObjects.splice(0)) object.destroy?.();
+        this.drawBrand();
         this.drawHero();
         this.drawPrimaryAction();
         this.drawPuzzleList();
+        this.drawFooter();
     }
 
     openSettings() {
         if (this.modalOpen) return;
-        this.modalOpen = true;
-        this.modalObjects = [];
+        this.modalOpen = true; this.modalObjects = [];
+        const cx = 305, cy = this.sceneHeight / 2;
         const overlay = this.add.graphics().setDepth(1000);
-        overlay.fillStyle(0x080d18, 0.82); overlay.fillRect(0, 0, 610, 1356);
-        this.modalObjects.push(overlay);
-        const panel = drawPanel(this, 305, 675, 500, 520, { fill: 0x202c47, radius: 26, strokeAlpha: 1 }).setDepth(1001);
+        overlay.fillStyle(0x1a2b3d, 0.34); overlay.fillRect(0, 0, 610, this.sceneHeight); this.modalObjects.push(overlay);
+        const panel = drawPanel(this, cx, cy, 520, 440, { fill: 0xffffff, radius: 28, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 }).setDepth(1001);
         this.modalObjects.push(panel);
-        this.modalObjects.push(addText(this, 305, 485, 'Настройки', { fontSize: '27px', fontStyle: 'bold' }).setDepth(1002));
+        this.modalObjects.push(addText(this, cx, cy - 160, 'Настройки', { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text }).setDepth(1002));
         const settings = this.repository.getSettings();
-        const toggles = [
-            ['sound', 'Звуковые эффекты'], ['music', 'Музыка'], ['reducedMotion', 'Уменьшить анимацию'],
-        ];
+        const toggles = [['sound', 'Звуковые эффекты'], ['music', 'Музыка'], ['reducedMotion', 'Уменьшить анимацию']];
         toggles.forEach(([key, label], index) => {
-            const y = 585 + index * 88;
-            const text = addText(this, 145, y, label, { fontSize: '18px', color: SHELL_COLORS.text }, 0, 0.5).setDepth(1002);
-            const state = addText(this, 480, y, settings[key] ? 'ВКЛ' : 'ВЫКЛ', { fontSize: '16px', fontStyle: 'bold', color: settings[key] ? '#9dd3bf' : '#e49a9a' }).setDepth(1002);
-            const zone = this.add.zone(305, y, 400, 56).setInteractive({ useHandCursor: true }).setDepth(1003);
-            zone.on('pointerup', () => {
-                settings[key] = !settings[key];
-                this.repository.saveSettings({ [key]: settings[key] });
-                this.applyAudioSettings(settings);
-                state.setText(settings[key] ? 'ВКЛ' : 'ВЫКЛ').setColor(settings[key] ? '#9dd3bf' : '#e49a9a');
+            const y = cy - 82 + index * 82;
+            this.modalObjects.push(addText(this, 120, y, label, { fontSize: '20px', color: SHELL_COLORS.text }, 0, 0.5).setDepth(1002));
+            const toggle = this.add.zone(492, y, 120, Math.max(72, logicalTouchTarget(this))).setInteractive({ useHandCursor: true }).setDepth(1004);
+            toggle.setName?.(`setting:${key}`);
+            let switchObjects = [];
+            const renderSwitch = () => {
+                const g = this.add.graphics().setDepth(1002);
+                g.fillStyle(settings[key] ? 0x3b9b7a : 0xe1e7ee, 1); g.fillRoundedRect(445, y - 18, 92, 36, 18);
+                g.fillStyle(0xffffff, 1); g.fillCircle(settings[key] ? 517 : 465, y, 14);
+                const value = addText(this, 493, y, settings[key] ? 'ВКЛ' : 'ВЫКЛ', { fontSize: '13px', fontStyle: 'bold', color: settings[key] ? '#ffffff' : '#62758b' }).setDepth(1003);
+                switchObjects = [g, value]; this.modalObjects.push(...switchObjects);
+            };
+            renderSwitch();
+            toggle.on('pointerup', () => {
+                settings[key] = !settings[key]; this.repository.saveSettings({ [key]: settings[key] });
+                this.audioController?.setSettings(settings);
+                this.modalObjects = this.modalObjects.filter((item) => !switchObjects.includes(item));
+                switchObjects.forEach((item) => item.destroy?.());
+                renderSwitch();
             });
-            this.modalObjects.push(text, state, zone);
+            this.modalObjects.push(toggle);
         });
-        const close = drawButton(this, { x: 305, y: 855, width: 250, height: 56, label: 'Закрыть', secondary: true, onPress: () => this.closeSettings() });
-        close.graphics.setDepth(1002);
-        close.text.setDepth(1003);
-        close.zone.setDepth(1004);
-        this.modalObjects.push(close.graphics, close.text, close.zone);
-        const blocker = this.add.zone(305, 675, 610, 1356).setInteractive().setDepth(-1);
-        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.());
-        this.modalObjects.push(blocker);
-    }
-
-    applyAudioSettings(settings) {
-        const sounds = this.sound?.sounds;
-        if (!Array.isArray(sounds)) return;
-        // Phaser exposes individual sound instances, so effects and music are controlled separately.
-        this.sound.mute = false;
-        for (const audio of sounds) {
-            const isMusic = /music|bgm/i.test(String(audio.key ?? ''));
-            audio.mute = isMusic ? !settings.music : !settings.sound;
-        }
+        const close = drawButton(this, { x: cx, y: cy + 148, width: 280, height: 72, label: 'Закрыть', secondary: true, onPress: () => this.closeSettings() });
+        close.graphics.setDepth(1002); close.sprite?.setDepth(1002); close.text.setDepth(1003); close.zone.setDepth(1004);
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
     }
 
     closeSettings() {

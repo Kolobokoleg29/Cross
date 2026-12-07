@@ -1,106 +1,85 @@
-// src/main.js
 import Phaser from 'phaser';
-import { BootScene } from './scenes/BootScene.js';
-import { PreloadScene } from './scenes/PreloadScene.js';
-import { MenuScene } from './scenes/MenuScene.js';
-import { GameScene } from './scenes/GameScene.js';
-import { MapScene } from './scenes/MapScene.js';
-import { soundManager } from './utils/SoundManager.js';
-import { devLog } from './utils/logger.js';
-import { AnalyticsManager } from './managers/AnalyticsManager.js';
-import { eventBus } from './repositories/index.js';
-import { loadPlatformSdk } from './platform/index.js';
-
-// Загружаем SDK только текущей платформы. Phaser стартует сразу,
-// адаптер платформы при init() дождётся готовности SDK.
-loadPlatformSdk();
+import { CROSSWORD_CANVAS } from './game/crosswordShellLayout.js';
+import { applyHighDpiBackingStore } from './game/crosswordDpi.js';
+import { setShellDiagnostic } from './game/crosswordRuntime.js';
+import { CrosswordBootScene } from './scenes/CrosswordBootScene.js';
+import { CrosswordPreloadScene } from './scenes/CrosswordPreloadScene.js';
+import { CrosswordHomeScene } from './scenes/CrosswordHomeScene.js';
+import { CrosswordGameScene } from './scenes/CrosswordGameScene.js';
+import { CrosswordFactScene } from './scenes/CrosswordFactScene.js';
 
 const config = {
     type: Phaser.AUTO,
     parent: 'game-container',
-    width: 720,
-    height: 1280,
-    backgroundColor: '#1a1a2e',
+    width: CROSSWORD_CANVAS.width,
+    height: CROSSWORD_CANVAS.height,
+    backgroundColor: '#0c1222',
+    input: { activePointers: 2 },
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
     },
-    scene: [BootScene, PreloadScene, MenuScene, GameScene, MapScene],
+    scene: [
+        CrosswordBootScene,
+        CrosswordPreloadScene,
+        CrosswordHomeScene,
+        CrosswordGameScene,
+        CrosswordFactScene,
+    ],
+    callbacks: {
+        preBoot(game) {
+            // Phaser parses the logical ScaleManager size immediately after this callback.
+            // Wrap that parse so baseSize is DPR-scaled before Phaser creates the renderer.
+            const scalePreBoot = game.scale.preBoot.bind(game.scale);
+            game.scale.preBoot = () => {
+                scalePreBoot();
+                const backing = applyHighDpiBackingStore(game, window.devicePixelRatio || 1);
+                setShellDiagnostic({
+                    dpr: backing.dpr,
+                    logicalCanvas: [backing.logicalWidth, backing.logicalHeight],
+                    canvasBacking: [backing.backingWidth, backing.backingHeight],
+                });
+            };
+        },
+    },
 };
 
-devLog('🎮 [Main] Запуск Phaser.Game');
+setShellDiagnostic({
+    scene: 'starting',
+    canvas: `${CROSSWORD_CANVAS.width}x${CROSSWORD_CANVAS.height}`,
+    devicePixelRatio: window.devicePixelRatio || 1,
+    registeredScenes: [
+        'CrosswordBootScene',
+        'CrosswordPreloadScene',
+        'CrosswordHomeScene',
+        'CrosswordGameScene',
+        'CrosswordFactScene',
+    ],
+    notifyReadyCount: 0,
+});
+
 const game = new Phaser.Game(config);
-
-// ==========================================
-// 🔊 ВОССТАНОВЛЕНИЕ АУДИОКОНТЕКСТА НА МОБИЛЬНЫХ
-// ==========================================
-
-// 1. При возвращении в игру (после сворачивания)
-game.events.on('resume', () => {
-    if (game.sound && game.sound.context && game.sound.context.state === 'suspended') {
-        game.sound.context.resume().catch(() => {});
-        devLog('🔊 [Audio] Контекст возобновлён (resume)');
-    }
+if (import.meta.env.DEV) window.__WORD_CROSS_GAME__ = game;
+game.events.once(Phaser.Core.Events.BOOT, () => {
+    requestAnimationFrame(() => {
+        const cssRect = game.canvas.getBoundingClientRect();
+        setShellDiagnostic({ canvasCss: [cssRect.width, cssRect.height] });
+    });
 });
 
-// 2. При видимости (альтернативный триггер)
-game.events.on('visible', () => {
-    if (game.sound && game.sound.context && game.sound.context.state === 'suspended') {
-        game.sound.context.resume().catch(() => {});
-        devLog('🔊 [Audio] Контекст возобновлён (visible)');
-    }
-});
+function tryResumeAudio() {
+    const context = game.sound?.context;
+    if (!context || context.state !== 'suspended' || typeof context.resume !== 'function') return;
+    Promise.resolve(context.resume()).catch(() => {
+        // Audio is optional in the shell; do not turn an unlock failure into a boot failure.
+    });
+}
 
-// 3. При клике/тапе по документу (для разблокировки на iOS)
-const resumeAudioOnInteraction = () => {
-    if (game.sound && game.sound.context && game.sound.context.state === 'suspended') {
-        game.sound.context.resume().catch(() => {});
-        devLog('🔊 [Audio] Контекст возобновлён по взаимодействию пользователя');
-    }
-};
+// No autoplay: try to unlock only after a real user gesture.
+document.addEventListener('pointerdown', tryResumeAudio, { once: true, passive: true });
+game.events.on('resume', tryResumeAudio);
+game.events.on('visible', tryResumeAudio);
 
-document.addEventListener('click', resumeAudioOnInteraction);
-document.addEventListener('touchstart', resumeAudioOnInteraction);
-
-// ==========================================
-// 📊 ОТСЛЕЖИВАНИЕ СЕССИЙ (session_end)
-// ==========================================
-
-let sessionEndLogged = false;
-// ✅ ИСПРАВЛЕНО: раньше logSessionEnd() вызывался без аргументов, хотя ожидает
-// (sessionDurationSec, levelsCompleted) — событие session_end всегда уходило с
-// duration_sec: undefined, levels_completed: undefined. Теперь считаем реальные значения.
-let sessionStartTime = Date.now();
-let levelsCompletedThisSession = 0;
-
-eventBus.on('levelCompleted', () => {
-    levelsCompletedThisSession++;
-});
-
-const logSessionEnd = () => {
-    if (sessionEndLogged) return;
-    sessionEndLogged = true;
-    const sessionDurationSec = Math.round((Date.now() - sessionStartTime) / 1000);
-    AnalyticsManager.logSessionEnd(sessionDurationSec, levelsCompletedThisSession);
-    devLog('📊 [Analytics] Сессия завершена', { sessionDurationSec, levelsCompletedThisSession });
-};
-
-// При сворачивании вкладки
 document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        soundManager.pauseAll();
-        logSessionEnd();
-    } else {
-        soundManager.resumeAll();
-        // Сбрасываем флаг и счётчики, чтобы при следующем сворачивании снова залогировалось
-        // корректной длительностью новой под-сессии
-        sessionEndLogged = false;
-        sessionStartTime = Date.now();
-        levelsCompletedThisSession = 0;
-    }
-});
-
-// При закрытии вкладки / перезагрузке страницы
-window.addEventListener('beforeunload', () => {
-    logSessionEnd();
+    if (!document.hidden) tryResumeAudio();
 });

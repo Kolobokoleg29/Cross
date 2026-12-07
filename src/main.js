@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { CROSSWORD_CANVAS } from './game/crosswordShellLayout.js';
+import { applyHighDpiBackingStore } from './game/crosswordDpi.js';
 import { setShellDiagnostic } from './game/crosswordRuntime.js';
 import { CrosswordBootScene } from './scenes/CrosswordBootScene.js';
 import { CrosswordPreloadScene } from './scenes/CrosswordPreloadScene.js';
@@ -12,7 +13,6 @@ const config = {
     parent: 'game-container',
     width: CROSSWORD_CANVAS.width,
     height: CROSSWORD_CANVAS.height,
-    resolution: Math.min(2, Math.max(1, window.devicePixelRatio || 1)),
     backgroundColor: '#0c1222',
     input: { activePointers: 2 },
     scale: {
@@ -26,12 +26,28 @@ const config = {
         CrosswordGameScene,
         CrosswordFactScene,
     ],
+    callbacks: {
+        preBoot(game) {
+            // Phaser parses the logical ScaleManager size immediately after this callback.
+            // Wrap that parse so baseSize is DPR-scaled before Phaser creates the renderer.
+            const scalePreBoot = game.scale.preBoot.bind(game.scale);
+            game.scale.preBoot = () => {
+                scalePreBoot();
+                const backing = applyHighDpiBackingStore(game, window.devicePixelRatio || 1);
+                setShellDiagnostic({
+                    dpr: backing.dpr,
+                    logicalCanvas: [backing.logicalWidth, backing.logicalHeight],
+                    canvasBacking: [backing.backingWidth, backing.backingHeight],
+                });
+            };
+        },
+    },
 };
 
 setShellDiagnostic({
     scene: 'starting',
     canvas: `${CROSSWORD_CANVAS.width}x${CROSSWORD_CANVAS.height}`,
-    resolution: config.resolution,
+    devicePixelRatio: window.devicePixelRatio || 1,
     registeredScenes: [
         'CrosswordBootScene',
         'CrosswordPreloadScene',
@@ -44,6 +60,12 @@ setShellDiagnostic({
 
 const game = new Phaser.Game(config);
 if (import.meta.env.DEV) window.__WORD_CROSS_GAME__ = game;
+game.events.once(Phaser.Core.Events.BOOT, () => {
+    requestAnimationFrame(() => {
+        const cssRect = game.canvas.getBoundingClientRect();
+        setShellDiagnostic({ canvasCss: [cssRect.width, cssRect.height] });
+    });
+});
 
 function tryResumeAudio() {
     const context = game.sound?.context;

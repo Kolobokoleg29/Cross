@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
+import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { addPill, addText, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
 
 export class CrosswordGameScene extends Phaser.Scene {
@@ -10,6 +11,7 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     create() {
+        configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawTopBar();
         this.drawReservedZone(SHELL_LAYOUT.game.quote, 'ЦИТАТА', 'Здесь откроется цитата');

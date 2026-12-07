@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { CROSSWORD_CANVAS, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { getCrosswordAssetPath } from '../data/crossword-assets.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { addText } from './crosswordShellHelpers.js';
@@ -14,6 +15,7 @@ export class CrosswordPreloadScene extends Phaser.Scene {
     }
 
     preload() {
+        configureCrosswordCamera(this);
         setShellDiagnostic({ scene: 'CrosswordPreloadScene' });
         this.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
         this.add.graphics().fillGradientStyle(0x192640, 0x192640, 0x0e1526, 0x0e1526, 1)

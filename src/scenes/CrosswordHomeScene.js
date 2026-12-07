@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { createReadyNotifier, setShellDiagnostic } from '../game/crosswordRuntime.js';
+import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { platform } from '../platform/index.js';
 import { addPill, addText, drawButton, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
 
@@ -13,6 +14,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
     }
 
     create() {
+        configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawBrand();
         this.drawHero();
@@ -22,7 +24,14 @@ export class CrosswordHomeScene extends Phaser.Scene {
             fontSize: '14px', color: SHELL_COLORS.subtle,
         });
 
-        setShellDiagnostic({ scene: 'CrosswordHomeScene' });
+        const canvasRect = this.game.canvas.getBoundingClientRect();
+        setShellDiagnostic({
+            scene: 'CrosswordHomeScene',
+            devicePixelRatio: window.devicePixelRatio || 1,
+            logicalCanvas: [this.scale.gameSize.width, this.scale.gameSize.height],
+            canvasBacking: [this.game.canvas.width, this.game.canvas.height],
+            canvasCss: [canvasRect.width, canvasRect.height],
+        });
         if (notifyReadyOnce()) {
             setShellDiagnostic({ notifyReadyCount: 1 });
             if (import.meta.env.DEV) console.info('[Word Cross] platform.notifyReady() #1 after Home is ready.');

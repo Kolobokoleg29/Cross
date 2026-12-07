@@ -14,6 +14,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
     }
 
     create() {
+        // Phaser reuses this Scene instance; every entry starts a fresh navigation window.
+        this.transitionStarted = false;
         configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawBrand();

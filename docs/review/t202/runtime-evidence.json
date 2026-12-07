@@ -5,12 +5,27 @@
   "dpr1Viewports": [
     {
       "name": "360x640",
-      "viewport": [360, 640],
+      "viewport": [
+        360,
+        640
+      ],
       "devicePixelRatio": 1,
-      "canvasBacking": [610, 1356],
-      "canvasCss": [287.890625, 640],
-      "canvasOffset": [36, 0],
-      "logical": [610, 1356],
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        287.890625,
+        640
+      ],
+      "canvasOffset": [
+        36,
+        0
+      ],
+      "logical": [
+        610,
+        1356
+      ],
       "homeGameBackHome": "pass",
       "notifyReadyCount": 1,
       "consoleErrors": 0,
@@ -18,12 +33,27 @@
     },
     {
       "name": "390x844",
-      "viewport": [390, 844],
+      "viewport": [
+        390,
+        844
+      ],
       "devicePixelRatio": 1,
-      "canvasBacking": [610, 1356],
-      "canvasCss": [379.671875, 844],
-      "canvasOffset": [5, 0],
-      "logical": [610, 1356],
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        379.671875,
+        844
+      ],
+      "canvasOffset": [
+        5,
+        0
+      ],
+      "logical": [
+        610,
+        1356
+      ],
       "homeGameBackHome": "pass",
       "notifyReadyCount": 1,
       "consoleErrors": 0,
@@ -31,12 +61,27 @@
     },
     {
       "name": "596x1280",
-      "viewport": [596, 1280],
+      "viewport": [
+        596,
+        1280
+      ],
       "devicePixelRatio": 1,
-      "canvasBacking": [610, 1356],
-      "canvasCss": [575.796875, 1280],
-      "canvasOffset": [10, 0],
-      "logical": [610, 1356],
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        575.796875,
+        1280
+      ],
+      "canvasOffset": [
+        10,
+        0
+      ],
+      "logical": [
+        610,
+        1356
+      ],
       "homeGameBackHome": "pass",
       "notifyReadyCount": 1,
       "consoleErrors": 0,
@@ -44,12 +89,27 @@
     },
     {
       "name": "desktop-portrait",
-      "viewport": [1440, 1000],
+      "viewport": [
+        1440,
+        1000
+      ],
       "devicePixelRatio": 1,
-      "canvasBacking": [610, 1356],
-      "canvasCss": [449.84375, 1000],
-      "canvasOffset": [495, 0],
-      "logical": [610, 1356],
+      "canvasBacking": [
+        610,
+        1356
+      ],
+      "canvasCss": [
+        449.84375,
+        1000
+      ],
+      "canvasOffset": [
+        495,
+        0
+      ],
+      "logical": [
+        610,
+        1356
+      ],
       "homeGameBackHome": "pass",
       "notifyReadyCount": 1,
       "consoleErrors": 0,
@@ -59,37 +119,100 @@
   "dpr2FixEvidence": [
     {
       "name": "390x844-dpr2",
-      "viewport": [390, 844],
+      "viewport": [
+        390,
+        844
+      ],
       "devicePixelRatio": 2,
-      "canvasBacking": [1220, 2712],
-      "canvasCss": [379.671875, 844],
-      "canvasOffset": [5, 0],
-      "logicalGameSize": [610, 1356],
-      "cameraViewport": [1220, 2712],
+      "canvasBacking": [
+        1220,
+        2712
+      ],
+      "canvasCss": [
+        379.671875,
+        844
+      ],
+      "canvasOffset": [
+        5,
+        0
+      ],
+      "logicalGameSize": [
+        610,
+        1356
+      ],
+      "cameraViewport": [
+        1220,
+        2712
+      ],
       "cameraZoom": 2,
-      "cameraWorldTopLeft": [0, 0],
-      "cameraLogicalView": [610, 1356],
-      "ctaPointerWorld": [305, 1161.999991900548],
-      "ctaLogicalTarget": [305, 1162],
+      "cameraWorldTopLeft": [
+        0,
+        0
+      ],
+      "cameraLogicalView": [
+        610,
+        1356
+      ],
+      "ctaPointerWorld": [
+        305,
+        1161.999991900548
+      ],
+      "ctaLogicalTarget": [
+        305,
+        1162
+      ],
       "homeGameBackHome": "pass; touchscreen hit the intended CTA/back targets",
       "notifyReadyCount": 1,
       "consoleErrors": 0
     },
     {
       "name": "desktop-1440x1000-dpr2",
-      "viewport": [1440, 1000],
+      "viewport": [
+        1440,
+        1000
+      ],
       "devicePixelRatio": 2,
-      "canvasBacking": [1220, 2712],
-      "canvasCss": [449.84375, 1000],
-      "canvasOffset": [495, 0],
-      "logicalGameSize": [610, 1356],
-      "cameraViewport": [1220, 2712],
+      "canvasBacking": [
+        1220,
+        2712
+      ],
+      "canvasCss": [
+        449.84375,
+        1000
+      ],
+      "canvasOffset": [
+        495,
+        0
+      ],
+      "logicalGameSize": [
+        610,
+        1356
+      ],
+      "cameraViewport": [
+        1220,
+        2712
+      ],
       "cameraZoom": 2,
-      "cameraWorldTopLeft": [0, 0],
-      "cameraLogicalView": [610, 1356],
-      "ctaPointerWorld": [303.74991316429316, 1160.736],
-      "ctaLogicalTarget": [305, 1162],
-      "inputDeltaFromTarget": [-1.25008683570684, -1.264],
+      "cameraWorldTopLeft": [
+        0,
+        0
+      ],
+      "cameraLogicalView": [
+        610,
+        1356
+      ],
+      "ctaPointerWorld": [
+        303.74991316429316,
+        1160.736
+      ],
+      "ctaLogicalTarget": [
+        305,
+        1162
+      ],
+      "inputDeltaFromTarget": [
+        -1.25008683570684,
+        -1.264
+      ],
       "homeGameBackHome": "pass; mouse hit the intended CTA/back targets",
       "notifyReadyCount": 1,
       "consoleErrors": 0
@@ -97,7 +220,9 @@
   ],
   "webNetwork": {
     "externalRequests": [],
-    "runtimeImageRequests": ["/assets/crossword/BackButtonIcon.png"],
+    "runtimeImageRequests": [
+      "/assets/crossword/BackButtonIcon.png"
+    ],
     "severexRequests": 0
   },
   "blockedSdkScenario": {
@@ -109,9 +234,141 @@
     "notifyReadyCount": 1,
     "pageExceptions": 0,
     "consoleErrors": 0,
-    "expectedWarnings": ["[Word Cross] Platform SDK timeout; continuing in offline mode."],
+    "expectedWarnings": [
+      "[Word Cross] Platform SDK timeout; continuing in offline mode."
+    ],
     "severexRequests": 0
   },
   "tutorialCardToGame": "pass",
-  "rapidRepeatedPointerActions": "pass; single active scene, ready count stayed at one"
+  "rapidRepeatedPointerActions": "pass; single active scene, ready count stayed at one",
+  "r008NavigationFix": {
+    "baseSha": "d55f9df2c4091029b96616cb9bf9b3df7e46ec9b",
+    "regression": {
+      "preFixCommand": "npx vitest run tests/crossword-scene-lifecycle.test.js",
+      "preFixResult": "FAIL 2/2: reused Home/Game scene instances each emitted only one navigation start across two create() entries",
+      "postFixCommand": "npx vitest run tests/crossword-scene-lifecycle.test.js",
+      "postFixResult": "PASS 2/2; repeated input within each entry starts once, re-entry permits the next transition"
+    },
+    "runtime": [
+      {
+        "viewport": "390x844-dpr2-mobile",
+        "devicePixelRatio": 2,
+        "backing": [
+          1220,
+          2712
+        ],
+        "css": [
+          379.671875,
+          844
+        ],
+        "offset": [
+          5,
+          0
+        ],
+        "logicalGameSize": [
+          610,
+          1356
+        ],
+        "cameraViewport": [
+          1220,
+          2712
+        ],
+        "cameraZoom": 2,
+        "worldView": [
+          0,
+          0,
+          610,
+          1356
+        ],
+        "fullCycles": 2,
+        "tutorialCardReturnAndRepeat": "pass",
+        "rapidRepeatedInputs": "pass; one scene start per requested transition",
+        "sceneStartCounts": {
+          "home": 4,
+          "game": 4
+        },
+        "activeSceneCountAtEachCheckpoint": 1,
+        "ctaPointerWorld": [
+          305,
+          1161.999991900548
+        ],
+        "ctaLogicalTarget": [
+          305,
+          1162
+        ],
+        "notifyReadyCount": 1,
+        "consoleErrors": 0,
+        "thirdPartyRequests": 0
+      },
+      {
+        "viewport": "1440x1000-desktop-dpr2",
+        "devicePixelRatio": 2,
+        "backing": [
+          1220,
+          2712
+        ],
+        "css": [
+          449.84375,
+          1000
+        ],
+        "offset": [
+          495,
+          0
+        ],
+        "logicalGameSize": [
+          610,
+          1356
+        ],
+        "cameraViewport": [
+          1220,
+          2712
+        ],
+        "cameraZoom": 2,
+        "worldView": [
+          0,
+          0,
+          610,
+          1356
+        ],
+        "fullCycles": 2,
+        "tutorialCardReturnAndRepeat": "pass",
+        "rapidRepeatedInputs": "pass; one scene start per requested transition",
+        "sceneStartCounts": {
+          "home": 4,
+          "game": 4
+        },
+        "activeSceneCountAtEachCheckpoint": 1,
+        "ctaPointerWorld": [
+          303.74991316429316,
+          1160.736
+        ],
+        "ctaLogicalTarget": [
+          305,
+          1162
+        ],
+        "inputDeltaFromTarget": [
+          -1.25008683570684,
+          -1.264
+        ],
+        "notifyReadyCount": 1,
+        "consoleErrors": 0,
+        "thirdPartyRequests": 0
+      }
+    ],
+    "blockedDelayedSdk": {
+      "sdkUrl": "https://yandex.ru/games/sdk/v2",
+      "testHarness": "intercepted and delayed response beyond 1.8 s Boot timeout",
+      "platformInit": "timeout",
+      "finalScene": "CrosswordHomeScene",
+      "homeGameBack": "pass while offline",
+      "activeSceneCount": 1,
+      "notifyReadyCount": 1,
+      "pageExceptions": 0,
+      "consoleErrors": 0,
+      "expectedWarnings": [
+        "[Word Cross] Platform SDK timeout; continuing in offline mode."
+      ],
+      "severexRequests": 0
+    }
+  }
 }

@@ -11,6 +11,8 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     create() {
+        // Phaser reuses this Scene instance; enable the back transition on each entry.
+        this.transitionStarted = false;
         configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawTopBar();

@@ -4,6 +4,16 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-010 — T-203 assigned
+
+**Решение:** `T-203 = ASSIGNED` после accepted T-202. Активное задание переписано в `WORKER_BRIEF.md`; архив T-202 сохранён как `WORKER_BRIEF_T-202.md`. Scope: только чистая `QuotePuzzleModel` и unit tests; UI/storage/economy/content runtime не входят.
+
+**Указание владельца:** не придумывать сканворды, перекрёстные сетки, пересечения слов или новые механики. Открытые интернет-источники можно использовать как референс/основу собственных материалов при необходимости, фиксируя источник и условия использования. Это ограничение записано в `GAME_SPEC.md` §6.0, `TASKS.md` и `WORKER_BRIEF.md`. Неоднозначные правила не додумываются — worker задаёт вопрос контролёру.
+
+**Старт worker:** fast-forward на control HEAD, содержащий R-010, без force-push; реализация новым обычным commit. Локальные старые документы/`.gitignore` не включать. Обязательные команды: clean `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`. Модель не должна импортировать Phaser/DOM/platform/storage/repositories; T-204+ не начинать.
+
+**Следующее действие:** worker публикует T-203 commit и report с SHA/API/tests/imports/known gaps; контролёр независимо проверяет diff, pure-model boundary, 10 обязательных групп тестов, tutorial autoplay и builds. Только после accepted назначается T-204.
+
 ## 07.12.2026 — R-009 — T-202 accepted
 
 **Worker commit:** `520fad8833e5729e6e64a5b1bd3493ed78265d70`. **Base:** `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b`. **Result:** `accepted`. R-008 исправлен; R-007 high-DPI сохранён. T-202 принят и интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`. T-203 разблокирован, но ожидает отдельного назначения.

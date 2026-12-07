@@ -1,114 +1,144 @@
-# Архив задания T-202 — Portrait shell и новый scene graph
+# Активное задание T-203 — Pure QuotePuzzleModel + unit tests
 
-**Статус:** ✅ **accepted (R-009)**. Worker commit `520fad8833e5729e6e64a5b1bd3493ed78265d70` принят и интегрирован в control merge commit `3b509ae4875476c6d6568eadd61d03ae9cba4365`.
+**Статус:** 📌 assigned (R-010). T-201/T-202 accepted. Worker реализует только чистую игровую модель и тесты; T-204+ не начинать.
 
-**T-203 разблокирован, но ещё не назначен. Не начинай T-203 без нового явного задания в `WORKER_BRIEF.md`.**
+## Обязательный старт
 
-## Что делать worker сейчас
+1. После публикации R-010 fast-forward `arena/b13eadef-cross` на актуальный control HEAD, содержащий это задание и accepted T-202. Force-push запрещён.
+2. Убедиться, что base содержит T-202 merge `3b509ae4875476c6d6568eadd61d03ae9cba4365` и control docs R-009/R-010.
+3. Реализация — новым обычным commit от этого base. Локальные старые документы и `.gitignore` в commit не включать.
 
-1. После публикации R-009 fast-forward `arena/b13eadef-cross` на актуальный control HEAD, содержащий accepted T-202 и R-009. Force-push запрещён.
-2. Убедиться, что worker и control синхронизированы; implementation commits T-202 теперь входят в control history.
-3. Остановиться и ждать отдельного назначения T-203. Не менять код, не создавать model/gameplay/save/economy заранее.
+## Главное ограничение: никаких самодельных сканвордов
 
-## Итог приёмки T-202
+Указание владельца от 07.12.2026:
 
-- R-007: настоящий high-DPI backing store `1220×2712` при DPR2, логический canvas `610×1356`, FIT/centering и pointer mapping подтверждены.
-- R-008: restart-safe navigation guards; независимо пройдены два CTA-цикла, два tutorial-card цикла, rapid repeated input, одна активная сцена и `notifyReadyCount = 1`.
-- Clean `npm ci`, `npm test` **40/40**, `npm run validate:levels` **11 valid puzzles**, `npm run build:all` — PASS для Yandex/VK/OK/Web.
-- Delayed Yandex SDK доходит до offline Home без page/Console errors и SEVEREX requests.
-- Evidence: `docs/review/t202-controller-r009.json`, `docs/review/t202-controller-r009-runtime.json`, `REVIEW_LOG.md` R-009.
-
-## Исходное условие старта (выполнено)
-
-T-201 принят и интегрирован, worker выполнил fast-forward на control HEAD `bec76ec9330fd4b4e9d1472ce775011232f834f2` без force-push. Для fix T-202 эта синхронизация больше не требуется; не переписывай уже опубликованную T-202 историю.
+- **Не придумывать сканворды, перекрестные сетки, пересечения слов или новые правила сверх задания.** Ядро остаётся quote-decoding puzzle по `GAME_SPEC.md` и подтверждённому референсу.
+- При необходимости референсов по сканвордам/контенту можно использовать открытые интернет-источники, но только после отдельного запроса контролёру. Источник и условия использования фиксируются; общедоступность не считается автоматическим разрешением на копирование.
+- Неизвестную или неоднозначную механику не додумывать: остановиться, задать вопрос и дождаться уточнения.
+- Для T-203 интернет-поиск не требуется: правила уже описаны в `GAME_SPEC.md` §5–6 и `TASKS.md` T-203.
 
 ## Цель
 
-Заменить активный legacy rebus flow отдельной портретной оболочкой `Word Cross` на Phaser. Это shell, а не игровой UI: quote/answer/keyboard, модель, прогресс, сохранения, экономика и четыре режима остаются в T-203…T-206A.
-
-## Обязательный scope
-
-### 1. Canvas и scene graph
-
-- Логический canvas **610×1356**, `Phaser.Scale.FIT`, `CENTER_BOTH`, high-DPI и touch/mouse.
-- Зарегистрировать в активном flow только:
-  - `CrosswordBootScene`;
-  - `CrosswordPreloadScene`;
-  - `CrosswordHomeScene`;
-  - `CrosswordGameScene`;
-  - `CrosswordFactScene`.
-- Старые `BootScene`, `PreloadScene`, `MenuScene`, `GameScene`, `MapScene` и старые компоненты **не удалять**, но не импортировать/не регистрировать в новом flow.
-- Убрать из активного `src/main.js` старую session/analytics/eventBus-обвязку, если она тянет legacy gameplay. Глобальные audio resume listeners допустимы.
-- Никаких `WordWheel`, map, old campaign, chests, old VictoryModal.
-
-### 2. Boot/preload
-
-- `CrosswordBootScene`: platform init с timeout/offline fallback, защита от повторного перехода, безопасная инициализация audio hooks. Не создавать `DailyQuestsManager`, не запускать legacy migration/daily UI.
-- Platform adapters могут получить legacy repositories только для совместимости. Новый cross save/profile/экономика не создаются до T-205.
-- `CrosswordPreloadScene`: загружать только нужные P0 assets через whitelist `src/data/crossword-assets.js`/manifest. Не загружать 6 dictionary JSON, WordWheel и старый UI.
-- Показать нейтральный бренд `Word Cross` и честный progress. Optional asset failure — controlled warning/fallback, без вечного loader/чёрного экрана.
-- `platform.notifyReady()` вызвать **ровно один раз**, после готовности Home, не из Preload.
-- Audio unlock после пользовательского жеста; autoplay не требуется.
-
-### 3. Home и Game shell
-
-- Home содержит только реальные элементы: бренд, tutorial card (`Обучение`/`Первый пазл`), основная CTA `Играть`.
-- Не показывать работающие-looking монеты, инвентарь, Continue, settings, shop, daily, leaderboard — соответствующие системы ещё не созданы.
-- CTA открывает `CrosswordGameScene`; это реальный переход, не заглушка. До T-204 GameScene — аккуратный layout shell без ввода ответов и без fake completion.
-- В GameScene: back в Home, заголовок tutorial/puzzle, зарезервированные layout zones; видимые действия должны работать, неработающие будущие controls не показывать.
-- `CrosswordFactScene` зарегистрировать, но не имитировать завершение/доступ к нему. Переходы Fact/Next/reward — T-204/T-208.
-- Вынести layout constants topbar/quote/answers/clue/keyboard/actions, не разбрасывать magic numbers.
-
-### 4. Надёжность и визуальная проверка
-
-- При blocked/failed SDK и network игра всё равно доходит до Home; CTA не требует SDK.
-- Нет внешних SEVEREX/reference calls, консольных ошибок, бесконечных loader.
-- Desktop показывает portrait frame без растяжения. Проверить 360×640, 390×844, 596×1280 и desktop portrait.
-- Touch/mouse не должны вызывать двойные scene transitions. Навигация Home → Game → Back → Home должна повторяться минимум два цикла подряд на тех же scene instances; rapid repeated input не должен ни дублировать переходы, ни блокировать последующие.
+Создать детерминированную модель `QuotePuzzleModel`, пригодную для Node и будущих Phaser/UI адаптеров. Она единолично владеет правилами ответов, цитаты, ввода, ошибок, замков, hint/review/50-50, завершения и сериализации. UI позже только вызывает операции и отображает результат.
 
 ## Разрешённые изменения
 
-- `src/main.js`, `index.html` (title/theme only, если нужно);
-- новые `src/scenes/Crossword*.js` и при необходимости `src/ui/crossword/` только для shell;
-- новый layout/config module;
-- `src/data/crossword-assets.js` только при необходимости интеграции whitelist, без смены license status;
-- отдельные T-202 tests/scripts/docs, если нужно.
+- Новый `src/game/QuotePuzzleModel.js`.
+- Новый `tests/quote-puzzle-model.test.js`.
+- При необходимости — небольшие model-only helpers рядом в `src/game/` и новые test fixtures внутри `tests/fixtures/`; production content не менять.
+- T-203 report/evidence docs, если нужны.
 
 ## Запрещено
 
-- T-203 model, T-204 gameplay UI/keyboard/input, T-205 save/economy, T-206 runtime/content.
-- Менять tutorial/validator/fixtures без отдельного blocking defect.
-- Подключать старые scenes/assets/dictionaries, real-money/ads.
-- Делать fake rewards, fake next puzzle, cloud success.
-- Удалять legacy scenes/files.
-- Запускать `npm audit fix --force` или большой dependency upgrade в рамках T-202.
+- Phaser, DOM, `window`, browser storage, platform adapters, SDK, repositories, timers/setInterval, analytics, network.
+- Импорты `repositories/index.js`, legacy scenes/components/economy/progress.
+- Интеграция модели в `CrosswordGameScene` — это T-204; сохранения — T-205; экономика/награды — T-205/T-208.
+- Менять tutorial, validator, production puzzle content или license status без отдельного blocking defect.
+- Добавлять пересечения слов, классические scanword/crossword grids, собственные lock/hint правила.
+- Fake completion, fake rewards, скрытые ответы в debug/serialization.
+- Начинать T-204/T-205/T-206 или менять их scope.
 
-## Проверки worker
+## Контракт модели
+
+### Состояние
+
+Реализовать по `GAME_SPEC.md` §6.1:
+
+- puzzle definition и двусторонняя symbol map `код ↔ буква`;
+- `entries[answerId][letterIndex]`: expected letter, entered letter, `revealed`, `locked`, `correct`;
+- `selectedAnswerId`, `selectedLetterIndex`;
+- `mistakes`, `hintsUsed`, `reviewsUsed`, `fiftyFiftyAppliedByAnswer`;
+- `quoteCells`: revealed/locked/fixed state;
+- `completedAnswers`, `levelComplete`, `elapsedMs`.
+
+Конструктор/import path должен явно отклонять конфликт `один код → разные буквы` и `одна буква → разные коды`. Нормализация `Ё → Е` выполняется до построения map. Неверный/пустой ввод не должен молча менять состояние.
+
+### Операции
+
+Реализовать операции из `GAME_SPEC.md` §6.2:
+
+```text
+selectAnswer(answerId)
+selectCell(answerId, letterIndex)
+inputLetter(letter)
+backspace()
+revealSelectedCell() / revealCell(answerId, letterIndex)
+review()
+applyFiftyFifty(answerId)
+serialize() / restore(snapshot)
+```
+
+Имя операции 50/50 — `applyFiftyFifty(answerId)`. В спецификации также встречается `oncePerPuzzle()`: не выдумывать его смысл. Если назначение этой строки нельзя однозначно вывести из `GAME_SPEC.md`/fixtures, зафиксировать вопрос контролёру до реализации спорного поведения.
+
+Каждая операция возвращает общий предсказуемый result shape:
+
+```text
+{
+  changedCells,
+  changedQuoteCells,
+  completedAnswers,
+  levelComplete,
+  errors,
+  lockedCells
+}
+```
+
+Допускаются дополнительные read-only diagnostics/селекторы, но они не должны содержать functions, Phaser refs, DOM refs или изменяемые внутренние ссылки. Snapshot/restore должен быть JSON-safe.
+
+### Обязательная семантика
+
+1. Выбор ответа ставит каретку на первую доступную незаполненную ячейку. Revealed/locked нельзя перезаписать или очистить.
+2. `inputLetter` нормализует `Ё → Е`, пишет только в выбранную editable-ячейку и обновляет только этот ответ плюс связанные symbol positions цитаты. Пересечений слов нет.
+3. Правильная буква открывает все соответствующие позиции цитаты; неправильная не открывает ничего и даёт error state. Исправление wrong → correct очищает ошибку и открывает цитату.
+4. Повторный ввод в пользовательскую заполненную ячейку заменяет букву. Каретка детерминированно идёт к следующей editable пустой; в конце — к следующему незавершённому ответу.
+5. Backspace очищает текущую editable; если она пуста — предыдущую editable и очищает её. Выхода за границы нет.
+6. Ответ завершён только при всех правильных позициях. Пазл завершён только когда все ответы правильны и все quote symbols раскрыты. Начисление валюты моделью не выполняется.
+7. `single`: открывается при правильной букве хотя бы в одной соседней editable-позиции; `double`: требуются правильные буквы с обеих сторон. `question`/`doubleQuestion` дополнительно скрывают индекс, но используют те же условия.
+8. Unlock постоянен внутри attempt: открытый замок не закрывается при последующем изменении соседних букв. Состояние unlock входит в snapshot.
+9. Hint раскрывает ровно одну правильную editable-букву и помечает её `revealed`; последняя hint-буква может завершить ответ/пазл.
+10. Review проверяет весь пазл и различает clean/errors, возвращая все wrong positions. Clean не должен обвинять игрока.
+11. 50/50 применяется к выбранному ответу не более одного раза, не отключает обязательные буквы и не меняет правильные буквы поля. Состояние входит в snapshot.
+12. `serialize()`/`restore()` восстанавливают cells, quote, selection, mistakes, locks/unlocks, hints/reviews и 50/50. Restore не должен зависеть от Phaser, DOM, storage, текущих таймеров или внешних сервисов.
+
+Если формулировка «соседняя» для single/double или семантика `oncePerPuzzle()` остаётся неоднозначной после чтения `GAME_SPEC.md`, `REFERENCE_ANALYSIS.md` и fixtures — не додумывать, задать вопрос контролёру.
+
+## Обязательные тесты
+
+Покрыть все 10 пунктов `TASKS.md` T-203, включая:
+
+1. Tutorial: правильная буква открывает все связанные quote positions; полный правильный ввод завершает пазл.
+2. Конфликт symbol map вызывает понятную ошибку.
+3. Wrong input не открывает цитату; исправление на correct открывает.
+4. Caret skip revealed/locked; backspace bounds; переход к следующему незавершённому ответу.
+5. Hint одной буквы и завершение ответа/пазла последней hint-буквой.
+6. Review errors/clean и все wrong positions.
+7. 50/50: обязательные буквы сохраняются, повторное применение невозможно.
+8. Все четыре lock kind, условия соседей и persistence unlock после restore.
+9. Полный serialize/restore, включая selection/mistakes/locks/50-50; JSON-safe, без functions/Phaser refs.
+10. Autoplay валидного fixture всегда достигает `levelComplete=true`.
+11. Нормализация `Ё → Е` и повторный ввод/исправление без побочных открытий.
+12. Проверка отсутствия forbidden imports в model test или отдельным статическим test/check.
+
+## Команды worker
 
 ```bash
 npm ci
 npm test
 npm run validate:levels
-npm run build:web
-npm run build:vk
-npm run build:ok
-npm run build:yandex
 npm run build:all
-npm run dev -- --host 0.0.0.0
 ```
 
-Runtime evidence:
+Дополнительно:
 
-1. Screenshots Boot/Home/Game shell/back для 360×640, 390×844, 596×1280, desktop portrait.
-2. Console/Network: нет errors и SEVEREX calls; список загруженных local assets.
-3. SDK/network blocked: Home всё равно доступен.
-4. Доказательство одного `notifyReady()` после Home (dev log/counter/test harness).
-5. Повторный touch/click не создаёт двойной transition.
+- `git diff --check`;
+- подтвердить, что `npm test` включает новый model suite;
+- показать список imports `QuotePuzzleModel.js` и test file;
+- не менять UI только ради тестов: если для model acceptance нужен UI, это отдельный blocking вопрос, а не расширение T-203.
 
 ## Отчёт worker
 
-Task T-202, worker/base SHA, changed files, screenshots/video paths, runtime/console/network evidence, actual command results, known gaps, asset notes. Без SHA и независимых проверок контролёр не принимает.
+Task T-203, base/worker SHA, changed files, краткое описание API и result shape, число тестов и фактические результаты команд, какие fixtures использованы, известные неоднозначности/known gaps. Отдельно подтвердить: Phaser/DOM/storage/platform не импортированы, T-204+ не начат, сканвордная/пересекающаяся механика не добавлена.
 
 ## Контролёрская приёмка
 
-Проверяются T-202 criteria и применимые B1/B2/B4/B5/B7/B8. B3/B6 gameplay части остаются для T-203/T-204/T-208. T-202 accepted только после clean install/test/build/runtime review. До accepted T-203 не начинается.
+Контролёр независимо проверит ancestry, полный diff, clean install, tests/validator/builds, запрещённые imports, 10 обязательных групп тестов, tutorial autoplay, lock/hint/review/50-50 edge cases и serialize/restore. Только после `accepted` можно назначать T-204.

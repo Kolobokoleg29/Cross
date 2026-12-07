@@ -4,6 +4,27 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-021 — T-207 changes requested
+
+**Worker implementation:** `0d864c41ffcf4e2a59d6193f9139c7269c27c0ba`. **Report/HEAD:** `08a6287058f280c596e5e408b24e6740128a58e3`. **Base:** `86473307e2c845e6c024cf62a32faa067ad66d69`.
+
+**Решение:** `changes_requested`. Worker fast-forwarded base корректно, history обычный, 27 файлов в scope; model/validator/content/tutorial/EconomyService byte-identical, T-208 не начат. Merge не выполнялся.
+
+### Независимо подтверждено
+
+- Clean checkout report SHA: `npm ci` — **PASS**; `npm test` — **114/114 PASS** в 10 files; validator 13/87, build:all Yandex/VK/OK/Web — **PASS**; production bundle scans и `git diff --check` — **PASS**. Non-blocking warnings прежние.
+- Independent Chromium 390×844: hint consume/reveal/save, rapid double-tap one consume, review errors/modal/correction/duplicate, 50/50 model exclusions/input guard/refresh restore, zero-inventory truthful unavailable acquisition. 360×640 и desktop controls/hint fit. Last-letter hint completion and fresh replay passed. Console/page/failed/external = 0.
+- Девять дополнительных lock/service/repository probes **9/9 PASS**: single/double/question/doubleQuestion rules, question index hiding, save/reload/restore, zero-inventory no model call, rollback on commit failure, rewarded stale/close/error/duplicate cases.
+- Evidence: `docs/review/t207/controller-r021.json`, `docs/review/t207/controller-evidence/`.
+
+### Блокирующие замечания
+
+1. **50/50 key visual state:** в `CyrillicKeyboard.render` model-provided `disabledLetters` не переопределяет ранее установленные `wrong`/`correct` states. После ввода `Ю` в другом ответе и применения 50/50 клавиша остаётся red wrong (`#ffe9e9`) вместо disabled (`#718098`); model guard ввод отклоняет, но визуальный контракт и disabled-key behavior нарушены. Требуется override disabled + component regression.
+2. **Base fallback fake reward:** `BasePlatformAdapter.showRewardedVideo` по-прежнему вызывает `onRewardCallback` без показа. Прямой probe подтвердил reward call. Это противоречит явному T-207 запрету auto-reward для Base/Web fallback. Все четыре concrete adapters переопределяют метод, поэтому Web smoke зелёный, но fallback остаётся дефектным. Требуется error/close-only base и test.
+3. **Review pluralization:** для пяти ошибок UI выводит `В этом уровне есть 5 ошибки`. Нужны `ошибка/ошибки/ошибок` по числу, включая 11–14, и regression для 5 ошибок.
+
+**Следующее действие:** worker исправляет эти три дефекта новыми обычными commits на `arena/b13eadef-cross`, публикует новый HEAD и evidence. T-207 остаётся active correction; T-208+ запрещены до accepted.
+
 ## 07.12.2026 — R-020 — T-207 assigned
 
 **Решение:** `T-207 = ASSIGNED` после accepted/integrated T-205/T-206A/T-206B. Активное задание переписано в `WORKER_BRIEF.md`; T-206B brief сохранён как `WORKER_BRIEF_T-206B.md`.

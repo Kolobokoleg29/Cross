@@ -1,0 +1,49 @@
+{
+  "result": "pass",
+  "pre": {
+    "inventory": {
+      "hints": 3,
+      "reviews": 1,
+      "fiftyFifty": 0
+    },
+    "hintsUsed": 0,
+    "complete": false
+  },
+  "completion": {
+    "levelComplete": true,
+    "revealedLast": true,
+    "inventory": {
+      "hints": 2,
+      "reviews": 1,
+      "fiftyFifty": 0
+    },
+    "completed": {
+      "completedAt": 1796651958423,
+      "bestMistakes": 0,
+      "bestTimeMs": 0,
+      "rewardClaimed": true
+    },
+    "stats": {
+      "solvedWords": 0,
+      "mistakes": 0,
+      "hintsUsed": 0,
+      "reviewsUsed": 0,
+      "levelsCompleted": 1,
+      "totalTimeMs": 0
+    },
+    "attemptCleared": true
+  },
+  "replay": {
+    "fresh": true,
+    "levelComplete": false,
+    "stats": {
+      "solvedWords": 0,
+      "mistakes": 0,
+      "hintsUsed": 0,
+      "reviewsUsed": 0,
+      "levelsCompleted": 1,
+      "totalTimeMs": 0
+    }
+  },
+  "consoleOrPageErrors": []
+}

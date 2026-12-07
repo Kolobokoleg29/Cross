@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-206B приняты и интегрированы**. Текущая задача — **T-207 hints/review/locks/50-50/acquisition (R-020)**; T-208+ заблокированы до её приёмки.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-206B приняты и интегрированы**. Текущая задача — **T-207 correction after R-021 changes_requested**: 50/50 key visual state, Base fake-reward fallback, review pluralization; T-208+ заблокированы.
 
 ### Факты, изменившие план
 
@@ -25,12 +25,12 @@
 | T-205: progress repository, resume, transactions | ✅ accepted (R-016) | Merge `ccfa607`; 92/92 tests, independent save/resume/economy PASS |
 | T-206A: four-mode runtime/tutorial | ✅ accepted (R-017) | Merge `ee3dcff`; 100/100 tests, independent 63 browser assertions + video |
 | T-206B: authored production content | ✅ accepted (R-019) | Merge `fd5b0d0`; 104/104 tests, 13/87 production, content audit 146/146 |
-| T-207: hints/review/locks/50-50/acquisition | 📌 assigned (R-020) | Worker fast-forward на control HEAD с R-019/R-020, затем обычный implementation commit |
+| T-207: hints/review/locks/50-50/acquisition | 🔄 changes_requested (R-021) | Worker fixes на `arena/b13eadef-cross`, новый HEAD и targeted evidence |
 | T-208…T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-206B worker report `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`: clean checkout 104/104 tests, validator 13/87, build:all PASS; independent 146/146 content/model/autoplay audit, tutorial hash exact, all four production bundle isolation scans and focused Chromium smoke 8/8 PASS. Evidence: `docs/review/t206b/controller-r019.json`.
+**Последняя проверка:** T-207 report `08a6287058f280c596e5e408b24e6740128a58e3`: clean 114/114 tests, validator/build:all/bundle scans PASS; runtime/hint-completion/locks/service probes mostly PASS, но найдены 3 acceptance-blocking defects: 50/50 prior key state not disabled, BasePlatformAdapter auto-reward, `5 ошибки`. Evidence: `docs/review/t207/controller-r021.json`.
 
 ## Что сохраняем из прежней работы
 

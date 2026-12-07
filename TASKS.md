@@ -29,7 +29,7 @@
 - **T-206B — ✅ accepted (R-019).** Worker implementation `de006204c22efa719997c92e83bd6ad05477165e`, report/HEAD `1b7c5080edb15cf04f24232ea0bfb7633716fd9e`; интегрирован в control merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`. Exact tutorial + 12 authored production puzzles, quotas 4/3/3/2, orders 1–12, four topics, 13/87 production answers, editorial review и independent 146/146 content audit/autoplay подтверждены; 104/104 tests. Evidence: `docs/review/t206b/controller-r019.json`.
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
 - T-206A и T-206B закрыты. Worker начинает T-207 только после fast-forward на control HEAD, содержащий R-019 acceptance/R-020 и merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`, без force-push. T-208+ остаются запрещены до accepted T-207.
-- T-207 назначен текущему worker как следующий последовательный P0 scope: hints/review/locks/50-50 и честные acquisition paths. Параллельный запуск T-208 остаётся запрещён до accepted T-207.
+- T-207 получил **changes_requested (R-021)**. Worker исправляет три дефекта на той же ветке: 50/50 disabled-key visual override, BasePlatformAdapter fake reward fallback, review pluralization. Параллельный запуск T-208 остаётся запрещён до accepted T-207.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -225,7 +225,7 @@
 
 ## T-207 — Hints, review, locks, 50/50, acquisition paths
 
-**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0. **Статус:** 📌 assigned (R-020). Активное задание: `WORKER_BRIEF.md`.
+**Зависимости:** accepted T-205/T-206A/T-206B. **Приоритет:** P0. **Статус:** 🔄 changes_requested (R-021). Correction: `WORKER_BRIEF.md`; evidence: `docs/review/t207/controller-r021.json`.
 
 Сделать:
 - [ ] Hint inventory/reveal one/last-letter completion; counters and animations.

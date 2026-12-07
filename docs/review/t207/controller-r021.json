@@ -1,0 +1,74 @@
+{
+  "task": "T-207",
+  "review": "R-021",
+  "date": "2026-12-07",
+  "result": "changes_requested",
+  "workerBranch": "arena/b13eadef-cross",
+  "baseSha": "86473307e2c845e6c024cf62a32faa067ad66d69",
+  "implementationSha": "0d864c41ffcf4e2a59d6193f9139c7269c27c0ba",
+  "reportHead": "08a6287058f280c596e5e408b24e6740128a58e3",
+  "scope": {
+    "ordinaryFastForwardAndHistory": true,
+    "changedFiles": 27,
+    "frozenFilesUnchanged": true,
+    "t208Started": false,
+    "diffCheck": "pass",
+    "details": "Additive repository inventory methods, HelpService, help/review/50-50 UI, lock presentation, Web/Yandex no-fake-reward fixes, tests and worker evidence. QuotePuzzleModel, validator, production content/tutorial and EconomyService are byte-identical to base."
+  },
+  "cleanCheckout": {
+    "npmCi": "pass",
+    "npmTest": { "result": "pass", "passed": 114, "total": 114, "testFiles": 10 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+    "productionBundleIsolation": "pass: dev fixture IDs/devPuzzle absent in all four bundles",
+    "npmAudit": "5 pre-existing dev-tree advisories; no dependency changes"
+  },
+  "independentChecks": {
+    "runtimeEvidence": "docs/review/t207/controller-evidence/controller-runtime.json",
+    "hintCompletionEvidence": "docs/review/t207/controller-evidence/hint-completion.json",
+    "passed": [
+      "390x844: initial inventory/help controls, one hint consumption and reveal, rapid double-tap consumes once",
+      "review error modal blocks input; close restores input; wrong cell can be corrected; duplicate review consumes nothing",
+      "50/50 model exclusions and required-letter retention, on-screen and physical input guard, refresh restore without re-grant/re-consumption",
+      "zero-inventory 50/50 opens truthful unavailable acquisition and leaves inventory/model unchanged",
+      "360x640 and 1440x900: controls fit and invoke hint",
+      "last-letter hint completes tutorial, consumes one inventory, records completion/stats once, clears attempt and replays fresh",
+      "nine independent lock/service/repository probes passed: all four lock kinds/unlock rules, question index hiding, repository save/reload/restore, zero-inventory no model call, forced commit rollback, rewarded close/stale/error/duplicate handling",
+      "browser console/page errors, failed requests and external requests are all zero"
+    ]
+  },
+  "defects": [
+    {
+      "id": "T207-5050-KEY-STATE",
+      "severity": "acceptance-blocking",
+      "file": "src/components/crossword/CyrillicKeyboard.js",
+      "summary": "Model-provided 50/50 exclusions do not override pre-existing correct/wrong key states, so excluded keys can remain visually active instead of disabled.",
+      "reproduction": "Enter Ю as a wrong letter in q3, select q1 and apply 50/50. The model disabled list contains Ю and enterLetter rejects it, but the key Text color remains wrong-state #ffe9e9 rather than disabled #718098.",
+      "evidence": "controller-runtime.json and controller-5050-390.png",
+      "requiredFix": "Apply disabledLetters with override (for example keyState.set for every model-excluded letter), not only when no prior key state exists. Required letters are already absent from the model list. Add a component regression where the excluded letter was previously wrong and/or correct in another answer."
+    },
+    {
+      "id": "T207-BASE-REWARD-FALLBACK",
+      "severity": "acceptance-blocking",
+      "file": "src/platform/adapters/BasePlatformAdapter.js",
+      "summary": "BasePlatformAdapter.showRewardedVideo still invokes onRewardCallback and synthesizes a reward without an ad view. This violates the explicit T-207 requirement that BasePlatformAdapter/WebAdapter fallback must not auto-reward.",
+      "reproduction": "Instantiate BasePlatformAdapter and call showRewardedVideo(reward, close, error): reward is called once. WebAdapter passes the same audit after its override.",
+      "requiredFix": "Change the base fallback to error/close only, with no reward callback. Add a direct BasePlatformAdapter regression test.",
+      "runtimeNote": "All four current concrete adapters override this method, so the bug was not reached in the Web smoke; it remains a forbidden fallback path."
+    },
+    {
+      "id": "T207-REVIEW-PLURAL",
+      "severity": "acceptance-blocking",
+      "file": "src/scenes/CrosswordGameScene.js",
+      "summary": "The review modal produces grammatically incorrect Russian for five or more wrong cells.",
+      "actual": "В этом уровне есть 5 ошибки. Проверьте уровень и найдите все ошибки.",
+      "requiredFix": "Use correct Russian pluralization for the reference mistakes_one/mistakes_many templates (1 ошибка, 2–4 ошибки, 5+ ошибок, including 11–14). Add 5-error coverage."
+    }
+  ],
+  "acceptedBoundaries": [
+    "T-208 remains blocked until these corrections are accepted.",
+    "Native partner ad playback was not available; callback paths were independently exercised with mocks.",
+    "All four lock kinds were exercised through the production model/view/repository; Home intentionally still exposes only the tutorial without locks.",
+    "Existing chunk-size, dev-fixture validator and npm audit warnings remain non-blocking."
+  ]
+}

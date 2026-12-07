@@ -2,6 +2,18 @@
 
 **Статус:** 📌 assigned (R-020) после accepted/integrated T-205, T-206A и T-206B. Worker реализует только help/locks/50-50 и честные acquisition paths. T-208 progression/Fact/Win/Next, T-209 visual pass, T-210 shop/daily/stats и T-211 lives/quests не начинать.
 
+## Обязательная коррекция R-021 (текущий приоритет)
+
+R-021: **changes_requested**. Базовая реализация и 114 tests/builds приняты как проверенные, но T-207 не accepted. Исправить тот же scope, не начиная T-208:
+
+1. **`CyrillicKeyboard` 50/50 visual state:** `disabledLetters` должны переопределять прежние `wrong`/`correct` key states. Сейчас при заранее введённой `Ю` в другом ответе после 50/50 клавиша остаётся красной `#ffe9e9` вместо disabled `#718098`; on-screen callback доходит до `enterLetter`, но модель его отклоняет. Исправить приоритет disabled над keyState и добавить regression test с prior wrong/correct excluded letter.
+2. **`BasePlatformAdapter` fake reward:** базовый `showRewardedVideo` всё ещё вызывает reward callback без рекламы. Заменить на error/close only. Это прямое нарушение запрета fake rewarded/fallback. Добавить прямой test `BasePlatformAdapter` (Web override уже проверен).
+3. **Review pluralization:** сейчас выводится `В этом уровне есть 5 ошибки`. Использовать корректные формы `1 ошибка`, `2–4 ошибки`, `5+ ошибок`, включая `11–14`. Добавить 5-error coverage.
+
+После исправлений: новые обычные commits, push в `arena/b13eadef-cross`, обновить worker report/evidence с новыми SHA, повторить targeted browser 50/50 visual state, review 5 errors и direct fallback test, затем полный `npm ci`/tests/validator/build:all/diff-check. Не менять frozen model/content/validator и не начинать T-208.
+
+---
+
 ## Обязательный старт
 
 1. Fast-forward `arena/b13eadef-cross` на актуальный control HEAD, содержащий R-019 acceptance, R-020 и T-206B merge `fd5b0d06d758d28b00747b71be309b77b2b4ceff`. Force-push/rebase запрещены.

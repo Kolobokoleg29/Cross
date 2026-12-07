@@ -6,6 +6,7 @@
   "scripts": {
     "test": "vitest run",
     "test:e2e": "node scripts/t208-browser-evidence.mjs",
+    "test:e2e:t209": "node scripts/t209-browser-evidence.mjs",
     "test:watch": "vitest",
     "validate:levels": "node scripts/validate-crossword-content.mjs",
     "dev": "vite",

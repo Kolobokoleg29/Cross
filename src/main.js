@@ -13,7 +13,7 @@ const config = {
     parent: 'game-container',
     width: CROSSWORD_CANVAS.width,
     height: CROSSWORD_CANVAS.height,
-    backgroundColor: '#0c1222',
+    backgroundColor: '#eaf0f7',
     input: { activePointers: 2 },
     scale: {
         mode: Phaser.Scale.FIT,
@@ -67,19 +67,12 @@ game.events.once(Phaser.Core.Events.BOOT, () => {
     });
 });
 
-function tryResumeAudio() {
-    const context = game.sound?.context;
-    if (!context || context.state !== 'suspended' || typeof context.resume !== 'function') return;
-    Promise.resolve(context.resume()).catch(() => {
-        // Audio is optional in the shell; do not turn an unlock failure into a boot failure.
-    });
-}
-
-// No autoplay: try to unlock only after a real user gesture.
-document.addEventListener('pointerdown', tryResumeAudio, { once: true, passive: true });
-game.events.on('resume', tryResumeAudio);
-game.events.on('visible', tryResumeAudio);
-
-document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) tryResumeAudio();
-});
+// The controller is created by the first gameplay scene. Remember an earlier
+// Home tap so optional music can start only after that real user gesture.
+game.__crosswordAudioPendingGesture = false;
+const unlockAudioAfterGesture = () => {
+    game.__crosswordAudioPendingGesture = true;
+    game.__crosswordAudioController?.unlockFromGesture();
+};
+document.addEventListener('pointerdown', unlockAudioAfterGesture, { once: true, capture: true, passive: true });
+game.events.once(Phaser.Core.Events.DESTROY, () => document.removeEventListener('pointerdown', unlockAudioAfterGesture, true));

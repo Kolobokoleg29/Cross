@@ -77,7 +77,7 @@ describe('T-204 Phaser UI components', () => {
             tips: ['Найдите ответ из букв.'],
         }, onClose);
         expect(scene.texts.some(({ text }) => text === 'Понятно')).toBe(true);
-        const close = scene.zones.find(({ width }) => width === 230);
+        const close = scene.zones.find(({ width }) => width === 240);
         close.emit('pointerdown');
         expect(onClose).not.toHaveBeenCalled();
         close.emit('pointerup');
@@ -96,7 +96,7 @@ describe('T-204 Phaser UI components', () => {
             onToggleVisibility: vi.fn(),
         });
         keyboard.render(modelState);
-        const firstKey = scene.zones.find(({ width }) => width === 41);
+        const firstKey = scene.zones.find(({ width }) => width === 43);
         expect(firstKey).toBeDefined();
         firstKey.emit('pointerdown');
         expect(onLetter).not.toHaveBeenCalled();
@@ -110,11 +110,11 @@ describe('T-204 Phaser UI components', () => {
         const onLetter = vi.fn();
         const keyboard = new CyrillicKeyboard(scene, { onLetter, onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn() });
         keyboard.render(modelState, { disabledLetters: ['В', 'Г'] });
-        const zones = scene.zones.filter(({ width }) => width === 41);
+        const zones = scene.zones.filter(({ width }) => width === 43);
         const indexOf = (letter) => ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'].join('').indexOf(letter);
         for (const letter of ['В', 'Г']) {
             const keyIndex = indexOf(letter);
-            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#718098');
+            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#9aa8b7');
             zones[keyIndex].emit('pointerup');
         }
         expect(onLetter).not.toHaveBeenCalled();
@@ -132,20 +132,20 @@ describe('T-204 Phaser UI components', () => {
             onLetter: vi.fn(), onBackspace, onEnter, onToggleVisibility,
         });
         keyboard.render(modelState);
-        scene.zones.find(({ width }) => width === 74).emit('pointerup');
+        scene.zones.find(({ width }) => width === 88).emit('pointerup');
         expect(onToggleVisibility).toHaveBeenCalledWith(false);
-        scene.zones.find(({ width }) => width === 94).emit('pointerup');
-        scene.zones.find(({ width }) => width === 116).emit('pointerup');
+        scene.zones.find(({ width }) => width === 118).emit('pointerup');
+        scene.zones.find(({ width }) => width === 128).emit('pointerup');
         expect(onBackspace).toHaveBeenCalledTimes(1);
         expect(onEnter).toHaveBeenCalledTimes(1);
 
-        const keyZoneCountBeforeHide = scene.zones.filter(({ width }) => width === 41).length;
+        const keyZoneCountBeforeHide = scene.zones.filter(({ width }) => width === 43).length;
         keyboard.render(modelState, { visible: false, enabled: true });
-        const show = scene.zones.filter(({ width }) => width === 230).at(-1);
+        const show = scene.zones.filter(({ width }) => width === 250).at(-1);
         show.emit('pointerup');
         expect(onToggleVisibility).toHaveBeenCalledTimes(2);
         expect(onToggleVisibility).toHaveBeenCalledWith(true);
-        expect(scene.zones.filter(({ width }) => width === 41)).toHaveLength(keyZoneCountBeforeHide);
+        expect(scene.zones.filter(({ width }) => width === 43)).toHaveLength(keyZoneCountBeforeHide);
     });
 
     it('editable answer cells select once while locked cells have no input callback', () => {
@@ -154,12 +154,12 @@ describe('T-204 Phaser UI components', () => {
         const onSelectCell = vi.fn();
         const rows = new AnswerRowsView(scene, { onSelectAnswer, onSelectCell });
         rows.render(definition, modelState);
-        const clueZone = scene.zones.find(({ width }) => width === 165);
+        const clueZone = scene.zones.find(({ width }) => width === 182);
         clueZone.emit('pointerup');
         expect(onSelectAnswer).toHaveBeenCalledTimes(1);
         expect(onSelectAnswer).toHaveBeenCalledWith('a1');
 
-        const cellZones = scene.zones.filter(({ width }) => width === 40);
+        const cellZones = scene.zones.filter(({ width }) => width === 33);
         cellZones[0].emit('pointerup');
         cellZones[1].emit('pointerup');
         expect(onSelectCell).toHaveBeenCalledTimes(1);
@@ -178,7 +178,7 @@ describe('T-204 Phaser UI components', () => {
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(cluePanel.expanded).toBe(true);
         cluePanel.render(longAnswer);
-        expect(scene.texts.find(({ text }) => text === 'Свернуть −')).toBeDefined();
+        expect(scene.texts.find(({ text }) => text === 'Свернуть')).toBeDefined();
         cluePanel.destroy();
         expect(cluePanel.objects).toHaveLength(0);
     });

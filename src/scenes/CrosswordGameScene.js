@@ -19,6 +19,7 @@ import { AnswerRowsView } from '../components/crossword/AnswerRowsView.js';
 import { CluePanel } from '../components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../components/crossword/CyrillicKeyboard.js';
 import { ModeTutorialCard } from '../components/crossword/ModeTutorialCard.js';
+import { getCrosswordAudio } from '../game/crosswordAudio.js';
 
 export class CrosswordGameScene extends Phaser.Scene {
     #puzzleDefinition;
@@ -73,6 +74,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.model = new QuotePuzzleModel(this.#puzzleDefinition);
         this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
         this.economyService = new EconomyService(this.progressRepository);
+        this.audioController = getCrosswordAudio(this, this.progressRepository.getSettings());
         this.helpObjects = [];
         this.modalObjects = [];
         this.modalOpen = false;
@@ -196,6 +198,8 @@ export class CrosswordGameScene extends Phaser.Scene {
             operationId: `complete:${this.#puzzleDefinition.id}`,
         });
         if (!completionResult.ok || this.transitionStarted) return;
+        this.audioController?.play('victory');
+        if (completionResult.reward > 0) this.audioController?.play('coin');
         this.transitionStarted = true;
         this.inputEnabled = false;
         startCrosswordScene(this, 'CrosswordFactScene', {
@@ -235,14 +239,7 @@ export class CrosswordGameScene extends Phaser.Scene {
             disabledLetters,
         });
         this.statusText?.destroy();
-        const wrongCount = Object.values(state.entries).flat().filter(({ wrong }) => wrong).length;
-        const status = state.levelComplete
-            ? 'Цитата открыта — пазл пройден'
-            : (wrongCount ? 'Исправьте отмеченные буквы' : 'Выберите ответ и откройте цитату');
-        this.statusText = addText(this, SHELL_LAYOUT.game.actions.x, SHELL_LAYOUT.game.actions.y + 28, status, {
-            fontSize: '12px',
-            color: state.levelComplete ? '#9dd3bf' : (wrongCount ? '#f19b9b' : SHELL_COLORS.subtle),
-        });
+        this.statusText = null;
         this.drawHelpControls();
         setShellDiagnostic({
             scene: 'CrosswordGameScene',
@@ -261,28 +258,26 @@ export class CrosswordGameScene extends Phaser.Scene {
     drawHelpControls() {
         for (const object of this.helpObjects.splice(0)) object.destroy?.();
         if (!this.helpService) return;
+        const zone = SHELL_LAYOUT.game.help;
         const counts = this.helpService.counters();
         const state = this.model.getState();
         const disabled = !this.inputEnabled || this.modalOpen || state.levelComplete || this.helpBusy;
         const controls = [
-            { x: 153, label: `Подсказка  ${counts.hints}`, action: 'hint' },
-            { x: 305, label: `Проверить  ${counts.reviews}`, action: 'review' },
-            { x: 457, label: `50/50  ${counts.fiftyFifty}`, action: 'fiftyFifty' },
+            { x: 145, label: `Подсказка · ${counts.hints}`, action: 'hint', icon: 'Hint' },
+            { x: 305, label: `Проверка · ${counts.reviews}`, action: 'review', icon: 'StatisticButtonIcon' },
+            { x: 465, label: `50/50 · ${counts.fiftyFifty}`, action: 'fiftyFifty', icon: 'FiftyFifty' },
         ];
         for (const control of controls) {
-            const g = this.add.graphics();
-            g.fillStyle(disabled ? 0x202a3b : 0x303e58, 1);
-            g.fillRoundedRect(control.x - 72, 1000, 144, 38, 13);
-            g.lineStyle(1.2, disabled ? 0x39465e : 0x71829f, 1);
-            g.strokeRoundedRect(control.x - 72, 1000, 144, 38, 13);
-            this.helpObjects.push(g);
-            this.helpObjects.push(this.add.text(control.x, 1019, control.label, {
-                fontFamily: 'Arial, sans-serif', fontSize: '11px', fontStyle: 'bold',
-                color: disabled ? '#8290a7' : '#f8f5ed',
+            const g = this.add.graphics(); g.fillStyle(disabled ? 0xf1f4f7 : 0xffffff, 1);
+            g.fillRoundedRect(control.x - 76, zone.y - 31, 152, 62, 16);
+            g.lineStyle(1.3, disabled ? 0xdce3eb : 0xc8d6e5, 1); g.strokeRoundedRect(control.x - 76, zone.y - 31, 152, 62, 16); this.helpObjects.push(g);
+            if (this.textures.exists(control.icon)) this.helpObjects.push(this.add.image(control.x - 48, zone.y, control.icon).setDisplaySize(25, 25));
+            this.helpObjects.push(this.add.text(control.x + 10, zone.y, control.label, {
+                fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', fontStyle: 'bold',
+                color: disabled ? '#9ba8b6' : '#354f6a',
             }).setOrigin(0.5));
-            const zone = this.add.zone(control.x, 1019, 144, 40).setInteractive({ useHandCursor: !disabled });
-            zone.on('pointerup', () => { if (!disabled) this.performHelp(control.action); });
-            this.helpObjects.push(zone);
+            const buttonZone = this.add.zone(control.x, zone.y, 168, 72).setInteractive({ useHandCursor: !disabled });
+            buttonZone.on('pointerup', () => { if (!disabled) this.performHelp(control.action); }); this.helpObjects.push(buttonZone);
         }
     }
 
@@ -300,6 +295,7 @@ export class CrosswordGameScene extends Phaser.Scene {
             return;
         }
         AnalyticsManager.logEvent(`cross_${action === 'fiftyFifty' ? 'fifty_fifty' : action}_use`, { mode: this.#puzzleDefinition.mode });
+        if (action === 'review' && result.result.errors?.some(({ code }) => code === 'WRONG_LETTER')) this.audioController?.play('error');
         this.renderFromModel();
         if (action === 'review') this.showReviewModal(result.result);
         if (result.result.levelComplete) this.recordCompletion(this.model.getState());
@@ -363,49 +359,38 @@ export class CrosswordGameScene extends Phaser.Scene {
 
     showModal(title, text, { primary = null, onPrimary = null } = {}) {
         if (this.modalOpen) this.closeModal();
-        this.modalRestoreInputEnabled = this.inputEnabled;
-        this.modalOpen = true;
-        this.inputEnabled = false;
-        this.renderFromModel();
-        const { width, height } = this.scale;
-        const overlay = this.add.graphics().setDepth(1000);
-        overlay.fillStyle(0x080d18, 0.78);
-        overlay.fillRect(0, 0, width, height);
-        this.modalObjects.push(overlay);
-        const panel = this.add.graphics().setDepth(1001);
-        panel.fillStyle(0x202c47, 1);
-        panel.fillRoundedRect(55, 510, 500, 330, 26);
-        panel.lineStyle(2, 0x566581, 1);
-        panel.strokeRoundedRect(55, 510, 500, 330, 26);
-        this.modalObjects.push(panel);
-        this.modalObjects.push(this.add.text(305, 565, title, {
-            fontFamily: 'Arial, sans-serif', fontSize: '23px', fontStyle: 'bold', color: '#f8f5ed',
-            align: 'center', wordWrap: { width: 430 },
+        this.modalRestoreInputEnabled = this.inputEnabled; this.modalOpen = true; this.inputEnabled = false; this.renderFromModel();
+        const width = this.scale.gameSize.width, height = this.scale.gameSize.height, cx = width / 2, cy = height / 2;
+        const overlay = this.add.graphics().setDepth(1000); overlay.fillStyle(0x24364c, 0.35); overlay.fillRect(0, 0, width, height); this.modalObjects.push(overlay);
+        const panel = this.add.graphics().setDepth(1001); panel.fillStyle(0xffffff, 1); panel.fillRoundedRect(cx - 260, cy - 190, 520, 380, 28);
+        panel.lineStyle(2, SHELL_COLORS.outline, 1); panel.strokeRoundedRect(cx - 260, cy - 190, 520, 380, 28); this.modalObjects.push(panel);
+        this.modalObjects.push(this.add.text(cx, cy - 128, title, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text,
+            align: 'center', wordWrap: { width: 450 },
         }).setOrigin(0.5).setDepth(1002));
-        this.modalObjects.push(this.add.text(305, 665, text, {
-            fontFamily: 'Arial, sans-serif', fontSize: '17px', color: '#d7deeb',
-            align: 'center', wordWrap: { width: 420 }, lineSpacing: 5,
-        }).setOrigin(0.5).setDepth(1002));
-        if (primary) this.addModalButton(305, 765, primary, onPrimary, 1003);
-        this.addModalButton(305, primary ? 810 : 785, 'Закрыть', () => { if (!this.helpBusy) this.closeModal(); }, 1003);
-        const blocker = this.add.zone(width / 2, height / 2, width, height).setInteractive().setDepth(999);
+        const body = this.add.text(cx, cy - 38, text, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', color: SHELL_COLORS.muted,
+            align: 'center', wordWrap: { width: 445 }, lineSpacing: 5,
+        }).setOrigin(0.5).setDepth(1002); body.setMaxLines(5); this.modalObjects.push(body);
+        if (primary) this.addModalButton(cx, cy + 80, primary, onPrimary, 1003);
+        this.addModalButton(cx, cy + (primary ? 145 : 105), 'Закрыть', () => { if (!this.helpBusy) this.closeModal(); }, 1003);
+        const blocker = this.add.zone(cx, cy, width, height).setInteractive().setDepth(999);
         blocker.on('pointerdown', (_pointer, _x, _y, event) => event?.stopPropagation?.());
-        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.());
-        this.modalObjects.push(blocker);
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
     }
 
     addModalButton(x, y, label, callback, depth) {
         const g = this.add.graphics().setDepth(depth);
-        g.fillStyle(0x425573, 1);
-        g.fillRoundedRect(x - 115, y - 23, 230, 46, 18);
-        g.lineStyle(1, 0x8294b4, 1);
-        g.strokeRoundedRect(x - 115, y - 23, 230, 46, 18);
+        g.fillStyle(0x3978d4, 1);
+        g.fillRoundedRect(x - 140, y - 36, 280, 72, 20);
+        g.lineStyle(1, 0x2f69b6, 1);
+        g.strokeRoundedRect(x - 140, y - 36, 280, 72, 20);
         this.modalObjects.push(g);
         const text = this.add.text(x, y, label, {
-            fontFamily: 'Arial, sans-serif', fontSize: '15px', fontStyle: 'bold', color: '#fffaf0',
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#ffffff',
         }).setOrigin(0.5).setDepth(depth + 1);
         this.modalObjects.push(text);
-        const zone = this.add.zone(x, y, 230, 46).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
+        const zone = this.add.zone(x, y, 250, 52).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
         zone.on('pointerup', (_pointer, _x, _y, event) => {
             event?.stopPropagation?.();
             callback?.();
@@ -447,6 +432,7 @@ export class CrosswordGameScene extends Phaser.Scene {
     selectAnswer(answerId) {
         if (!this.canAcceptInput()) return;
         this.model.selectAnswer(answerId);
+        this.audioController?.play('select');
         this.scheduleAttemptSave();
         this.renderFromModel();
     }
@@ -455,6 +441,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (!this.canAcceptInput()) return;
         const result = this.model.selectCell(answerId, letterIndex);
         if (!result.errors.some(({ code }) => code === 'CELL_LOCKED' || code === 'CELL_REVEALED')) {
+            this.audioController?.play('select');
             this.recordInput();
         }
         this.scheduleAttemptSave();
@@ -465,7 +452,10 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (!this.canAcceptInput() || this.modalOpen || (!physical && !this.keyboardVisible)) return;
         const normalized = String(letter).toUpperCase().replaceAll('Ё', 'Е');
         if (this.model.getFiftyFiftyDisabledLetters(this.model.getState().selectedAnswerId).includes(normalized)) return;
-        this.model.inputLetter(letter);
+        const inputResult = this.model.inputLetter(letter);
+        if (inputResult.errors?.some(({ code }) => code === 'WRONG_LETTER')) this.audioController?.play('error');
+        else if (inputResult.completedAnswers?.length) this.audioController?.play('success');
+        else this.audioController?.play('select');
         this.recordInput();
         this.scheduleAttemptSave();
         this.renderFromModel();

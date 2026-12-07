@@ -138,7 +138,8 @@ describe('T-202 portrait shell foundation', () => {
 
     it('preloads only a whitelisted crossword asset and has a vector fallback', async () => {
         const source = await readSource('../src/scenes/CrosswordPreloadScene.js');
-        expect(source).toContain("OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon'])");
+        expect(source).toContain("OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon'");
+        expect(source).toContain("AUDIO_ASSETS = Object.freeze(['tile_select'");
         expect(source).toContain('getCrosswordAssetPath(key)');
         expect(source).toContain('using vector fallback');
         expect(source).not.toMatch(/dictionary|WordWheel|VictoryModal|levels\.json/i);

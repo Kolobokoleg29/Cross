@@ -18,20 +18,20 @@ export class CyrillicKeyboard {
         this.visible = visible;
         this.enabled = enabled;
         const zone = SHELL_LAYOUT.game.keyboard;
-        drawPanel(this.scene, this.objects, zone.x, zone.y, 570, zone.height);
-        addText(this.scene, this.objects, zone.x - 255, zone.y - 91, 'КЛАВИАТУРА', {
-            fontSize: '11px', fontStyle: 'bold', letterSpacing: 1.5, color: '#93a3bc',
+        drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
+        addText(this.scene, this.objects, zone.x - 255, zone.y - zone.height / 2 + 21, 'БУКВЫ', {
+            fontSize: '13px', fontStyle: 'bold', color: SHELL_COLORS.subtle,
         }, 0, 0.5);
 
         if (!visible) {
-            addButton(this.scene, this.objects, zone.x, zone.y + 20, 230, 43, 'Показать клавиатуру', {
+            addButton(this.scene, this.objects, zone.x, zone.y, 250, 48, 'Показать клавиатуру', {
                 enabled: true,
                 onPress: () => this.onToggleVisibility?.(true),
             });
             return;
         }
 
-        addButton(this.scene, this.objects, zone.x + 235, zone.y - 91, 74, 27, 'Скрыть', {
+        addButton(this.scene, this.objects, zone.x + 228, zone.y - zone.height / 2 + 20, 88, 42, 'Скрыть', {
             enabled: true,
             compact: true,
             onPress: () => this.onToggleVisibility?.(false),
@@ -40,26 +40,26 @@ export class CyrillicKeyboard {
         const keyState = collectKeyState(state, keyStates);
         // Exclusion is authoritative even when another answer previously marked this key wrong/correct.
         for (const letter of disabledLetters) keyState.set(letter, 'disabled');
-        const keyWidth = 41;
-        const keyGap = 3;
-        const rowY = [zone.y - 56, zone.y - 22, zone.y + 12];
+        const keyWidth = 43;
+        const keyGap = 2;
+        const rowY = [zone.y - 38, zone.y + 4, zone.y + 42];
         CYRILLIC_KEY_ROWS.forEach((row, rowIndex) => {
             const totalWidth = row.length * keyWidth + (row.length - 1) * keyGap;
             const startX = zone.x - totalWidth / 2 + keyWidth / 2;
             row.forEach((letter, columnIndex) => {
                 const x = startX + columnIndex * (keyWidth + keyGap);
                 const style = keyState.get(letter) ?? 'normal';
-                addKey(this.scene, this.objects, x, rowY[rowIndex], keyWidth, 30, letter, style, enabled, () => {
+                addKey(this.scene, this.objects, x, rowY[rowIndex], keyWidth, 38, letter, style, enabled, () => {
                     if (enabled && style !== 'disabled') this.onLetter?.(letter);
                 });
             });
         });
 
-        addButton(this.scene, this.objects, zone.x - 104, zone.y + 58, 94, 32, '⌫  Удалить', {
+        addButton(this.scene, this.objects, zone.x - 104, zone.y + 84, 118, 44, 'Удалить', {
             enabled,
             onPress: () => this.onBackspace?.(),
         });
-        addButton(this.scene, this.objects, zone.x + 58, zone.y + 58, 116, 32, 'Дальше  ↵', {
+        addButton(this.scene, this.objects, zone.x + 73, zone.y + 84, 128, 44, 'Дальше', {
             enabled,
             onPress: () => this.onEnter?.(),
         });
@@ -94,25 +94,32 @@ function collectKeyState(state, overrides = {}) {
 
 function addKey(scene, objects, x, y, width, height, letter, state, enabled, onPress) {
     const colors = {
-        normal: [0x29364f, 0x52627f, '#f2f4f8'],
-        correct: [0x28504f, 0x70b3a2, '#e6fbf2'],
-        wrong: [0x542d3b, 0xf07878, '#ffe9e9'],
-        locked: [0x171f30, 0x718099, '#8290a7'],
-        disabled: [0x202a3b, 0x39465e, '#718098'],
+        normal: [0xffffff, 0xc7d5e3, '#203b58'],
+        correct: [0xe4f4ed, 0x65aa8f, '#276c54'],
+        wrong: [0xffe9e8, 0xe17a75, '#a63d3d'],
+        locked: [0xe8edf3, 0x9aa8b7, '#586b7e'],
+        disabled: [0xf1f4f7, 0xd6dfe8, '#9aa8b7'],
     };
     const [fill, stroke, color] = colors[state] ?? colors.normal;
     const graphics = scene.add.graphics();
+    const spriteKey = letter === 'Й' ? 'keyboard_button_T' : 'keyboard_button_M';
+    const sprite = scene.textures?.exists?.(spriteKey) ? scene.add.image(x, y, spriteKey).setDisplaySize(width, height) : null;
     const paint = (pressed = false) => {
         graphics.clear();
-        graphics.fillStyle(enabled ? fill : colors.disabled[0], 1);
-        graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 7);
-        graphics.lineStyle(1.2, enabled ? stroke : colors.disabled[1], 1);
-        graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 7);
+        if (!sprite) {
+            graphics.fillStyle(enabled ? fill : colors.disabled[0], 1);
+            graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 8);
+            graphics.lineStyle(1.2, enabled ? stroke : colors.disabled[1], 1);
+            graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 8);
+        } else {
+            sprite.setTint(enabled ? fill : colors.disabled[0]).setY(y + (pressed ? 2 : 0));
+        }
     };
     paint();
     objects.push(graphics);
+    if (sprite) objects.push(sprite);
     const text = scene.add.text(x, y - 1, letter, {
-        fontFamily: 'Arial, sans-serif', fontSize: '17px', fontStyle: 'bold',
+        fontFamily: 'Crossword Sans, sans-serif', fontSize: '25px', fontStyle: 'bold',
         color: enabled ? color : colors.disabled[2],
     }).setOrigin(0.5);
     objects.push(text);
@@ -131,15 +138,15 @@ function addButton(scene, objects, x, y, width, height, label, { enabled, compac
     const graphics = scene.add.graphics();
     const paint = (pressed = false) => {
         graphics.clear();
-        graphics.fillStyle(enabled ? 0x303e58 : 0x202a3b, 1);
+        graphics.fillStyle(enabled ? (label === 'Удалить' ? 0xf1f5f9 : 0x3978d4) : 0xe8edf2, 1);
         graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, height / 2);
-        graphics.lineStyle(1.2, enabled ? 0x60718e : 0x39465e, 1);
+        graphics.lineStyle(1.2, enabled ? (label === 'Удалить' ? 0xcbd7e3 : 0x2d68b7) : 0xd4dde6, 1);
         graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, height / 2);
     };
     paint();
     objects.push(graphics);
     const text = scene.add.text(x, y, label, {
-        fontFamily: 'Arial, sans-serif', fontSize: compact ? '10px' : '12px',
+        fontFamily: 'Crossword Sans, sans-serif', fontSize: compact ? '16px' : '18px',
         fontStyle: 'bold', color: enabled ? SHELL_COLORS.text : '#718098',
     }).setOrigin(0.5);
     objects.push(text);
@@ -155,16 +162,16 @@ function addButton(scene, objects, x, y, width, height, label, { enabled, compac
 
 function drawPanel(scene, objects, x, y, width, height) {
     const graphics = scene.add.graphics();
-    graphics.fillStyle(0x18233a, 0.98);
+    graphics.fillStyle(0xffffff, 1);
     graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, 22);
-    graphics.lineStyle(2, 0x3a4965, 0.5);
+    graphics.lineStyle(1.5, SHELL_COLORS.outline, 1);
     graphics.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 22);
     objects.push(graphics);
 }
 
 function addText(scene, objects, x, y, value, style = {}, originX = 0.5, originY = 0.5) {
     const text = scene.add.text(x, y, value, {
-        fontFamily: 'Arial, sans-serif', color: SHELL_COLORS.text, fontSize: '16px', ...style,
+        fontFamily: 'Crossword Sans, sans-serif', color: SHELL_COLORS.text, fontSize: '16px', ...style,
     }).setOrigin(originX, originY);
     objects.push(text);
     return text;

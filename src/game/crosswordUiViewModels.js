@@ -1,5 +1,60 @@
 const DEFAULT_QUOTE_WRAP = 12;
 
+export function quotePresentationRowWidth(cells, { cellWidth = 28, punctuationWidth = 13, spaceWidth = 8, gap = 3 } = {}) {
+    const measure = (cell) => cell.fixed
+        ? (String(cell.fixedValue ?? '').trim() ? punctuationWidth : spaceWidth)
+        : cellWidth;
+    return (cells ?? []).reduce((sum, cell) => sum + measure(cell), 0) + Math.max(0, (cells?.length ?? 0) - 1) * gap;
+}
+
+export function wrapQuoteRowsForWidth(rows, maxWidth, metrics = {}) {
+    const widthOf = (cells) => quotePresentationRowWidth(cells, metrics);
+    const visualRows = [];
+    for (const row of rows ?? []) {
+        const words = [];
+        let word = [];
+        for (const cell of row.cells ?? []) {
+            word.push(cell);
+            if (cell.fixed && !String(cell.fixedValue ?? '').trim()) {
+                words.push(word);
+                word = [];
+            }
+        }
+        if (word.length) words.push(word);
+        let lineCells = [];
+        const flush = () => {
+            if (lineCells.length) visualRows.push({ line: row.line, visualLine: visualRows.length, cells: lineCells });
+            lineCells = [];
+        };
+        for (const token of words) {
+            if (widthOf(token) > maxWidth) {
+                flush();
+                let chunk = [];
+                for (const cell of token) {
+                    if (chunk.length && widthOf([...chunk, cell]) > maxWidth) { visualRows.push({ line: row.line, visualLine: visualRows.length, cells: chunk }); chunk = []; }
+                    chunk.push(cell);
+                }
+                lineCells = chunk;
+                continue;
+            }
+            if (lineCells.length && widthOf([...lineCells, ...token]) > maxWidth) flush();
+            lineCells.push(...token);
+        }
+        flush();
+    }
+    return visualRows;
+}
+
+export function paginateAnswerRows(rows, selectedAnswerId, pageSize = 4, requestedPage = 0, preferSelected = true) {
+    const size = Math.max(1, Math.floor(pageSize));
+    const totalPages = Math.max(1, Math.ceil((rows?.length ?? 0) / size));
+    const selectedIndex = (rows ?? []).findIndex(({ id }) => id === selectedAnswerId);
+    const selectedPage = selectedIndex >= 0 ? Math.floor(selectedIndex / size) : 0;
+    const page = preferSelected && selectedIndex >= 0 ? selectedPage : Math.max(0, Math.min(totalPages - 1, Math.floor(requestedPage)));
+    const start = page * size;
+    return { page, pageSize: size, totalPages, start, end: Math.min(rows?.length ?? 0, start + size), rows: (rows ?? []).slice(start, start + size) };
+}
+
 /** Combine quote presentation metadata with model-owned reveal state only. */
 export function buildQuoteRows(definition, state, maxCellsPerRow = DEFAULT_QUOTE_WRAP) {
     const runtimeQuote = new Map((state?.quoteCells ?? []).map((cell) => [cell.index, cell]));

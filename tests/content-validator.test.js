@@ -40,7 +40,11 @@ describe('QuoteContentValidator: tutorial content', () => {
         const result = validateContent(content, { tutorialSource, symbolAudit });
         expect(result.ok, JSON.stringify(result.errors, null, 2)).toBe(true);
         expect(result.errors).toEqual([]);
-        expect(result.stats).toMatchObject({ puzzles: 1, answers: 4, symbols: 8, byMode: { definition: 1 } });
+        expect(result.stats).toMatchObject({
+            puzzles: 13, answers: 87, symbols: 228,
+            byMode: { definition: 5, synonym: 3, antonym: 3, compose: 2 },
+            byTopic: { tutorial: 1, nature: 3, history: 3, science: 3, culture: 3 },
+        });
 
         const puzzle = content.puzzles[0];
         expect(puzzle.id).toBe('tutorial_ru');
@@ -98,8 +102,8 @@ describe('QuoteContentValidator: dev fixtures', () => {
         const mixed = { ...content, puzzles: [...content.puzzles, devFixture] };
         expect(getPuzzleById('tutorial_ru', mixed)?.id).toBe('tutorial_ru');
         expect(getPuzzleById(devFixture.id, mixed)).toBeNull();
-        expect(getOrderedPuzzles(mixed).map((puzzle) => puzzle.id)).toEqual(['tutorial_ru']);
-        expect(getRuntimeStats(mixed).puzzles).toBe(1);
+        expect(getOrderedPuzzles(mixed).map((puzzle) => puzzle.id)).toEqual(content.puzzles.map((puzzle) => puzzle.id));
+        expect(getRuntimeStats(mixed).puzzles).toBe(13);
         expect(content.puzzles.every((puzzle) => puzzle.devOnly !== true)).toBe(true);
     });
 });
@@ -147,11 +151,11 @@ describe('content loader and asset contract', () => {
     it('reports counts without mutating production data', async () => {
         const contentData = await productionContentPromise;
         expect(getContentStats(contentData)).toEqual({
-            puzzles: 1,
-            answers: 4,
-            symbols: 8,
-            byMode: { definition: 1 },
-            byTopic: { tutorial: 1 },
+            puzzles: 13,
+            answers: 87,
+            symbols: 228,
+            byMode: { definition: 5, synonym: 3, antonym: 3, compose: 2 },
+            byTopic: { tutorial: 1, nature: 3, history: 3, science: 3, culture: 3 },
         });
     });
 

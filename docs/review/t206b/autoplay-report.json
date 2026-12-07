@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "baseSha": "b126288a045ad60eeb6054f78cde23c3de0aea29",
+  "runDate": "2026-12-07",
+  "result": "pass",
+  "productionPuzzleCount": 13,
+  "completedCount": 13,
+  "allValidatorAndModelPass": true,
+  "modelResumeChecked": true,
+  "records": [
+    {
+      "id": "tutorial_ru",
+      "order": 0,
+      "mode": "definition",
+      "topicId": "tutorial",
+      "answerCount": 4,
+      "decodedQuote": "ПРАВИЛА ИГРЫ",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ПРАВИЛА ИГРЫ",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 0,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "nature-definition-01",
+      "order": 1,
+      "mode": "definition",
+      "topicId": "nature",
+      "answerCount": 7,
+      "decodedQuote": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ЛЕС РАСТЕТ ГОД ОТ ГОДА, КОГДА ВЛАГА ХРАНИТ ТИШИНУ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "history-definition-01",
+      "order": 2,
+      "mode": "definition",
+      "topicId": "history",
+      "answerCount": 7,
+      "decodedQuote": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ПАМЯТЬ ХРАНИТ СТАРЫЕ ПИСЬМА, А ВРЕМЯ БЕРЕЖЕТ ИХ СМЫСЛ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "science-definition-01",
+      "order": 3,
+      "mode": "definition",
+      "topicId": "science",
+      "answerCount": 6,
+      "decodedQuote": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ЗВУК ДВИЖЕТСЯ ВОЛНАМИ, А ПАУЗА ВОЗВРАЩАЕТ ТИШИНУ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "science-definition-02",
+      "order": 4,
+      "mode": "definition",
+      "topicId": "science",
+      "answerCount": 6,
+      "decodedQuote": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "АТОМЫ И ЧАСТИЦЫ ДВИЖУТСЯ, МЕНЯЯ СВОЙСТВА ВЕЩЕСТВА.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "nature-synonym-01",
+      "order": 5,
+      "mode": "synonym",
+      "topicId": "nature",
+      "answerCount": 9,
+      "decodedQuote": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ТИХИЙ РОДНИК ДАРИТ СВЕЖУЮ ВОДУ, И ЯСНЫЙ ДЕНЬ СВЕТИТ ДОЛИНЕ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "culture-synonym-01",
+      "order": 6,
+      "mode": "synonym",
+      "topicId": "culture",
+      "answerCount": 8,
+      "decodedQuote": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "МАСТЕР СОЗДАЕТ ПРЕКРАСНЫЙ УЗОР, А БЕРЕЖНЫЙ ВЗГЛЯД НАХОДИТ В НЕМ КРАСОТУ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "history-synonym-01",
+      "order": 7,
+      "mode": "synonym",
+      "topicId": "history",
+      "answerCount": 8,
+      "decodedQuote": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "СМЕЛЫЙ, ХРАБРЫЙ МАСТЕР ХРАНИТ ДРЕВНИЙ РАССКАЗ О РОДНОМ КРАЕ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "nature-antonym-01",
+      "order": 8,
+      "mode": "antonym",
+      "topicId": "nature",
+      "answerCount": 6,
+      "decodedQuote": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "СВЕТ — ТЬМА; ТЕПЛО — ХОЛОД; СУХОСТЬ — ВЛАГА.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "history-antonym-01",
+      "order": 9,
+      "mode": "antonym",
+      "topicId": "history",
+      "answerCount": 6,
+      "decodedQuote": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "МИР — ВОЙНА; СОГЛАСИЕ — РАЗДОР; ПОКОЙ — ТРЕВОГА.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "culture-antonym-01",
+      "order": 10,
+      "mode": "antonym",
+      "topicId": "culture",
+      "answerCount": 6,
+      "decodedQuote": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "СМЕХ — ПЛАЧ; РАДОСТЬ — ГРУСТЬ; ЯРКОСТЬ — ТУСКЛОСТЬ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "science-compose-01",
+      "order": 11,
+      "mode": "compose",
+      "topicId": "science",
+      "answerCount": 6,
+      "decodedQuote": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "РАДУГА СОЕДИНЯЕТ ДОЖДЬ И СОЛНЦЕ НАД ТИХОЙ ЗЕМЛЕЙ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "culture-compose-01",
+      "order": 12,
+      "mode": "compose",
+      "topicId": "culture",
+      "answerCount": 8,
+      "decodedQuote": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ.",
+      "validation": {
+        "passed": true,
+        "errors": []
+      },
+      "autoSolve": {
+        "completed": true,
+        "quote": "ПРЕМЬЕРА СОБИРАЕТ ЗРИТЕЛЕЙ, ТЕАТР НАПОЛНЯЕТ ЗАЛ ЖИВЫМ ГОЛОСОМ.",
+        "errors": []
+      },
+      "model": {
+        "levelComplete": true,
+        "resumeRestoreErrors": [],
+        "lockMarkers": 1,
+        "modelOperations": [
+          "selectAnswer",
+          "selectCell",
+          "inputLetter",
+          "serialize",
+          "restore"
+        ]
+      }
+    }
+  ]
+}

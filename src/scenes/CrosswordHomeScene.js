@@ -26,12 +26,16 @@ export class CrosswordHomeScene extends Phaser.Scene {
         this.applyAudioSettings(this.repository.getSettings());
         enterCrosswordScene(this);
         const profile = this.repository.getProfile();
-        const remembered = Object.values(profile.currentPuzzleByTopic ?? {}).find((id) => {
+        const currentAttempt = this.progression.current && this.repository.getAttempt(this.progression.current.id)
+            ? this.progression.current.id : null;
+        const rememberedAttempt = Object.values(profile.currentPuzzleByTopic ?? {}).find((id) => {
             const puzzle = this.progression.getPuzzle(id);
             return puzzle?.unlocked && !puzzle.completed && Boolean(this.repository.getAttempt(id));
         });
-        this.selectedPuzzleId = this.progression.getPuzzle(this.selectedPuzzleId)?.unlocked
-            ? this.selectedPuzzleId : (remembered ?? this.progression.current?.id ?? this.progression.firstAvailable?.id);
+        const resumablePuzzleId = currentAttempt ?? rememberedAttempt;
+        this.selectedPuzzleId = resumablePuzzleId
+            ?? (this.progression.getPuzzle(this.selectedPuzzleId)?.unlocked
+                ? this.selectedPuzzleId : (this.progression.current?.id ?? this.progression.firstAvailable?.id));
         this.selectedTopic = 'all';
         this.uiObjects = [];
         this.selectionObjects = [];

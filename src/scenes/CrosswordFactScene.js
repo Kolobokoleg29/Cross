@@ -30,7 +30,7 @@ export class CrosswordFactScene extends Phaser.Scene {
         this.puzzle = puzzle;
         const progression = createProgressionModel(profile);
         this.nextPuzzle = progression.getNextPuzzle(puzzle.id);
-        addText(this, 305, 88, 'ПАЗЛ РЕШЁН!', { fontSize: '14px', fontStyle: 'bold', letterSpacing: 2, color: '#f6c65b' });
+        addText(this, 305, 88, 'Поздравляем!', { fontSize: '24px', fontStyle: 'bold', color: '#f6c65b' });
         addText(this, 305, 142, puzzle.title, { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 520 } });
         addText(this, 305, 190, puzzle.topicTitle, { fontSize: '16px', color: SHELL_COLORS.muted });
         drawPanel(this, 305, 260, 280, 66, { fill: 0x283651, radius: 19, strokeAlpha: 0.7 });

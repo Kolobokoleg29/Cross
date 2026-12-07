@@ -104,10 +104,18 @@ try {
             });
             throw new Error(`Fact transition timed out after ${puzzleId}: ${JSON.stringify(status)}`);
         }
-        return page.evaluate(() => {
+        const completion = await page.evaluate(() => {
             const scene = window.__WORD_CROSS_GAME__.scene.getScene('CrosswordFactScene');
-            return { puzzleId: scene.puzzle.id, reward: scene.routeData.completionResult.reward, nextPuzzleId: scene.nextPuzzle?.id ?? null };
+            return {
+                puzzleId: scene.puzzle.id,
+                reward: scene.routeData.completionResult.reward,
+                nextPuzzleId: scene.nextPuzzle?.id ?? null,
+                congratulatoryHeading: scene.children.list.some((object) => object.text === 'Поздравляем!'),
+                ctaLabel: scene.children.list.map((object) => object.text).find((text) => ['Далее', 'Следующая тема', 'К списку пазлов'].includes(text)) ?? null,
+            };
         });
+        if (!completion.congratulatoryHeading) throw new Error(`Fact heading missing for ${puzzleId}`);
+        return completion;
     };
 
     // First tutorial solve, then refresh and replay. The replay must show zero reward.
@@ -155,6 +163,35 @@ try {
     await clickLogical(305, 1290);
     await waitPuzzle('nature-definition-01');
 
+    // Regression: return from order 1 with a saved attempt after arriving via Fact/next.
+    await page.evaluate(() => {
+        const game = window.__WORD_CROSS_GAME__.scene.getScene('CrosswordGameScene');
+        game.selectCell('a1', 0);
+        game.enterLetter('Л');
+    });
+    await clickLogical(76, 84);
+    await waitScene('CrosswordHomeScene');
+    const homeResume = await page.evaluate(() => {
+        const home = window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene');
+        const profile = home.repository.getProfile();
+        return {
+            selectedPuzzleId: home.selectedPuzzleId,
+            currentPuzzleId: home.progression.current?.id,
+            topicPointer: profile.currentPuzzleByTopic.nature,
+            hasAttempt: Boolean(home.repository.getAttempt('nature-definition-01')),
+            cta: home.selectionObjects.map((object) => object.text).find((text) => text === 'Продолжить') ?? null,
+        };
+    });
+    if (homeResume.selectedPuzzleId !== 'nature-definition-01'
+        || homeResume.currentPuzzleId !== 'nature-definition-01'
+        || homeResume.topicPointer !== 'nature-definition-01'
+        || !homeResume.hasAttempt || homeResume.cta !== 'Продолжить') {
+        throw new Error(`Home failed to resume the returned attempt: ${JSON.stringify(homeResume)}`);
+    }
+    await page.screenshot({ path: path.join(evidence, 'home-return-resume-390x844.png') });
+    await clickLogical(305, 1260);
+    await waitPuzzle('nature-definition-01');
+
     // Complete every remaining embedded production puzzle in order and assert all next routes plus the end CTA.
     let expectedId = 'nature-definition-01';
     while (expectedId) {
@@ -179,6 +216,32 @@ try {
     }
     await page.screenshot({ path: path.join(evidence, 'home-complete-390x844.png') });
 
+    // Replay tutorial after all later-order levels are completed: the immediate order-1 successor must not be skipped.
+    await page.waitForTimeout(400);
+    await clickLogical(305, 340);
+    await page.waitForTimeout(150); // allow Phaser's input list to pick up freshly rebuilt selection/button zones
+    const finalReplaySelection = await page.evaluate(() => {
+        const home = window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene');
+        return { selected: home.selectedPuzzleId, current: home.progression.current?.id ?? null, transitionStarted: home.transitionStarted };
+    });
+    await clickLogical(305, 1260);
+    try { await waitPuzzle('tutorial_ru'); }
+    catch (error) {
+        const state = await page.evaluate(() => ({ diagnostics: window.__WORD_CROSS_DIAGNOSTICS__, active: window.__WORD_CROSS_GAME__.scene.getScenes(true).map((scene) => scene.scene.key), homeSelected: window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene').selectedPuzzleId, homeTransition: window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene').transitionStarted, route: window.__WORD_CROSS_GAME__.scene.getScene('CrosswordGameScene').routeData }));
+        throw new Error(`All-completed replay did not start: ${JSON.stringify({ finalReplaySelection, state })}`);
+    }
+    const fullyCompletedReplay = await solveOnController('tutorial_ru');
+    if (fullyCompletedReplay.reward !== 0
+        || fullyCompletedReplay.nextPuzzleId !== 'nature-definition-01'
+        || fullyCompletedReplay.ctaLabel !== 'Следующая тема') {
+        throw new Error(`Replay skipped its immediate successor: ${JSON.stringify(fullyCompletedReplay)}`);
+    }
+    await page.screenshot({ path: path.join(evidence, 'fact-replay-all-completed-next-order1-390x844.png') });
+    const postReplayProfile = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordFactScene').repository.getProfile());
+    if (postReplayProfile.coins !== 120 || Object.keys(postReplayProfile.completed).length !== 13) {
+        throw new Error('Fully-completed replay modified completion or reward state');
+    }
+
     const origin = new URL(baseUrl).origin;
     if (externalRequests.some((url) => { try { return new URL(url).origin !== origin; } catch { return false; } })) throw new Error(`External request(s): ${externalRequests.join(', ')}`);
     if (errors.length || failedRequests.length) throw new Error(`Browser errors=${JSON.stringify(errors)} failedRequests=${JSON.stringify(failedRequests)}`);
@@ -189,7 +252,7 @@ try {
     if (!sourceVideo) throw new Error('Playwright did not produce a WebM recording');
     await fs.copyFile(path.join(tmpVideoDir, sourceVideo), path.join(evidence, 't208-progression-390x844.webm'));
     await fs.rm(tmpVideoDir, { recursive: true, force: true });
-    console.log(JSON.stringify({ result: 'PASS', viewports: viewports.map(({ width, height }) => `${width}x${height}`), tutorial: firstTutorial, replay, final: { completed: Object.keys(finalProfile.completed).length, coins: finalProfile.coins, levelsCompleted: finalProfile.stats.levelsCompleted }, lockedRoute: lockedResult, settings, errors, failedRequests, externalRequests, evidence }, null, 2));
+    console.log(JSON.stringify({ result: 'PASS', viewports: viewports.map(({ width, height }) => `${width}x${height}`), tutorial: firstTutorial, replay, homeReturnResume: homeResume, allCompletedReplay: fullyCompletedReplay, final: { completed: Object.keys(finalProfile.completed).length, coins: finalProfile.coins, levelsCompleted: finalProfile.stats.levelsCompleted }, lockedRoute: lockedResult, settings, errors, failedRequests, externalRequests, evidence }, null, 2));
 } finally {
     await browser.close();
 }

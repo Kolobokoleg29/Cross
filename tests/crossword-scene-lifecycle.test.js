@@ -130,6 +130,25 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene', { puzzleId: 'tutorial_ru' });
     });
 
+    it('prioritizes a returned current-puzzle attempt over stale Home-instance selection and offers Continue', () => {
+        shellMocks.nextProfile = {
+            completed: { tutorial_ru: { completedAt: 1, bestMistakes: 0, bestTimeMs: 0, rewardClaimed: true } },
+            attempts: { 'nature-definition-01': { snapshot: {}, updatedAt: 2, metadata: { topic: 'nature', topicId: 'nature' } } },
+            currentPuzzleByTopic: { nature: 'nature-definition-01' },
+            coins: 0, inventory: { hints: 3, reviews: 1 },
+        };
+        const home = makeHomeScene();
+        home.selectedPuzzleId = 'tutorial_ru';
+        home.create();
+        expect(home.progression.current.id).toBe('nature-definition-01');
+        expect(home.selectedPuzzleId).toBe('nature-definition-01');
+
+        shellMocks.drawButton.mockReturnValue({ graphics: {}, text: { text: 'Продолжить' }, zone: {} });
+        home.drawPrimaryAction = CrosswordHomeScene.prototype.drawPrimaryAction;
+        home.drawPrimaryAction();
+        expect(shellMocks.drawButton.mock.calls.at(-1)[1].label).toBe('Продолжить');
+    });
+
     it('removes the physical keyboard listener on shutdown', () => {
         const game = Object.create(CrosswordGameScene.prototype);
         const keyboard = { on: vi.fn(), off: vi.fn() };

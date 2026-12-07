@@ -9,7 +9,6 @@ export function createProgressionModel(profile = {}, puzzles = getOrderedPuzzles
         if (completed[puzzle.id]?.rewardClaimed === true) completedPrefix.push(puzzle.id);
         else break;
     }
-    const prefix = new Set(completedPrefix);
     const states = ordered.map((puzzle, index) => {
         const isCompleted = completed[puzzle.id]?.rewardClaimed === true;
         const isTutorial = index === 0;
@@ -40,8 +39,7 @@ export function createProgressionModel(profile = {}, puzzles = getOrderedPuzzles
     const getPuzzle = (id) => states.find(({ id: puzzleId }) => puzzleId === id) ?? null;
     const getNextPuzzle = (id) => {
         const index = states.findIndex(({ id: puzzleId }) => puzzleId === id);
-        if (index < 0) return null;
-        return states.slice(index + 1).find(({ unlocked, completed: done }) => unlocked && !done) ?? null;
+        return index < 0 ? null : (states[index + 1] ?? null);
     };
     return Object.freeze({
         topics: Object.freeze(topics),

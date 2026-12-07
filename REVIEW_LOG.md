@@ -4,6 +4,46 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-007 — T-202 changes_requested: high-DPI не реализован
+
+**Worker commit:** `a844d10508dcba02265575070bec18b58e5af6d2`. **Base:** `bec76ec9330fd4b4e9d1472ce775011232f834f2`. **Result:** `changes_requested`. T-202 не accepted; T-203 остаётся заблокированным.
+
+### Подтверждено
+
+- Один worker commit, scope соответствует T-202; `git diff --check` чистый.
+- Clean `npm ci`, `npm test` **33/33**, `npm run validate:levels` **11 valid puzzles**, `npm run build:all` — **PASS** для Yandex/VK/OK/Web.
+- Независимый controller runtime на Chromium: 360×640 DPR1, 390×844 DPR2, 596×1280 DPR1, desktop 1440×1000 DPR2. Home → Game → Back → Home проходит, активна одна сцена, Console errors = 0, third-party/SEVEREX requests = 0, `notifyReadyCount = 1`. Evidence: `docs/review/t202-controller-r007.json`.
+- Worker screenshots/runtime evidence существуют; их DPR1-результаты согласуются с controller run.
+
+### Blocking defect: high-DPI
+
+В `src/main.js` задан top-level `resolution: Math.min(2, ...)`, но **Phaser 3.90 не использует это свойство как разрешение renderer/canvas**. В controller runtime при `devicePixelRatio = 2` диагностика пишет `resolution: 2`, однако фактический backing store остаётся:
+
+```text
+canvas.width  = 610
+canvas.height = 1356
+devicePixelRatio = 2
+canvas CSS = 379.67 × 844 (390×844 viewport)
+```
+
+То есть диагностика показывает желаемое значение, а не реальное high-DPI разрешение. На DPR2 canvas растягивается браузером; требование T-202 high-DPI не выполнено. Это подтверждено также чтением Phaser 3.90: canvas backing dimensions берутся из ScaleManager `baseSize`, а top-level `resolution` не читается.
+
+**Требуемое исправление:**
+
+1. Реализовать фактическую high-DPI стратегию, сохраняя логические координаты 610×1356, FIT/centering и корректный input mapping. Недостаточно изменить diagnostics.
+2. Добавить regression test или воспроизводимый runtime check, который отличает backing store от CSS size и падает на текущей реализации.
+3. Повторить runtime evidence минимум для 390×844 DPR2 и desktop DPR2; показать реальные `canvas.width/height`, `canvas CSS size`, `devicePixelRatio`, отсутствие clipping/input offset.
+4. Повторить `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all` и Home/Game/Back/SDK-timeout сценарии.
+5. Не начинать T-203 и не расширять scope. Worker продолжает от текущего T-202 HEAD обычным fix commit; rebase/force-push не требуется. После accepted контролёр отдельно интегрирует T-202 в control.
+
+### Неблокирующие заметки
+
+- Worker evidence подтверждает blocked Yandex SDK → Home. Полноценный offline reload после первого запуска отдельно не доказан; либо добавить честное evidence, либо оставить как known gap для T-212, не называя его проверенным.
+- Delayed SDK, который загружается после 1.8 s timeout, может потребовать отдельной проверки `LoadingAPI.ready`; live platform проверка остаётся в T-212.
+- Vite large-chunk warning и dev-dependency advisories не меняются в этом fix.
+
+**Следующее действие:** worker публикует fix T-202; контролёр повторяет high-DPI runtime check и полный review.
+
 ## 07.12.2026 — R-006 — Accepted T-201 integrated for strict fast-forward
 
 **Проблема:** worker корректно остановил старт T-202: `ec2fcef` (control assignment) и `07a0b82` (accepted T-201) разошлись от `bad9ebd`, поэтому `merge --ff-only` невозможен. Worker не сделал force-push и не начал T-202.

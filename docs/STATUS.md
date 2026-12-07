@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 принят** по R-004: validator, tutorial, test infrastructure и asset manifest. **T-202 назначен** по R-005: portrait shell/new scene graph. Игровой P0 ещё не готов; T-203+ заблокированы до приёмки T-202.
+Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 принят** по R-004 и интегрирован по R-006. **T-202 находится на review:** shell работает, но R-007 вернул его на исправление фактического high-DPI режима. T-203+ заблокированы до повторной приёмки T-202.
 
 ### Факты, изменившие план
 
@@ -19,12 +19,12 @@
 | Задача | Статус | Следующее действие |
 |---|---|---|
 | T-201: content schema, tutorial fixture, validator, asset manifest | ✅ accepted (R-004) | Worker commit `07a0b82`; 27/27 tests, 11 valid puzzles, build:all PASS |
-| T-202: portrait shell/new scene graph | 📌 assigned (R-005) | Worker fast-forward на control HEAD с назначением, затем implementation commit/runtime evidence |
+| T-202: portrait shell/new scene graph | 🔄 changes_requested (R-007) | Worker commit `a844d10`; исправить реальный high-DPI backing store, затем повторить runtime/build review |
 | T-203–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** T-201 worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04` независимо проверен на clean checkout: `npm ci`, 27/27 tests, validator 11 valid puzzles, `build:all` PASS. Детали — R-004. Принятый T-201 интегрирован в control history merge commit `82cd7e4` (R-006), чтобы worker мог обновиться strict fast-forward. T-202 назначен, но его реализация ещё не начата/не принята.
+**Последняя проверка:** T-202 worker commit `a844d10508dcba02265575070bec18b58e5af6d2`: clean tests/build PASS, independent Chromium Home/Game/Back PASS, `notifyReadyCount = 1`, Console/third-party requests отсутствуют. Однако при DPR2 canvas backing store остаётся 610×1356 — high-DPI не реализован. Результат R-007: `changes_requested`.
 
 ## Что сохраняем из прежней работы
 
@@ -39,7 +39,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Назначить и принять T-202 portrait shell, затем последовательно T-203…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202 portrait shell после исправления high-DPI (R-007), затем последовательно T-203…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 

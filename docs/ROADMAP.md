@@ -26,7 +26,7 @@
 - [x] Зафиксировать: механика «ответы → числовой код → цитата»; production уровни в XAPK отсутствуют.
 - [x] Исследовать проект-основу: platform adapters reusable, старые Menu/Map/Game/WordWheel в карантин; cross save/экономика отделены от legacy.
 - [x] **T-201:** test foundation, tutorial fixture, content schema/validator, asset whitelist. ✅ R-004.
-- [ ] **T-202:** portrait shell/new scene graph. 📌 assigned R-005.
+- [ ] **T-202:** portrait shell/new scene graph. 🔄 changes_requested R-007: high-DPI backing store.
 - [ ] **T-203…T-209 (P0):** portrait shell, model, quote/keyboard UI, cross save/economy, runtime modes, helps, progression/fact/win, visual/audio pass.
 - [ ] **T-206B:** 12+ authored/licensed пазлов (может идти параллельно после T-201).
 - [ ] **T-210/T-211 (P1):** daily/statistics/shop, lives/one-hand/free hint/quests.

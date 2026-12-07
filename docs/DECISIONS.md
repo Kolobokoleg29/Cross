@@ -58,3 +58,9 @@
 - **Решение:** T-201 `accepted` (R-004); это content foundation, не готовая игра. T-202 назначен (R-005), следующее задание — portrait shell/new scene graph.
 - **Неблокирующие риски:** dev tree audit имеет 5 advisories, production-only audit 0; отдельная dependency assessment назначена в T-212. Reference assets остаются `reference-only-unverified` до legal approval/replacement.
 - **Граница:** T-203+ не начинать до accepted T-202. Контролёр реализацию не пишет.
+
+## 07.12.2026 — T-202 returned for high-DPI correction
+
+- **Review:** worker commit `a844d10508dcba02265575070bec18b58e5af6d2` проходит tests/builds и базовые Chromium Home/Game/Back сценарии, но top-level Phaser `resolution` не меняет canvas backing store.
+- **Решение:** `changes_requested` (R-007). На DPR2 фактический canvas остаётся 610×1356; диагностика `resolution: 2` не доказывает high-DPI. T-203+ не начинать.
+- **Исправление:** worker продолжает от текущего T-202 HEAD обычным fix commit, без force-push; реализует реальный high-DPI backing store и DPR2 runtime regression evidence. После accepted контролёр отдельно интегрирует T-202.

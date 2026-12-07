@@ -20,10 +20,10 @@
 
 ## Текущее назначение
 
-- **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`). Это принятый foundation, не готовая игра.
-- **T-202 — 📌 assigned.** Полное рабочее задание: `WORKER_BRIEF.md`; historical T-201 brief сохранён в `WORKER_BRIEF_T-201.md`. Worker начинает после fast-forward на control HEAD, содержащий R-004/R-005/R-006 и это назначение.
-- Scope только T-202; T-203+ запрещены до controller acceptance.
-- Локальные старые документы и `.gitignore` вне опубликованного коммита не включать в T-202. Worker коммитит только файлы задания.
+- **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`) и интегрирован в control history по R-006. Это принятый foundation, не готовая игра.
+- **T-202 — 🔍 review / 🔄 changes_requested (R-007).** Worker commit `a844d10508dcba02265575070bec18b58e5af6d2`; функциональность shell в основном работает, но high-DPI критерий не выполнен. Worker продолжает на существующей ветке и публикует fix commit; T-203 запрещён.
+- Полное задание T-202 и defect addendum: `WORKER_BRIEF.md`; historical T-201 brief — `WORKER_BRIEF_T-201.md`.
+- Для fix commit T-202 не требовать fast-forward: worker уже имеет T-202 commit. Добавлять обычные коммиты без rebase/force-push. После accepted контролёр интегрирует T-202 в control.
 - T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
@@ -68,7 +68,7 @@
 
 ## T-202 — Portrait shell and new scene graph
 
-**Зависимости:** accepted T-201. **Приоритет:** P0. **Статус:** 📌 assigned (R-005).
+**Зависимости:** accepted T-201. **Приоритет:** P0. **Статус:** 🔍 changes_requested (R-007).
 
 Сделать:
 

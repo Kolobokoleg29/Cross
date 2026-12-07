@@ -1,20 +1,24 @@
 # Активное задание T-202 — Portrait shell и новый scene graph
 
-**Статус:** 📌 assigned. **Исполнитель:** worker `arena/b13eadef-cross`. **Контролёр:** `arena/ff832f70-cross`.
+**Статус:** 🔄 changes_requested (R-007). Worker commit `a844d10508dcba02265575070bec18b58e5af6d2` не принят из-за high-DPI. T-203 запрещён.
 
-## Обязательное условие старта
+## Обязательный fix для текущего T-202
 
-T-201 принят: worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`, review R-004. Принятый T-201 интегрирован в control history (R-006), поэтому worker branch может обновиться строго fast-forward. Начинать T-202 можно только после fast-forward на control HEAD, который содержит R-006 и это назначение. Не делать force-push. Несвязанные локальные документы/`.gitignore` в commit не включать.
+Продолжай от текущего worker HEAD обычным fix commit; **не делай rebase/force-push и не требуй нового fast-forward**. Детали — R-007.
 
-```bash
-git fetch origin
-git switch arena/b13eadef-cross
-git merge --ff-only origin/arena/ff832f70-cross
-git push origin arena/b13eadef-cross
-git rev-parse HEAD
-```
+**Дефект:** top-level Phaser `resolution` не меняет реальный backing store. В независимом Chromium при DPR2 `canvas.width/height` остаётся 610×1356, хотя diagnostics показывает `resolution: 2`. Нужно реализовать настоящий high-DPI режим, а не только отображение числа.
 
-Реализуется **только T-202**. T-203+ запрещены до controller acceptance.
+**Для повторной приёмки:**
+
+1. High-DPI backing store + прежние логические координаты 610×1356, корректные FIT и pointer mapping.
+2. Regression test/runtime check, который падает на текущем поведении и проверяет реальные `canvas.width/height` vs CSS size/DPR.
+3. Evidence минимум 390×844 DPR2 и desktop DPR2: Home/Game/Back, input не смещён, clipping отсутствует.
+4. Повторные `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, blocked SDK timeout.
+5. Остальной scope без изменений; T-203+ не начинать.
+
+## Исходное условие старта (выполнено)
+
+T-201 принят и интегрирован, worker выполнил fast-forward на control HEAD `bec76ec9330fd4b4e9d1472ce775011232f834f2` без force-push. Для fix T-202 эта синхронизация больше не требуется; не переписывай уже опубликованную T-202 историю.
 
 ## Цель
 

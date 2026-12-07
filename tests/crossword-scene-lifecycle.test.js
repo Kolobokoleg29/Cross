@@ -13,6 +13,7 @@ vi.mock('phaser', () => ({
         Scene: class MockScene {
             constructor(settings = {}) { this.sceneKey = settings.key; }
         },
+        Scenes: { Events: { SHUTDOWN: 'shutdown' } },
     },
 }));
 vi.mock('../src/scenes/crosswordShellHelpers.js', () => shellMocks);
@@ -42,11 +43,14 @@ function makeHomeScene() {
 }
 
 function makeGameScene() {
-    const scene = Object.create(CrosswordGameScene.prototype);
+    const scene = new CrosswordGameScene();
     scene.transitionStarted = false;
     scene.scene = { start: vi.fn() };
+    scene.events = { once: vi.fn() };
     scene.drawTopBar = vi.fn();
-    scene.drawReservedZone = vi.fn();
+    scene.createViews = vi.fn();
+    scene.renderFromModel = vi.fn();
+    scene.attachPhysicalKeyboard = vi.fn();
     return scene;
 }
 
@@ -76,6 +80,36 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         home.openGame();
         expect(home.scene.start).toHaveBeenCalledTimes(2);
         expect(home.scene.start).toHaveBeenLastCalledWith('CrosswordGameScene');
+    });
+
+    it('removes the physical keyboard listener on shutdown', () => {
+        const game = Object.create(CrosswordGameScene.prototype);
+        const keyboard = { on: vi.fn(), off: vi.fn() };
+        game.input = { keyboard };
+        game.quoteView = { destroy: vi.fn() };
+        game.answerRowsView = { destroy: vi.fn() };
+        game.cluePanel = { destroy: vi.fn() };
+        game.keyboard = { destroy: vi.fn() };
+        game.statusText = { destroy: vi.fn() };
+
+        game.attachPhysicalKeyboard();
+        const handler = keyboard.on.mock.calls[0][1];
+        expect(keyboard.on).toHaveBeenCalledWith('keydown', handler);
+        game.handleShutdown();
+        expect(keyboard.off).toHaveBeenCalledWith('keydown', handler);
+        expect(game.quoteView.destroy).toHaveBeenCalledTimes(1);
+        expect(game.keyboard.destroy).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps physical Enter available while the on-screen keyboard is hidden', () => {
+        const game = makeGameScene();
+        game.create();
+        game.keyboardVisible = false;
+        expect(game.model.getState().selectedAnswerId).toBe('q1');
+        game.selectNextAnswer();
+        expect(game.model.getState().selectedAnswerId).toBe('q1');
+        game.selectNextAnswer({ physical: true });
+        expect(game.model.getState().selectedAnswerId).toBe('q2');
     });
 
     it('allows another Game → Home after the same Game scene instance is re-entered', () => {

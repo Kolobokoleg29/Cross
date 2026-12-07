@@ -1,0 +1,53 @@
+{
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "viewport": "390x844 @ DPR2",
+  "initialExpectedAnswersInAX": [],
+  "initialBodyText": "",
+  "physicalWhileKeyboardHidden": true,
+  "physicalEnterWhileKeyboardHidden": true,
+  "cycles": [
+    {
+      "cycle": 1,
+      "entered": "Г",
+      "fieldRevision": 1,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    },
+    {
+      "cycle": 2,
+      "entered": "Г",
+      "fieldRevision": 1,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    },
+    {
+      "cycle": 3,
+      "entered": "Г",
+      "fieldRevision": 1,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    },
+    {
+      "cycle": 4,
+      "entered": "Г",
+      "fieldRevision": 1,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    },
+    {
+      "cycle": 5,
+      "entered": "Г",
+      "fieldRevision": 1,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ]
+    }
+  ],
+  "notifyReadyCount": 1,
+  "consoleErrors": [],
+  "externalRequests": []
+}

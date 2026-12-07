@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-07T10:11:22.476Z",
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "results": [
+    {
+      "viewport": "390x844",
+      "fullTutorial": true,
+      "wrongCorrection": true,
+      "backspace": true,
+      "physicalKeyboard": true,
+      "fiveNavigationCycles": true,
+      "activeSceneCount": 1,
+      "notifyReadyCount": 1,
+      "accessibilityHasExpectedAnswer": false,
+      "bodyText": "",
+      "screenshot": "complete-390x844.png"
+    },
+    {
+      "viewport": "360x640",
+      "pointer": "touch",
+      "oneTapOneInput": true,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "dpr": 2,
+      "backing": [
+        1220,
+        2712
+      ],
+      "logical": [
+        610,
+        1356
+      ],
+      "css": [
+        287.890625,
+        640
+      ],
+      "screenshot": "game-360x640.png"
+    },
+    {
+      "viewport": "596x1280",
+      "pointer": "touch",
+      "oneTapOneInput": true,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "dpr": 1,
+      "backing": [
+        610,
+        1356
+      ],
+      "logical": [
+        610,
+        1356
+      ],
+      "css": [
+        575.796875,
+        1280
+      ],
+      "screenshot": "game-596x1280.png"
+    },
+    {
+      "viewport": "desktop-1440x1000",
+      "pointer": "mouse",
+      "oneTapOneInput": true,
+      "activeScenes": [
+        "CrosswordGameScene"
+      ],
+      "notifyReadyCount": 1,
+      "dpr": 1,
+      "backing": [
+        610,
+        1356
+      ],
+      "logical": [
+        610,
+        1356
+      ],
+      "css": [
+        449.84375,
+        1000
+      ],
+      "screenshot": "game-desktop-1440x1000.png"
+    }
+  ],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "severexRequests": []
+}

@@ -20,9 +20,15 @@ export class StorageAdapter {
      * @param {string} storageKey - уникальный ключ для localStorage (например, 'game_progress')
      * @param {string} salt - соль для хэширования (по умолчанию из переменной окружения)
      */
-    constructor(storageKey, salt = import.meta.env.VITE_STORAGE_SALT || 'YOUR_UNIQUE_SALT') {
-        this.storageKey = getPlatformStorageKey(storageKey);
+    constructor(storageKey, salt = import.meta.env.VITE_STORAGE_SALT || 'YOUR_UNIQUE_SALT', options = {}) {
+        this.storageKey = options.exactKey ? storageKey : getPlatformStorageKey(storageKey);
         this.legacyStorageKey = getLegacyStorageKey(this.storageKey);
+        this.migrateLegacy = options.migrateLegacy !== false;
+        this.quarantineCorrupt = options.quarantineCorrupt === true;
+        this.quarantineKey = options.quarantineKey ?? `${this.storageKey}:corrupt-backup`;
+        this.maxBackupChars = options.maxBackupChars ?? 64_000;
+        this.status = 'saved';
+        this.lastError = null;
         this._inMemoryFallback = {}; // fallback при ошибках localStorage
 
         // Если соль не задана, используем дефолтную (но лучше задать в .env)
@@ -74,8 +80,9 @@ export class StorageAdapter {
 
         // 2. Если fallback пуст – загружаем из localStorage (с одноразовой миграцией
         // старого ключа без платформенного префикса)
+        let raw = null;
         try {
-            const raw = readStorageKey(this.storageKey);
+            raw = this.migrateLegacy ? readStorageKey(this.storageKey) : localStorage.getItem(this.storageKey);
             if (!raw) return {};
 
             const parsed = JSON.parse(raw);
@@ -86,6 +93,10 @@ export class StorageAdapter {
                 console.warn(
                     `[StorageAdapter] Хэш не совпадает для ключа "${this.storageKey}", данные повреждены. Сброс.`
                 );
+                if (this.quarantineCorrupt) {
+                    this.quarantine(raw, 'hash-mismatch');
+                    this.status = 'error';
+                }
                 return {};
             }
 
@@ -95,6 +106,13 @@ export class StorageAdapter {
             return data;
         } catch (e) {
             console.warn(`[StorageAdapter] Ошибка загрузки для ключа "${this.storageKey}":`, e);
+            if (raw !== null && this.quarantineCorrupt) {
+                this.quarantine(raw, 'invalid-json');
+                this.status = 'error';
+            } else if (raw === null) {
+                this.lastError = e;
+                this.status = 'memory-only';
+            }
             return {};
         }
     }
@@ -146,7 +164,11 @@ export class StorageAdapter {
                 localStorage.setItem(this.storageKey, jsonString);
                 // Если успешно, обновляем fallback
                 this._inMemoryFallback[this.storageKey] = jsonString;
+                this.status = 'saved';
+                this.lastError = null;
             } catch (storageError) {
+                this.lastError = storageError;
+                this.status = 'memory-only';
                 // Обработка ошибок localStorage (QuotaExceededError, SecurityError, и т.д.)
                 console.error(
                     `[StorageAdapter] Ошибка записи в localStorage для ключа "${this.storageKey}":`,
@@ -163,6 +185,8 @@ export class StorageAdapter {
                 }
             }
         } catch (e) {
+            this.lastError = e;
+            this.status = 'error';
             console.error(`[StorageAdapter] Ошибка сохранения для ключа "${this.storageKey}":`, e);
             // В крайнем случае сохраняем в память
             try {
@@ -172,6 +196,42 @@ export class StorageAdapter {
                 console.error(`[StorageAdapter] Не удалось сохранить даже в fallback:`, fallbackError);
             }
         }
+        return this.status;
+    }
+
+    getStatus() { return this.status; }
+
+    getRawString() {
+        try { return localStorage.getItem(this.storageKey); }
+        catch (error) { this.lastError = error; return null; }
+    }
+
+    _parseEnvelope(raw) {
+        try {
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ok: false, reason: 'invalid-envelope' };
+            const { hash, ...data } = parsed;
+            if (typeof hash !== 'string' || hash !== this._computeHash(data)) return { ok: false, reason: 'hash-mismatch' };
+            return { ok: true, data };
+        } catch { return { ok: false, reason: 'invalid-json' }; }
+    }
+
+    parseRaw(raw) { return this._parseEnvelope(raw); }
+
+    acceptExternalRaw(raw) {
+        const parsed = this._parseEnvelope(raw);
+        if (!parsed.ok) return false;
+        this.data = parsed.data;
+        this._inMemoryFallback[this.storageKey] = raw;
+        this.status = 'saved';
+        return true;
+    }
+
+    quarantine(raw, reason = 'invalid-document') {
+        try {
+            const backup = JSON.stringify({ reason, capturedAt: Date.now(), raw: String(raw).slice(0, this.maxBackupChars) });
+            localStorage.setItem(this.quarantineKey, backup);
+        } catch (error) { this.lastError = error; }
     }
 
     /**
@@ -195,7 +255,7 @@ export class StorageAdapter {
      */
     clear() {
         localStorage.removeItem(this.storageKey);
-        if (this.legacyStorageKey !== this.storageKey) {
+        if (this.migrateLegacy && this.legacyStorageKey !== this.storageKey) {
             localStorage.removeItem(this.legacyStorageKey);
         }
         delete this._inMemoryFallback[this.storageKey];
@@ -208,7 +268,13 @@ export class StorageAdapter {
      * @returns {boolean}
      */
     exists() {
-        return readStorageKey(this.storageKey) !== null;
+        try {
+            return (this.migrateLegacy ? readStorageKey(this.storageKey) : localStorage.getItem(this.storageKey)) !== null;
+        } catch (error) {
+            this.lastError = error;
+            this.status = 'memory-only';
+            return false;
+        }
     }
 
     /**
@@ -217,7 +283,7 @@ export class StorageAdapter {
      */
     getRaw() {
         try {
-            const raw = readStorageKey(this.storageKey);
+            const raw = this.migrateLegacy ? readStorageKey(this.storageKey) : localStorage.getItem(this.storageKey);
             if (!raw) return null;
             return JSON.parse(raw);
         } catch {

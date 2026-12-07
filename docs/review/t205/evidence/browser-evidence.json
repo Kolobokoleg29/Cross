@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "browser": "Chromium 158.0.8127.0 via Playwright Core",
+  "touchViewport": "390x844 DPR2",
+  "scenarios": [
+    {
+      "name": "autosave-debounce-refresh-resume",
+      "result": "pass",
+      "detail": "Mid-word input persisted after debounce; the serialized model snapshot reloaded with deep equality, including entries, quote cells, selection/caret, mistakes, lock state and model counters."
+    },
+    {
+      "name": "back-before-debounce",
+      "result": "pass",
+      "detail": "Input followed immediately by Back caused one synchronous document write; Home → Game restored the exact snapshot."
+    },
+    {
+      "name": "pagehide-before-debounce",
+      "result": "pass",
+      "detail": "Input followed by immediate page.reload caused one pagehide-flush write; the exact snapshot restored."
+    },
+    {
+      "name": "tutorial-completion-transaction",
+      "result": "pass",
+      "detail": "Touch-only tutorial completion wrote completed.rewardClaimed=true, removed the attempt and recorded levelsCompleted=1. Tutorial reward is defined as 0 coins; profile remains at 0."
+    },
+    {
+      "name": "refresh-replay-and-legacy-sentinel",
+      "result": "pass",
+      "detail": "Replay starts empty; completion, stats and coins do not duplicate. Legacy game_economy sentinel {coins:100, marker:'sentinel'} remains byte-for-byte unchanged."
+    },
+    {
+      "name": "five-home-game-home-cycles",
+      "result": "pass",
+      "detail": "Five cycles produced zero extra save writes without model changes; one active Home scene; notifyReadyCount=1. Scene lifecycle unit tests verify event listener detach/reattach."
+    },
+    {
+      "name": "desktop-physical-keyboard-save-restore",
+      "result": "pass",
+      "detail": "CDP physical Cyrillic key input saved and restored the same model snapshot at 1440x1000."
+    },
+    {
+      "name": "responsive-touch-and-mouse-smoke",
+      "result": "pass",
+      "detail": "One tap enters one letter at 360x640 DPR2 and 596x1280 DPR1 touch viewports; desktop mouse smoke at 1440x1000."
+    }
+  ],
+  "privacyChecks": {
+    "expectedAnswersAbsentFromInitialBodyAndAccessibilityTree": true,
+    "expectedAnswersAbsentFromUnrevealedAttemptSnapshot": true,
+    "legacyGameEconomyUntouched": true
+  },
+  "consoleErrors": [],
+  "externalRequests": [],
+  "severexRequests": []
+}

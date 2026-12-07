@@ -6,6 +6,8 @@ const shellMocks = vi.hoisted(() => ({
     drawButton: vi.fn(),
     drawPanel: vi.fn(),
     drawShellBackground: vi.fn(),
+    repoInstances: [],
+    nextProfile: null,
 }));
 
 vi.mock('phaser', () => ({
@@ -19,9 +21,30 @@ vi.mock('phaser', () => ({
 vi.mock('../src/scenes/crosswordShellHelpers.js', () => shellMocks);
 vi.mock('../src/game/crosswordDpi.js', () => ({ configureCrosswordCamera: vi.fn() }));
 vi.mock('../src/platform/index.js', () => ({ platform: { notifyReady: vi.fn() } }));
+vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
+    CrosswordProgressRepository: class MockProgressRepository {
+        constructor() {
+            this.profile = shellMocks.nextProfile ?? { completed: {}, attempts: {} };
+            shellMocks.nextProfile = null;
+            this.calls = { saveAttempt: vi.fn(), flush: vi.fn(() => 'saved'), completePuzzle: vi.fn(), dispose: vi.fn(), clearAttempt: vi.fn() };
+            shellMocks.repoInstances.push(this);
+        }
+        getProfile() { return this.profile; }
+        getAttempt(id) { return this.profile.attempts[id] ?? null; }
+        saveAttempt(...args) { return this.calls.saveAttempt(...args); }
+        flush(...args) { return this.calls.flush(...args); }
+        completePuzzle(...args) { return this.calls.completePuzzle(...args); }
+        clearAttempt(...args) { return this.calls.clearAttempt(...args); }
+        dispose(...args) { return this.calls.dispose(...args); }
+        getSaveStatus() { return 'saved'; }
+    },
+}));
+vi.mock('../src/game/EconomyService.js', () => ({ EconomyService: class MockEconomyService {} }));
 
 import { CrosswordHomeScene } from '../src/scenes/CrosswordHomeScene.js';
 import { CrosswordGameScene } from '../src/scenes/CrosswordGameScene.js';
+import { QuotePuzzleModel } from '../src/game/QuotePuzzleModel.js';
+import { getPuzzleById } from '../src/data/crossword-content.js';
 
 function makeHomeScene() {
     const scene = Object.create(CrosswordHomeScene.prototype);
@@ -57,11 +80,23 @@ function makeGameScene() {
 describe('restart-safe navigation guards for Phaser scene reuse', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        globalThis.window = { devicePixelRatio: 1 };
+        globalThis.window = {
+            devicePixelRatio: 1,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        };
+        globalThis.document = {
+            visibilityState: 'visible',
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        };
+        shellMocks.repoInstances.length = 0;
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         delete globalThis.window;
+        delete globalThis.document;
     });
 
     it('allows another Home → Game after the same Home scene instance is re-entered', () => {
@@ -101,6 +136,37 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         expect(game.keyboard.destroy).toHaveBeenCalledTimes(1);
     });
 
+    it('restores a valid wrong-letter attempt instead of treating model wrong-cell feedback as invalid', () => {
+        const definition = getPuzzleById('tutorial_ru');
+        const savedModel = new QuotePuzzleModel(definition);
+        savedModel.selectCell('q1', 0);
+        savedModel.inputLetter('А');
+        shellMocks.nextProfile = { completed: {}, attempts: { tutorial_ru: { snapshot: savedModel.serialize(), updatedAt: 1 } } };
+        const game = makeGameScene();
+        game.create();
+        expect(game.model.getState().entries.q1[0]).toMatchObject({ entered: 'А', wrong: true });
+        expect(game.model.getState().mistakes).toBe(1);
+        expect(game.progressRepository.calls.clearAttempt).not.toHaveBeenCalled();
+    });
+
+    it('starts a completed replay fresh and discards a structurally invalid snapshot', () => {
+        shellMocks.nextProfile = { completed: { tutorial_ru: { rewardClaimed: true } }, attempts: { tutorial_ru: { snapshot: {} } } };
+        const replay = makeGameScene();
+        replay.create();
+        expect(replay.model.getState().levelComplete).toBe(false);
+        expect(replay.model.getState().entries.q1.every(({ entered }) => entered === null)).toBe(true);
+        expect(replay.progressRepository.calls.clearAttempt).toHaveBeenCalledWith('tutorial_ru');
+
+        const definition = getPuzzleById('tutorial_ru');
+        const invalid = new QuotePuzzleModel(definition).serialize();
+        invalid.schemaVersion = 999;
+        shellMocks.nextProfile = { completed: {}, attempts: { tutorial_ru: { snapshot: invalid, updatedAt: 2 } } };
+        const recovered = makeGameScene();
+        recovered.create();
+        expect(recovered.model.getState().entries.q1.every(({ entered }) => entered === null)).toBe(true);
+        expect(recovered.progressRepository.calls.clearAttempt).toHaveBeenCalledWith('tutorial_ru');
+    });
+
     it('keeps physical Enter available while the on-screen keyboard is hidden', () => {
         const game = makeGameScene();
         game.create();
@@ -110,6 +176,68 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         expect(game.model.getState().selectedAnswerId).toBe('q1');
         game.selectNextAnswer({ physical: true });
         expect(game.model.getState().selectedAnswerId).toBe('q2');
+    });
+
+    it('debounces snapshot writes by 300 ms and flushes once on Back before shutdown', () => {
+        vi.useFakeTimers();
+        const game = makeGameScene();
+        game.create();
+        const repo = game.progressRepository;
+        game.selectAnswer('q2');
+        expect(repo.calls.saveAttempt).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(299);
+        expect(repo.calls.saveAttempt).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(1);
+        expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(1);
+        expect(repo.calls.saveAttempt.mock.calls[0][1]).toMatchObject({ selectedAnswerId: 'q2' });
+
+        game.selectAnswer('q3');
+        game.returnHome();
+        expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(2);
+        expect(repo.calls.saveAttempt.mock.calls[1][1]).toMatchObject({ selectedAnswerId: 'q3' });
+        game.handleShutdown();
+        expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(2);
+        expect(repo.calls.dispose).toHaveBeenCalledTimes(1);
+    });
+
+    it('flushes pagehide and hidden visibilitychange, then detaches lifecycle listeners', () => {
+        const game = makeGameScene();
+        game.create();
+        const repo = game.progressRepository;
+        game.selectAnswer('q2');
+        const pagehide = globalThis.window.addEventListener.mock.calls.find(([type]) => type === 'pagehide')[1];
+        pagehide();
+        expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(1);
+        game.selectAnswer('q3');
+        globalThis.document.visibilityState = 'hidden';
+        const visibility = globalThis.document.addEventListener.mock.calls.find(([type]) => type === 'visibilitychange')[1];
+        visibility();
+        expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(2);
+        game.handleShutdown();
+        expect(globalThis.window.removeEventListener).toHaveBeenCalledWith('pagehide', game.pageHideHandler);
+        expect(globalThis.document.removeEventListener).toHaveBeenCalledWith('visibilitychange', game.visibilityHandler);
+    });
+
+    it('does not accumulate persistence listeners or duplicate saves over five scene re-entries', () => {
+        vi.useFakeTimers();
+        const game = makeGameScene();
+        const repos = [];
+        for (let cycle = 0; cycle < 5; cycle += 1) {
+            game.create();
+            repos.push(game.progressRepository);
+            game.selectAnswer('q2');
+            game.returnHome();
+            game.handleShutdown();
+        }
+        expect(repos).toHaveLength(5);
+        for (const repo of repos) {
+            expect(repo.calls.saveAttempt).toHaveBeenCalledTimes(1);
+            expect(repo.calls.dispose).toHaveBeenCalledTimes(1);
+        }
+        expect(globalThis.window.addEventListener).toHaveBeenCalledTimes(5);
+        expect(globalThis.window.removeEventListener).toHaveBeenCalledTimes(5);
+        expect(globalThis.document.addEventListener).toHaveBeenCalledTimes(5);
+        expect(globalThis.document.removeEventListener).toHaveBeenCalledTimes(5);
     });
 
     it('allows another Game → Home after the same Game scene instance is re-entered', () => {

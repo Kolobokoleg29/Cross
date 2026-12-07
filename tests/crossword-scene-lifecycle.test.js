@@ -8,6 +8,7 @@ const shellMocks = vi.hoisted(() => ({
     drawShellBackground: vi.fn(),
     repoInstances: [],
     nextProfile: null,
+    nextModeTutorialSeen: true,
 }));
 
 vi.mock('phaser', () => ({
@@ -26,10 +27,14 @@ vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
         constructor() {
             this.profile = shellMocks.nextProfile ?? { completed: {}, attempts: {} };
             shellMocks.nextProfile = null;
-            this.calls = { saveAttempt: vi.fn(), flush: vi.fn(() => 'saved'), completePuzzle: vi.fn(), dispose: vi.fn(), clearAttempt: vi.fn() };
+            this.modeTutorialSeen = shellMocks.nextModeTutorialSeen;
+            shellMocks.nextModeTutorialSeen = true;
+            this.calls = { saveAttempt: vi.fn(), flush: vi.fn(() => 'saved'), completePuzzle: vi.fn(), dispose: vi.fn(), clearAttempt: vi.fn(), markModeTutorialSeen: vi.fn() };
             shellMocks.repoInstances.push(this);
         }
         getProfile() { return this.profile; }
+        hasSeenModeTutorial() { return this.modeTutorialSeen; }
+        markModeTutorialSeen(...args) { this.modeTutorialSeen = true; return this.calls.markModeTutorialSeen(...args); }
         getAttempt(id) { return this.profile.attempts[id] ?? null; }
         saveAttempt(...args) { return this.calls.saveAttempt(...args); }
         flush(...args) { return this.calls.flush(...args); }
@@ -73,6 +78,7 @@ function makeGameScene() {
     scene.drawTopBar = vi.fn();
     scene.createViews = vi.fn();
     scene.renderFromModel = vi.fn();
+    scene.showModeTutorial = vi.fn();
     scene.attachPhysicalKeyboard = vi.fn();
     return scene;
 }
@@ -134,6 +140,23 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         expect(keyboard.off).toHaveBeenCalledWith('keydown', handler);
         expect(game.quoteView.destroy).toHaveBeenCalledTimes(1);
         expect(game.keyboard.destroy).toHaveBeenCalledTimes(1);
+    });
+
+    it('gates first-use mode input until close, then persists only that mode flag', () => {
+        shellMocks.nextModeTutorialSeen = false;
+        const game = makeGameScene();
+        game.create();
+        expect(game.inputEnabled).toBe(false);
+        expect(game.canAcceptInput()).toBe(false);
+        expect(game.showModeTutorial).toHaveBeenCalledTimes(1);
+        const close = vi.fn();
+        game.modeTutorialCard = { destroy: close };
+        game.closeModeTutorial();
+        expect(close).toHaveBeenCalledTimes(1);
+        expect(game.progressRepository.calls.markModeTutorialSeen).toHaveBeenCalledWith('definition');
+        expect(game.progressRepository.hasSeenModeTutorial()).toBe(true);
+        expect(game.inputEnabled).toBe(true);
+        expect(game.canAcceptInput()).toBe(true);
     });
 
     it('restores a valid wrong-letter attempt instead of treating model wrong-cell feedback as invalid', () => {

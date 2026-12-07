@@ -46,6 +46,40 @@ describe('CrosswordProgressRepository single-document storage', () => {
         expect(storage.setItem).toHaveBeenCalledTimes(1);
     });
 
+    it('persists independent first-use flags once per mode and defaults older profiles safely', () => {
+        const repo = makeRepo({ platform: 'web' });
+        expect(repo.getProfile().modeTutorials).toEqual({});
+        expect(repo.hasSeenModeTutorial('definition')).toBe(false);
+        expect(repo.markModeTutorialSeen('definition')).toBe(true);
+        expect(repo.markModeTutorialSeen('definition')).toBe(false);
+        expect(repo.hasSeenModeTutorial('definition')).toBe(true);
+        expect(repo.hasSeenModeTutorial('synonym')).toBe(false);
+        expect(repo.markModeTutorialSeen('compose')).toBe(true);
+        expect(repo.getProfile().modeTutorials).toEqual({ definition: true, compose: true });
+        const reloaded = makeRepo({ platform: 'web' });
+        expect(reloaded.hasSeenModeTutorial('definition')).toBe(true);
+        expect(reloaded.hasSeenModeTutorial('compose')).toBe(true);
+        expect(reloaded.hasSeenModeTutorial('antonym')).toBe(false);
+
+        const legacy = reloaded.getProfile();
+        delete legacy.modeTutorials;
+        repo.adapter.data = legacy;
+        repo.adapter.save();
+        expect(repo.load().modeTutorials).toEqual({});
+    });
+
+    it('isolates development attempts from the production tutorial cursor', () => {
+        const repo = makeRepo({ platform: 'web' });
+        repo.saveAttempt('tutorial_ru', makeSnapshot());
+        const devPuzzle = { ...tutorial, id: 'dev-definition-01', devOnly: true };
+        const devModel = new QuotePuzzleModel(devPuzzle);
+        devModel.selectCell('q1', 0);
+        devModel.inputLetter('А');
+        repo.saveAttempt('dev-definition-01', devModel.serialize(), { topic: 'dev' });
+        expect(repo.getProfile().currentPuzzleByTopic).toEqual({ tutorial: 'tutorial_ru', dev: 'dev-definition-01' });
+        expect(repo.getAttempt('tutorial_ru')).not.toBeNull();
+    });
+
     it('uses safe defaults and leaves the legacy game_economy=100 sentinel untouched', () => {
         values.set('game_economy', JSON.stringify({ coins: 100 }));
         const repo = makeRepo({ platform: 'web' });

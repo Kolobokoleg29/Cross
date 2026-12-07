@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { getPuzzleById } from '../data/crossword-content.js';
+import { loadRuntimePuzzle } from '../data/crossword-runtime-content.js';
 import { QuotePuzzleModel } from '../game/QuotePuzzleModel.js';
+import { buildModeTutorialViewModel } from '../game/crosswordModeTutorials.js';
 import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
 import { EconomyService } from '../game/EconomyService.js';
 import { SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
@@ -12,6 +13,7 @@ import { QuoteView } from '../components/crossword/QuoteView.js';
 import { AnswerRowsView } from '../components/crossword/AnswerRowsView.js';
 import { CluePanel } from '../components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../components/crossword/CyrillicKeyboard.js';
+import { ModeTutorialCard } from '../components/crossword/ModeTutorialCard.js';
 
 export class CrosswordGameScene extends Phaser.Scene {
     #puzzleDefinition;
@@ -23,17 +25,30 @@ export class CrosswordGameScene extends Phaser.Scene {
 
     create() {
         this.transitionStarted = false;
-        this.inputEnabled = true;
+        this.inputEnabled = false;
         this.keyboardVisible = true;
         this.uiInputCount = 0;
+        this.modeTutorialCard = null;
         configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawTopBar();
 
-        this.#puzzleDefinition = getPuzzleById('tutorial_ru');
-        if (!this.#puzzleDefinition) {
-            throw new Error('The embedded tutorial_ru puzzle is unavailable.');
+        const requestedPuzzleId = import.meta.env.DEV
+            ? new URLSearchParams(globalThis.location?.search ?? '').get('devPuzzle')
+            : null;
+        const loaded = loadRuntimePuzzle({ puzzleId: requestedPuzzleId, dev: import.meta.env.DEV });
+        if (loaded && typeof loaded.then === 'function') {
+            loaded.then((result) => {
+                if (!this.transitionStarted) this.initializePuzzle(result);
+            });
+            return;
         }
+        this.initializePuzzle(loaded);
+    }
+
+    initializePuzzle(loaded) {
+        this.#puzzleDefinition = loaded.puzzle;
+        this.isDevFixture = loaded.isDevFixture;
         this.model = new QuotePuzzleModel(this.#puzzleDefinition);
         this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
         this.progressRepository = new CrosswordProgressRepository();
@@ -42,12 +57,38 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.attemptDirty = false;
         this.completionRecorded = false;
         this.restoreAttemptIfAvailable();
+        const canPersistModeTutorial = typeof this.progressRepository.hasSeenModeTutorial === 'function';
+        const modeTutorialPending = canPersistModeTutorial
+            && !this.progressRepository.hasSeenModeTutorial(this.#puzzleDefinition.mode);
+        this.inputEnabled = !modeTutorialPending;
         this.createViews();
         this.renderFromModel();
+        if (modeTutorialPending) this.showModeTutorial();
         this.attachPhysicalKeyboard();
         this.attachPersistenceLifecycle();
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.handleShutdown, this);
-        setShellDiagnostic({ scene: 'CrosswordGameScene', gameInputCount: 0, keyboardVisible: true });
+        setShellDiagnostic({
+            scene: 'CrosswordGameScene',
+            puzzleMode: this.#puzzleDefinition.mode,
+            devFixture: this.isDevFixture,
+            gameInputCount: 0,
+            keyboardVisible: true,
+        });
+    }
+
+    showModeTutorial() {
+        const answer = this.#puzzleDefinition.answers[0];
+        const viewModel = buildModeTutorialViewModel(this.#puzzleDefinition.mode, answer?.composeGroups ?? []);
+        this.modeTutorialCard = new ModeTutorialCard(this, viewModel, () => this.closeModeTutorial());
+    }
+
+    closeModeTutorial() {
+        if (!this.modeTutorialCard) return;
+        this.progressRepository.markModeTutorialSeen?.(this.#puzzleDefinition.mode);
+        this.modeTutorialCard.destroy();
+        this.modeTutorialCard = null;
+        this.inputEnabled = true;
+        this.renderFromModel();
     }
 
     restoreAttemptIfAvailable() {
@@ -97,7 +138,9 @@ export class CrosswordGameScene extends Phaser.Scene {
         }
         if (!this.attemptDirty || !this.progressRepository || !this.model) return this.progressRepository?.getSaveStatus?.() ?? 'saved';
         this.attemptDirty = false;
-        this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), { topic: 'tutorial' });
+        this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), {
+            topic: this.isDevFixture ? 'dev' : 'tutorial',
+        });
         return this.progressRepository.flush();
     }
 
@@ -108,6 +151,10 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (this.pendingAttemptSave !== null) {
             globalThis.clearTimeout(this.pendingAttemptSave);
             this.pendingAttemptSave = null;
+        }
+        if (this.isDevFixture) {
+            this.progressRepository.clearAttempt(this.#puzzleDefinition.id);
+            return;
         }
         this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
             mistakes: state.mistakes,
@@ -288,6 +335,8 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.answerRowsView?.destroy();
         this.cluePanel?.destroy();
         this.keyboard?.destroy();
+        this.modeTutorialCard?.destroy();
+        this.modeTutorialCard = null;
         this.statusText?.destroy();
     }
 

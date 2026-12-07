@@ -14,6 +14,7 @@ export function createCrossProfile() {
         inventory: { hints: 3, reviews: 1, fiftyFifty: 0 },
         unlocked: {},
         completed: {},
+        modeTutorials: {},
         currentPuzzleByTopic: {},
         attempts: {},
         lives: { count: 3, updatedAt: 0, mode: 'off' },
@@ -35,6 +36,10 @@ function validProfile(profile) {
         && Object.values(profile.completed).every((entry) => record(entry)
             && nonNegativeInteger(entry.completedAt) && nonNegativeInteger(entry.bestMistakes)
             && nonNegativeInteger(entry.bestTimeMs) && typeof entry.rewardClaimed === 'boolean')
+        && (profile.modeTutorials === undefined || (record(profile.modeTutorials)
+            && Object.entries(profile.modeTutorials).every(([mode, seen]) => (
+                ['definition', 'synonym', 'antonym', 'compose'].includes(mode) && typeof seen === 'boolean'
+            ))))
         && record(profile.lives) && nonNegativeInteger(profile.lives.count) && nonNegativeInteger(profile.lives.updatedAt)
         && record(profile.daily) && nonNegativeInteger(profile.daily.streak) && Array.isArray(profile.daily.claimedDates)
         && record(profile.stats) && ['solvedWords', 'mistakes', 'hintsUsed', 'reviewsUsed', 'levelsCompleted', 'totalTimeMs'].every((key) => nonNegativeInteger(profile.stats[key]))
@@ -95,6 +100,7 @@ export class CrosswordProgressRepository {
             this.profile = createCrossProfile();
         } else if (validProfile(raw)) {
             this.profile = clone(raw);
+            this.profile.modeTutorials ??= {};
         } else {
             const badRaw = this.adapter.getRawString?.();
             if (badRaw) this.adapter.quarantine?.(badRaw, 'invalid-cross-profile');
@@ -108,11 +114,27 @@ export class CrosswordProgressRepository {
     getProfile() { return clone(this.profile); }
     getAttempt(puzzleId) { return this.profile.attempts[puzzleId] ? clone(this.profile.attempts[puzzleId]) : null; }
 
+    hasSeenModeTutorial(mode) {
+        return ['definition', 'synonym', 'antonym', 'compose'].includes(mode)
+            && this.profile.modeTutorials?.[mode] === true;
+    }
+
+    markModeTutorialSeen(mode) {
+        if (!['definition', 'synonym', 'antonym', 'compose'].includes(mode) || this.hasSeenModeTutorial(mode)) return false;
+        const next = clone(this.profile);
+        next.modeTutorials ??= {};
+        next.modeTutorials[mode] = true;
+        this.#commit(next);
+        return true;
+    }
+
     saveAttempt(puzzleId, snapshot, metadata = {}) {
         if (!isPuzzleSnapshot(snapshot, puzzleId) || snapshot.levelComplete) return false;
         const next = clone(this.profile);
-        next.attempts[puzzleId] = { snapshot: clone(snapshot), updatedAt: this.now(), metadata: sanitizeMetadata(metadata) };
-        next.currentPuzzleByTopic.tutorial = puzzleId;
+        const safeMetadata = sanitizeMetadata(metadata);
+        next.attempts[puzzleId] = { snapshot: clone(snapshot), updatedAt: this.now(), metadata: safeMetadata };
+        const topic = safeMetadata.topic === 'dev' ? 'dev' : 'tutorial';
+        next.currentPuzzleByTopic[topic] = puzzleId;
         this.#commit(next);
         return true;
     }

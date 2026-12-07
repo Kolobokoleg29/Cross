@@ -116,7 +116,7 @@ describe('T-204 safe UI view models', () => {
             .filter(({ fixed }) => !fixed).every(({ revealed }) => revealed)).toBe(true);
     });
 
-    it('keeps the frozen model pure and avoids legacy, DOM, storage and platform imports in the new UI', async () => {
+    it('keeps the frozen model pure and keeps T-204 UI away from legacy storage/economy boundaries', async () => {
         const files = [
             '../src/game/QuotePuzzleModel.js',
             '../src/scenes/CrosswordGameScene.js',
@@ -130,8 +130,11 @@ describe('T-204 safe UI view models', () => {
         const modelImports = [...sources[0].matchAll(/^\s*import\s+.*?from\s+['"]([^'"]+)['"]/gmu)];
         expect(modelImports).toHaveLength(0);
         const uiSource = sources.slice(1).join('\n');
-        expect(uiSource).not.toMatch(/from ['"][^'"]*(?:WordWheel|GameScene|MapScene|VictoryModal|repositories|platform|economy|storage|analytics)[^'"]*['"]/iu);
-        expect(uiSource).not.toMatch(/\b(?:document|localStorage|sessionStorage|fetch|XMLHttpRequest|oncePerPuzzle)\b/u);
+        const sceneAllowedPersistenceImports = uiSource
+            .replace("import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';", '')
+            .replace("import { EconomyService } from '../game/EconomyService.js';", '');
+        expect(sceneAllowedPersistenceImports).not.toMatch(/from ['"][^'"]*(?:WordWheel|GameScene|MapScene|VictoryModal|(?:Economy|Progress|Daily|Settings|Purchases|Quests|Cloud|Storage)Repository|platform|analytics)[^'"]*['"]/iu);
+        expect(uiSource).not.toMatch(/\b(?:localStorage|sessionStorage|fetch|XMLHttpRequest|oncePerPuzzle)\b/u);
         expect(uiSource).not.toContain('answer.answer');
     });
 

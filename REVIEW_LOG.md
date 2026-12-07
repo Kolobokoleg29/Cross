@@ -4,6 +4,51 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-008 — T-202 changes_requested: high-DPI исправлен, повторная навигация заблокирована
+
+**Worker commit:** `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b`. **Fix base:** `a844d10508dcba02265575070bec18b58e5af6d2`. **T-202 base:** `bec76ec9330fd4b4e9d1472ce775011232f834f2`. **Result:** `changes_requested`. T-202 не accepted; T-203 остаётся заблокированным.
+
+### R-007: независимо подтверждено исправление high-DPI
+
+- `a844d105… → d55f9df2…` — один обычный fix commit, strict descendant; rebase/force-push не использовались. Полный T-202 диапазон: два commit, `git diff --check` чистый, local control docs/`.gitignore` в worker diff отсутствуют.
+- Clean isolated checkout точного worker SHA: `npm ci` — **PASS**; `npm test` — **38/38 PASS**; `npm run validate:levels` — **PASS**, 1 production tutorial + 10 dev fixtures = 11 valid puzzles; `npm run build:all` — **PASS** Yandex/VK/OK/Web. Пять существующих dev-tree advisories и Vite chunk warning не изменились.
+- Chromium, 390×844 DPR2: `canvas.width/height = 1220×2712`, WebGL drawing buffer `1220×2712`, CSS `379.671875×844`, offset `(5,0)`, логический `gameSize = 610×1356`, camera viewport `1220×2712`, zoom `2`, world view `(0,0)–(610,1356)`.
+- Desktop 1440×1000 DPR2: backing/WebGL `1220×2712`, CSS `449.84375×1000`, offset `(495,0)`, та же логическая камера. CTA pointer world: mobile `(305,1161.99999)`, desktop `(303.7499,1160.736)`; целевая логическая точка `(305,1162)`, отклонение desktop около 1.3 px из-за CSS pixel quantization. Back target также попадает в `(76,84)` в пределах 2 logical px.
+- Home → Game → Back → Home один цикл проходит, активна одна сцена, `notifyReadyCount = 1`, Console/page errors = 0, third-party/SEVEREX requests = 0. DPR1 390×844 regression проходит. Отдельно проверен production web build: фактический backing/WebGL buffer также `1220×2712`, CSS `379.671875×844`, внешних запросов нет.
+- Delayed Yandex SDK: игра в итоге доходит до Home с `platformInit = "timeout"`, preload complete, `notifyReadyCount = 1`, без page/console errors и SEVEREX requests. В headless SwiftShader DPR2 это заняло около 10.1 s; это runtime fallback evidence, не benchmark реального устройства.
+- Evidence: `docs/review/t202-controller-r008.json`, `docs/review/t202-controller-r008-runtime.json`.
+
+**R-007 закрыт:** требовался настоящий high-DPI backing store при логических координатах 610×1356, FIT и корректном input mapping. Эта часть теперь подтверждена независимо.
+
+### Новый blocking defect: после Back Home не открывает Game повторно
+
+Расширенный runtime check выявил дефект, не покрытый одним циклом R-007. Phaser повторно использует scene instances, а `transitionStarted` инициализируется только в constructor и не сбрасывается при повторном `create()`:
+
+- `src/scenes/CrosswordHomeScene.js`: `create()` строки 16–17 не сбрасывает флаг; `openGame()` строки 136–140 навсегда видит `true` после первого перехода.
+- `src/scenes/CrosswordGameScene.js`: аналогично `create()` строки 13–14 и `returnHome()` строки 69–73. Даже если исправить только Home, следующий Back из Game останется заблокированным.
+
+Фактические состояния Chromium 390×844 DPR2:
+
+```text
+initial Home:       active=Home, homeFlag=false, gameFlag=false
+first Game:         active=Game, homeFlag=true,  gameFlag=false
+returned Home:      active=Home, homeFlag=true,  gameFlag=true
+second Play tap:    active=Home, homeFlag=true,  gameFlag=true  -> переход не произошёл
+```
+
+Tutorial card → Game → Back также не восстанавливает флаги. Rapid repeated input проверку не проходит, потому что повторный пользовательский переход после возврата игнорируется; защита от дублей не должна превращаться в постоянную блокировку навигации.
+
+### Требуемое исправление
+
+1. Сбрасывать `transitionStarted` при каждом входе в `create()` в `CrosswordHomeScene` и `CrosswordGameScene` либо применить эквивалентный restart-safe guard. Не менять механику/экономику/T-203.
+2. Добавить regression coverage именно на повторный вход в те же scene instances; source-only assertion недостаточен.
+3. Runtime evidence: минимум два полных цикла Home → Game → Back → Home через CTA, tutorial card → Game, rapid repeated input без дублей, `notifyReadyCount = 1`, одна активная сцена.
+4. Повторить DPR2 390×844 и desktop 1440×1000: backing `1220×2712`, FIT/centering, camera/pointer mapping; сохранить исправленный R-007.
+5. Повторить clean `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all` и blocked Yandex SDK timeout.
+6. Продолжать обычным fix commit от `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b`; **без rebase/force-push и без начала T-203**. После accepted контролёр отдельно интегрирует T-202 в control; до этого merge в `main` запрещён.
+
+**Следующее действие:** worker публикует fix повторной навигации; контролёр повторяет R-008 reentry и R-007 regression checks.
+
 ## 07.12.2026 — R-007 — T-202 changes_requested: high-DPI не реализован
 
 **Worker commit:** `a844d10508dcba02265575070bec18b58e5af6d2`. **Base:** `bec76ec9330fd4b4e9d1472ce775011232f834f2`. **Result:** `changes_requested`. T-202 не accepted; T-203 остаётся заблокированным.

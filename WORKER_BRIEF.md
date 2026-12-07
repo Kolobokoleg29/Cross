@@ -1,20 +1,34 @@
 # Активное задание T-202 — Portrait shell и новый scene graph
 
-**Статус:** 🔄 changes_requested (R-007). Worker commit `a844d10508dcba02265575070bec18b58e5af6d2` не принят из-за high-DPI. T-203 запрещён.
+**Статус:** 🔄 changes_requested (R-008). Worker commit `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b` исправил high-DPI из R-007, но не принят из-за блокировки повторной навигации. T-203 запрещён.
 
 ## Обязательный fix для текущего T-202
 
-Продолжай от текущего worker HEAD обычным fix commit; **не делай rebase/force-push и не требуй нового fast-forward**. Детали — R-007.
+Продолжай от текущего worker HEAD `d55f9df2c4091029b96616cb9bf9b3df7e46ec9b` обычным fix commit; **не делай rebase/force-push и не требуй нового fast-forward**. R-007 high-DPI принят по фактическому backing store; не ломай его. Детали — R-008.
 
-**Дефект:** top-level Phaser `resolution` не меняет реальный backing store. В независимом Chromium при DPR2 `canvas.width/height` остаётся 610×1356, хотя diagnostics показывает `resolution: 2`. Нужно реализовать настоящий high-DPI режим, а не только отображение числа.
+**Blocking defect:** после `Home → Game → Back → Home` повторный CTA `Играть` игнорируется. Phaser повторно использует scene instances, но `transitionStarted` задан только в constructor:
+
+- `CrosswordHomeScene.create()` не сбрасывает флаг; после первого перехода `openGame()` всегда выходит по `if (this.transitionStarted) return`.
+- `CrosswordGameScene.create()` тоже не сбрасывает флаг; после первого Back перестанет работать `returnHome()`.
+
+Controller runtime на exact worker SHA:
+
+```text
+initial Home:     homeFlag=false, gameFlag=false
+first Game:       homeFlag=true,  gameFlag=false
+returned Home:    homeFlag=true,  gameFlag=true
+second Play tap:  остаётся Home; оба флага true
+```
+
+**Минимальное исправление:** сбрасывать `transitionStarted` в начале `create()` обеих сцен либо использовать эквивалентный restart-safe guard. Не переносить логику в T-203.
 
 **Для повторной приёмки:**
 
-1. High-DPI backing store + прежние логические координаты 610×1356, корректные FIT и pointer mapping.
-2. Regression test/runtime check, который падает на текущем поведении и проверяет реальные `canvas.width/height` vs CSS size/DPR.
-3. Evidence минимум 390×844 DPR2 и desktop DPR2: Home/Game/Back, input не смещён, clipping отсутствует.
-4. Повторные `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, blocked SDK timeout.
-5. Остальной scope без изменений; T-203+ не начинать.
+1. Regression test/runtime check на повторный вход в те же scene instances; source-only assertion недостаточен.
+2. Минимум два полных цикла Home → Game → Back → Home через CTA, tutorial card → Game, rapid repeated input без дублей, одна активная сцена и `notifyReadyCount = 1`.
+3. Повторить DPR2 390×844 и desktop 1440×1000: backing/WebGL `1220×2712`, logical `610×1356`, FIT/centering и camera/pointer mapping без offset.
+4. Повторные clean `npm ci`, `npm test`, `npm run validate:levels`, `npm run build:all`, blocked Yandex SDK timeout.
+5. Остальной scope без изменений; T-203+ не начинать. После accepted контролёр отдельно интегрирует T-202 в control.
 
 ## Исходное условие старта (выполнено)
 
@@ -62,7 +76,7 @@ T-201 принят и интегрирован, worker выполнил fast-for
 - При blocked/failed SDK и network игра всё равно доходит до Home; CTA не требует SDK.
 - Нет внешних SEVEREX/reference calls, консольных ошибок, бесконечных loader.
 - Desktop показывает portrait frame без растяжения. Проверить 360×640, 390×844, 596×1280 и desktop portrait.
-- Touch/mouse не должны вызывать двойные scene transitions.
+- Touch/mouse не должны вызывать двойные scene transitions. Навигация Home → Game → Back → Home должна повторяться минимум два цикла подряд на тех же scene instances; rapid repeated input не должен ни дублировать переходы, ни блокировать последующие.
 
 ## Разрешённые изменения
 

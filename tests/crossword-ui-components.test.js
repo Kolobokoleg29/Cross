@@ -5,8 +5,8 @@ import { CyrillicKeyboard } from '../src/components/crossword/CyrillicKeyboard.j
 import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.js';
 
 class MockDisplayObject {
-    constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '') {
-        Object.assign(this, { kind, x, y, width, height, text, handlers: {}, destroyed: false });
+    constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '', style = {}) {
+        Object.assign(this, { kind, x, y, width, height, text, style, handlers: {}, destroyed: false });
     }
     fillStyle() { return this; }
     fillRoundedRect() { return this; }
@@ -32,8 +32,8 @@ function createMockScene() {
             scene.graphics.push(object);
             return object;
         },
-        text: (x, y, text) => {
-            const object = new MockDisplayObject('text', x, y, 0, 0, text);
+        text: (x, y, text, style = {}) => {
+            const object = new MockDisplayObject('text', x, y, 0, 0, text, style);
             scene.texts.push(object);
             return object;
         },
@@ -103,6 +103,24 @@ describe('T-204 Phaser UI components', () => {
         firstKey.emit('pointerup');
         expect(onLetter).toHaveBeenCalledTimes(1);
         expect(onLetter).toHaveBeenCalledWith('Й');
+    });
+
+    it('overrides prior wrong/correct key status with disabled styling and blocks callbacks', () => {
+        const scene = createMockScene();
+        const onLetter = vi.fn();
+        const keyboard = new CyrillicKeyboard(scene, { onLetter, onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn() });
+        keyboard.render(modelState, { disabledLetters: ['В', 'Г'] });
+        const zones = scene.zones.filter(({ width }) => width === 41);
+        const indexOf = (letter) => ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'].join('').indexOf(letter);
+        for (const letter of ['В', 'Г']) {
+            const keyIndex = indexOf(letter);
+            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#718098');
+            zones[keyIndex].emit('pointerup');
+        }
+        expect(onLetter).not.toHaveBeenCalled();
+        zones[indexOf('Ц')].emit('pointerup');
+        expect(onLetter).toHaveBeenCalledOnce();
+        expect(onLetter).toHaveBeenCalledWith('Ц');
     });
 
     it('keyboard hide/show and backspace/enter controls have one pointerup action each', () => {

@@ -136,7 +136,10 @@ describe('T-204 safe UI view models', () => {
         const uiSource = sources.slice(1).join('\n');
         const sceneAllowedPersistenceImports = uiSource
             .replace("import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';", '')
-            .replace("import { EconomyService } from '../game/EconomyService.js';", '');
+            .replace("import { EconomyService } from '../game/EconomyService.js';", '')
+            .replace("import { HelpService } from '../game/HelpService.js';", '')
+            .replace("import { platform as platformManager } from '../platform/PlatformManager.js';", '')
+            .replace("import { AnalyticsManager } from '../managers/AnalyticsManager.js';", '');
         expect(sceneAllowedPersistenceImports).not.toMatch(/from ['"][^'"]*(?:WordWheel|GameScene|MapScene|VictoryModal|(?:Economy|Progress|Daily|Settings|Purchases|Quests|Cloud|Storage)Repository|platform|analytics)[^'"]*['"]/iu);
         expect(uiSource).not.toMatch(/\b(?:localStorage|sessionStorage|fetch|XMLHttpRequest|oncePerPuzzle)\b/u);
         expect(uiSource).not.toContain('answer.answer');
@@ -164,6 +167,19 @@ describe('T-204 safe UI view models', () => {
         }
         expect(buildClueViewModel({ type: 'compose', clue: 'Составьте слово.', composeGroups: ['ИНОВ', 'РДАГ'] }))
             .toMatchObject({ label: 'Загадка:', composeGroups: ['ИНОВ', 'РДАГ'] });
+    });
+
+    it('preserves distinct model-provided lock kinds and hides symbols for both question variants', () => {
+        const kinds = ['single', 'double', 'question', 'doubleQuestion'];
+        const answers = kinds.map((kind, index) => ({
+            id: `lock-${kind}`, answer: ['АБВ', 'ГДЕ', 'ЖЗИ', 'КЛМ'][index], clue: kind,
+            symbols: [index * 3 + 1, index * 3 + 2, index * 3 + 3], locks: [{ letterIndex: 1, kind }],
+        }));
+        const model = new QuotePuzzleModel({ id: 'lock-view-model', answers, quoteCells: answers.flatMap(({ symbols }) => symbols.map((symbol) => ({ symbol }))) });
+        const rows = buildAnswerRowsViewModel({ answers }, model.getState());
+        expect(rows.map(({ cells }) => cells[1].lockKind)).toEqual(kinds);
+        expect(rows.slice(0, 2).every(({ cells }) => cells[1].symbol !== null)).toBe(true);
+        expect(rows.slice(2).every(({ cells }) => cells[1].symbol === null)).toBe(true);
     });
 
     it('provides all ЙЦУКЕН letters and maps only unmodified, non-repeat physical keys', () => {

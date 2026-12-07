@@ -190,6 +190,39 @@ export class CrosswordProgressRepository {
         return result;
     }
 
+    applyInventoryOperation({ operationId, item, snapshot, metadata = {} } = {}) {
+        if (!validOperationId(operationId) || !['hints', 'reviews', 'fiftyFifty'].includes(item)) return { ok: false, code: 'invalid-operation' };
+        const duplicate = this.profile.processedOperations[operationId];
+        if (duplicate) return { ...clone(duplicate), duplicate: true };
+        if (this.profile.inventory[item] < 1) return { ok: false, code: 'insufficient-items' };
+        if (!isPuzzleSnapshot(snapshot, snapshot?.puzzleId)) return { ok: false, code: 'invalid-snapshot' };
+        const next = clone(this.profile);
+        next.inventory[item] -= 1;
+        if (!snapshot.levelComplete) {
+            const safeMetadata = sanitizeMetadata(metadata);
+            next.attempts[snapshot.puzzleId] = { snapshot: clone(snapshot), updatedAt: this.now(), metadata: safeMetadata };
+            next.currentPuzzleByTopic[safeMetadata.topic === 'dev' ? 'dev' : 'tutorial'] = snapshot.puzzleId;
+        }
+        const result = { ok: true, code: 'inventory-consumed', item, quantity: next.inventory[item] };
+        if (!this.#recordOperation(next, operationId, result)) return { ok: false, code: 'operation-journal-full' };
+        this.#commit(next);
+        return result;
+    }
+
+    grantInventory({ operationId, item, quantity = 1 } = {}) {
+        if (!validOperationId(operationId) || !['hints', 'reviews', 'fiftyFifty'].includes(item)
+            || !Number.isSafeInteger(quantity) || quantity < 1) return { ok: false, code: 'invalid-operation' };
+        const duplicate = this.profile.processedOperations[operationId];
+        if (duplicate) return { ...clone(duplicate), duplicate: true };
+        const next = clone(this.profile);
+        if (!Number.isSafeInteger(next.inventory[item] + quantity)) return { ok: false, code: 'invalid-amount' };
+        next.inventory[item] += quantity;
+        const result = { ok: true, code: 'inventory-granted', item, quantity: next.inventory[item] };
+        if (!this.#recordOperation(next, operationId, result)) return { ok: false, code: 'operation-journal-full' };
+        this.#commit(next);
+        return result;
+    }
+
     transact({ operationId, type, amount = 0, item = null, quantity = 1 } = {}) {
         if (!validOperationId(operationId) || !['reward', 'spend', 'buy', 'refund'].includes(type)) return { ok: false, code: 'invalid-operation' };
         const duplicate = this.profile.processedOperations[operationId];

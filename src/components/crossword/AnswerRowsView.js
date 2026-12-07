@@ -74,8 +74,13 @@ function drawAnswerCell(scene, objects, cell, x, y, width, onSelectCell) {
     let border = 0x596782;
     let letterColor = '#f6f4ee';
     if (cell.locked) {
-        fill = 0x171f30;
-        border = 0x718099;
+        const palette = {
+            single: [0x202b3c, 0x8393ad],
+            double: [0x29243b, 0xb59be8],
+            question: [0x3a3020, 0xf0c96c],
+            doubleQuestion: [0x3b2634, 0xf08cb2],
+        };
+        [fill, border] = palette[cell.lockKind] ?? [0x171f30, 0x718099];
     } else if (cell.wrong) {
         fill = 0x512c38;
         border = 0xf07878;
@@ -96,7 +101,7 @@ function drawAnswerCell(scene, objects, cell, x, y, width, onSelectCell) {
     graphics.fillRoundedRect(x - width / 2, y - height / 2 - 3, width, height, 7);
     graphics.lineStyle(cell.caret ? 2.5 : 1.5, border, 1);
     graphics.strokeRoundedRect(x - width / 2, y - height / 2 - 3, width, height, 7);
-    if (cell.locked) drawLock(graphics, x, y - 3, border);
+    if (cell.locked) drawLock(graphics, x, y - 3, border, cell.lockKind);
     objects.push(graphics);
 
     if (!cell.locked && cell.entered !== null) {
@@ -120,10 +125,25 @@ function drawAnswerCell(scene, objects, cell, x, y, width, onSelectCell) {
     objects.push(cellZone);
 }
 
-function drawLock(graphics, x, y, color) {
-    graphics.lineStyle(1.5, color, 0.9);
+function drawLock(graphics, x, y, color, kind) {
+    graphics.lineStyle(1.5, color, 0.95);
+    if (kind === 'question' || kind === 'doubleQuestion') {
+        graphics.strokeCircle(x, y, 7);
+        graphics.fillStyle(color, 1);
+        graphics.fillRect(x - 1.5, y - 1.5, 3, 3);
+        graphics.fillRect(x - 0.8, y - 5, 1.6, 3);
+        if (kind === 'doubleQuestion') {
+            graphics.strokeRect(x - 8, y + 7, 16, 2);
+            graphics.strokeRect(x - 6, y + 10, 12, 2);
+        }
+        return;
+    }
     graphics.strokeRoundedRect(x - 4, y - 2, 8, 7, 2);
     graphics.strokeCircle(x, y - 3, 3);
+    if (kind === 'double') {
+        graphics.strokeCircle(x - 5, y - 3, 3);
+        graphics.strokeCircle(x + 5, y - 3, 3);
+    }
 }
 
 function drawPanel(scene, objects, x, y, width, height) {

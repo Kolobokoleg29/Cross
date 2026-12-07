@@ -140,9 +140,9 @@ export class BasePlatformAdapter {
         if (onCloseCallback) onCloseCallback();
     }
 
-    showRewardedVideo(onRewardCallback, onCloseCallback) {
-        // Web/fallback: награда доступна локально, если SDK нет.
-        if (onRewardCallback) onRewardCallback();
+    showRewardedVideo(_onRewardCallback, onCloseCallback, onErrorCallback) {
+        // Base adapters cannot confirm an ad view; absence of a native implementation is failure.
+        if (onErrorCallback) onErrorCallback(new Error('Rewarded ads are unavailable on this platform.'));
         if (onCloseCallback) onCloseCallback();
     }
 

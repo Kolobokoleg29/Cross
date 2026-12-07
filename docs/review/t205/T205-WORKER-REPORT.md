@@ -4,7 +4,7 @@
 **Control base SHA:** `95f05ceb0c3ee7e8acb15ebbdbdc61c5ba377c25`.
 **Worker implementation + evidence SHA:** `59e1716148b695b46db51485f975281c02951fe2`.
 **Implementation commits:** `06195ef` (`T-205 add local progress and economy transactions`), `52156c8` (`T-205 report quarantine status accurately`), `59e1716` (final browser evidence).
-**Report SHA:** the report is published in a separate ordinary commit after this implementation/evidence SHA; the publication SHA is included in the final handoff. The report's first-publication SHA will be recorded here by the follow-up metadata commit.
+**Report publication SHA:** `df732747352c0b1661e089d7feda0e691ef6e37b` (first ordinary report commit). The final report revision also includes this SHA; its own commit SHA is reported in the publish handoff.
 
 ## Synchronization and ancestry
 

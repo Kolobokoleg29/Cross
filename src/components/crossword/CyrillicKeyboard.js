@@ -38,7 +38,8 @@ export class CyrillicKeyboard {
         });
 
         const keyState = collectKeyState(state, keyStates);
-        for (const letter of disabledLetters) if (!keyState.has(letter)) keyState.set(letter, 'disabled');
+        // Exclusion is authoritative even when another answer previously marked this key wrong/correct.
+        for (const letter of disabledLetters) keyState.set(letter, 'disabled');
         const keyWidth = 41;
         const keyGap = 3;
         const rowY = [zone.y - 56, zone.y - 22, zone.y + 12];

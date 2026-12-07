@@ -51,3 +51,10 @@
 - Влияние на задачи: T-XXX ...
 - Статус: принято / отклонено / отложено
 ```
+
+## 07.12.2026 — T-201 accepted, T-202 assigned
+
+- **Review:** независимая проверка worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`: clean `npm ci`, 27/27 tests, validator 11 valid puzzles, `npm run build:all` PASS.
+- **Решение:** T-201 `accepted` (R-004); это content foundation, не готовая игра. T-202 назначен (R-005), следующее задание — portrait shell/new scene graph.
+- **Неблокирующие риски:** dev tree audit имеет 5 advisories, production-only audit 0; отдельная dependency assessment назначена в T-212. Reference assets остаются `reference-only-unverified` до legal approval/replacement.
+- **Граница:** T-203+ не начинать до accepted T-202. Контролёр реализацию не пишет.

@@ -20,10 +20,11 @@
 
 ## Текущее назначение
 
-- **T-201 — 📌 assigned.** Полное рабочее задание: `WORKER_BRIEF.md`. Worker начинает реализацию после синхронизации с control HEAD, содержащим эту запись.
-- Scope только T-201; T-202+ запрещены до controller acceptance.
-- Локальные старые документы и `.gitignore` вне опубликованного коммита не включать в T-201. Worker коммитит только файлы задания; случайные/личные изменения оставить вне коммита.
-- T-202+ — backlog до accepted T-201. T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker.
+- **T-201 — ✅ accepted** по R-004 (worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`). Это принятый foundation, не готовая игра.
+- **T-202 — 📌 assigned.** Полное рабочее задание: `WORKER_BRIEF.md`; historical T-201 brief сохранён в `WORKER_BRIEF_T-201.md`. Worker начинает после fast-forward на control HEAD, содержащий R-004/R-005 и это назначение.
+- Scope только T-202; T-203+ запрещены до controller acceptance.
+- Локальные старые документы и `.gitignore` вне опубликованного коммита не включать в T-202. Worker коммитит только файлы задания.
+- T-206B может готовиться параллельно после accepted T-201, если контролёр назначит отдельного content worker; текущий worker продолжает последовательный P0 scope.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -33,20 +34,20 @@
 
 ## T-201 — Evidence contract, tutorial fixture, content schema/validator
 
-**Зависимости:** control HEAD с аудитом. **Приоритет:** P0. **Статус:** 📋 готово к назначению.
+**Зависимости:** control HEAD с аудитом. **Приоритет:** P0. **Статус:** ✅ accepted (R-004).
 
 Сделать:
 
-- [ ] Добавить тестовую инфраструктуру: `vitest` как devDependency (совместимый с Vite 5), `npm test`, `npm run test:watch`; в `package.json` добавить `"type": "module"`. Разрешено снять `package-lock.json` с ignore и закоммитить lockfile для воспроизводимости.
-- [ ] Добавить `scripts/validate-crossword-content.mjs` и npm script `validate:levels`; команды обязаны работать без браузера и Phaser.
-- [ ] Создать чистый `src/game/QuoteContentValidator.js`, schema/loader для `src/data/crossword-content.json`; формат/правила — `GAME_SPEC.md` §5 + `PROJECT_AUDIT.md` §6.
-- [ ] Создать `src/data/crossword-content.json` с точным `tutorial_ru` из `reference/apk/tutorial-content-ru.json`: цитата `правила игры`, 4 Q/A, сообщение завершения. Tutorial reward = 0 (наше решение), source = embedded tutorial.
-- [ ] Реализовать явный числовой symbol map. Для tutorial использовать карту из `REFERENCE_ANALYSIS.md`; validator должен доказать `answers ↔ quote`.
-- [ ] Добавить test fixtures для 4 типов: definition, synonym, antonym, compose; минимум 2 кейса каждого типа, включая `ИНОВ + РДАГ = ВИНОГРАД` и `АБА + РЖУ = АБАЖУР`. Fixtures лежат в `tests/fixtures/`, не в production progression.
-- [ ] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, letter→different codes, missing quote cells, normalization `Ё/Е` и post-normalization conflict, compose multiset, invalid locks, autoplay all puzzles.
-- [ ] Добавить `src/data/crossword-assets.js` и `public/assets/crossword/manifest.json`: whitelist нейтральных UI-источников из `reference/apk/selected-assets/`, SHA/provenance/license status; скопировать только реально нужные P0 assets. Логотипы/фактовые иллюстрации референса не копировать.
-- [ ] `docs/CONTENT_IMPORT.md`: что извлечено из APK, что отсутствует, authored content plan, количество пазлов/ответов/символов, известные ограничения.
-- [ ] Удалить/исправить старые ссылки и скрипты, предполагающие `reference/apk/streaming-assets/levels/`; не создавать converter для несуществующих файлов.
+- [x] Добавить тестовую инфраструктуру: `vitest` как devDependency (совместимый с Vite 5), `npm test`, `npm run test:watch`; в `package.json` добавить `"type": "module"`. Разрешено снять `package-lock.json` с ignore и закоммитить lockfile для воспроизводимости.
+- [x] Добавить `scripts/validate-crossword-content.mjs` и npm script `validate:levels`; команды обязаны работать без браузера и Phaser.
+- [x] Создать чистый `src/game/QuoteContentValidator.js`, schema/loader для `src/data/crossword-content.json`; формат/правила — `GAME_SPEC.md` §5 + `PROJECT_AUDIT.md` §6.
+- [x] Создать `src/data/crossword-content.json` с точным `tutorial_ru` из `reference/apk/tutorial-content-ru.json`: цитата `правила игры`, 4 Q/A, сообщение завершения. Tutorial reward = 0 (наше решение), source = embedded tutorial.
+- [x] Реализовать явный числовой symbol map. Для tutorial использовать карту из `REFERENCE_ANALYSIS.md`; validator должен доказать `answers ↔ quote`.
+- [x] Добавить test fixtures для 4 типов: definition, synonym, antonym, compose; минимум 2 кейса каждого типа, включая `ИНОВ + РДАГ = ВИНОГРАД` и `АБА + РЖУ = АБАЖУР`. Fixtures лежат в `tests/fixtures/`, не в production progression.
+- [x] Добавить `tests/content-validator.test.js`: duplicate IDs, unknown symbol, code→different letters, letter→different codes, missing quote cells, normalization `Ё/Е` и post-normalization conflict, compose multiset, invalid locks, autoplay all puzzles.
+- [x] Добавить `src/data/crossword-assets.js` и `public/assets/crossword/manifest.json`: whitelist нейтральных UI-источников из `reference/apk/selected-assets/`, SHA/provenance/license status; скопировать только реально нужные P0 assets. Логотипы/фактовые иллюстрации референса не копировать.
+- [x] `docs/CONTENT_IMPORT.md`: что извлечено из APK, что отсутствует, authored content plan, количество пазлов/ответов/символов, известные ограничения.
+- [x] Удалить/исправить старые ссылки и скрипты, предполагающие `reference/apk/streaming-assets/levels/`; не создавать converter для несуществующих файлов.
 
 **Критерии приёмки:**
 
@@ -67,7 +68,7 @@
 
 ## T-202 — Portrait shell and new scene graph
 
-**Зависимости:** accepted T-201. **Приоритет:** P0.
+**Зависимости:** accepted T-201. **Приоритет:** P0. **Статус:** 📌 assigned (R-005).
 
 Сделать:
 
@@ -325,6 +326,7 @@
 
 Сделать:
 - [ ] CI/script: `npm test`, `npm run validate:levels`, `npm run build:all`; clean install (`npm ci` при закоммиченном lockfile, иначе `npm install`), instructions.
+- [ ] Dependency risk assessment: зафиксировать production/dev `npm audit`, не использовать `audit fix --force` без review; оценить безопасный upgrade Vite/Vitest с regression tests. T-201 baseline: dev tree 5 advisories, production tree 0; `@vitest/ui` не установлен.
 - [ ] Integration: tutorial + all content autoplay, 4 types, save/restore, rewards, hint/review/locks/50-50, daily/lives if enabled.
 - [ ] Web/VK/OK/Yandex boot smoke: SDK unavailable, init reject, ad fail/skip/reward, storage unavailable.
 - [ ] Verify dynamic SDK loading, ready calls, audio pause, no third-party SEVEREX request, no secrets in dist.

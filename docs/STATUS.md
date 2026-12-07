@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 официально назначен:** worker синхронизируется с control HEAD, содержащим R-003, и публикует implementation commit. T-202+ заблокированы до приёмки.
+Управление подготовлено. Reference APK/video и базовый проект изучены; готовы `PROJECT_AUDIT.md`, `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `WORKER_BRIEF.md`, `REVIEW_LOG.md`. Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201 принят** по R-004: validator, tutorial, test infrastructure и asset manifest. **T-202 назначен** по R-005: portrait shell/new scene graph. Игровой P0 ещё не готов; T-203+ заблокированы до приёмки T-202.
 
 ### Факты, изменившие план
 
@@ -18,12 +18,13 @@
 
 | Задача | Статус | Следующее действие |
 |---|---|---|
-| T-201: content schema, tutorial fixture, validator, asset manifest | 📌 assigned / ⛔ worker implementation pending | Worker fast-forward до control HEAD с R-003, затем implementation commit и отчёт по `WORKER_BRIEF.md` |
-| T-202–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
+| T-201: content schema, tutorial fixture, validator, asset manifest | ✅ accepted (R-004) | Worker commit `07a0b82`; 27/27 tests, 11 valid puzzles, build:all PASS |
+| T-202: portrait shell/new scene graph | 📌 assigned (R-005) | Worker fast-forward на control HEAD с назначением, затем implementation commit/runtime evidence |
+| T-203–T-209: P0 playable | 🔲 backlog | Назначаются последовательно после accepted предыдущей |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
-**Последняя проверка:** `arena/b13eadef-cross` опубликована, HEAD `30b49ce` совпадает с control HEAD; implementation diff пустой. Worker изучил задание и задал два вопроса по validator; контролёр зафиксировал ответы в `REVIEW_LOG.md` R-002. Реализация не начата.
+**Последняя проверка:** T-201 worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04` независимо проверен на clean checkout: `npm ci`, 27/27 tests, validator 11 valid puzzles, `build:all` PASS. Детали и non-blocking dependency/license notes — `REVIEW_LOG.md` R-004. T-202 назначен, но его реализация ещё не принята.
 
 ## Что сохраняем из прежней работы
 
@@ -37,14 +38,14 @@
 1. Исследовать APK/видео, зафиксировать механику и неопределённости. ✅
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
-4. Ожидать worker commit T-201, затем review/test/fixes или acceptance.
-5. Последовательно принять P0, достичь M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
+5. Назначить и принять T-202 portrait shell, затем последовательно T-203…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 
 | Риск | Влияние | Митигация |
 |---|---|---|
-| Worker branch ещё не опубликована | Реализация/ревью не начались | Контролёр проверяет повторно; до commit статус BLOCKED |
+| Dev dependency advisories (Vitest/Vite 5) | Локальный test/dev tooling risk | Production audit 0; не запускать `audit fix --force` в feature tasks; отдельная оценка в T-212 |
 | В APK нет production уровней | Нечего автоматически конвертировать | Authored/licensed 12+ пазлов, validator и autoplay в T-201/T-206B |
 | Права на extracted assets не подтверждены | Нельзя безопасно публиковать | Provenance manifest; own brand; asset replacement до релиза |
 | Live VK/OK требуют HTTPS/кабинеты/legal | Нельзя проверить iframe, payments, модерацию | Сначала Web/offline P0; T-103/T-104 остаются BLOCKED |
@@ -56,7 +57,8 @@
 - `REFERENCE_ANALYSIS.md` — фактический разбор APK/MP4, evidence/unknowns.
 - `GAME_SPEC.md` — механика, UX, контент, экономика, архитектура, P0/P1/P2.
 - `TASKS.md` — новый worker backlog T-201…T-213 и legacy-задачи.
-- `WORKER_BRIEF.md` — активное задание T-201 для сотрудника.
+- `WORKER_BRIEF.md` — активное задание T-202 для сотрудника.
+- `WORKER_BRIEF_T-201.md` — историческое принятое задание T-201.
 - `ACCEPTANCE.md` — матрица приёмки и stop-условия.
 - `REVIEW_LOG.md` — журнал проверки worker commits.
 

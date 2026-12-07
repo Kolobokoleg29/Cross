@@ -4,6 +4,40 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-005 — T-202 assigned
+
+**Решение:** `T-202 = ASSIGNED` после accepted T-201. Активное задание переписано в `WORKER_BRIEF.md`; T-201 brief сохранён как `WORKER_BRIEF_T-201.md`. Scope: только portrait shell/new scene graph. T-203+ остаются запрещены до accepted T-202.
+
+**Обязательный старт:** worker fast-forward на control HEAD, который содержит R-004/R-005; без force-push; локальные старые документы/`.gitignore` не включать. Evidence: 4 viewport screenshots, Home/Game shell/back, blocked SDK/network, один `notifyReady()` после Home, Console/Network, tests/validator/build all.
+
+## 07.12.2026 — R-004 — T-201 accepted
+
+**Commit:** `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`. **Base:** `bad9ebddcdb3732eb5cb567e338fc858d28c2ce1`. **Result:** `accepted` (с неблокирующими заметками ниже).
+
+Проверено независимо на clean detached checkout/clean `npm ci`:
+
+- worker/base SHA совпадают с отчётом; worker commit один, `git diff --check` чистый;
+- в diff только T-201 files; `src/scenes`, `src/components`, `src/platform`, legacy repositories/economy и активный UI не изменены;
+- `npm test`: **27/27 PASS**;
+- `npm run validate:levels`: **PASS**, production tutorial + 10 dev fixtures = 11 valid puzzles. Единственный warning — ожидаемый `UNUSED_DEV_SYMBOL` для явного dev-only `allowUnusedSymbols`;
+- `npm run build:all`: **PASS** Yandex/VK/OK/Web. Vite warning о крупном legacy chunk (~1.6 MB) остаётся, но сборки успешны;
+- tutorial сверен с `reference/apk/tutorial-content-ru.json`; strict map/quote/source/reward 0/completion подтверждены;
+- compose fixtures содержат `ИНОВ + РДАГ` и `АБА + РЖУ`; multiset validation, `Ё → Е`, post-normalization conflict, обе стороны `code ↔ letter`, locks и invalid fixtures присутствуют;
+- manifest: 26 PNG, 77,234 bytes; runtime/source files существуют, SHA-256 совпадают, все `licenseStatus = reference-only-unverified`;
+- в runtime content нет network URLs/запрещённых binaries; `docs/CONTENT_IMPORT.md` явно фиксирует authored/licensed 12+ pack;
+- `package-lock.json` действительно tracked, clean `npm ci` работает.
+
+**Passed T-201 criteria:** 1–8. **Применимые matrix IDs:** A1, A3, A4 (tutorial/dev fixtures), A5, A7, A12, A13; validator-часть A6. A2/A11 и production runtime modes остаются за T-206A/T-206B.
+
+### Неблокирующие заметки
+
+1. `npm audit` сообщает 5 уязвимостей dev tree (2 critical, 1 high, 2 moderate), включая старый Vitest и baseline Vite 5. Проверка production-only tree `npm audit --omit=dev` — **0 vulnerabilities**. `npm test` запускает `vitest run`, `@vitest/ui` не установлен; UI server не стартует. Это локальный dev-tooling risk, не runtime vulnerability игры. Зафиксировать отдельную dependency risk assessment/upgrade в **T-212**, без `npm audit fix --force` внутри feature tasks.
+2. Reference-derived PNG разрешены только для внутреннего прототипа. До публичного релиза — replacement/legal approval; это остаётся release blocker, а не blocker T-201.
+3. Visual/runtime game acceptance не выполнялась: T-201 не имеет UI. Проверялись validator/CLI/tests/builds; сцена начинается в T-202.
+4. `autoSolvePuzzle` — content-level solvability, не интерактивная модель; полноценная модель принимается в T-203.
+
+**Следующее действие:** R-005, назначить T-202. До его accepted не переходить к T-203.
+
 ## 07.12.2026 — R-003 — T-201 assigned
 
 **Worker report:** исправил ошибочную посылку по `В=4`, подтвердил strict tutorial validation и правило `Ё → Е`; блокирующих вопросов не осталось. Локальные старые документы/`.gitignore` не входят в опубликованный коммит.

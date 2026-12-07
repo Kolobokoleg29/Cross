@@ -1,270 +1,108 @@
-# WORKER_BRIEF — активное задание T-201
+# Активное задание T-202 — Portrait shell и новый scene graph
 
-Статус: **готово к назначению**. Это единственное активное задание. После него остановиться и ждать review; не начинать T-202 без `accepted`.
+**Статус:** 📌 assigned. **Исполнитель:** worker `arena/b13eadef-cross`. **Контролёр:** `arena/ff832f70-cross`.
 
-## 1. Роль и границы
+## Обязательное условие старта
 
-Ты — implementation worker. Контролёр:
-
-- изучил референс и базовый проект;
-- назначил scope;
-- проверит diff, тесты, сборку и доказательства;
-- примет задачу или вернёт список дефектов.
-
-Не меняй `GAME_SPEC.md`, `TASKS.md`, `ACCEPTANCE.md`, `REFERENCE_ANALYSIS.md`, `PROJECT_AUDIT.md` под свою реализацию. Если требование мешает — остановись и опиши blocker в отчёте.
-
-### Git
+T-201 принят: worker commit `07a0b825b2f6448dcf7a5a3d319b2e72600c8b04`, review R-004. Начинать T-202 можно только после fast-forward worker branch на control HEAD, который содержит это назначение и R-004/R-005. Не делать force-push. Несвязанные локальные документы/`.gitignore` в commit не включать.
 
 ```bash
 git fetch origin
-git switch arena/b13eadef-cross 2>/dev/null || git switch -c arena/b13eadef-cross
+git switch arena/b13eadef-cross
 git merge --ff-only origin/arena/ff832f70-cross
+git push origin arena/b13eadef-cross
+git rev-parse HEAD
 ```
 
-Если fast-forward невозможен, не переписывай историю самостоятельно — сообщи контролёру base/head SHA. Ветка должна содержать control HEAD с этим brief. Старт от `main` не принимается.
+Реализуется **только T-202**. T-203+ запрещены до controller acceptance.
 
-## 2. Обязательное чтение
+## Цель
 
-1. `PROJECT_AUDIT.md` — фактическая база, reusable/quarantine modules, file boundaries.
-2. `GAME_SPEC.md` §4–5 — архитектура и контракт контента.
-3. `TASKS.md` T-201 — scope/критерии.
-4. `ACCEPTANCE.md` §1–3 — стоп-условия и A1/A2/A10–A12.
-5. `REFERENCE_ANALYSIS.md` §2, §7, §11 — tutorial, отсутствие production уровней, assets.
-6. `reference/apk/tutorial-content-ru.json` — точный источник.
+Заменить активный legacy rebus flow отдельной портретной оболочкой `Word Cross` на Phaser. Это shell, а не игровой UI: quote/answer/keyboard, модель, прогресс, сохранения, экономика и четыре режима остаются в T-203…T-206A.
 
-## 3. Цель T-201
+## Обязательный scope
 
-Создать **content/test foundation** для новой игры:
+### 1. Canvas и scene graph
 
-- воспроизводимый test runner;
-- строгий JSON contract;
-- validator;
-- точный tutorial fixture;
-- dev fixtures четырёх режимов;
-- whitelist/provenance assets;
-- документация контентного риска.
+- Логический canvas **610×1356**, `Phaser.Scale.FIT`, `CENTER_BOTH`, high-DPI и touch/mouse.
+- Зарегистрировать в активном flow только:
+  - `CrosswordBootScene`;
+  - `CrosswordPreloadScene`;
+  - `CrosswordHomeScene`;
+  - `CrosswordGameScene`;
+  - `CrosswordFactScene`.
+- Старые `BootScene`, `PreloadScene`, `MenuScene`, `GameScene`, `MapScene` и старые компоненты **не удалять**, но не импортировать/не регистрировать в новом flow.
+- Убрать из активного `src/main.js` старую session/analytics/eventBus-обвязку, если она тянет legacy gameplay. Глобальные audio resume listeners допустимы.
+- Никаких `WordWheel`, map, old campaign, chests, old VictoryModal.
 
-**Никакого UI, сцен, экономики, сохранений и runtime-механики в этой задаче.**
+### 2. Boot/preload
 
-## 4. Изменения
+- `CrosswordBootScene`: platform init с timeout/offline fallback, защита от повторного перехода, безопасная инициализация audio hooks. Не создавать `DailyQuestsManager`, не запускать legacy migration/daily UI.
+- Platform adapters могут получить legacy repositories только для совместимости. Новый cross save/profile/экономика не создаются до T-205.
+- `CrosswordPreloadScene`: загружать только нужные P0 assets через whitelist `src/data/crossword-assets.js`/manifest. Не загружать 6 dictionary JSON, WordWheel и старый UI.
+- Показать нейтральный бренд `Word Cross` и честный progress. Optional asset failure — controlled warning/fallback, без вечного loader/чёрного экрана.
+- `platform.notifyReady()` вызвать **ровно один раз**, после готовности Home, не из Preload.
+- Audio unlock после пользовательского жеста; autoplay не требуется.
 
-### 4.1 Test/tooling foundation
+### 3. Home и Game shell
 
-В `package.json`:
+- Home содержит только реальные элементы: бренд, tutorial card (`Обучение`/`Первый пазл`), основная CTA `Играть`.
+- Не показывать работающие-looking монеты, инвентарь, Continue, settings, shop, daily, leaderboard — соответствующие системы ещё не созданы.
+- CTA открывает `CrosswordGameScene`; это реальный переход, не заглушка. До T-204 GameScene — аккуратный layout shell без ввода ответов и без fake completion.
+- В GameScene: back в Home, заголовок tutorial/puzzle, зарезервированные layout zones; видимые действия должны работать, неработающие будущие controls не показывать.
+- `CrosswordFactScene` зарегистрировать, но не имитировать завершение/доступ к нему. Переходы Fact/Next/reward — T-204/T-208.
+- Вынести layout constants topbar/quote/answers/clue/keyboard/actions, не разбрасывать magic numbers.
 
-```json
-{
-  "type": "module",
-  "scripts": {
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "validate:levels": "node scripts/validate-crossword-content.mjs"
-  }
-}
-```
+### 4. Надёжность и визуальная проверка
 
-Сохрани существующие scripts/dependencies. Добавь совместимый с Vite 5 `vitest` в devDependencies. Если снимаешь `package-lock.json` с ignore — закоммить lockfile; это разрешено. Не меняй Phaser/Vite версии.
+- При blocked/failed SDK и network игра всё равно доходит до Home; CTA не требует SDK.
+- Нет внешних SEVEREX/reference calls, консольных ошибок, бесконечных loader.
+- Desktop показывает portrait frame без растяжения. Проверить 360×640, 390×844, 596×1280 и desktop portrait.
+- Touch/mouse не должны вызывать двойные scene transitions.
 
-### 4.2 Validator
+## Разрешённые изменения
 
-Создай `src/game/QuoteContentValidator.js` без Phaser/DOM/SDK/storage/import.meta.env.
+- `src/main.js`, `index.html` (title/theme only, если нужно);
+- новые `src/scenes/Crossword*.js` и при необходимости `src/ui/crossword/` только для shell;
+- новый layout/config module;
+- `src/data/crossword-assets.js` только при необходимости интеграции whitelist, без смены license status;
+- отдельные T-202 tests/scripts/docs, если нужно.
 
-Минимальный публичный API (имена можно уточнить, но CLI/tests должны быть понятными):
+## Запрещено
 
-```text
-validateContent(content, options) -> {ok, errors, warnings, stats, puzzles}
-validatePuzzle(puzzle, options)   -> {ok, errors, warnings, stats}
-buildSymbolMap(puzzle)            -> {codeToLetter, letterToCode} | throws ContentValidationError
-autoSolvePuzzle(puzzle)           -> {completed, quote, errors}
-getContentStats(content)          -> counts
-```
+- T-203 model, T-204 gameplay UI/keyboard/input, T-205 save/economy, T-206 runtime/content.
+- Менять tutorial/validator/fixtures без отдельного blocking defect.
+- Подключать старые scenes/assets/dictionaries, real-money/ads.
+- Делать fake rewards, fake next puzzle, cloud success.
+- Удалять legacy scenes/files.
+- Запускать `npm audit fix --force` или большой dependency upgrade в рамках T-202.
 
-`autoSolvePuzzle` на этом этапе не использует UI: он заполняет ожидаемые буквы, проверяет все quote symbols и completion. В T-203 появится настоящая модель; validator тогда должен переиспользовать её или сохранять эквивалентную проверку.
-
-Проверки:
-
-- `schemaVersion`, уникальные puzzle/answer IDs, обязательные поля;
-- `answer` нормализуется uppercase, `Ё → Е`, `symbols.length === answer.length`;
-- symbol codes — positive integers;
-- `code ↔ letter` двусторонняя биекция после нормализации `Ё → Е`;
-- quote symbol существует в map; answer codes встречаются в quote (кроме dev-only `allowUnusedSymbols`);
-- `quoteCells` содержит только один вариант: `{symbol}` или `{fixed}` плюс optional `line`;
-- `line` — integer, не убывает;
-- mode/type только `definition | synonym | antonym | compose`; `standard` нормализуется в `definition` с warning;
-- compose: `composeGroups` обязателен, multiset букв равен answer;
-- locks: valid kind/index, double locks имеют двух соседей;
-- production `fact.source` обязателен; tutorial source/completion точные;
-- reward — non-negative integer; tutorial reward = 0;
-- нет внешних runtime URLs/исполняемых полей/ответов в debug-полях;
-- dev fixtures не попадают в production order;
-- все пазлы проходят `autoSolvePuzzle`.
-
-**Уточнение контролёра по tutorial и `Ё/Е`:**
-
-- В tutorial используются все коды 1–8. `В=4` **встречается** в цитате: `ПРАВИЛА = П5 Р7 А3 В4 И6 Л2 А3`. Эта же буква есть в `ГЛАВА` и `ЛАВР`. Исключение/флаг для tutorial не нужен; symbol map и strict production rule не меняем.
-- `Ё` не является запрещённым символом. Импорт/валидация нормализует `Ё → Е` до построения map. Тест должен проверить `ЁЖ → ЕЖ` и одинаковый код для `Е/Ё`; конфликт разных кодов для `Е` и `Ё` после нормализации отклоняется. Латиница/иные запрещённые символы по-прежнему отклоняются.
-
-Ошибка должна иметь стабильную форму:
-
-```js
-{ path: 'puzzles[0].answers[1].symbols[2]', code: 'CODE_LETTER_CONFLICT', message: '...' }
-```
-
-CLI:
-
-- печатает количество puzzles/answers/symbols по типам/темам;
-- при успехе exit 0;
-- при ошибке exit 1 и список ошибок;
-- не требует браузера.
-
-### 4.3 Runtime tutorial content
-
-Создай:
-
-```text
-src/data/crossword-content.json
-src/data/crossword-content.js
-```
-
-`crossword-content.js` экспортирует загруженный JSON и простые helpers (`getPuzzleById`, `getOrderedPuzzles`, `getContentStats`), без Phaser.
-
-В JSON:
-
-- `schemaVersion: 1`;
-- `tutorial_ru` из `reference/apk/tutorial-content-ru.json`;
-- Q/A:
-  - `Раздел книги` → `ГЛАВА`;
-  - `Инструмент для разрезания дерева` → `ПИЛА`;
-  - `Дерево, символ победы` → `ЛАВР`;
-  - `Астерикс и Обеликс` → `ГАЛЛЫ`;
-- quote cells: `ПРАВИЛА ИГРЫ`;
-- symbol map:
-
-```text
-Г=1 Л=2 А=3 В=4 П=5 И=6 Р=7 Ы=8
-```
-
-  Проверка: `reference/apk/tutorial-symbol-audit.json` — `unusedAnswerCodes: []`, `quoteCodesMissingFromAnswers: []`.
-
-- `completionText` точно равен `completion` источника;
-- `fact.source = "embedded tutorial"`;
-- `reward.coins = 0`;
-- `mode = "definition"`, `topicId = "tutorial"`, `topicTitle = "Обучение"`;
-- `order = 0`, `devOnly` отсутствует/false.
-
-Не добавляй 12 production-пазлов в T-201: это отдельный T-206B.
-
-### 4.4 Dev fixtures
-
-Создай минимум 8 fixtures в `tests/fixtures/crossword/`:
-
-- definition: 2 valid + invalid cases;
-- synonym: 2 valid + invalid cases;
-- antonym: 2 valid + invalid cases;
-- compose: минимум `ИНОВ + РДАГ = ВИНОГРАД`, `АБА + РЖУ = АБАЖУР`;
-- отдельные invalid fixtures: duplicate id, unknown symbol, code/letter conflict, missing quote symbol, post-normalization `Е/Ё` code conflict, compose multiset mismatch, invalid double lock; отдельный valid fixture `ЁЖ → ЕЖ`.
-
-Можно переиспользовать один fixture в нескольких тестах, но покрытие всех правил обязательно.
-
-### 4.5 Asset whitelist
-
-Создай:
-
-```text
-src/data/crossword-assets.js
-public/assets/crossword/manifest.json
-public/assets/crossword/*.png
-```
-
-Скопируй только нейтральные P0 UI assets из `reference/apk/selected-assets/`: cell/frame/select/shadow, phrase bg/shadow, keyboard/backspace/hide, hint/review/question/lock/50-50/coin/basic buttons. Не копируй `logo`, `SplashLogo`, `tutorial_fact_*`, чужие иллюстрации, APK/MP4/RAR/`.so`.
-
-Manifest:
-
-```json
-{
-  "schemaVersion": 1,
-  "assets": [
-    {
-      "key": "cell_background",
-      "path": "assets/crossword/cell_background.png",
-      "source": "reference/apk/selected-assets/cell_background.png",
-      "sha256": "<sha256>",
-      "licenseStatus": "reference-only-unverified"
-    }
-  ]
-}
-```
-
-`path` — относительный URL для Phaser/Vite; `source` — provenance в репозитории. Добавь тест: каждый path существует в `public/`, hash совпадает, licenseStatus заполнен. Runtime manifest не должен ссылаться на `reference/`.
-
-### 4.6 Документация
-
-`docs/CONTENT_IMPORT.md`:
-
-- что найдено в XAPK;
-- чего нет: production levels/full facts/server catalog;
-- точный tutorial source;
-- схема/validator;
-- counts tutorial/dev fixtures;
-- план T-206B: 12 puzzles, 4/3/3/2, 3+ темы;
-- asset/license status;
-- known gaps.
-
-## 5. Запрещено в T-201
-
-- Менять `src/scenes`, `src/components`, `src/platform`, legacy repositories/economy.
-- Создавать UI, WordWheel, пересекающийся grid, old `GameScene` modifications.
-- Подключать `api.severex.io`, любой network runtime content.
-- Создавать converter для несуществующих `reference/apk/streaming-assets/levels/`.
-- Генерировать уровни из словаря.
-- Добавлять APK/MP4/RAR/Unity/.so/полные extracted bundles.
-- Использовать ответы в production logs/debug.
-- Объявлять authored content извлечённым из APK.
-
-## 6. Локальная проверка
+## Проверки worker
 
 ```bash
-npm install
+npm ci
 npm test
 npm run validate:levels
+npm run build:web
+npm run build:vk
+npm run build:ok
+npm run build:yandex
 npm run build:all
+npm run dev -- --host 0.0.0.0
 ```
 
-Дополнительно:
+Runtime evidence:
 
-```bash
-git diff --check
-git status --short
-```
+1. Screenshots Boot/Home/Game shell/back для 360×640, 390×844, 596×1280, desktop portrait.
+2. Console/Network: нет errors и SEVEREX calls; список загруженных local assets.
+3. SDK/network blocked: Home всё равно доступен.
+4. Доказательство одного `notifyReady()` после Home (dev log/counter/test harness).
+5. Повторный touch/click не создаёт двойной transition.
 
-В отчёте приведи фактический вывод команд, не «всё работает».
+## Отчёт worker
 
-## 7. Критерии, по которым контролёр примет
+Task T-202, worker/base SHA, changed files, screenshots/video paths, runtime/console/network evidence, actual command results, known gaps, asset notes. Без SHA и независимых проверок контролёр не принимает.
 
-1. T-201 не содержит UI/игровых изменений.
-2. Tutorial совпадает с embedded источником; validator/autoplay это доказывает.
-3. Все invalid fixtures дают ожидаемые ошибки; valid fixtures проходят.
-4. `npm test` и `npm run validate:levels` работают без браузера/Phaser.
-5. Все четыре build цели проходят.
-6. Assets существуют, hashes/provenance/license status корректны.
-7. Нет reference binaries/network calls/production secrets/absolute `/home/user` paths.
-8. `docs/CONTENT_IMPORT.md` честно фиксирует отсутствие production levels.
-9. Worker report содержит commit SHA, base SHA, команды, counts, known gaps.
+## Контролёрская приёмка
 
-## 8. Формат отчёта worker
-
-```text
-Task: T-201
-Commit: <sha>
-Base: <control SHA>
-Branch: arena/b13eadef-cross
-Changed: <список>
-Tests: <команды и фактический результат>
-Validator stats: <tutorial + dev fixtures by type>
-Assets: <count/license>
-Build: <4 результата>
-Known gaps: <list or none>
-Questions/blockers: <list or none>
-```
-
-После публикации commit worker останавливается. Контролёр пишет `REVIEW_LOG.md`: `accepted` или `changes_requested`. До accepted следующая задача не начинается.
+Проверяются T-202 criteria и применимые B1/B2/B4/B5/B7/B8. B3/B6 gameplay части остаются для T-203/T-204/T-208. T-202 accepted только после clean install/test/build/runtime review. До accepted T-203 не начинается.

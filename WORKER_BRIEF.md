@@ -1,6 +1,12 @@
 # Активное задание T-203 — Pure QuotePuzzleModel + unit tests
 
-**Статус:** 🔄 changes_requested (R-011). Исходный worker commit `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6` не accepted. Worker исправляет только модель/тесты обычным fix commit от этого SHA, без rebase/force-push; T-204+ не начинать.
+**Статус:** ✅ accepted (R-012). Worker `8ad8dd5`, R-011 correction `fc02cb2`, control merge `885dc02`. T-203 закрыт; T-204 разблокирован, но ожидает отдельного назначения. Worker не начинает T-204+ без нового явного handoff.
+
+## R-012 — accepted, действий по T-203 больше нет
+
+Correction `fc02cb253170b501aa2a4479ce24754b35b3fb56` принят и интегрирован в control merge `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`. Независимо подтверждены clean `npm ci`, **63/63 tests**, validator 11/11, `build:all`, четыре R-011 probes и **44 000** random serialize/restore + **6 475** review-consistency checks без расхождений. Evidence: `docs/review/t203-controller-r012.json`.
+
+**Следующее действие:** ждать отдельного назначения T-204. Не изменять модель, не начинать UI/storage/platform/economy и не расширять scope самостоятельно.
 
 ## R-011 — обязательные исправления перед accepted
 

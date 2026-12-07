@@ -1,0 +1,61 @@
+{
+  "review": "R-012",
+  "date": "2026-12-07",
+  "task": "T-203",
+  "decision": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "originalWorkerCommit": "8ad8dd5d2a16118580269af2c09e8b5d1791dcb6",
+  "correctionCommit": "fc02cb253170b501aa2a4479ce24754b35b3fb56",
+  "baseCommit": "8ad8dd5d2a16118580269af2c09e8b5d1791dcb6",
+  "controlMergeCommit": "885dc027ec49b23d7b65e95cdc0a09d2cae71c71",
+  "scope": {
+    "correctionAncestry": "pass: correction is a direct child of 8ad8dd5; no rebase or force-push",
+    "fullTaskAncestry": "pass: 3cfc325 is an ancestor of the correction",
+    "changedFilesFromBase": [
+      "src/game/QuotePuzzleModel.js",
+      "tests/quote-puzzle-model.test.js"
+    ],
+    "diffCheck": "pass",
+    "modelImports": [],
+    "oncePerPuzzlePresent": false,
+    "t204Started": false
+  },
+  "independentVerification": {
+    "checkout": "detached clean checkout of fc02cb253170b501aa2a4479ce24754b35b3fb56",
+    "npmCi": "pass; 5 pre-existing dev-tree advisories",
+    "npmTest": "pass; 63/63 tests in 4 files, including 23 quote-puzzle-model tests",
+    "validateLevels": "pass; 11 valid puzzles; expected dev-only UNUSED_DEV_SYMBOL warning",
+    "buildAll": "pass; Yandex, VK, OK and Web; pre-existing Vite large-chunk warning",
+    "r011TargetedProbes": "pass 4/4: completed selection restore, review change/revert and restore, caret to fully-filled unfinished answer, 50/50 before/after/restore",
+    "modelFuzz": {
+      "randomSerializeRestoreChecks": 44000,
+      "randomReviewConsistencyChecks": 6475,
+      "failures": 0,
+      "coverage": "all valid dev fixtures plus tutorial_ru"
+    }
+  },
+  "r011Corrections": {
+    "completedSelectionRestore": "restore now accepts a known answer id with selectedLetterIndex=null while rejecting unknown answers and invalid indexes",
+    "reviewChangeRevert": "review deduplication uses fieldRevision/lastReviewedRevision; a changed field is charged even if returned to the prior state, while immediate repeat remains duplicate and revisions survive restore",
+    "caretNextUnfinished": "next unfinished answer is selected even without empty cells, using first empty, then first wrong, then editable caret target",
+    "fiftyFiftySelector": "getFiftyFiftyDisabledLetters returns [] before apply and a stable elimination set after apply/restore"
+  },
+  "acceptedScope": {
+    "model": "pure deterministic QuotePuzzleModel with answer/symbol map, quote cells, selection/caret, input/backspace, reveal, locks, review, 50/50, completion and JSON-safe serialization",
+    "tests": "tutorial autoplay, symbol conflicts, wrong/correct input, caret/backspace, hint, review, 50/50, all lock kinds, snapshot round-trip, invalid snapshots, valid-fixture autoplay and import boundaries",
+    "notIncluded": [
+      "Phaser/UI integration",
+      "DOM/storage/platform/repositories/economy",
+      "timers",
+      "oncePerPuzzle()",
+      "scanword grids or word intersections",
+      "T-204 or later tasks"
+    ]
+  },
+  "knownNonBlockingNotes": [
+    "The model stores elapsedMs but does not run a timer.",
+    "UI and live platform verification remain outside T-203.",
+    "Five dev-tree npm advisories and the Vite large-chunk warning remain unchanged.",
+    "T-204 is unblocked but requires a separate assignment."
+  ]
+}

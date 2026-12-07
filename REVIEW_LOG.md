@@ -4,6 +4,24 @@
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.
 
+## 07.12.2026 — R-012 — T-203 accepted and integrated
+
+**Original worker commit:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **R-011 correction:** `fc02cb253170b501aa2a4479ce24754b35b3fb56`. **Base correction:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **Result:** `accepted`. Worker history обычная, correction — прямой child; force-push/rebase не использовались. Код интегрирован в control merge commit `885dc027ec49b23d7b65e95cdc0a09d2cae71c71`.
+
+### Независимо подтверждено
+
+- Полный T-203 diff от `3cfc325` содержит только `src/game/QuotePuzzleModel.js` и `tests/quote-puzzle-model.test.js`; `git diff --check` чистый. Модель не имеет imports, `oncePerPuzzle()` отсутствует, T-204 не начат.
+- Detached clean checkout точного correction SHA: `npm ci` — **PASS**; `npm test` — **63/63 PASS** в четырёх test files, включая 23 model tests; `npm run validate:levels` — **PASS**, 11 valid puzzles; `npm run build:all` — **PASS** Yandex/VK/OK/Web.
+- Все четыре R-011 repro независимо закрыты: completed-selection restore, review change/revert включая restore, caret к полностью заполненному незавершённому ответу, 50/50 selector до/после применения и restore. Targeted probes — **4/4 PASS**.
+- Дополнительный deterministic fuzz: **44 000** случайных serialize/restore проверок по tutorial и всем valid fixtures + **6 475** review-consistency проверок после restore; расхождений **0**.
+- Модель остаётся чистой и детерминированной: symbol map, answers/quote, selection/caret, input/backspace, reveal, locks, review, 50/50, completion, JSON-safe snapshots. Phaser/DOM/storage/platform/repositories/economy/timers не добавлены; model-only `elapsedMs` сохраняется без запуска таймера.
+
+### Принятые границы и warnings
+
+R-011 закрыт полностью. Сканвордные сетки, пересечения слов, новые правила и `oncePerPuzzle()` не добавлялись. T-204 разблокирован, но **не назначен и не начат**. Неблокирующие предупреждения сохраняются: 5 dev-tree advisories, ожидаемый dev-only `UNUSED_DEV_SYMBOL`, Vite large chunk. Evidence: `docs/review/t203-controller-r012.json`.
+
+**Следующее действие:** T-203 закрыт. Отдельно назначить T-204 после явного продолжения; до назначения worker не расширяет scope.
+
 ## 07.12.2026 — R-011 — T-203 changes_requested
 
 **Worker commit:** `8ad8dd5d2a16118580269af2c09e8b5d1791dcb6`. **Base:** `3cfc32575bbdc740c470a6c1320fdf4c376cfb8c`. **Result:** `changes_requested`. T-203 не accepted; T-204+ остаётся заблокированным.

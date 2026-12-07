@@ -1,0 +1,40 @@
+{
+  "id": "bad-code-letter",
+  "schemaVersion": 1,
+  "topicId": "dev-definition",
+  "topicTitle": "Dev fixtures",
+  "mode": "definition",
+  "title": "bad-code-letter",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "definition",
+      "clue": "Авторская подсказка.",
+      "answer": "КОТ",
+      "symbols": [
+        1,
+        1,
+        3
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1
+    },
+    {
+      "symbol": 3
+    }
+  ],
+  "fact": {
+    "title": "Test fact",
+    "text": "Dev-only test fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

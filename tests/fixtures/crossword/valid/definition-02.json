@@ -1,0 +1,43 @@
+{
+  "id": "dev-definition-02",
+  "schemaVersion": 1,
+  "topicId": "dev-definition",
+  "topicTitle": "Dev fixtures",
+  "mode": "definition",
+  "title": "dev-definition-02",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "definition",
+      "clue": "Авторская подсказка.",
+      "answer": "ДОМ",
+      "symbols": [
+        1,
+        2,
+        3
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1
+    },
+    {
+      "symbol": 2
+    },
+    {
+      "symbol": 3
+    }
+  ],
+  "fact": {
+    "title": "Test fact",
+    "text": "Dev-only test fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

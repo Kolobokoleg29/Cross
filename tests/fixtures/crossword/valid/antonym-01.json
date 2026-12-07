@@ -1,0 +1,56 @@
+{
+  "id": "dev-antonym-01",
+  "schemaVersion": 1,
+  "topicId": "dev-antonym",
+  "topicTitle": "Dev fixtures",
+  "mode": "antonym",
+  "title": "dev-antonym-01",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "a1",
+      "type": "antonym",
+      "clue": "Антоним к слову «свет».",
+      "answer": "ТЕМНОТА",
+      "symbols": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1
+    },
+    {
+      "symbol": 2
+    },
+    {
+      "symbol": 3
+    },
+    {
+      "symbol": 4
+    },
+    {
+      "symbol": 5
+    },
+    {
+      "symbol": 6
+    }
+  ],
+  "fact": {
+    "title": "Test fact",
+    "text": "Dev-only test fixture.",
+    "source": "dev fixture"
+  },
+  "reward": {
+    "coins": 0
+  }
+}

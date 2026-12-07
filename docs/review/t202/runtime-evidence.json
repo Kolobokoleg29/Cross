@@ -1,0 +1,65 @@
+{
+  "task": "T-202",
+  "baseSha": "bec76ec9330fd4b4e9d1472ce775011232f834f2",
+  "browser": "Chromium headless via Playwright, DPR 1 for viewport snapshots",
+  "viewports": [
+    {
+      "name": "360x640",
+      "viewport": [360, 640],
+      "canvasCss": [288, 640],
+      "canvasOffset": [36, 0],
+      "homeGameBackHome": "pass",
+      "readyCount": 1,
+      "consoleErrors": 0,
+      "offOriginRequests": 0
+    },
+    {
+      "name": "390x844",
+      "viewport": [390, 844],
+      "canvasCss": [380, 844],
+      "canvasOffset": [5, 0],
+      "homeGameBackHome": "pass",
+      "readyCount": 1,
+      "consoleErrors": 0,
+      "offOriginRequests": 0
+    },
+    {
+      "name": "596x1280",
+      "viewport": [596, 1280],
+      "canvasCss": [576, 1280],
+      "canvasOffset": [10, 0],
+      "homeGameBackHome": "pass",
+      "readyCount": 1,
+      "consoleErrors": 0,
+      "offOriginRequests": 0
+    },
+    {
+      "name": "desktop-portrait",
+      "viewport": [1440, 1000],
+      "canvasCss": [450, 1000],
+      "canvasOffset": [495, 0],
+      "homeGameBackHome": "pass",
+      "readyCount": 1,
+      "consoleErrors": 0,
+      "offOriginRequests": 0
+    }
+  ],
+  "webNetwork": {
+    "externalRequests": [],
+    "runtimeImageRequests": ["/assets/crossword/BackButtonIcon.png"],
+    "severexRequests": 0
+  },
+  "blockedSdkScenario": {
+    "platform": "yandex",
+    "sdkUrl": "https://yandex.ru/games/sdk/v2",
+    "testHarness": "intercepted and delayed SDK response; Home remained available",
+    "bootPlatformResult": "timeout",
+    "finalScene": "CrosswordHomeScene",
+    "notifyReadyCount": 1,
+    "pageExceptions": 0,
+    "consoleErrors": 0,
+    "severexRequests": 0
+  },
+  "tutorialCardToGame": "pass",
+  "rapidRepeatedPointerActions": "pass; single active scene, ready count stayed at one"
+}

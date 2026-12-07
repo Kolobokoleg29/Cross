@@ -30,6 +30,7 @@
 - **Сканворды не выдумываем.** Запрещены классические перекрёстные сетки, пересечения слов и новые неподтверждённые правила. Открытые интернет-источники можно использовать как референс при необходимости, с фиксацией источника/условий использования; работяга не уходит в интернет-поиск без запроса контролёра.
 - **T-207 — ✅ accepted (R-022).** Worker implementation `69b85c14283382714bcd52f4274570ca72b4ff4e`, report/HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`; интегрирован в control merge `4b47244653217d648ada3be189af7dd01467a539`. Исправления 50/50 disabled precedence, BasePlatformAdapter fake reward и review pluralization независимо проверены; 116/116 tests, validator 13/87, build:all и targeted browser PASS. Evidence: `docs/review/t207/controller-r022.json`.
 - **T-208 — ✅ accepted (R-025).** R-024 correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, final report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Home resume/Continue, exact `Поздравляем!` heading и immediate next-by-order независимо проверены; 125/125 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t208/controller-r025.json`.
+- **T-209 — ✅ accepted (R-027).** R-026 correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`; интегрирован control merge `7b495e226c114783447b44be826225f76493ccf1`. Реальные wheel до/от 106 px, 44+ CSS px targets на 360×640/390×844/DPR2, pointer taps, 9-answer/long-answer pagination независимо подтверждены; 140/140 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t209/controller-r027.json`.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -273,7 +274,7 @@
 
 ## T-209 — Visual, audio and responsive fidelity pass
 
-**Зависимости:** accepted T-208. **Приоритет:** P0.
+**Зависимости:** accepted T-208. **Приоритет:** P0. **Статус:** ✅ accepted (R-027). Worker correction `4beaef2`, final HEAD `ff59fdd`, control merge `7b495e226c114783447b44be826225f76493ccf1`. Wheel, touch targets, pointer input и responsive regressions независимо подтверждены. Evidence: `docs/review/t209/controller-r027.json`.
 
 Сделать:
 - [ ] Применить светлую reference-like палитру и выбранные cells/panels/buttons/icons; optimize assets.

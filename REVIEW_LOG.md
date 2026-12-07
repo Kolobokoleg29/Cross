@@ -1,5 +1,26 @@
 # REVIEW_LOG — контроль worker-задач воспроизведения
 
+## 07.12.2026 — R-027 — T-209 accepted after R-026 correction
+
+**Worker correction:** `CORRECTION_BASE=bc1adb59fce04b50dcc11c29e29cc5dd9741056d`, `FIX_IMPLEMENTATION_SHA=4beaef27107f0361b829f1984faa9a3d6ac8f23b`, `FINAL_REPORT_HEAD=ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`.
+
+**Решение:** `T-209 = ACCEPTED`, интегрирован в control merge `7b495e226c114783447b44be826225f76493ccf1`. Оба блокера R-026 независимо воспроизведены до исправления и подтверждены исправленными на новом HEAD.
+
+**Controller verification:**
+
+- clean checkout correction HEAD: **140/140 tests**, validator **13 production puzzles / 87 answers + 10 dev fixtures**, `build:all` Yandex/VK/OK/Web PASS;
+- production fixture-isolation scans PASS во всех четырёх distributions; `git diff --check` PASS; frozen model/validator/content/economy без изменений;
+- реальный `page.mouse.wheel(0, 700)` на `culture-synonym-01`: body 1103 px, mask 1037 px, `scrollOffset` 0 → **106** (вычисленный максимум), обратно `wheel(0, -700)` → **0**;
+- actual Phaser hit areas → CSS canvas transform: минимум critical target **44.262 CSS px** на 360×640 и **44.114 CSS px** на 390×844; DPR2 дал те же CSS-размеры;
+- real pointer taps: Й/Ю, Delete, answer cells/pagers, Next, Hide/Show, 9-answer pagination до `a9`, 10-letter answer cell pager до последней клетки. По 45 Game zones в каждом touch profile — **0 overlaps / 0 out-of-canvas**;
+- полный 13-puzzle browser regression: 13/13 completed, 120 coins, `levelsCompleted=13`; tutorial replay `nature-definition-01`, reward 0, exact `Поздравляем!`; final no-next/all-completed replay и audio/settings refresh сохранены; page/console/failed/external requests = 0.
+
+**Evidence:** `docs/review/t209/controller-r027.json`, `docs/review/t209/controller-evidence/controller-r027-probes.json`, screenshots `controller-r027-*`; worker machine-readable evidence `docs/review/t209/evidence/t209-browser-results.json`. WebM recording was unavailable only in the controller harness; the same full suite passed with recording disabled.
+
+**Границы:** human-audible output and native partner ad playback remain unverified. Known npm audit/validator/Vite warnings remain non-blocking. PR #2 targets `main`; integration follows `TASKS.md` through the controller branch and is not inferred from the PR.
+
+**Следующее действие:** назначить **T-212 — P0 integration hardening** отдельным scope. T-210/T-211 не начаты.
+
 Контрольная ветка: `arena/ff832f70-cross`. Worker-ветка: `arena/b13eadef-cross`. Основание: `05a674ea8441cba3c6e570588b17d2eb1e9c83cf`.
 
 Формат записи: T-XXX, worker SHA, base SHA, результат проверки, команды, runtime/visual evidence, дефекты, следующее действие. Отчёты worker без независимо проверенного SHA не принимаются.

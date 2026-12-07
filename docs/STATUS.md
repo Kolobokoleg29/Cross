@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-208 приняты и интегрированы**. T-208/R-025 завершён: Home/progression, Fact/Win, replay и coin loop. Следующая задача — **T-209**, она будет назначена отдельно; реализация T-209 ещё не начата.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. Следующий этап — **T-212 P0 integration hardening** после отдельного назначения; T-210/T-211 остаются в backlog.
 
 ### Факты, изменившие план
 
@@ -26,10 +26,12 @@
 | T-206A: four-mode runtime/tutorial | ✅ accepted (R-017) | Merge `ee3dcff`; 100/100 tests, independent 63 browser assertions + video |
 | T-206B: authored production content | ✅ accepted (R-019) | Merge `fd5b0d0`; 104/104 tests, 13/87 production, content audit 146/146 |
 | T-207: hints/review/locks/50-50/acquisition | ✅ accepted (R-022) | Merge `4b47244`; 116/116 tests, targeted browser/base adapter/pluralization PASS |
-| T-208: Home/progression/Fact/Win/coin loop | ✅ accepted (R-025) | Report `a63f59f`; 125/125 tests, Home resume/Fact/replay regressions PASS |
-| T-209: visual/audio/responsive pass | 📋 ready for separate assignment | После accepted T-208; реализация ещё не назначена |
+| T-208: Home/progression/Fact/Win/coin loop | ✅ accepted (R-025) | Report `a63f59f`, control merge `b993304`; 125/125 tests, Home resume/Fact/replay regressions PASS |
+| T-209: visual/audio/responsive pass | ✅ accepted (R-027) | Report `ff59fdd`, control merge `7b495e226c114783447b44be826225f76493ccf1`; 140/140 tests, real wheel/44px touch/pointer/build PASS |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
+
+**Последняя проверка T-209/R-027:** correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`, integration merge `7b495e226c114783447b44be826225f76493ccf1`. Clean 140/140 tests, validator 13/87, build:all/bundle scans PASS. Реальный wheel на длинном Fact достиг max 106 px и вернулся в 0; critical touch targets — 44.26/44.11 CSS px на 360×640/390×844, включая DPR2; pointer taps/pagination и полный 13-puzzle flow подтверждены. Evidence: `docs/review/t209/controller-r027.json`.
 
 **Последняя проверка T-208/R-025:** correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Clean 125/125 tests, validator 13/87, build:all/bundle scans PASS. Home resume/Continue, exact `Поздравляем!` и immediate next-by-order после replay независимо подтверждены; page/console errors = 0. Evidence: `docs/review/t208/controller-r025.json`.
 
@@ -48,7 +50,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017), T-206B content (R-019) и T-207 helps (R-022). ✅ Выполнять последовательно T-208…T-209 до M-CROSS-1; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017), T-206B content (R-019), T-207 helps (R-022), T-208 Home/progression (R-025) и T-209 visual/audio/responsive (R-027). ✅ Выполнять **T-212** P0 integration hardening, затем T-210/T-211; затем retention/live platform checks, T-103/T-104.
 
 ## Блокеры и риски
 

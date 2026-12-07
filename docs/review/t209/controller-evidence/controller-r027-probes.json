@@ -1,0 +1,508 @@
+{
+  "review": "R-027",
+  "baseSha": "bc1adb59fce04b50dcc11c29e29cc5dd9741056d",
+  "implementationSha": "4beaef27107f0361b829f1984faa9a3d6ac8f23b",
+  "reportHead": "ff59fddf5f7105a2d969e6367ff3d8eface5b7d1",
+  "checks": [
+    {
+      "type": "touch",
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "criticalMin": 44.262064690959406,
+      "zoneCount": 45,
+      "targets": {
+        "keyboard-key:Й": {
+          "name": "keyboard-key:Й",
+          "x": 71,
+          "y": 667,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 41.90163934426229,
+          "cssY": 393.76229531826567
+        },
+        "keyboard-key:Ю": {
+          "name": "keyboard-key:Ю",
+          "x": 422,
+          "y": 971,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 249.04918032786884,
+          "cssY": 573.1711975322878
+        },
+        "answer-cell:q1:0": {
+          "name": "answer-cell:q1:0",
+          "x": 149,
+          "y": 502,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 87.93442622950819,
+          "cssY": 296.38575299815494
+        },
+        "answer-cell:q1:4": {
+          "name": "answer-cell:q1:4",
+          "x": 461,
+          "y": 502,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 272.0655737704918,
+          "cssY": 296.38575299815494
+        },
+        "answer-page-prev": {
+          "name": "answer-page-prev",
+          "x": 470,
+          "y": 412.5,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 277.37704918032784,
+          "cssY": 243.56635580027674
+        },
+        "answer-page-next": {
+          "name": "answer-page-next",
+          "x": 552.5,
+          "y": 412.5,
+          "logicalWidth": 75,
+          "logicalHeight": 75,
+          "cssWidth": 44.26229508196721,
+          "cssHeight": 44.262064690959406,
+          "cssX": 326.0655737704918,
+          "cssY": 243.56635580027674
+        },
+        "help:hint": {
+          "name": "help:hint",
+          "x": 115,
+          "y": 592,
+          "logicalWidth": 180,
+          "logicalHeight": 75,
+          "cssWidth": 106.22950819672131,
+          "cssHeight": 44.262064690959406,
+          "cssX": 67.8688524590164,
+          "cssY": 349.5002306273063
+        },
+        "help:review": {
+          "name": "help:review",
+          "x": 305,
+          "y": 592,
+          "logicalWidth": 180,
+          "logicalHeight": 75,
+          "cssWidth": 106.22950819672131,
+          "cssHeight": 44.262064690959406,
+          "cssX": 180,
+          "cssY": 349.5002306273063
+        },
+        "help:fiftyFifty": {
+          "name": "help:fiftyFifty",
+          "x": 495,
+          "y": 592,
+          "logicalWidth": 180,
+          "logicalHeight": 75,
+          "cssWidth": 106.22950819672131,
+          "cssHeight": 44.262064690959406,
+          "cssX": 292.1311475409836,
+          "cssY": 349.5002306273063
+        },
+        "keyboard-delete": {
+          "name": "keyboard-delete",
+          "x": 135,
+          "y": 1046.5,
+          "logicalWidth": 150,
+          "logicalHeight": 75,
+          "cssWidth": 88.52459016393442,
+          "cssHeight": 44.262064690959406,
+          "cssX": 79.67213114754098,
+          "cssY": 617.7283426545202
+        },
+        "keyboard-next": {
+          "name": "keyboard-next",
+          "x": 305,
+          "y": 1046.5,
+          "logicalWidth": 150,
+          "logicalHeight": 75,
+          "cssWidth": 88.52459016393442,
+          "cssHeight": 44.262064690959406,
+          "cssX": 180,
+          "cssY": 617.7283426545202
+        },
+        "keyboard-hide": {
+          "name": "keyboard-hide",
+          "x": 475,
+          "y": 1046.5,
+          "logicalWidth": 150,
+          "logicalHeight": 75,
+          "cssWidth": 88.52459016393442,
+          "cssHeight": 44.262064690959406,
+          "cssX": 280.327868852459,
+          "cssY": 617.7283426545202
+        },
+        "mode-tutorial-close": null
+      },
+      "edgeKey": "Й",
+      "delete": "pass",
+      "pager": "q1→q2→q1",
+      "keyboardToggle": "pass",
+      "errors": []
+    },
+    {
+      "type": "touch",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "criticalMin": 44.11409801136363,
+      "zoneCount": 45,
+      "targets": {
+        "keyboard-key:Й": {
+          "name": "keyboard-key:Й",
+          "x": 89,
+          "y": 812,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 56.9016393442623,
+          "cssY": 519.1710700757575
+        },
+        "keyboard-key:Ю": {
+          "name": "keyboard-key:Ю",
+          "x": 413,
+          "y": 1184,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 264.0491803278689,
+          "cssY": 757.0035984848485
+        },
+        "answer-cell:q1:0": {
+          "name": "answer-cell:q1:0",
+          "x": 161,
+          "y": 601,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 102.9344262295082,
+          "cssY": 384.2714370265151
+        },
+        "answer-cell:q1:4": {
+          "name": "answer-cell:q1:4",
+          "x": 449,
+          "y": 601,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 287.0655737704918,
+          "cssY": 384.2714370265151
+        },
+        "answer-page-prev": {
+          "name": "answer-page-prev",
+          "x": 479.6,
+          "y": 491.5,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 306.62950819672136,
+          "cssY": 314.2642814867424
+        },
+        "answer-page-next": {
+          "name": "answer-page-next",
+          "x": 555.5,
+          "y": 491.5,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 355.15573770491807,
+          "cssY": 314.2642814867424
+        },
+        "help:hint": {
+          "name": "help:hint",
+          "x": 115,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 73.52459016393443,
+          "cssY": 460.99160748106056
+        },
+        "help:review": {
+          "name": "help:review",
+          "x": 305,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 195,
+          "cssY": 460.99160748106056
+        },
+        "help:fiftyFifty": {
+          "name": "help:fiftyFifty",
+          "x": 495,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 316.4754098360656,
+          "cssY": 460.99160748106056
+        },
+        "keyboard-delete": {
+          "name": "keyboard-delete",
+          "x": 135,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 86.31147540983608,
+          "cssY": 821.8960759943182
+        },
+        "keyboard-next": {
+          "name": "keyboard-next",
+          "x": 305,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 195,
+          "cssY": 821.8960759943182
+        },
+        "keyboard-hide": {
+          "name": "keyboard-hide",
+          "x": 475,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 303.688524590164,
+          "cssY": 821.8960759943182
+        },
+        "mode-tutorial-close": null
+      },
+      "edgeKey": "Й",
+      "delete": "pass",
+      "pager": "q1→q2→q1",
+      "keyboardToggle": "pass",
+      "errors": []
+    },
+    {
+      "type": "touch",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "criticalMin": 44.11409801136363,
+      "zoneCount": 45,
+      "targets": {
+        "keyboard-key:Й": {
+          "name": "keyboard-key:Й",
+          "x": 89,
+          "y": 812,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 56.9016393442623,
+          "cssY": 519.1710700757575
+        },
+        "keyboard-key:Ю": {
+          "name": "keyboard-key:Ю",
+          "x": 413,
+          "y": 1184,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 264.0491803278689,
+          "cssY": 757.0035984848485
+        },
+        "answer-cell:q1:0": {
+          "name": "answer-cell:q1:0",
+          "x": 161,
+          "y": 601,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 102.9344262295082,
+          "cssY": 384.2714370265151
+        },
+        "answer-cell:q1:4": {
+          "name": "answer-cell:q1:4",
+          "x": 449,
+          "y": 601,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 287.0655737704918,
+          "cssY": 384.2714370265151
+        },
+        "answer-page-prev": {
+          "name": "answer-page-prev",
+          "x": 479.6,
+          "y": 491.5,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 306.62950819672136,
+          "cssY": 314.2642814867424
+        },
+        "answer-page-next": {
+          "name": "answer-page-next",
+          "x": 555.5,
+          "y": 491.5,
+          "logicalWidth": 69,
+          "logicalHeight": 69,
+          "cssWidth": 44.114754098360656,
+          "cssHeight": 44.11409801136363,
+          "cssX": 355.15573770491807,
+          "cssY": 314.2642814867424
+        },
+        "help:hint": {
+          "name": "help:hint",
+          "x": 115,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 73.52459016393443,
+          "cssY": 460.99160748106056
+        },
+        "help:review": {
+          "name": "help:review",
+          "x": 305,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 195,
+          "cssY": 460.99160748106056
+        },
+        "help:fiftyFifty": {
+          "name": "help:fiftyFifty",
+          "x": 495,
+          "y": 721,
+          "logicalWidth": 180,
+          "logicalHeight": 69,
+          "cssWidth": 115.08196721311477,
+          "cssHeight": 44.11409801136363,
+          "cssX": 316.4754098360656,
+          "cssY": 460.99160748106056
+        },
+        "keyboard-delete": {
+          "name": "keyboard-delete",
+          "x": 135,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 86.31147540983608,
+          "cssY": 821.8960759943182
+        },
+        "keyboard-next": {
+          "name": "keyboard-next",
+          "x": 305,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 195,
+          "cssY": 821.8960759943182
+        },
+        "keyboard-hide": {
+          "name": "keyboard-hide",
+          "x": 475,
+          "y": 1285.5,
+          "logicalWidth": 138,
+          "logicalHeight": 69,
+          "cssWidth": 88.22950819672131,
+          "cssHeight": 44.11409801136363,
+          "cssX": 303.688524590164,
+          "cssY": 821.8960759943182
+        },
+        "mode-tutorial-close": null
+      },
+      "edgeKey": "Й",
+      "delete": "pass",
+      "pager": "q1→q2→q1",
+      "keyboardToggle": "pass",
+      "errors": []
+    },
+    {
+      "type": "nine-answers",
+      "puzzleId": "nature-synonym-01",
+      "state": {
+        "page": 8,
+        "answerId": "a9"
+      },
+      "errors": []
+    },
+    {
+      "type": "long-answer",
+      "puzzleId": "culture-synonym-01",
+      "answerId": "a3",
+      "letters": 10,
+      "cellPager": {
+        "name": "answer-cell-next:a3",
+        "x": 540,
+        "y": 601,
+        "logicalWidth": 69,
+        "logicalHeight": 69,
+        "cssWidth": 44.114754098360656,
+        "cssHeight": 44.11409801136363,
+        "cssX": 345.2459016393443,
+        "cssY": 384.2714370265151
+      },
+      "lastCell": {
+        "name": "answer-cell:a3:9",
+        "x": 449,
+        "y": 601,
+        "logicalWidth": 69,
+        "logicalHeight": 69,
+        "cssWidth": 44.114754098360656,
+        "cssHeight": 44.11409801136363,
+        "cssX": 287.0655737704918,
+        "cssY": 384.2714370265151
+      },
+      "selectedIndex": 9,
+      "zoneCount": 47,
+      "errors": []
+    },
+    {
+      "type": "wheel",
+      "puzzleId": "culture-synonym-01",
+      "down": 106,
+      "up": 0,
+      "body": 1103,
+      "mask": 1037,
+      "max": 106,
+      "errors": []
+    }
+  ]
+}

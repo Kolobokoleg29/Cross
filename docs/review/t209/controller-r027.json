@@ -1,0 +1,65 @@
+{
+  "task": "T-209",
+  "review": "R-027",
+  "date": "2026-12-07",
+  "result": "accepted",
+  "workerBranch": "arena/b13eadef-cross",
+  "originalBaseSha": "0c2cfe2055d7931837a573ed07a82149115aa630",
+  "correctionBaseSha": "bc1adb59fce04b50dcc11c29e29cc5dd9741056d",
+  "fixImplementationSha": "4beaef27107f0361b829f1984faa9a3d6ac8f23b",
+  "reportHead": "ff59fddf5f7105a2d969e6367ff3d8eface5b7d1",
+  "integrationMergeSha": "7b495e226c114783447b44be826225f76493ccf1",
+  "scope": {
+    "ordinaryHistory": true,
+    "correctionCommits": 3,
+    "frozenModelValidatorContentEconomyUnchanged": true,
+    "t210OrLaterStarted": false,
+    "diffCheck": "pass",
+    "details": "The correction adds the real Phaser wheel-signature fix and responsive mobile layout/hit-area changes over the R-026 report HEAD. Production content, QuotePuzzleModel, QuoteContentValidator, EconomyService, progression/routes, save schema and completion/reward semantics are unchanged. No T-210/T-211/T-212 implementation is included."
+  },
+  "cleanCheckout": {
+    "npmTest": { "result": "pass", "passed": 140, "total": 140, "testFiles": 15 },
+    "validateLevels": { "result": "pass", "productionPuzzles": 13, "productionAnswers": 87, "devFixtures": 10, "warning": "expected dev-only UNUSED_DEV_SYMBOL" },
+    "buildAll": { "result": "pass", "platforms": ["yandex", "vk", "ok", "web"] },
+    "productionBundleIsolation": "pass: dev fixture IDs, fixture paths and devPuzzle absent in all four distributions",
+    "npmAudit": "5 pre-existing dev-tree advisories; no audit fix applied"
+  },
+  "r026Corrections": {
+    "factWheel": {
+      "result": "pass",
+      "runtime": "On culture-synonym-01 at 390x844, real page.mouse.wheel(0, 700) over the Q&A body changed scrollOffset from 0 to the independently calculated maximum 106; page.mouse.wheel(0, -700) returned it to 0. Body height is 1103 and mask height 1037.",
+      "implementation": "The Phaser GameObject wheel callback now reads (_pointer, _deltaX, deltaY), matching its actual signature."
+    },
+    "touchTargets": {
+      "result": "pass",
+      "runtime": "Measured from actual interactive Phaser hit areas through the real CSS canvas transform: the minimum critical key/cell/pager/action dimension is 44.262 CSS px at 360x640 and 44.114 CSS px at 390x844; DPR2 at 390x844 is unchanged in CSS dimensions.",
+      "coverage": "Edge keys Й/Ю, answer cells and cell pager, answer pager, Help, Delete, Next, Hide/Show and tutorial close. Three viewport configurations each had 45 audited Game zones with zero overlaps or out-of-canvas bounds; the 10-letter answer pager added two more valid zones.",
+      "realPointerInput": "Real pointer taps passed for edge key input, Delete, answer cells, answer paging, 9-answer pagination through page 9, the 10-letter answer's second cell page and final cell, and keyboard Hide/Show."
+    }
+  },
+  "independentChecks": {
+    "passed": [
+      "A complete clean run of the worker browser regression harness, with only unavailable WebM recording disabled, reached 13/13 completed, 120 coins and levelsCompleted=13.",
+      "All-completed tutorial replay preserved nextPuzzleId=nature-definition-01, reward=0 and exact Поздравляем!; the final production puzzle remains no-next.",
+      "Independent targeted probes confirmed nine-answer pagination to a9/page 8 and selection of the final cell of culture-synonym-01's 10-letter answer.",
+      "The R-026 accepted checks remain valid: quote wrapping, all-answer availability, light visual direction, bundled Cyrillic font, audio routing/settings, reduced motion, progression/economy and T-205 through T-208 regressions.",
+      "Full browser run recorded zero page errors, console errors, failed requests or external requests; settings persisted independently across refresh.",
+      "No touch-zone clipping/overlap was found in the independent real-scene audits at 360x640, 390x844 and 390x844 DPR2."
+    ],
+    "evidence": [
+      "docs/review/t209/controller-evidence/controller-r027-probes.json",
+      "docs/review/t209/controller-evidence/controller-r027-game-360x640.png",
+      "docs/review/t209/controller-evidence/controller-r027-game-390x844-dpr2.png",
+      "docs/review/t209/controller-evidence/controller-r027-long-answer-390x844.png",
+      "docs/review/t209/controller-evidence/controller-r027-fact-wheel-390x844.png",
+      "docs/review/t209/evidence/t209-browser-results.json"
+    ],
+    "harnessNote": "The worker harness requires Playwright ffmpeg for WebM recording, unavailable in the controller environment. A temporary no-video copy of the same harness passed the full 13-puzzle run; controller probes were independent of the worker report and retained in controller-evidence."
+  },
+  "acceptedBoundaries": [
+    "T-209 is accepted and integrated into control. Next scope is T-212 P0 integration hardening; T-210/T-211 remain out of scope.",
+    "Native partner ad playback and physical-device audible output remain unverified; only existing callback and audio-routing boundaries are claimed.",
+    "npm audit, dev-fixture validator and Vite chunk-size warnings remain non-blocking.",
+    "PR #2 targets main, whereas TASKS.md assigns merge/push to the controller control branch. Integration is recorded by the control merge rather than treating the PR's existence as acceptance."
+  ]
+}

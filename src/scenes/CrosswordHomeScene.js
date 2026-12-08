@@ -8,6 +8,8 @@ import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNaviga
 import { createProgressionModel } from '../game/ProgressionModel.js';
 import { addText, drawButton, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
 import { getCrosswordAudio } from '../game/crosswordAudio.js';
+import { DailyLevelService } from '../game/DailyLevelService.js';
+import { ShopService } from '../game/ShopService.js';
 
 const notifyReadyOnce = createReadyNotifier(() => platform.notifyReady());
 
@@ -24,6 +26,11 @@ export class CrosswordHomeScene extends Phaser.Scene {
         this.repository = new CrosswordProgressRepository();
         this.progression = createProgressionModel(this.repository.getProfile());
         this.audioController = getCrosswordAudio(this, this.repository.getSettings());
+        this.dailyService = new DailyLevelService(this.repository);
+        this.shopService = new ShopService(this.repository);
+        this.pendingPurchases = new Set();
+        this.lastPurchaseTapAt = 0;
+        this.operationSequence = 0;
         this.listPage ??= 0;
         enterCrosswordScene(this);
         const profile = this.repository.getProfile();
@@ -42,6 +49,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         this.selectionObjects = [];
         this.drawBrand();
         this.drawHero();
+        this.drawDailyTools();
         this.drawTutorialCard();
         this.drawPrimaryAction();
         this.drawPuzzleList();
@@ -98,6 +106,24 @@ export class CrosswordHomeScene extends Phaser.Scene {
         this.selectionObjects.push(addText(this, 305, 313, this.progression.current ? 'ВЫБЕРИТЕ ОТКРЫТЫЙ ПАЗЛ' : 'ПОЗДРАВЛЯЕМ · ПРОЙДЕНЫ ВСЕ ПАЗЛЫ', {
             fontSize: '12px', fontStyle: 'bold', color: SHELL_COLORS.subtle, letterSpacing: 1,
         }));
+    }
+
+    drawDailyTools() {
+        const daily = this.dailyService.getToday();
+        const controls = [
+            { label: daily.completed ? 'ДЕНЬ ✓' : 'ДЕНЬ', name: 'daily', press: () => this.openDaily() },
+            { label: 'СТАТИСТИКА', name: 'stats', press: () => this.openStatistics() },
+            { label: 'МАГАЗИН', name: 'shop', press: () => this.openShop() },
+        ];
+        controls.forEach(({ label, name, press }, index) => {
+            const x = 115 + index * 190, y = 330;
+            const panel = drawPanel(this, x, y, 168, 48, { fill: 0xffffff, radius: 16, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
+            const text = addText(this, x, y, label, { fontSize: '12px', fontStyle: 'bold', color: '#315f92' });
+            const zone = this.add.zone(x, y, 168, 56).setInteractive({ useHandCursor: true });
+            zone.setName?.(`home-${name}`);
+            zone.on('pointerup', press);
+            this.selectionObjects.push(panel, text, zone);
+        });
     }
 
     drawTutorialCard() { /* selected-puzzle hero now contains the primary context */ }
@@ -173,6 +199,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         for (const object of this.selectionObjects.splice(0)) object.destroy?.();
         this.drawBrand();
         this.drawHero();
+        this.drawDailyTools();
         this.drawPrimaryAction();
         this.drawPuzzleList();
         this.drawFooter();
@@ -221,6 +248,91 @@ export class CrosswordHomeScene extends Phaser.Scene {
 
     closeSettings() {
         if (!this.modalOpen) return;
+        this.modalOpen = false;
+        this.modalObjects?.forEach((object) => object.destroy?.());
+        this.modalObjects = [];
+    }
+
+    openDaily() {
+        if (this.transitionStarted) return;
+        const daily = this.dailyService.getToday();
+        this.transitionStarted = true;
+        startCrosswordScene(this, 'CrosswordGameScene', {
+            puzzleId: daily.puzzleId, daily: true, dailyDateKey: daily.dateKey,
+        });
+    }
+
+    openStatistics() {
+        if (this.modalOpen) return;
+        this.modalOpen = true; this.modalObjects = [];
+        const cx = 305, cy = this.sceneHeight / 2, stats = this.repository.getProfile().stats;
+        this.modalObjects.push(drawPanel(this, cx, cy, 540, 530, { fill: 0xffffff, radius: 28, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 }));
+        this.modalObjects.push(addText(this, cx, cy - 205, 'Статистика', { fontSize: '28px', fontStyle: 'bold', color: SHELL_COLORS.text }));
+        const average = stats.levelsCompleted ? Math.round(stats.totalTimeMs / stats.levelsCompleted) : 0;
+        const lines = [
+            `Пройдено уровней: ${stats.levelsCompleted}`,
+            `Решено слов: ${stats.solvedWords}`,
+            `Ошибок: ${stats.mistakes}`,
+            `Использовано подсказок: ${stats.hintsUsed}`,
+            `Использовано проверок: ${stats.reviewsUsed}`,
+            `Общее игровое время: ${this.formatDuration(stats.totalTimeMs)}`,
+            `Среднее время уровня: ${this.formatDuration(average)}`,
+        ];
+        lines.forEach((line, index) => this.modalObjects.push(addText(this, 100, cy - 135 + index * 45, line, { fontSize: '18px', color: SHELL_COLORS.text }, 0, 0.5)));
+        const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: 64, label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
+        close.zone.setName?.('utility-close');
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
+        this.modalObjects.filter((object) => object !== blocker).forEach((object) => object.setDepth?.(1000));
+    }
+
+    formatDuration(milliseconds) {
+        const totalSeconds = Math.floor(Math.max(0, milliseconds) / 1000);
+        return `${Math.floor(totalSeconds / 60)} мин ${totalSeconds % 60} сек`;
+    }
+
+    openShop() {
+        if (this.modalOpen) return;
+        this.modalOpen = true; this.modalObjects = [];
+        const cx = 305, cy = this.sceneHeight / 2;
+        this.modalObjects.push(drawPanel(this, cx, cy, 550, 500, { fill: 0xffffff, radius: 28, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 }));
+        this.modalObjects.push(addText(this, cx, cy - 190, 'Магазин за монеты', { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text }));
+        const offers = this.shopService.list();
+        offers.forEach((offer, index) => {
+            const y = cy - 100 + index * 90;
+            this.modalObjects.push(addText(this, 120, y, `${offer.label} · ${offer.unitPrice} монет`, { fontSize: '18px', color: SHELL_COLORS.text }, 0, 0.5));
+            const buy = drawButton(this, { x: 475, y, width: 145, height: 58, label: 'Купить', onPress: () => this.buyShopOffer(offer.item) });
+            buy.zone.setName?.(`shop-buy:${offer.item}`);
+            this.modalObjects.push(buy.graphics, buy.text, buy.zone); if (buy.sprite) this.modalObjects.push(buy.sprite);
+        });
+        this.modalObjects.push(addText(this, cx, cy + 100, `Баланс: ${this.repository.getProfile().coins} монет`, { fontSize: '16px', color: '#9a6a12' }));
+        const close = drawButton(this, { x: cx, y: cy + 190, width: 300, height: 60, label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
+        close.zone.setName?.('utility-close');
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
+        this.modalObjects.filter((object) => object !== blocker).forEach((object) => object.setDepth?.(1000));
+    }
+
+    buyShopOffer(item) {
+        const now = Date.now();
+        if (this.pendingPurchases.has(item) || now - (this.lastPurchaseTapAt ?? 0) < 500) return;
+        this.lastPurchaseTapAt = now;
+        this.pendingPurchases.add(item);
+        const operationId = `shop:${now}:${++this.operationSequence}:${item}`;
+        const result = this.shopService.buy(item, { operationId });
+        this.pendingPurchases.delete(item);
+        this.closeUtilityModal();
+        if (!result.ok) {
+            this.openShop();
+            this.modalObjects.push(addText(this, 305, this.sceneHeight / 2 + 150,
+                result.code === 'insufficient-funds' ? 'Недостаточно монет' : 'Покупка не выполнена',
+                { fontSize: '15px', fontStyle: 'bold', color: '#bd4e4e' }).setDepth(1001));
+        } else this.refreshHome();
+    }
+
+    closeUtilityModal() {
         this.modalOpen = false;
         this.modalObjects?.forEach((object) => object.destroy?.());
         this.modalObjects = [];

@@ -30,6 +30,7 @@ vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
             this.modeTutorialSeen = shellMocks.nextModeTutorialSeen;
             shellMocks.nextModeTutorialSeen = true;
             this.calls = { saveAttempt: vi.fn(), flush: vi.fn(() => 'saved'), completePuzzle: vi.fn(), dispose: vi.fn(), clearAttempt: vi.fn(), markModeTutorialSeen: vi.fn() };
+            this.dailyRecords = {};
             shellMocks.repoInstances.push(this);
         }
         getProfile() { return this.profile; }
@@ -40,6 +41,9 @@ vi.mock('../src/repositories/CrosswordProgressRepository.js', () => ({
         hasSeenModeTutorial() { return this.modeTutorialSeen; }
         markModeTutorialSeen(...args) { this.modeTutorialSeen = true; return this.calls.markModeTutorialSeen(...args); }
         getAttempt(id) { return this.profile.attempts[id] ?? null; }
+        ensureDailyRecord(dateKey, puzzleId) { return this.dailyRecords[dateKey] ?? (this.dailyRecords[dateKey] = { puzzleId, completedAt: null }); }
+        getDailyRecord(dateKey) { return this.dailyRecords[dateKey] ?? null; }
+        transact() { return { ok: true }; }
         saveAttempt(...args) { return this.calls.saveAttempt(...args); }
         flush(...args) { return this.calls.flush(...args); }
         completePuzzle(...args) { return this.calls.completePuzzle(...args); }
@@ -69,6 +73,7 @@ function makeHomeScene() {
     scene.scale = { gameSize: { width: 610, height: 1356 } };
     scene.drawBrand = vi.fn();
     scene.drawHero = vi.fn();
+    scene.drawDailyTools = vi.fn();
     scene.drawTutorialCard = vi.fn();
     scene.drawPrimaryAction = vi.fn();
     scene.drawPuzzleList = vi.fn();

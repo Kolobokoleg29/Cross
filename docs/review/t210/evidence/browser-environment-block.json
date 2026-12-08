@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "target": "T-210 focused Playwright browser evidence at 360x640 and 390x844",
+  "runner": "scripts/t210-browser-evidence.mjs",
+  "firstAttempt": "Playwright Chromium executable was not installed in the workspace.",
+  "followUpAttempt": {
+    "temporaryBrowserPackage": "@sparticuz/chromium@138.0.2 installed without changing package manifests or lockfile",
+    "failure": "Chromium exited before startup: /tmp/chromium: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory",
+    "resolution": "The required OS browser runtime library is absent. This sandbox only permits outbound internet to GitHub, npm registry and PyPI, so the Debian OS package source is not reachable. No screenshots or browser pass are claimed."
+  },
+  "attemptedAtUtc": "2026-12-07",
+  "impactedChecks": [
+    "daily/statistics/shop real-pointer taps and viewport screenshots",
+    "reload persistence browser proof",
+    "T-209 browser regression",
+    "T-212 offline/browser regression"
+  ],
+  "unitTestsAndProductionBuilds": "Executed separately; see t210-npm-verify.log and t210-npm-verify.exit."
+}

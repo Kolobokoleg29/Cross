@@ -39,9 +39,13 @@ Production content is maintained in `src/data/crossword-content.json`, validated
 
 The Web-only offline cache is an app-shell cache, not an online feature. The data checksum salt in `.env.example`/platform environment files is embedded in client code and is **not** a secret or encryption boundary. Never place credentials in `VITE_*` variables.
 
+## T-210 local retention features
+
+The Home screen exposes an offline daily level, saved statistics and a coin-only shop. Daily selection rotates deterministically through production puzzles sorted by authored `order`, using the device's local `YYYY-MM-DD`; the daily attempt/completion is stored separately from campaign completion and never unlocks campaign progression or grants campaign coins. Statistics count a level once on first completion (including a separate daily completion), use completed model answers as solved words, record mistake/help counters from the model, and time only visible active play; average time is rounded to the nearest millisecond. The coin shop prices are centralized in `src/game/crosswordShopConfig.js` (hint 10, review 10, 50/50 15) and purchases use the existing atomic operation journal. Rewarded hints/reviews are granted only by a confirmed platform callback; close, failure, unavailable and timeout do not grant inventory.
+
 ## Frozen P0 semantics
 
-Do not edit authored production content/stable puzzle IDs, `QuotePuzzleModel`/validator rules, progression routes, save schema v1, rewards/economy/inventory, tutorial/replay reward 0, locks/50-50 guards, Fact heading/next order/final no-next, or the accepted T-209 responsive/audio/touch behavior without a separately reviewed task. T-210 daily/shop/statistics, T-211 lives/quests, and T-103 payments are not part of the P0 verification scripts.
+Do not edit authored production content/stable puzzle IDs, `QuotePuzzleModel`/validator rules, campaign progression routes, save schema v1, campaign rewards, tutorial/replay reward 0, locks/50-50 guards, Fact heading/next order/final no-next, or the accepted T-209 responsive/audio/touch behavior without a separately reviewed task. T-210 features are additive; T-211 lives/quests and T-103 payments remain out of scope.
 
 ## Documentation
 

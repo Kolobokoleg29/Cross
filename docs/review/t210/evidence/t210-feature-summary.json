@@ -1,0 +1,43 @@
+{
+  "daily": {
+    "selection": "ordinal(local YYYY-MM-DD) modulo production puzzle count after sorting by authored order; devOnly content excluded",
+    "clock": "injected now() and getTimezoneOffset(date); timezone offsets follow Date#getTimezoneOffset minutes-west convention",
+    "persistence": "save-v1 additive dailyLevel.records; 31 most recent date keys; date-scoped snapshots use daily:YYYY-MM-DD IDs",
+    "sameDateRefreshOffline": "same key and deterministic selection; attempt restored from local repository; offline policy is local-only",
+    "rollover": "new local calendar key creates a separate daily record and deterministically rotates puzzle",
+    "completion": "one completion/stat event per local date, zero coin reward, no campaign unlock/completed marker or campaign reward mutation",
+    "tests": "injected offset/date rollover, repeated same date, bounded history, idempotent completion, campaign isolation, daily help snapshot routing"
+  },
+  "statistics": {
+    "source": "QuotePuzzleModel completion state passed to CrosswordProgressRepository completion transaction",
+    "solvedWords": "count of model completed answer IDs; each authored answer represents one word",
+    "mistakesHintsReviews": "model counters at first completion; 50/50 is excluded from hint counter",
+    "time": "ActivePlayClock foreground milliseconds, paused for mode tutorial, in-game modal, hidden document and page leave; resume/restore uses attempt metadata",
+    "average": "Math.round(totalTimeMs / levelsCompleted) milliseconds; zero when no completed levels",
+    "frozenCampaignRecord": "Existing campaign completed.bestTimeMs remains sourced from model elapsedMs; foreground timer is recorded in additive statistics only. Daily records use foreground active time.",
+    "idempotency": "first campaign completion only; first daily completion per date only; replay does not increment counters",
+    "tests": "injected monotonic clock pause/resume, real production model completion reconciled with repository counters, replay exclusion"
+  },
+  "shop": {
+    "pricesCoins": { "hint": 10, "review": 10, "fiftyFifty": 15 },
+    "rationale": "10-coin low-friction price for basic single-use aid; 50/50 is a stronger two-letter-elimination tool and carries a modest premium",
+    "transaction": "EconomyService/repository atomic buy operation; funds checked before coin deduction and inventory grant; operation IDs journaled",
+    "safety": "insufficient funds no mutation; exact balance allowed; repeated operation ID idempotent; Home UI ignores same-item pending and rapid repeat taps",
+    "persistence": "repository single-document save-v1 transaction",
+    "tests": "config assertions, exact balance, insufficient funds, duplicate operation, reload persistence"
+  },
+  "rewarded": {
+    "eligible": ["hint", "review"],
+    "grantBoundary": "inventory grant only after confirmed reward callback, once per operation",
+    "noGrant": ["unavailable", "close", "error", "timeout", "skip/failure", "late callback", "duplicate callback"],
+    "pending": "same-action concurrent request rejected; timeout clears pending so a later request can start",
+    "livePlayback": "BLOCKED / not claimed; platform mocks and adapter tests are not live ad verification",
+    "tests": "existing adapter callback boundary regressions plus HelpService confirmed/close/error/unavailable/duplicate/late/timeout/double-request tests"
+  },
+  "browserEvidence": {
+    "requiredViewports": ["360x640", "390x844"],
+    "pointerRunner": "scripts/t210-browser-evidence.mjs",
+    "result": "BLOCKED before browser startup because Chromium requires absent libnspr4.so; screenshots and pointer/reload claims were not produced",
+    "detail": "browser-environment-block.json"
+  }
+}

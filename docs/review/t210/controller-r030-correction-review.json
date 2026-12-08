@@ -1,0 +1,48 @@
+{
+  "task": "T-210",
+  "review": "R-030-correction",
+  "date": "2026-12-08",
+  "result": "changes_requested",
+  "reason": "Product correction passes; one T-209 regression harness compatibility correction is still required before integration.",
+  "controlBranch": "arena/ff832f70-cross",
+  "workerBranch": "arena/b13eadef-cross",
+  "worker": {
+    "priorReportHead": "6025f05bdef6c403b0e8a63a33859d5e126af847",
+    "correctionImplementationSha": "97905b512b9e1d774bcb89671ed380ad8cf176fd",
+    "correctionReportHead": "d6c63a483d60f081e217f0a38b96b3b7aa4b10cd"
+  },
+  "resolvedBlockers": {
+    "T210-R030-B1": "RESOLVED in the control browser: daily, statistics and shop center hit-tests resolve to their own named zones; all three open with real pointer taps at 360x640, 390x844 and 390x844 DPR2. Home named-zone overlap, out-of-canvas and hero-overlap arrays are empty.",
+    "T210-R030-B2": "RESOLVED: measured utility targets are 99.148x44.262 CSS px at 360x640 and 107.410x44.114 CSS px at 390x844 DPR1/DPR2. Shop purchase and close targets also meet 44 CSS px."
+  },
+  "remainingBlocker": {
+    "id": "T210-R030-C1",
+    "severity": "blocking-test-harness-regression",
+    "area": "scripts/t209-browser-evidence.mjs fixed Home-list coordinate",
+    "finding": "The original accepted T-209 harness clicks logical (305,365) to select the tutorial row. T-210 correction legitimately moved the responsive list to y=440 at 390x844 (and y=450 at 360x640), so the unmodified harness times out at line 318 waiting for tutorial_ru. A control-only temporary harness replacement of the two fixed-coordinate taps at lines 316 and 436 with the existing named target helper tapNamed(page, 'home-level:tutorial_ru', 'CrosswordHomeScene') passed the complete T-209 flow. This is stale test geometry, not a demonstrated product defect, but the repository regression harness must be updated without weakening its replay/completion assertions.",
+    "requiredChange": "Replace the two fixed y=365 tutorial-row clicks with a named home-level:tutorial_ru target interaction, preserving the subsequent screenshot, primary action, waitPuzzle('tutorial_ru') and all replay reward/next-order assertions. Do not simply delete or bypass those checks.",
+    "evidence": [
+      "control-evidence/correction/r030c-t209-original-fixed-coordinate.log",
+      "control-evidence/correction/r030c-t209-dynamic-target-results.json",
+      "control-evidence/correction/r030c-t209-dynamic-target.log"
+    ]
+  },
+  "independentChecks": {
+    "cleanInstall": "PASS: npm ci; r030c-npm-ci.log/.exit",
+    "verify": "PASS: 161/161 tests in 17 files; validator 13/87; all four builds; production isolation PASS; r030c-npm-verify.log/.exit",
+    "t210Browser": "PASS in control Chromium at 360x640 DPR1, 390x844 DPR1 and 390x844 DPR2: real daily/statistics/shop pointer taps; daily letter input and persistence; stats/shop close; hint purchase 50+3 hints -> 40+4; reload persistence; all home target topmost checks and no overlap/outside/hero-overlap; page/console/request/HTTP errors empty. r030c-t210-browser-results.json and screenshots",
+    "t209Original": "FAIL at fixed y=365 tutorial-row selection after the responsive list moved; no product exception was recorded. r030c-t209-original-fixed-coordinate.log",
+    "t209DynamicControlHarness": "PASS: full 13-puzzle flow, replay reward 0, exact Поздравляем!, next order, touch/pointer/pagination, wheel 0->106->0 and empty errors. This control-only harness adaptation must be committed by the worker. r030c-t209-dynamic-target-results.json",
+    "t212Offline": "PASS on production dist-web; r030c-t212-offline-results.json and r030c-t212-offline.log",
+    "t212Platforms": "PASS: Web/VK/OK/Yandex local-play boot/home/game, readyCount=1, fallback behavior; r030c-t212-platform-results.json",
+    "t212Transitions": "PASS: 20 transitions; r030c-t212-transitions.log",
+    "audit": "Production 0 advisories; full dev tree unchanged at 5 (2 moderate, 1 high, 2 critical). No audit fix.",
+    "diffCheck": "PASS"
+  },
+  "integration": {
+    "merged": false,
+    "pullRequest": "PR #2 remains open; not merged into main",
+    "t211": "blocked until the final T-210 harness correction is reviewed and accepted"
+  },
+  "nextAction": "Worker commits the named-target T-209 harness compatibility fix in ordinary history and publishes a new report HEAD; controller reruns the original updated T-209 harness and final R-030 acceptance checks."
+}

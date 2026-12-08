@@ -1,0 +1,417 @@
+{
+  "result": "PASS",
+  "baseSha": "0c2cfe2055d7931837a573ed07a82149115aa630",
+  "implementationSha": "cf207c3b73d81d86093d3de4742d69329ee66a84",
+  "viewportCount": 5,
+  "screenshots": 71,
+  "finalProfile": {
+    "completed": 13,
+    "coins": 120,
+    "levelsCompleted": 13
+  },
+  "replay": {
+    "puzzleId": "tutorial_ru",
+    "reward": 0,
+    "nextPuzzleId": "nature-definition-01",
+    "hasHeading": true,
+    "scrollHeight": 536,
+    "maskHeight": 1037,
+    "maxOffset": 0,
+    "scrollOffset": 0
+  },
+  "touchTargets": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1,
+        "name": "360x640"
+      },
+      "targets": {
+        "mode-tutorial-close": {
+          "widthCss": 141.64,
+          "heightCss": 44.26
+        },
+        "keyboard-key:Й": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "keyboard-key:Ю": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "answer-cell:q1:0": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "answer-cell:q1:4": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "answer-page-prev": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "answer-page-next": {
+          "widthCss": 44.26,
+          "heightCss": 44.26
+        },
+        "help:hint": {
+          "widthCss": 106.23,
+          "heightCss": 44.26
+        },
+        "help:review": {
+          "widthCss": 106.23,
+          "heightCss": 44.26
+        },
+        "help:fiftyFifty": {
+          "widthCss": 106.23,
+          "heightCss": 44.26
+        },
+        "keyboard-delete": {
+          "widthCss": 88.52,
+          "heightCss": 44.26
+        },
+        "keyboard-next": {
+          "widthCss": 88.52,
+          "heightCss": 44.26
+        },
+        "keyboard-hide": {
+          "widthCss": 88.52,
+          "heightCss": 44.26
+        },
+        "keyboard-show": {
+          "widthCss": 88.52,
+          "heightCss": 44.26
+        }
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "targets": {
+        "mode-tutorial-close": {
+          "widthCss": 153.44,
+          "heightCss": 44.11
+        },
+        "keyboard-key:Й": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "keyboard-key:Ю": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-cell:q1:0": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-cell:q1:4": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-page-prev": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-page-next": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "help:hint": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "help:review": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "help:fiftyFifty": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "keyboard-delete": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-next": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-hide": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-show": {
+          "widthCss": 95.9,
+          "heightCss": 44.11
+        }
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "name": "390x844-dpr2"
+      },
+      "targets": {
+        "mode-tutorial-close": {
+          "widthCss": 153.44,
+          "heightCss": 44.11
+        },
+        "keyboard-key:Й": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "keyboard-key:Ю": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-cell:q1:0": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-cell:q1:4": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-page-prev": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-page-next": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "help:hint": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "help:review": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "help:fiftyFifty": {
+          "widthCss": 115.08,
+          "heightCss": 44.11
+        },
+        "keyboard-delete": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-next": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-hide": {
+          "widthCss": 88.23,
+          "heightCss": 44.11
+        },
+        "keyboard-show": {
+          "widthCss": 95.9,
+          "heightCss": 44.11
+        }
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "targets": {
+        "answer-cell-next:a3": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        },
+        "answer-cell:a3:9": {
+          "widthCss": 44.11,
+          "heightCss": 44.11
+        }
+      },
+      "zoneAudit": {
+        "count": 47,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "targets": {
+        "Fact CTA Следующая тема": {
+          "widthCss": 351.64,
+          "heightCss": 44.11
+        }
+      }
+    }
+  ],
+  "realTaps": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1,
+        "name": "360x640"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "name": "390x844-dpr2"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "nature-synonym-01",
+      "taps": [
+        "8 × answer-page-next",
+        "tap answer-cell last-page"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "taps": [
+        "answer-cell-next:a3",
+        "answer-cell:a3:9"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "realWheel": {
+    "event": "page.mouse.wheel(0, 700)",
+    "puzzleId": "culture-synonym-01",
+    "bodyHeight": 1103,
+    "maskHeight": 1037,
+    "maxOffset": 106,
+    "firstOffset": 106,
+    "bottomOffset": 106,
+    "topOffset": 0,
+    "result": "PASS"
+  },
+  "audio": {
+    "observedEventCounts": {
+      "select": 25,
+      "error": 2,
+      "success": 1,
+      "victory": 15,
+      "coin": 12,
+      "musicSettings": {
+        "sound": true,
+        "music": true,
+        "reducedMotion": false,
+        "locale": "ru",
+        "oneHand": false,
+        "fontSize": "normal"
+      }
+    },
+    "gestureProbe": {
+      "counts": {
+        "select": 3,
+        "error": 1
+      },
+      "sound": true,
+      "music": true
+    },
+    "settingsAfterToggle": {
+      "sound": false,
+      "music": false,
+      "locale": "ru",
+      "oneHand": false,
+      "fontSize": "normal",
+      "reducedMotion": false
+    },
+    "settingsAfterRefresh": {
+      "sound": false,
+      "music": false,
+      "locale": "ru",
+      "oneHand": false,
+      "fontSize": "normal",
+      "reducedMotion": false
+    },
+    "audiblePlaybackVerified": false,
+    "note": "Headless browser verified Phaser routing, local asset playback calls, gesture gating, independent settings and no errors; human-audible output is not verifiable in this environment."
+  },
+  "errors": {
+    "page": [],
+    "console": [],
+    "failedRequests": [],
+    "externalRequests": []
+  },
+  "evidence": "/tmp/t210-correction/docs/review/t209/evidence"
+}

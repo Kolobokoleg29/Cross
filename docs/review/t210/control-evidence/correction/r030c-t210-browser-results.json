@@ -1,0 +1,6183 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "homeAudit": {
+        "viewport": {
+          "width": 360,
+          "height": 640,
+          "dpr": 1
+        },
+        "logicalCanvas": [
+          610,
+          1084
+        ],
+        "homeLayout": {
+          "utilityTarget": 75,
+          "utilityCenters": [
+            115,
+            305,
+            495
+          ],
+          "utilityY": 362,
+          "heroContentBottom": 319,
+          "listTop": 450,
+          "pitch": 82,
+          "rowHeight": 76,
+          "visibleCount": 5,
+          "maxPage": 2,
+          "page": 0,
+          "pagerY": 880,
+          "primary": {
+            "x": 305,
+            "y": 1006,
+            "width": 550,
+            "height": 76
+          }
+        },
+        "boxes": [
+          {
+            "name": "home-settings",
+            "x": 510,
+            "y": 16,
+            "width": 76,
+            "height": 76,
+            "left": 510,
+            "top": 16,
+            "right": 586,
+            "bottom": 92,
+            "cssWidth": 44.85245901639344,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-daily",
+            "x": 31,
+            "y": 324.5,
+            "width": 168,
+            "height": 75,
+            "left": 31,
+            "top": 324.5,
+            "right": 199,
+            "bottom": 399.5,
+            "cssWidth": 99.14754098360656,
+            "cssHeight": 44.26206469095941
+          },
+          {
+            "name": "home-stats",
+            "x": 221,
+            "y": 324.5,
+            "width": 168,
+            "height": 75,
+            "left": 221,
+            "top": 324.5,
+            "right": 389,
+            "bottom": 399.5,
+            "cssWidth": 99.14754098360656,
+            "cssHeight": 44.26206469095941
+          },
+          {
+            "name": "home-shop",
+            "x": 411,
+            "y": 324.5,
+            "width": 168,
+            "height": 75,
+            "left": 411,
+            "top": 324.5,
+            "right": 579,
+            "bottom": 399.5,
+            "cssWidth": 99.14754098360656,
+            "cssHeight": 44.26206469095941
+          },
+          {
+            "name": "home-primary",
+            "x": 30,
+            "y": 968,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 968,
+            "right": 580,
+            "bottom": 1044,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-level:tutorial_ru",
+            "x": 30,
+            "y": 412,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 412,
+            "right": 580,
+            "bottom": 488,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-level:nature-definition-01",
+            "x": 30,
+            "y": 494,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 494,
+            "right": 580,
+            "bottom": 570,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-level:history-definition-01",
+            "x": 30,
+            "y": 576,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 576,
+            "right": 580,
+            "bottom": 652,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-level:science-definition-01",
+            "x": 30,
+            "y": 658,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 658,
+            "right": 580,
+            "bottom": 734,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-level:science-definition-02",
+            "x": 30,
+            "y": 740,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 740,
+            "right": 580,
+            "bottom": 816,
+            "cssWidth": 324.59016393442624,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-page-prev",
+            "x": 186,
+            "y": 842,
+            "width": 76,
+            "height": 76,
+            "left": 186,
+            "top": 842,
+            "right": 262,
+            "bottom": 918,
+            "cssWidth": 44.85245901639344,
+            "cssHeight": 44.852225553505534
+          },
+          {
+            "name": "home-page-next",
+            "x": 348,
+            "y": 842,
+            "width": 76,
+            "height": 76,
+            "left": 348,
+            "top": 842,
+            "right": 424,
+            "bottom": 918,
+            "cssWidth": 44.85245901639344,
+            "cssHeight": 44.852225553505534
+          }
+        ],
+        "outside": [],
+        "overlaps": [],
+        "heroOverlaps": []
+      },
+      "homeTargets": [
+        {
+          "name": "home-settings",
+          "widthCss": 44.852,
+          "heightCss": 44.852,
+          "topmost": "home-settings"
+        },
+        {
+          "name": "home-daily",
+          "widthCss": 99.148,
+          "heightCss": 44.262,
+          "topmost": "home-daily"
+        },
+        {
+          "name": "home-stats",
+          "widthCss": 99.148,
+          "heightCss": 44.262,
+          "topmost": "home-stats"
+        },
+        {
+          "name": "home-shop",
+          "widthCss": 99.148,
+          "heightCss": 44.262,
+          "topmost": "home-shop"
+        },
+        {
+          "name": "home-primary",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-primary"
+        },
+        {
+          "name": "home-level:tutorial_ru",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-level:tutorial_ru"
+        },
+        {
+          "name": "home-level:nature-definition-01",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-level:nature-definition-01"
+        },
+        {
+          "name": "home-level:history-definition-01",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-level:history-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-01",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-level:science-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-02",
+          "widthCss": 324.59,
+          "heightCss": 44.852,
+          "topmost": "home-level:science-definition-02"
+        },
+        {
+          "name": "home-page-prev",
+          "widthCss": 44.852,
+          "heightCss": 44.852,
+          "topmost": "home-page-prev"
+        },
+        {
+          "name": "home-page-next",
+          "widthCss": 44.852,
+          "heightCss": 44.852,
+          "topmost": "home-page-next"
+        }
+      ],
+      "statsTargets": [
+        {
+          "name": "utility-close",
+          "widthCss": 177.049,
+          "heightCss": 44.262,
+          "topmost": "utility-close"
+        }
+      ],
+      "shopTargets": [
+        {
+          "name": "shop-buy:hints",
+          "widthCss": 85.574,
+          "heightCss": 44.262,
+          "topmost": "shop-buy:hints"
+        },
+        {
+          "name": "shop-buy:reviews",
+          "widthCss": 85.574,
+          "heightCss": 44.262,
+          "topmost": "shop-buy:reviews"
+        },
+        {
+          "name": "shop-buy:fiftyFifty",
+          "widthCss": 85.574,
+          "heightCss": 44.262,
+          "topmost": "shop-buy:fiftyFifty"
+        },
+        {
+          "name": "utility-close",
+          "widthCss": 177.049,
+          "heightCss": 44.262,
+          "topmost": "utility-close"
+        }
+      ],
+      "dailyRoute": {
+        "isDailyRun": true,
+        "dateKey": "2026-12-08",
+        "puzzleId": "nature-antonym-01",
+        "modelPuzzleId": "daily:2026-12-08"
+      },
+      "beforePurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727550270,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 4959,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 50,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterPurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727550270,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 4959,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterReload": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727550270,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 4959,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "rawSaveKey": "web:cross:save:v1",
+      "screenshots": [
+        "t210-correction-daily-360x640-dpr1.png",
+        "t210-correction-statistics-360x640-dpr1.png",
+        "t210-correction-shop-360x640-dpr1.png",
+        "t210-correction-purchase-360x640-dpr1.png"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "homeAudit": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "logicalCanvas": [
+          610,
+          1320
+        ],
+        "homeLayout": {
+          "utilityTarget": 69,
+          "utilityCenters": [
+            115,
+            305,
+            495
+          ],
+          "utilityY": 359,
+          "heroContentBottom": 319,
+          "listTop": 440,
+          "pitch": 75,
+          "rowHeight": 69,
+          "visibleCount": 9,
+          "maxPage": 1,
+          "page": 0,
+          "pagerY": 1135,
+          "primary": {
+            "x": 305,
+            "y": 1242,
+            "width": 550,
+            "height": 76
+          }
+        },
+        "boxes": [
+          {
+            "name": "home-settings",
+            "x": 510,
+            "y": 16,
+            "width": 76,
+            "height": 76,
+            "left": 510,
+            "top": 16,
+            "right": 586,
+            "bottom": 92,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-daily",
+            "x": 31,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 31,
+            "top": 324.5,
+            "right": 199,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-stats",
+            "x": 221,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 221,
+            "top": 324.5,
+            "right": 389,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-shop",
+            "x": 411,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 411,
+            "top": 324.5,
+            "right": 579,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-primary",
+            "x": 30,
+            "y": 1204,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 1204,
+            "right": 580,
+            "bottom": 1280,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-level:tutorial_ru",
+            "x": 30,
+            "y": 405.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 405.5,
+            "right": 580,
+            "bottom": 474.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-definition-01",
+            "x": 30,
+            "y": 480.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 480.5,
+            "right": 580,
+            "bottom": 549.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:history-definition-01",
+            "x": 30,
+            "y": 555.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 555.5,
+            "right": 580,
+            "bottom": 624.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:science-definition-01",
+            "x": 30,
+            "y": 630.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 630.5,
+            "right": 580,
+            "bottom": 699.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:science-definition-02",
+            "x": 30,
+            "y": 705.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 705.5,
+            "right": 580,
+            "bottom": 774.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-synonym-01",
+            "x": 30,
+            "y": 780.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 780.5,
+            "right": 580,
+            "bottom": 849.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:culture-synonym-01",
+            "x": 30,
+            "y": 855.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 855.5,
+            "right": 580,
+            "bottom": 924.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:history-synonym-01",
+            "x": 30,
+            "y": 930.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 930.5,
+            "right": 580,
+            "bottom": 999.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-antonym-01",
+            "x": 30,
+            "y": 1005.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 1005.5,
+            "right": 580,
+            "bottom": 1074.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-page-prev",
+            "x": 186,
+            "y": 1097,
+            "width": 76,
+            "height": 76,
+            "left": 186,
+            "top": 1097,
+            "right": 262,
+            "bottom": 1173,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-page-next",
+            "x": 348,
+            "y": 1097,
+            "width": 76,
+            "height": 76,
+            "left": 348,
+            "top": 1097,
+            "right": 424,
+            "bottom": 1173,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          }
+        ],
+        "outside": [],
+        "overlaps": [],
+        "heroOverlaps": []
+      },
+      "homeTargets": [
+        {
+          "name": "home-settings",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-settings"
+        },
+        {
+          "name": "home-daily",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-daily"
+        },
+        {
+          "name": "home-stats",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-stats"
+        },
+        {
+          "name": "home-shop",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-shop"
+        },
+        {
+          "name": "home-primary",
+          "widthCss": 351.639,
+          "heightCss": 48.589,
+          "topmost": "home-primary"
+        },
+        {
+          "name": "home-level:tutorial_ru",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:tutorial_ru"
+        },
+        {
+          "name": "home-level:nature-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-definition-01"
+        },
+        {
+          "name": "home-level:history-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:history-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:science-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-02",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:science-definition-02"
+        },
+        {
+          "name": "home-level:nature-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-synonym-01"
+        },
+        {
+          "name": "home-level:culture-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:culture-synonym-01"
+        },
+        {
+          "name": "home-level:history-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:history-synonym-01"
+        },
+        {
+          "name": "home-level:nature-antonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-antonym-01"
+        },
+        {
+          "name": "home-page-prev",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-page-prev"
+        },
+        {
+          "name": "home-page-next",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-page-next"
+        }
+      ],
+      "statsTargets": [
+        {
+          "name": "utility-close",
+          "widthCss": 191.803,
+          "heightCss": 44.114,
+          "topmost": "utility-close"
+        }
+      ],
+      "shopTargets": [
+        {
+          "name": "shop-buy:hints",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:hints"
+        },
+        {
+          "name": "shop-buy:reviews",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:reviews"
+        },
+        {
+          "name": "shop-buy:fiftyFifty",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:fiftyFifty"
+        },
+        {
+          "name": "utility-close",
+          "widthCss": 191.803,
+          "heightCss": 44.114,
+          "topmost": "utility-close"
+        }
+      ],
+      "dailyRoute": {
+        "isDailyRun": true,
+        "dateKey": "2026-12-08",
+        "puzzleId": "nature-antonym-01",
+        "modelPuzzleId": "daily:2026-12-08"
+      },
+      "beforePurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727591436,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 5302,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 50,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterPurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727591436,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 5302,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterReload": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727591436,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 5302,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "rawSaveKey": "web:cross:save:v1",
+      "screenshots": [
+        "t210-correction-daily-390x844-dpr1.png",
+        "t210-correction-statistics-390x844-dpr1.png",
+        "t210-correction-shop-390x844-dpr1.png",
+        "t210-correction-purchase-390x844-dpr1.png"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "homeAudit": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 2
+        },
+        "logicalCanvas": [
+          610,
+          1320
+        ],
+        "homeLayout": {
+          "utilityTarget": 69,
+          "utilityCenters": [
+            115,
+            305,
+            495
+          ],
+          "utilityY": 359,
+          "heroContentBottom": 319,
+          "listTop": 440,
+          "pitch": 75,
+          "rowHeight": 69,
+          "visibleCount": 9,
+          "maxPage": 1,
+          "page": 0,
+          "pagerY": 1135,
+          "primary": {
+            "x": 305,
+            "y": 1242,
+            "width": 550,
+            "height": 76
+          }
+        },
+        "boxes": [
+          {
+            "name": "home-settings",
+            "x": 510,
+            "y": 16,
+            "width": 76,
+            "height": 76,
+            "left": 510,
+            "top": 16,
+            "right": 586,
+            "bottom": 92,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-daily",
+            "x": 31,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 31,
+            "top": 324.5,
+            "right": 199,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-stats",
+            "x": 221,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 221,
+            "top": 324.5,
+            "right": 389,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-shop",
+            "x": 411,
+            "y": 324.5,
+            "width": 168,
+            "height": 69,
+            "left": 411,
+            "top": 324.5,
+            "right": 579,
+            "bottom": 393.5,
+            "cssWidth": 107.40983606557377,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-primary",
+            "x": 30,
+            "y": 1204,
+            "width": 550,
+            "height": 76,
+            "left": 30,
+            "top": 1204,
+            "right": 580,
+            "bottom": 1280,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-level:tutorial_ru",
+            "x": 30,
+            "y": 405.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 405.5,
+            "right": 580,
+            "bottom": 474.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-definition-01",
+            "x": 30,
+            "y": 480.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 480.5,
+            "right": 580,
+            "bottom": 549.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:history-definition-01",
+            "x": 30,
+            "y": 555.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 555.5,
+            "right": 580,
+            "bottom": 624.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:science-definition-01",
+            "x": 30,
+            "y": 630.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 630.5,
+            "right": 580,
+            "bottom": 699.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:science-definition-02",
+            "x": 30,
+            "y": 705.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 705.5,
+            "right": 580,
+            "bottom": 774.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-synonym-01",
+            "x": 30,
+            "y": 780.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 780.5,
+            "right": 580,
+            "bottom": 849.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:culture-synonym-01",
+            "x": 30,
+            "y": 855.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 855.5,
+            "right": 580,
+            "bottom": 924.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:history-synonym-01",
+            "x": 30,
+            "y": 930.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 930.5,
+            "right": 580,
+            "bottom": 999.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-level:nature-antonym-01",
+            "x": 30,
+            "y": 1005.5,
+            "width": 550,
+            "height": 69,
+            "left": 30,
+            "top": 1005.5,
+            "right": 580,
+            "bottom": 1074.5,
+            "cssWidth": 351.6393442622951,
+            "cssHeight": 44.11409801136364
+          },
+          {
+            "name": "home-page-prev",
+            "x": 186,
+            "y": 1097,
+            "width": 76,
+            "height": 76,
+            "left": 186,
+            "top": 1097,
+            "right": 262,
+            "bottom": 1173,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          },
+          {
+            "name": "home-page-next",
+            "x": 348,
+            "y": 1097,
+            "width": 76,
+            "height": 76,
+            "left": 348,
+            "top": 1097,
+            "right": 424,
+            "bottom": 1173,
+            "cssWidth": 48.59016393442623,
+            "cssHeight": 48.589441287878785
+          }
+        ],
+        "outside": [],
+        "overlaps": [],
+        "heroOverlaps": []
+      },
+      "homeTargets": [
+        {
+          "name": "home-settings",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-settings"
+        },
+        {
+          "name": "home-daily",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-daily"
+        },
+        {
+          "name": "home-stats",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-stats"
+        },
+        {
+          "name": "home-shop",
+          "widthCss": 107.41,
+          "heightCss": 44.114,
+          "topmost": "home-shop"
+        },
+        {
+          "name": "home-primary",
+          "widthCss": 351.639,
+          "heightCss": 48.589,
+          "topmost": "home-primary"
+        },
+        {
+          "name": "home-level:tutorial_ru",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:tutorial_ru"
+        },
+        {
+          "name": "home-level:nature-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-definition-01"
+        },
+        {
+          "name": "home-level:history-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:history-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:science-definition-01"
+        },
+        {
+          "name": "home-level:science-definition-02",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:science-definition-02"
+        },
+        {
+          "name": "home-level:nature-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-synonym-01"
+        },
+        {
+          "name": "home-level:culture-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:culture-synonym-01"
+        },
+        {
+          "name": "home-level:history-synonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:history-synonym-01"
+        },
+        {
+          "name": "home-level:nature-antonym-01",
+          "widthCss": 351.639,
+          "heightCss": 44.114,
+          "topmost": "home-level:nature-antonym-01"
+        },
+        {
+          "name": "home-page-prev",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-page-prev"
+        },
+        {
+          "name": "home-page-next",
+          "widthCss": 48.59,
+          "heightCss": 48.589,
+          "topmost": "home-page-next"
+        }
+      ],
+      "statsTargets": [
+        {
+          "name": "utility-close",
+          "widthCss": 191.803,
+          "heightCss": 44.114,
+          "topmost": "utility-close"
+        }
+      ],
+      "shopTargets": [
+        {
+          "name": "shop-buy:hints",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:hints"
+        },
+        {
+          "name": "shop-buy:reviews",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:reviews"
+        },
+        {
+          "name": "shop-buy:fiftyFifty",
+          "widthCss": 92.705,
+          "heightCss": 44.114,
+          "topmost": "shop-buy:fiftyFifty"
+        },
+        {
+          "name": "utility-close",
+          "widthCss": 191.803,
+          "heightCss": 44.114,
+          "topmost": "utility-close"
+        }
+      ],
+      "dailyRoute": {
+        "isDailyRun": true,
+        "dateKey": "2026-12-08",
+        "puzzleId": "nature-antonym-01",
+        "modelPuzzleId": "daily:2026-12-08"
+      },
+      "beforePurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727685731,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 18252,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 50,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterPurchase": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727685731,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 18252,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "afterReload": {
+        "dateKey": "2026-12-08",
+        "dailyPuzzleId": "nature-antonym-01",
+        "dailyRecord": {
+          "puzzleId": "nature-antonym-01",
+          "completedAt": null,
+          "bestMistakes": 0,
+          "bestTimeMs": 0,
+          "attempt": {
+            "snapshot": {
+              "schemaVersion": 1,
+              "puzzleId": "daily:2026-12-08",
+              "entries": {
+                "a1": [
+                  {
+                    "entered": "С",
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a2": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a3": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a4": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a5": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ],
+                "a6": [
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  },
+                  {
+                    "entered": null,
+                    "revealed": false,
+                    "locked": false
+                  }
+                ]
+              },
+              "quoteCells": [
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": false,
+                  "locked": true
+                },
+                {
+                  "revealed": true,
+                  "locked": false
+                }
+              ],
+              "selectedAnswerId": "a1",
+              "selectedLetterIndex": 1,
+              "mistakes": 0,
+              "hintsUsed": 0,
+              "reviewsUsed": 0,
+              "fieldRevision": 1,
+              "lastReviewedRevision": null,
+              "fiftyFiftyAppliedByAnswer": {
+                "a1": false,
+                "a2": false,
+                "a3": false,
+                "a4": false,
+                "a5": false,
+                "a6": false
+              },
+              "completedAnswers": [],
+              "levelComplete": false,
+              "elapsedMs": 0
+            },
+            "updatedAt": 1796727685731,
+            "metadata": {
+              "topic": "nature",
+              "topicId": "nature",
+              "activeTimeMs": 18252,
+              "dailyDateKey": "2026-12-08"
+            }
+          }
+        },
+        "dailyAttemptEntries": {
+          "a1": [
+            {
+              "entered": "С",
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a2": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a3": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a4": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a5": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ],
+          "a6": [
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            },
+            {
+              "entered": null,
+              "revealed": false,
+              "locked": false
+            }
+          ]
+        },
+        "coins": 40,
+        "inventory": {
+          "hints": 4,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "stats": {
+          "solvedWords": 0,
+          "mistakes": 0,
+          "hintsUsed": 0,
+          "reviewsUsed": 0,
+          "levelsCompleted": 0,
+          "totalTimeMs": 0
+        }
+      },
+      "rawSaveKey": "web:cross:save:v1",
+      "screenshots": [
+        "t210-correction-daily-390x844-dpr2.png",
+        "t210-correction-statistics-390x844-dpr2.png",
+        "t210-correction-shop-390x844-dpr2.png",
+        "t210-correction-purchase-390x844-dpr2.png"
+      ]
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "request": [],
+    "http": []
+  },
+  "failure": null,
+  "passed": true
+}

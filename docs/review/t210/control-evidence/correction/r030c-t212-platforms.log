@@ -1,0 +1,42 @@
+{
+  "result": "PARTIAL:platforms",
+  "platformSmoke": [
+    {
+      "platform": "web",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1
+    },
+    {
+      "platform": "vk",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1
+    },
+    {
+      "platform": "ok",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1
+    },
+    {
+      "platform": "yandex",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1
+    }
+  ],
+  "offline": null,
+  "transitionCount": null,
+  "fiveMinuteMs": null,
+  "screenshots": 24,
+  "evidence": "/tmp/t210-correction/docs/review/t212/evidence"
+}

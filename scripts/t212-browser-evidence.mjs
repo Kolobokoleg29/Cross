@@ -315,7 +315,8 @@ async function offlineSmoke(port) {
     const tapLogical = async (x, y) => page.mouse.click(canvas.x + canvas.width * x / 610, canvas.y + canvas.height * y / 1356);
     // The home screen's primary Game CTA is at the bottom; this is a real canvas input, not a test hook.
     await tapLogical(305, 1280);
-    await delay(900);
+    // Allow the first offline Game scene render/assets to settle before capturing the CTA transition.
+    await delay(2200);
     const afterCta = await page.screenshot({ path: path.join(outDir, 'web-offline-after-reload-game-cta.png') });
     const ctaVisualHash = crypto.createHash('sha256').update(afterCta).digest('hex');
     if (ctaVisualHash === homeVisualHash) throw new Error('Offline primary Game CTA produced no visible transition from Home');

@@ -142,16 +142,31 @@ export function responsiveCanvasSize(width, height) {
     return { width: 610, height: logicalHeight };
 }
 
+/** Contextual primary Home action. Presentation only: unlock/attempt rules stay in the scene/model. */
+export function createHomePrimaryAction(puzzle, hasAttempt = false) {
+    if (!puzzle) return Object.freeze({ action: 'Все пазлы пройдены', context: null, label: 'Все пазлы пройдены' });
+    const action = puzzle.completed ? 'Повторить' : (hasAttempt ? 'Продолжить' : 'Играть');
+    const context = puzzle.isTutorial ? 'Обучение' : `Уровень ${puzzle.order}`;
+    return Object.freeze({ action, context, label: `${action} · ${context}` });
+}
+
 export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount = 13, page = 0) {
     const h = Math.max(1000, Number(height) || 1356);
     const target = Math.max(44, Math.ceil(Number(utilityTarget) || 44));
     const compact = h < 1160;
     const rowHeight = Math.max(compact ? 76 : 68, target);
     const pitch = Math.max(compact ? 78 : 70, rowHeight + 6);
-    const toolsY = Math.ceil(319 + target / 2 + 5);
-    const listTop = Math.ceil(Math.max(365, toolsY + target / 2 + rowHeight / 2 + 12));
+    const hero = Object.freeze({
+        x: 305, y: 254, width: 550, height: 104,
+        topicY: 218, titleY: 253, statusY: 287, labelY: 323,
+        contentBottom: 336,
+    });
+    // Secondary tools start below the hero copy, never over it. Their real
+    // target height is reserved so larger touch targets push the list down.
+    const toolsY = Math.ceil(hero.contentBottom + 8 + target / 2);
+    const listTop = Math.ceil(toolsY + target / 2 + rowHeight / 2 + 12);
     const desiredCount = compact ? 5 : 9;
-    const maxFit = Math.max(1, Math.floor((h - listTop - 186) / pitch));
+    const maxFit = Math.max(1, Math.floor((h - listTop - 184) / pitch));
     const visibleCount = Math.min(Math.max(1, puzzleCount), desiredCount, maxFit);
     const maxPage = Math.max(0, Math.ceil(Math.max(1, puzzleCount) / visibleCount) - 1);
     const activePage = Math.max(0, Math.min(Math.floor(page) || 0, maxPage));
@@ -160,7 +175,8 @@ export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount 
         utilityTarget: target,
         utilityCenters: Object.freeze([115, 305, 495]),
         utilityY: toolsY,
-        heroContentBottom: 319,
+        hero,
+        heroContentBottom: hero.contentBottom,
         listTop,
         pitch,
         rowHeight,

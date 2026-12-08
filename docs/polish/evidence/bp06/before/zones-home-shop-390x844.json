@@ -1,0 +1,261 @@
+{
+  "name": "home-shop-390x844",
+  "zones": [
+    {
+      "name": "home-settings",
+      "depth": 0,
+      "logical": {
+        "x": 510,
+        "y": 16,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 326.07,
+        "y": 10.26,
+        "width": 48.59,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-daily",
+      "depth": 0,
+      "logical": {
+        "x": 31,
+        "y": 324.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 19.82,
+        "y": 207.5,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-stats",
+      "depth": 0,
+      "logical": {
+        "x": 221,
+        "y": 324.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 141.3,
+        "y": 207.5,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-shop",
+      "depth": 0,
+      "logical": {
+        "x": 411,
+        "y": 324.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 262.77,
+        "y": 207.5,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-primary",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 1204,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 19.18,
+        "y": 769.79,
+        "width": 351.64,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-level:history-antonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 405.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 259.28,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:culture-antonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 480.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 307.23,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:science-compose-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 555.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 355.18,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:culture-compose-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 630.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 403.13,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-page-prev",
+      "depth": 0,
+      "logical": {
+        "x": 186,
+        "y": 1097,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 118.92,
+        "y": 701.38,
+        "width": 48.59,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-page-next",
+      "depth": 0,
+      "logical": {
+        "x": 348,
+        "y": 1097,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 222.49,
+        "y": 701.38,
+        "width": 48.59,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "(anonymous)",
+      "depth": 999,
+      "logical": {
+        "x": 0,
+        "y": 0,
+        "width": 610,
+        "height": 1320
+      },
+      "css": {
+        "x": 0,
+        "y": 0.03,
+        "width": 390,
+        "height": 843.92
+      }
+    },
+    {
+      "name": "shop-buy:hints",
+      "depth": 1000,
+      "logical": {
+        "x": 402.5,
+        "y": 530.5,
+        "width": 145,
+        "height": 69
+      },
+      "css": {
+        "x": 257.34,
+        "y": 339.2,
+        "width": 92.7,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "shop-buy:reviews",
+      "depth": 1000,
+      "logical": {
+        "x": 402.5,
+        "y": 620.5,
+        "width": 145,
+        "height": 69
+      },
+      "css": {
+        "x": 257.34,
+        "y": 396.74,
+        "width": 92.7,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "shop-buy:fiftyFifty",
+      "depth": 1000,
+      "logical": {
+        "x": 402.5,
+        "y": 710.5,
+        "width": 145,
+        "height": 69
+      },
+      "css": {
+        "x": 257.34,
+        "y": 454.28,
+        "width": 92.7,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "utility-close",
+      "depth": 1000,
+      "logical": {
+        "x": 155,
+        "y": 835.5,
+        "width": 300,
+        "height": 69
+      },
+      "css": {
+        "x": 99.1,
+        "y": 534.2,
+        "width": 191.8,
+        "height": 44.11
+      }
+    }
+  ]
+}

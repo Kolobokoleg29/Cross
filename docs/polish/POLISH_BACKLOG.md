@@ -1,6 +1,6 @@
 # R8. Bounded polish backlog
 
-Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A IMPLEMENTED; BP-04B И ПОСЛЕДУЮЩИЕ ЗАДАЧИ НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
+Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/06 IMPLEMENTED; BP-04B, BP-05A/B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
 
 ## 1. Рамка и оценка
 
@@ -349,3 +349,16 @@ docs/polish/evidence/
 - BP-04A: runtime manifest **34 → 18 keys**, image bytes **134 838 → 102 590**; удалены ровно 16 approved unused keys/files.
 - Полный отчёт: `evidence/bp01-bp04a-implementation-report.md`; screenshots/JSON: `evidence/before-after/`.
 - BP-04B, BP-05A/B, BP-06, BP-07, BP-08 и deferred items не входят в этот batch и требуют отдельного решения.
+
+## 6. BP-06 implementation batch — Home hierarchy и selected-puzzle CTA
+
+Авторизация владельца: «давай делать то, что нам нужно» после завершения BP-01/02/03/04A. В scope входил только BP-06; BP-04B, BP-05A/B, BP-07, BP-08 и deferred items не расширялись.
+
+- Runtime baseline: `e332e9db3d414ecc5f8bfb16c07b375c21253aa0`.
+- CTA: `Играть`/`Продолжить`/`Повторить` + `Обучение` или `Уровень N`; короткий fallback без обрезки, resume/replay/unlock semantics сохранены.
+- Home typography CSS-aware; list title/detail разнесены; selected/completed/locked различаются рамкой, marker/icon и текстом.
+- Settings/Statistics/Shop сохраняют blocker/close/touch targets; пересечение `setting:reducedMotion` с close устранено.
+- Browser matrix 360/390 DPR1/DPR2/430/596/1440: small fonts **0**, zone undersized/overlap **0/0**, text overlaps **0**, modal blockers **PASS**.
+- `npm run verify`: **PASS** (19 test files / 173 tests, 13 production + 10 dev = 23 valid puzzles, все builds и production scan).
+- Полный отчёт: `evidence/bp06/implementation-report.md`; before/after: `evidence/before-after/bp06/`.
+- Следующие независимые кандидаты: **BP-05A** либо зависимые **BP-07 → BP-04B**; финальный **BP-08** только после интеграции всех P0/P1.

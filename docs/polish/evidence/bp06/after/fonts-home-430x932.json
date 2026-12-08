@@ -1,0 +1,653 @@
+{
+  "name": "home-430x932",
+  "fonts": [
+    {
+      "name": "",
+      "text": "Кейворд",
+      "depth": 0,
+      "logicalFontPx": 29,
+      "cssFontPx": 20.44,
+      "logicalWidth": 149,
+      "logicalHeight": 34,
+      "x": 148,
+      "y": 54,
+      "visible": true,
+      "css": {
+        "x": 51.81,
+        "y": 26.13,
+        "width": 105.03,
+        "height": 23.97
+      }
+    },
+    {
+      "name": "",
+      "text": "0",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 17,
+      "logicalHeight": 28,
+      "x": 456,
+      "y": 54,
+      "visible": true,
+      "css": {
+        "x": 315.45,
+        "y": 28.24,
+        "width": 11.98,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "",
+      "text": "Собери слова. Открой историю.",
+      "depth": 0,
+      "logicalFontPx": 30,
+      "cssFontPx": 21.15,
+      "logicalWidth": 555,
+      "logicalHeight": 36,
+      "x": 305,
+      "y": 118,
+      "visible": true,
+      "css": {
+        "x": 19.39,
+        "y": 70.54,
+        "width": 391.23,
+        "height": 25.38
+      }
+    },
+    {
+      "name": "",
+      "text": "Решено 0 из 13",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 186,
+      "logicalHeight": 28,
+      "x": 305,
+      "y": 158,
+      "visible": true,
+      "css": {
+        "x": 149.44,
+        "y": 101.55,
+        "width": 131.11,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "",
+      "text": "Подсказки 3     Проверки 1",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 256,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 188,
+      "visible": true,
+      "css": {
+        "x": 124.77,
+        "y": 124.82,
+        "width": 180.46,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "ОБУЧЕНИЕ",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 117,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 218,
+      "visible": true,
+      "css": {
+        "x": 173.76,
+        "y": 145.96,
+        "width": 82.48,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-hero-title",
+      "text": "Первый пазл",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 18.33,
+      "logicalWidth": 195,
+      "logicalHeight": 32,
+      "x": 305,
+      "y": 253,
+      "visible": true,
+      "css": {
+        "x": 146.27,
+        "y": 167.11,
+        "width": 137.46,
+        "height": 22.56
+      }
+    },
+    {
+      "name": "home-hero-status",
+      "text": "Готовы продолжить?",
+      "depth": 0,
+      "logicalFontPx": 20,
+      "cssFontPx": 14.1,
+      "logicalWidth": 225,
+      "logicalHeight": 24,
+      "x": 305,
+      "y": 287,
+      "visible": true,
+      "css": {
+        "x": 135.7,
+        "y": 193.9,
+        "width": 158.61,
+        "height": 16.92
+      }
+    },
+    {
+      "name": "",
+      "text": "ВЫБЕРИТЕ ОТКРЫТЫЙ ПАЗЛ",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 322,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 323,
+      "visible": true,
+      "css": {
+        "x": 101.51,
+        "y": 219.98,
+        "width": 226.98,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "ДЕНЬ",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 58,
+      "logicalHeight": 22,
+      "x": 115,
+      "y": 376,
+      "visible": true,
+      "css": {
+        "x": 60.62,
+        "y": 257.34,
+        "width": 40.89,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "СТАТИСТИКА",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 136,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 376,
+      "visible": true,
+      "css": {
+        "x": 167.07,
+        "y": 257.34,
+        "width": 95.87,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "МАГАЗИН",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 101,
+      "logicalHeight": 22,
+      "x": 495,
+      "y": 376,
+      "visible": true,
+      "css": {
+        "x": 313.34,
+        "y": 257.34,
+        "width": 71.2,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-cta",
+      "text": "Играть · Обучение",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 18.33,
+      "logicalWidth": 278,
+      "logicalHeight": 32,
+      "x": 305,
+      "y": 1243,
+      "visible": true,
+      "css": {
+        "x": 117.02,
+        "y": 864.97,
+        "width": 195.97,
+        "height": 22.56
+      }
+    },
+    {
+      "name": "",
+      "text": "▶",
+      "depth": 0,
+      "logicalFontPx": 20,
+      "cssFontPx": 14.1,
+      "logicalWidth": 16,
+      "logicalHeight": 24,
+      "x": 43,
+      "y": 442.44,
+      "visible": true,
+      "css": {
+        "x": 24.67,
+        "y": 303.47,
+        "width": 11.28,
+        "height": 16.92
+      }
+    },
+    {
+      "name": "home-list-title:tutorial_ru",
+      "text": "Первый пазл",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 173,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 442.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 302.06,
+        "width": 121.95,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:tutorial_ru",
+      "text": "ОБУЧЕНИЕ · Доступен · Выбран",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 297,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 470.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 323.83,
+        "width": 209.36,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:nature-definition-01",
+      "text": "Лесная тишина",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 188,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 516.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 354.22,
+        "width": 132.52,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:nature-definition-01",
+      "text": "ПРИРОДА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 176,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 544.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 375.99,
+        "width": 124.07,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:history-definition-01",
+      "text": "Письма времени",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 201,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 590.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 406.39,
+        "width": 141.69,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:history-definition-01",
+      "text": "ИСТОРИЯ · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 175,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 618.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 428.15,
+        "width": 123.36,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:science-definition-01",
+      "text": "Звук и пауза",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 155,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 664.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 458.55,
+        "width": 109.26,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:science-definition-01",
+      "text": "НАУКА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 149,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 692.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 480.32,
+        "width": 105.03,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:science-definition-02",
+      "text": "Мир частиц",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 142,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 738.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 510.71,
+        "width": 100.1,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:science-definition-02",
+      "text": "НАУКА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 149,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 766.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 532.48,
+        "width": 105.03,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:nature-synonym-01",
+      "text": "Источник в долине",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 232,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 812.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 562.87,
+        "width": 163.54,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:nature-synonym-01",
+      "text": "ПРИРОДА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 176,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 840.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 584.64,
+        "width": 124.07,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:culture-synonym-01",
+      "text": "Узор мастера",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 163,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 886.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 615.04,
+        "width": 114.9,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:culture-synonym-01",
+      "text": "КУЛЬТУРА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 182,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 914.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 636.81,
+        "width": 128.3,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:history-synonym-01",
+      "text": "Смелый рассказ",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 197,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 960.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 667.2,
+        "width": 138.87,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:history-synonym-01",
+      "text": "ИСТОРИЯ · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 175,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 988.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 688.97,
+        "width": 123.36,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "home-list-title:nature-antonym-01",
+      "text": "Противоположности природы",
+      "depth": 0,
+      "logicalFontPx": 23,
+      "cssFontPx": 16.21,
+      "logicalWidth": 366,
+      "logicalHeight": 28,
+      "x": 64,
+      "y": 1034.44,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 719.36,
+        "width": 258,
+        "height": 19.74
+      }
+    },
+    {
+      "name": "home-list-detail:nature-antonym-01",
+      "text": "ПРИРОДА · Закрыт",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 176,
+      "logicalHeight": 22,
+      "x": 64,
+      "y": 1062.32,
+      "visible": true,
+      "css": {
+        "x": 45.11,
+        "y": 741.13,
+        "width": 124.07,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "1–9 из 13",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 88,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 1163,
+      "visible": true,
+      "css": {
+        "x": 183.98,
+        "y": 812.1,
+        "width": 62.03,
+        "height": 15.51
+      }
+    },
+    {
+      "name": "",
+      "text": "‹",
+      "depth": 0,
+      "logicalFontPx": 32,
+      "cssFontPx": 22.56,
+      "logicalWidth": 14,
+      "logicalHeight": 38,
+      "x": 224,
+      "y": 1139,
+      "visible": true,
+      "css": {
+        "x": 152.97,
+        "y": 789.55,
+        "width": 9.87,
+        "height": 26.79
+      }
+    },
+    {
+      "name": "",
+      "text": "›",
+      "depth": 0,
+      "logicalFontPx": 32,
+      "cssFontPx": 22.56,
+      "logicalWidth": 14,
+      "logicalHeight": 38,
+      "x": 386,
+      "y": 1139,
+      "visible": true,
+      "css": {
+        "x": 267.16,
+        "y": 789.55,
+        "width": 9.87,
+        "height": 26.79
+      }
+    },
+    {
+      "name": "",
+      "text": "Только открытые пазлы · прогресс сохраняется",
+      "depth": 0,
+      "logicalFontPx": 18,
+      "cssFontPx": 12.69,
+      "logicalWidth": 458,
+      "logicalHeight": 22,
+      "x": 305,
+      "y": 1300,
+      "visible": true,
+      "css": {
+        "x": 53.57,
+        "y": 908.68,
+        "width": 322.85,
+        "height": 15.51
+      }
+    }
+  ]
+}

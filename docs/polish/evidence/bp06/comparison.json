@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-06",
+  "baselineCommit": "e332e9db3d414ecc5f8bfb16c07b375c21253aa0",
+  "before": {
+    "capturedAt": "2026-12-08T15:39:33.613Z",
+    "audits": {
+      "home-360x640": {
+        "scope": "home",
+        "zones": 12,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 16,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-390x844": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 19,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-long-title-390x844": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 19,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-statistics-390x844": {
+        "scope": "modal",
+        "zones": 1,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 7,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 1
+      },
+      "home-shop-390x844": {
+        "scope": "modal",
+        "zones": 4,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 4,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 1
+      },
+      "home-settings-390x844": {
+        "scope": "modal",
+        "zones": 4,
+        "undersized": 0,
+        "zoneOverlaps": 1,
+        "smallFonts": 3,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 1
+      },
+      "home-390x844-dpr2": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 19,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-430x932": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 17,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-596x1280": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 5,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      },
+      "home-1440x1000": {
+        "scope": "home",
+        "zones": 12,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 5,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": null,
+        "blockerCount": 0
+      }
+    },
+    "states": [
+      {
+        "profile": "360x640",
+        "state": "initial",
+        "label": "Играть"
+      },
+      {
+        "profile": "390x844",
+        "state": "initial",
+        "label": "Играть"
+      },
+      {
+        "profile": "390x844",
+        "state": "saved-attempt",
+        "label": "Продолжить"
+      },
+      {
+        "profile": "390x844",
+        "state": "completed-selected",
+        "selected": true,
+        "label": "Повторить"
+      },
+      {
+        "profile": "390x844",
+        "state": "long-title",
+        "selected": true,
+        "selectedId": "nature-antonym-01",
+        "heroTitle": null,
+        "cta": null
+      },
+      {
+        "profile": "390x844",
+        "state": "pagination",
+        "paged": true,
+        "beforeRow": {
+          "page": 1,
+          "selected": "tutorial_ru",
+          "firstRow": "home-level:history-antonym-01"
+        },
+        "rowTapped": true,
+        "afterRow": {
+          "page": 1,
+          "selected": "history-antonym-01"
+        }
+      },
+      {
+        "profile": "390x844",
+        "state": "statistics-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844",
+        "state": "shop-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844",
+        "state": "settings-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844-dpr2",
+        "state": "initial",
+        "label": "Играть"
+      },
+      {
+        "profile": "430x932",
+        "state": "initial",
+        "label": "Играть"
+      },
+      {
+        "profile": "596x1280",
+        "state": "initial",
+        "label": "Играть"
+      },
+      {
+        "profile": "1440x1000",
+        "state": "initial",
+        "label": "Играть"
+      }
+    ]
+  },
+  "after": {
+    "capturedAt": "2026-12-08T15:52:25.220Z",
+    "result": "PASS",
+    "audits": {
+      "home-360x640": {
+        "scope": "home",
+        "zones": 12,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-390x844": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-long-title-390x844": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-statistics-390x844": {
+        "scope": "modal",
+        "zones": 1,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 1
+      },
+      "home-shop-390x844": {
+        "scope": "modal",
+        "zones": 4,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 1
+      },
+      "home-settings-390x844": {
+        "scope": "modal",
+        "zones": 4,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 1
+      },
+      "home-390x844-dpr2": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-430x932": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-596x1280": {
+        "scope": "home",
+        "zones": 16,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      },
+      "home-1440x1000": {
+        "scope": "home",
+        "zones": 12,
+        "undersized": 0,
+        "zoneOverlaps": 0,
+        "smallFonts": 0,
+        "listFontViolations": 0,
+        "ctaFontViolations": 0,
+        "textOverlaps": 0,
+        "blockerCount": 0
+      }
+    },
+    "states": [
+      {
+        "profile": "360x640",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      },
+      {
+        "profile": "390x844",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      },
+      {
+        "profile": "390x844",
+        "state": "saved-attempt",
+        "label": "Продолжить · Обучение"
+      },
+      {
+        "profile": "390x844",
+        "state": "completed-selected",
+        "selected": true,
+        "label": "Повторить · Обучение"
+      },
+      {
+        "profile": "390x844",
+        "state": "long-title",
+        "selected": true,
+        "selectedId": "nature-antonym-01",
+        "heroTitle": "Противоположности природы",
+        "cta": "Играть · Уровень 8"
+      },
+      {
+        "profile": "390x844",
+        "state": "pagination",
+        "paged": true,
+        "beforeRow": {
+          "page": 1,
+          "selected": "tutorial_ru",
+          "firstRow": "home-level:history-antonym-01"
+        },
+        "rowTapped": true,
+        "afterRow": {
+          "page": 1,
+          "selected": "history-antonym-01"
+        }
+      },
+      {
+        "profile": "390x844",
+        "state": "statistics-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844",
+        "state": "shop-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844",
+        "state": "settings-blocker",
+        "scene": "CrosswordHomeScene",
+        "modalOpen": true
+      },
+      {
+        "profile": "390x844-dpr2",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      },
+      {
+        "profile": "430x932",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      },
+      {
+        "profile": "596x1280",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      },
+      {
+        "profile": "1440x1000",
+        "state": "initial",
+        "label": "Играть · Обучение"
+      }
+    ]
+  },
+  "verification": {
+    "unitTests": "173/173 (19 files)",
+    "production": "13 puzzles / 87 answers",
+    "devFixtures": "10 valid",
+    "builds": [
+      "Web",
+      "VK",
+      "OK",
+      "Yandex"
+    ],
+    "productionScan": "PASS",
+    "command": "npm run verify"
+  },
+  "browserCommand": "LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium POLISH_PHASE=after node scripts/polish-bp6-browser-evidence.mjs"
+}

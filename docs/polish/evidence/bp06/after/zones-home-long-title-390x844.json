@@ -1,0 +1,261 @@
+{
+  "name": "home-long-title-390x844",
+  "zones": [
+    {
+      "name": "home-settings",
+      "depth": 0,
+      "logical": {
+        "x": 510,
+        "y": 16,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 326.07,
+        "y": 10.26,
+        "width": 48.59,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-daily",
+      "depth": 0,
+      "logical": {
+        "x": 31,
+        "y": 344.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 19.82,
+        "y": 220.28,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-stats",
+      "depth": 0,
+      "logical": {
+        "x": 221,
+        "y": 344.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 141.3,
+        "y": 220.28,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-shop",
+      "depth": 0,
+      "logical": {
+        "x": 411,
+        "y": 344.5,
+        "width": 168,
+        "height": 69
+      },
+      "css": {
+        "x": 262.77,
+        "y": 220.28,
+        "width": 107.41,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-primary",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 1204,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 19.18,
+        "y": 769.79,
+        "width": 351.64,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-level:tutorial_ru",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 425.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 272.07,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:nature-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 500.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 320.02,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:history-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 575.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 367.97,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:science-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 650.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 415.92,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:science-definition-02",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 725.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 463.87,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:nature-synonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 800.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 511.82,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:culture-synonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 875.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 559.77,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:history-synonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 950.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 607.72,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-level:nature-antonym-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 1025.5,
+        "width": 550,
+        "height": 69
+      },
+      "css": {
+        "x": 19.18,
+        "y": 655.67,
+        "width": 351.64,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "home-page-prev",
+      "depth": 0,
+      "logical": {
+        "x": 186,
+        "y": 1117,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 118.92,
+        "y": 714.17,
+        "width": 48.59,
+        "height": 48.59
+      }
+    },
+    {
+      "name": "home-page-next",
+      "depth": 0,
+      "logical": {
+        "x": 348,
+        "y": 1117,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 222.49,
+        "y": 714.17,
+        "width": 48.59,
+        "height": 48.59
+      }
+    }
+  ]
+}

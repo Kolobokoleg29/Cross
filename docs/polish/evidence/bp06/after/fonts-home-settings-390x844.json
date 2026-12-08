@@ -1,0 +1,671 @@
+{
+  "name": "home-settings-390x844",
+  "fonts": [
+    {
+      "name": "",
+      "text": "Кейворд",
+      "depth": 0,
+      "logicalFontPx": 32,
+      "cssFontPx": 20.46,
+      "logicalWidth": 164,
+      "logicalHeight": 38,
+      "x": 148,
+      "y": 54,
+      "visible": true,
+      "css": {
+        "x": 42.2,
+        "y": 22.41,
+        "width": 104.85,
+        "height": 24.29
+      }
+    },
+    {
+      "name": "",
+      "text": "0",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 19,
+      "logicalHeight": 32,
+      "x": 456,
+      "y": 54,
+      "visible": true,
+      "css": {
+        "x": 285.47,
+        "y": 24.33,
+        "width": 12.15,
+        "height": 20.46
+      }
+    },
+    {
+      "name": "",
+      "text": "Собери слова. Открой историю.",
+      "depth": 0,
+      "logicalFontPx": 30,
+      "cssFontPx": 19.18,
+      "logicalWidth": 555,
+      "logicalHeight": 36,
+      "x": 305,
+      "y": 118,
+      "visible": true,
+      "css": {
+        "x": 17.58,
+        "y": 63.96,
+        "width": 354.84,
+        "height": 23.02
+      }
+    },
+    {
+      "name": "",
+      "text": "Решено 13 из 13",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 227,
+      "logicalHeight": 31,
+      "x": 305,
+      "y": 158,
+      "visible": true,
+      "css": {
+        "x": 122.43,
+        "y": 91.14,
+        "width": 145.13,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "",
+      "text": "Подсказки 3     Проверки 1",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 270,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 188,
+      "visible": true,
+      "css": {
+        "x": 108.69,
+        "y": 112.87,
+        "width": 172.62,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "ИСТОРИЯ · УРОВЕНЬ 9",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 258,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 218,
+      "visible": true,
+      "css": {
+        "x": 112.52,
+        "y": 132.05,
+        "width": 164.95,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "home-hero-title",
+      "text": "Выбор общества",
+      "depth": 0,
+      "logicalFontPx": 29,
+      "cssFontPx": 18.54,
+      "logicalWidth": 284,
+      "logicalHeight": 34,
+      "x": 305,
+      "y": 253,
+      "visible": true,
+      "css": {
+        "x": 104.21,
+        "y": 150.91,
+        "width": 181.57,
+        "height": 21.74
+      }
+    },
+    {
+      "name": "home-hero-status",
+      "text": "Пазл пройден · можно повторить",
+      "depth": 0,
+      "logicalFontPx": 22,
+      "cssFontPx": 14.07,
+      "logicalWidth": 389,
+      "logicalHeight": 27,
+      "x": 305,
+      "y": 287,
+      "visible": true,
+      "css": {
+        "x": 70.65,
+        "y": 174.89,
+        "width": 248.7,
+        "height": 17.26
+      }
+    },
+    {
+      "name": "",
+      "text": "ПОЗДРАВЛЯЕМ · ПРОЙДЕНЫ ВСЕ ПАЗЛЫ",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 481,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 323,
+      "visible": true,
+      "css": {
+        "x": 41.24,
+        "y": 199.18,
+        "width": 307.52,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "ДЕНЬ",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 61,
+      "logicalHeight": 23,
+      "x": 115,
+      "y": 379,
+      "visible": true,
+      "css": {
+        "x": 54.02,
+        "y": 234.99,
+        "width": 39,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "СТАТИСТИКА",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 144,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 379,
+      "visible": true,
+      "css": {
+        "x": 148.97,
+        "y": 234.99,
+        "width": 92.07,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "МАГАЗИН",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 106,
+      "logicalHeight": 23,
+      "x": 495,
+      "y": 379,
+      "visible": true,
+      "css": {
+        "x": 282.59,
+        "y": 234.99,
+        "width": 67.77,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "home-cta",
+      "text": "Повторить · Уровень 9",
+      "depth": 0,
+      "logicalFontPx": 29,
+      "cssFontPx": 18.54,
+      "logicalWidth": 377,
+      "logicalHeight": 34,
+      "x": 305,
+      "y": 1241,
+      "visible": true,
+      "css": {
+        "x": 74.48,
+        "y": 782.58,
+        "width": 241.03,
+        "height": 21.74
+      }
+    },
+    {
+      "name": "",
+      "text": "▶",
+      "depth": 0,
+      "logicalFontPx": 22,
+      "cssFontPx": 14.07,
+      "logicalWidth": 17,
+      "logicalHeight": 27,
+      "x": 43,
+      "y": 448.27,
+      "visible": true,
+      "css": {
+        "x": 22.06,
+        "y": 277.99,
+        "width": 10.87,
+        "height": 17.26
+      }
+    },
+    {
+      "name": "home-list-title:history-antonym-01",
+      "text": "Выбор общества",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 254,
+      "logicalHeight": 32,
+      "x": 64,
+      "y": 448.27,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 276.4,
+        "width": 162.39,
+        "height": 20.46
+      }
+    },
+    {
+      "name": "home-list-detail:history-antonym-01",
+      "text": "ИСТОРИЯ · Решён · Выбран",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 270,
+      "logicalHeight": 23,
+      "x": 64,
+      "y": 476.56,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 297.36,
+        "width": 172.62,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "✓",
+      "depth": 0,
+      "logicalFontPx": 22,
+      "cssFontPx": 14.07,
+      "logicalWidth": 19,
+      "logicalHeight": 27,
+      "x": 43,
+      "y": 523.27,
+      "visible": true,
+      "css": {
+        "x": 21.42,
+        "y": 325.94,
+        "width": 12.15,
+        "height": 17.26
+      }
+    },
+    {
+      "name": "home-list-title:culture-antonym-01",
+      "text": "Эмоциональный контраст",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 358,
+      "logicalHeight": 31,
+      "x": 64,
+      "y": 523.27,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 324.67,
+        "width": 228.89,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "home-list-detail:culture-antonym-01",
+      "text": "КУЛЬТУРА · Решён",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 183,
+      "logicalHeight": 23,
+      "x": 64,
+      "y": 551.56,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 345.31,
+        "width": 117,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "✓",
+      "depth": 0,
+      "logicalFontPx": 22,
+      "cssFontPx": 14.07,
+      "logicalWidth": 19,
+      "logicalHeight": 27,
+      "x": 43,
+      "y": 598.27,
+      "visible": true,
+      "css": {
+        "x": 21.42,
+        "y": 373.9,
+        "width": 12.15,
+        "height": 17.26
+      }
+    },
+    {
+      "name": "home-list-title:science-compose-01",
+      "text": "Цвет после дождя",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 254,
+      "logicalHeight": 31,
+      "x": 64,
+      "y": 598.27,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 372.62,
+        "width": 162.39,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "home-list-detail:science-compose-01",
+      "text": "НАУКА · Решён",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 149,
+      "logicalHeight": 23,
+      "x": 64,
+      "y": 626.56,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 393.26,
+        "width": 95.26,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "✓",
+      "depth": 0,
+      "logicalFontPx": 22,
+      "cssFontPx": 14.07,
+      "logicalWidth": 19,
+      "logicalHeight": 27,
+      "x": 43,
+      "y": 673.27,
+      "visible": true,
+      "css": {
+        "x": 21.42,
+        "y": 421.85,
+        "width": 12.15,
+        "height": 17.26
+      }
+    },
+    {
+      "name": "home-list-title:culture-compose-01",
+      "text": "Вечер в театре",
+      "depth": 0,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 209,
+      "logicalHeight": 31,
+      "x": 64,
+      "y": 673.27,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 420.57,
+        "width": 133.62,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "home-list-detail:culture-compose-01",
+      "text": "КУЛЬТУРА · Решён",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 183,
+      "logicalHeight": 23,
+      "x": 64,
+      "y": 701.56,
+      "visible": true,
+      "css": {
+        "x": 40.92,
+        "y": 441.21,
+        "width": 117,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "10–13 из 13",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 117,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 1178,
+      "visible": true,
+      "css": {
+        "x": 157.6,
+        "y": 745.82,
+        "width": 74.8,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "‹",
+      "depth": 0,
+      "logicalFontPx": 35,
+      "cssFontPx": 22.38,
+      "logicalWidth": 15,
+      "logicalHeight": 42,
+      "x": 224,
+      "y": 1154,
+      "visible": true,
+      "css": {
+        "x": 138.42,
+        "y": 724.4,
+        "width": 9.59,
+        "height": 26.85
+      }
+    },
+    {
+      "name": "",
+      "text": "›",
+      "depth": 0,
+      "logicalFontPx": 35,
+      "cssFontPx": 22.38,
+      "logicalWidth": 15,
+      "logicalHeight": 42,
+      "x": 386,
+      "y": 1154,
+      "visible": true,
+      "css": {
+        "x": 241.99,
+        "y": 724.4,
+        "width": 9.59,
+        "height": 26.85
+      }
+    },
+    {
+      "name": "",
+      "text": "Только открытые пазлы · прогресс сохраняется",
+      "depth": 0,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 483,
+      "logicalHeight": 23,
+      "x": 305,
+      "y": 1298,
+      "visible": true,
+      "css": {
+        "x": 40.6,
+        "y": 822.54,
+        "width": 308.8,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "Настройки",
+      "depth": 1002,
+      "logicalFontPx": 38,
+      "cssFontPx": 24.29,
+      "logicalWidth": 235,
+      "logicalHeight": 45,
+      "x": 305,
+      "y": 500,
+      "visible": true,
+      "css": {
+        "x": 119.88,
+        "y": 305.31,
+        "width": 150.25,
+        "height": 28.77
+      }
+    },
+    {
+      "name": "",
+      "text": "Звуковые эффекты",
+      "depth": 1002,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 266,
+      "logicalHeight": 31,
+      "x": 120,
+      "y": 578,
+      "visible": true,
+      "css": {
+        "x": 76.72,
+        "y": 359.66,
+        "width": 170.07,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "",
+      "text": "ВКЛ",
+      "depth": 1003,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 46,
+      "logicalHeight": 23,
+      "x": 493,
+      "y": 578,
+      "visible": true,
+      "css": {
+        "x": 300.49,
+        "y": 362.21,
+        "width": 29.41,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "Музыка",
+      "depth": 1002,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 104,
+      "logicalHeight": 31,
+      "x": 120,
+      "y": 660,
+      "visible": true,
+      "css": {
+        "x": 76.72,
+        "y": 412.08,
+        "width": 66.49,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "",
+      "text": "ВКЛ",
+      "depth": 1003,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 46,
+      "logicalHeight": 23,
+      "x": 493,
+      "y": 660,
+      "visible": true,
+      "css": {
+        "x": 300.49,
+        "y": 414.64,
+        "width": 29.41,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "Уменьшить анимацию",
+      "depth": 1002,
+      "logicalFontPx": 26,
+      "cssFontPx": 16.62,
+      "logicalWidth": 306,
+      "logicalHeight": 31,
+      "x": 120,
+      "y": 742,
+      "visible": true,
+      "css": {
+        "x": 76.72,
+        "y": 464.51,
+        "width": 195.64,
+        "height": 19.82
+      }
+    },
+    {
+      "name": "",
+      "text": "ВЫКЛ",
+      "depth": 1003,
+      "logicalFontPx": 19,
+      "cssFontPx": 12.15,
+      "logicalWidth": 66,
+      "logicalHeight": 23,
+      "x": 493,
+      "y": 742,
+      "visible": true,
+      "css": {
+        "x": 294.1,
+        "y": 467.07,
+        "width": 42.2,
+        "height": 14.7
+      }
+    },
+    {
+      "name": "",
+      "text": "Закрыть",
+      "depth": 1003,
+      "logicalFontPx": 29,
+      "cssFontPx": 18.54,
+      "logicalWidth": 142,
+      "logicalHeight": 34,
+      "x": 305,
+      "y": 823,
+      "visible": true,
+      "css": {
+        "x": 149.61,
+        "y": 515.34,
+        "width": 90.79,
+        "height": 21.74
+      }
+    }
+  ]
+}

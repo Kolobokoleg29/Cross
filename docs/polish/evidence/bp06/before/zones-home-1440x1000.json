@@ -1,0 +1,197 @@
+{
+  "name": "home-1440x1000",
+  "zones": [
+    {
+      "name": "home-settings",
+      "depth": 0,
+      "logical": {
+        "x": 510,
+        "y": 16,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 908.47,
+        "y": 14.76,
+        "width": 70.11,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-daily",
+      "depth": 0,
+      "logical": {
+        "x": 31,
+        "y": 324,
+        "width": 168,
+        "height": 48
+      },
+      "css": {
+        "x": 466.6,
+        "y": 298.89,
+        "width": 154.98,
+        "height": 44.28
+      }
+    },
+    {
+      "name": "home-stats",
+      "depth": 0,
+      "logical": {
+        "x": 221,
+        "y": 324,
+        "width": 168,
+        "height": 48
+      },
+      "css": {
+        "x": 641.87,
+        "y": 298.89,
+        "width": 154.98,
+        "height": 44.28
+      }
+    },
+    {
+      "name": "home-shop",
+      "depth": 0,
+      "logical": {
+        "x": 411,
+        "y": 324,
+        "width": 168,
+        "height": 48
+      },
+      "css": {
+        "x": 817.14,
+        "y": 298.89,
+        "width": 154.98,
+        "height": 44.28
+      }
+    },
+    {
+      "name": "home-primary",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 968,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 892.99,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-level:tutorial_ru",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 384,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 354.24,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-level:nature-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 466,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 429.89,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-level:history-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 548,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 505.54,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-level:science-definition-01",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 630,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 581.18,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-level:science-definition-02",
+      "depth": 0,
+      "logical": {
+        "x": 30,
+        "y": 712,
+        "width": 550,
+        "height": 76
+      },
+      "css": {
+        "x": 465.67,
+        "y": 656.83,
+        "width": 507.37,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-page-prev",
+      "depth": 0,
+      "logical": {
+        "x": 186,
+        "y": 814,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 609.58,
+        "y": 750.92,
+        "width": 70.11,
+        "height": 70.11
+      }
+    },
+    {
+      "name": "home-page-next",
+      "depth": 0,
+      "logical": {
+        "x": 348,
+        "y": 814,
+        "width": 76,
+        "height": 76
+      },
+      "css": {
+        "x": 759.03,
+        "y": 750.92,
+        "width": 70.11,
+        "height": 70.11
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@ const shellMocks = vi.hoisted(() => ({
     drawButton: vi.fn(),
     drawPanel: vi.fn(),
     drawShellBackground: vi.fn(),
+    ellipsizeTextToWidth: vi.fn(() => true),
+    fitTextToWidth: vi.fn(() => true),
     repoInstances: [],
     nextProfile: null,
     nextModeTutorialSeen: true,
@@ -151,7 +153,7 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         shellMocks.drawButton.mockReturnValue({ graphics: {}, text: { text: 'Продолжить' }, zone: {} });
         home.drawPrimaryAction = CrosswordHomeScene.prototype.drawPrimaryAction;
         home.drawPrimaryAction();
-        expect(shellMocks.drawButton.mock.calls.at(-1)[1].label).toBe('Продолжить');
+        expect(shellMocks.drawButton.mock.calls.at(-1)[1].label).toBe('Продолжить · Уровень 1');
     });
 
     it('removes the physical keyboard listener on shutdown', () => {

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-06",
+  "phase": "after",
+  "generatedAt": "2026-12-08T15:52:25.220Z",
+  "result": "PASS",
+  "states": [
+    {
+      "profile": "360x640",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    },
+    {
+      "profile": "390x844",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    },
+    {
+      "profile": "390x844",
+      "state": "saved-attempt",
+      "label": "Продолжить · Обучение"
+    },
+    {
+      "profile": "390x844",
+      "state": "completed-selected",
+      "selected": true,
+      "label": "Повторить · Обучение"
+    },
+    {
+      "profile": "390x844",
+      "state": "long-title",
+      "selected": true,
+      "selectedId": "nature-antonym-01",
+      "heroTitle": "Противоположности природы",
+      "cta": "Играть · Уровень 8"
+    },
+    {
+      "profile": "390x844",
+      "state": "pagination",
+      "paged": true,
+      "beforeRow": {
+        "page": 1,
+        "selected": "tutorial_ru",
+        "firstRow": "home-level:history-antonym-01"
+      },
+      "rowTapped": true,
+      "afterRow": {
+        "page": 1,
+        "selected": "history-antonym-01"
+      }
+    },
+    {
+      "profile": "390x844",
+      "state": "statistics-blocker",
+      "scene": "CrosswordHomeScene",
+      "modalOpen": true
+    },
+    {
+      "profile": "390x844",
+      "state": "shop-blocker",
+      "scene": "CrosswordHomeScene",
+      "modalOpen": true
+    },
+    {
+      "profile": "390x844",
+      "state": "settings-blocker",
+      "scene": "CrosswordHomeScene",
+      "modalOpen": true
+    },
+    {
+      "profile": "390x844-dpr2",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    },
+    {
+      "profile": "430x932",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    },
+    {
+      "profile": "596x1280",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    },
+    {
+      "profile": "1440x1000",
+      "state": "initial",
+      "label": "Играть · Обучение"
+    }
+  ],
+  "audits": [
+    {
+      "name": "home-360x640",
+      "scope": "home",
+      "zones": 12,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-390x844",
+      "scope": "home",
+      "zones": 16,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-long-title-390x844",
+      "scope": "home",
+      "zones": 16,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-statistics-390x844",
+      "scope": "modal",
+      "zones": 1,
+      "blockerCount": 1,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-shop-390x844",
+      "scope": "modal",
+      "zones": 4,
+      "blockerCount": 1,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-settings-390x844",
+      "scope": "modal",
+      "zones": 4,
+      "blockerCount": 1,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-390x844-dpr2",
+      "scope": "home",
+      "zones": 16,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-430x932",
+      "scope": "home",
+      "zones": 16,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-596x1280",
+      "scope": "home",
+      "zones": 16,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    },
+    {
+      "name": "home-1440x1000",
+      "scope": "home",
+      "zones": 12,
+      "blockerCount": 0,
+      "undersized": [],
+      "overlaps": [],
+      "smallFonts": [],
+      "listViolations": [],
+      "ctaViolation": [],
+      "textOverlaps": []
+    }
+  ],
+  "errors": []
+}

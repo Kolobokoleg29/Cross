@@ -1,4 +1,4 @@
-import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { logicalSizeForCss, logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 
 export function drawShellBackground(scene) {
     const height = scene.scale?.gameSize?.height ?? 1356;
@@ -17,6 +17,43 @@ export function addText(scene, x, y, text, style = {}, originX = 0.5, originY = 
     }).setOrigin(originX, originY);
 }
 
+/**
+ * Reduce a Phaser Text object to the requested CSS-pixel range until it fits.
+ * Returns false when the minimum size still overflows. The caller decides
+ * whether to wrap, ellipsize, or fall back to a shorter label.
+ */
+export function fitTextToWidth(scene, text, maxWidth, { maxCss = 16, minCss = 12 } = {}) {
+    if (!text || typeof text.width !== 'number') return true;
+    const minimum = Math.min(maxCss, minCss);
+    for (let css = Math.max(maxCss, minCss); css >= minimum; css -= 1) {
+        text.setFontSize?.(`${logicalSizeForCss(scene, css)}px`);
+        if (text.width <= maxWidth) return true;
+    }
+    return text.width <= maxWidth;
+}
+
+/** Fit first, then trim with an ellipsis only as a last resort. */
+export function ellipsizeTextToWidth(scene, text, maxWidth, options = {}) {
+    if (fitTextToWidth(scene, text, maxWidth, options)) return true;
+    const source = String(text.text);
+    let low = 0;
+    let high = source.length;
+    let best = '…';
+    while (low <= high) {
+        const middle = Math.floor((low + high) / 2);
+        const candidate = `${source.slice(0, middle).trimEnd()}…`;
+        text.setText(candidate);
+        if (text.width <= maxWidth) {
+            best = candidate;
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+    text.setText(best);
+    return false;
+}
+
 export function drawPanel(scene, x, y, width, height, options = {}) {
     const graphics = scene.add.graphics();
     graphics.fillStyle(options.fill ?? SHELL_COLORS.panel, options.alpha ?? 1);
@@ -28,7 +65,7 @@ export function drawPanel(scene, x, y, width, height, options = {}) {
     return graphics;
 }
 
-export function drawButton(scene, { x, y, width, height, label, secondary = false, onPress }) {
+export function drawButton(scene, { x, y, width, height, label, secondary = false, fontSize = null, onPress }) {
     const touchTarget = logicalTouchTarget(scene);
     width = Math.max(width, touchTarget);
     height = Math.max(height, touchTarget);
@@ -50,7 +87,7 @@ export function drawButton(scene, { x, y, width, height, label, secondary = fals
         }
     };
     paint();
-    const text = addText(scene, x, y - 1, label, { color: textColor, fontSize: secondary ? '23px' : '29px', fontStyle: 'bold' });
+    const text = addText(scene, x, y - 1, label, { color: textColor, fontSize: fontSize ?? (secondary ? '23px' : '29px'), fontStyle: 'bold' });
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: true });
     zone.setName?.(`shell-action:${label}`);
     let transitioning = false;

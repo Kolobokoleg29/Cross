@@ -1,0 +1,42 @@
+=== esbuild ===
+esbuild@0.21.5 dev
+node_modules/esbuild
+  esbuild@"^0.21.3" from vite@5.4.21
+  node_modules/vite
+    dev vite@"^5.0.0" from the root project
+    vite@"^5.0.0" from vite-node@1.6.1
+    node_modules/vite-node
+      vite-node@"1.6.1" from vitest@1.6.1
+      node_modules/vitest
+        dev vitest@"^1.6.1" from the root project
+    vite@"^5.0.0" from vitest@1.6.1
+    node_modules/vitest
+      dev vitest@"^1.6.1" from the root project
+=== tinypool ===
+tinypool@0.8.4 dev
+node_modules/tinypool
+  tinypool@"^0.8.3" from vitest@1.6.1
+  node_modules/vitest
+    dev vitest@"^1.6.1" from the root project
+=== vite-node ===
+vite-node@1.6.1 dev
+node_modules/vite-node
+  vite-node@"1.6.1" from vitest@1.6.1
+  node_modules/vitest
+    dev vitest@"^1.6.1" from the root project
+=== vite ===
+vite@5.4.21 dev
+node_modules/vite
+  dev vite@"^5.0.0" from the root project
+  vite@"^5.0.0" from vite-node@1.6.1
+  node_modules/vite-node
+    vite-node@"1.6.1" from vitest@1.6.1
+    node_modules/vitest
+      dev vitest@"^1.6.1" from the root project
+  vite@"^5.0.0" from vitest@1.6.1
+  node_modules/vitest
+    dev vitest@"^1.6.1" from the root project
+=== vitest ===
+vitest@1.6.1 dev
+node_modules/vitest
+  dev vitest@"^1.6.1" from the root project

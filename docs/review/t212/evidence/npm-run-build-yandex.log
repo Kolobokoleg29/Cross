@@ -1,0 +1,24 @@
+
+> rebus-game@1.0.0 build:yandex
+> vite build --mode yandex
+
+vite v5.4.21 building for yandex...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-yandex/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-yandex/index.html                    1.81 kB │ gzip:   0.91 kB
+dist-yandex/assets/index-f_1n4rpj.js      7.71 kB │ gzip:   3.17 kB
+dist-yandex/assets/218-MAi7FZKr.js       17.25 kB │ gzip:   5.98 kB
+dist-yandex/assets/index-lx3oP1ca.js  1,666.24 kB │ gzip: 395.97 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.93s

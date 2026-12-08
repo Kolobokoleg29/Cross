@@ -1,0 +1,23 @@
+
+> rebus-game@1.0.0 build:web
+> vite build --mode web
+
+vite v5.4.21 building for web...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 66 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-web/index.html                    1.81 kB │ gzip:   0.92 kB
+dist-web/assets/index-DY3BlCjL.js      7.71 kB │ gzip:   3.17 kB
+dist-web/assets/218-Ww2dNsvx.js       17.25 kB │ gzip:   5.98 kB
+dist-web/assets/index-m-SHC9Io.js  1,664.78 kB │ gzip: 395.51 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.91s

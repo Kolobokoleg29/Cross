@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { CROSSWORD_CANVAS } from './game/crosswordShellLayout.js';
 import { applyHighDpiBackingStore } from './game/crosswordDpi.js';
 import { setShellDiagnostic } from './game/crosswordRuntime.js';
+import { registerWebOfflineWorker } from './offline/registerWebOffline.js';
 import { CrosswordBootScene } from './scenes/CrosswordBootScene.js';
 import { CrosswordPreloadScene } from './scenes/CrosswordPreloadScene.js';
 import { CrosswordHomeScene } from './scenes/CrosswordHomeScene.js';
@@ -59,6 +60,7 @@ setShellDiagnostic({
 });
 
 const game = new Phaser.Game(config);
+void registerWebOfflineWorker();
 if (import.meta.env.DEV) window.__WORD_CROSS_GAME__ = game;
 game.events.once(Phaser.Core.Events.BOOT, () => {
     requestAnimationFrame(() => {

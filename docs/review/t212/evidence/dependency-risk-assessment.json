@@ -1,0 +1,15 @@
+{
+  "commands": {
+    "npm audit --json": { "exitCode": 1, "counts": { "info": 0, "low": 0, "moderate": 2, "high": 1, "critical": 2, "total": 5 } },
+    "npm audit --omit=dev --json": { "exitCode": 0, "counts": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 } }
+  },
+  "packages": [
+    { "name": "vite", "installed": "5.4.21", "classification": "direct devDependency", "advisorySeverity": "high", "dependencyPaths": ["root -> vite", "root -> vitest -> vite", "root -> vitest -> vite-node -> vite"], "productionApplicable": false, "safePatchOrMinorWithinPinnedMajorFound": false, "recommendation": "Keep current pin in T-212; npm view vite@5 has no version after 5.4.21. Remediate in a separately tested major Vite upgrade; current npm audit fix offer is Vite 8.4.1 (major)." },
+    { "name": "esbuild", "installed": "0.21.5", "classification": "transitive devDependency via vite", "advisorySeverity": "moderate", "dependencyPaths": ["root -> vite -> esbuild", "root -> vitest -> vite -> esbuild", "root -> vitest -> vite-node -> vite -> esbuild"], "productionApplicable": false, "safePatchOrMinorWithinPinnedViteMajorFound": false, "recommendation": "No direct production path; patched through a Vite major upgrade per audit fix metadata." },
+    { "name": "vitest", "installed": "1.6.1", "classification": "direct devDependency", "advisorySeverity": "critical", "dependencyPaths": ["root -> vitest"], "productionApplicable": false, "safePatchOrMinorWithinPinnedMajorFound": false, "recommendation": "Keep current pin in T-212; npm view vitest@1 has no version after 1.6.1. Current audit fix offer is Vitest 5.1.2 (major); upgrade separately with full regression coverage." },
+    { "name": "tinypool", "installed": "0.8.4", "classification": "transitive devDependency via vitest", "advisorySeverity": "critical", "dependencyPaths": ["root -> vitest -> tinypool"], "productionApplicable": false, "safePatchOrMinorWithinPinnedVitestMajorFound": false, "recommendation": "Fix is available only through the audit-offered Vitest major upgrade; no force fix applied." },
+    { "name": "vite-node", "installed": "1.6.1", "classification": "transitive devDependency via vitest", "advisorySeverity": "moderate", "dependencyPaths": ["root -> vitest -> vite-node"], "productionApplicable": false, "safePatchOrMinorWithinPinnedVitestMajorFound": false, "recommendation": "No production path; update with a separately tested Vitest major upgrade." }
+  ],
+  "upgradeDecision": "No dependency updates made. Latest versions published in the existing Vite 5 and Vitest 1 major lines match the installed versions; audit's proposed fixes require major upgrades. No npm audit fix --force was used.",
+  "rawEvidence": ["npm-audit.json", "npm-audit-production.json", "npm-explain-audit-paths.log", "npm-vite-5-versions.json", "npm-vitest-1-versions.json"]
+}

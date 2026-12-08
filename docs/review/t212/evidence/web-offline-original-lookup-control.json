@@ -1,0 +1,11 @@
+{
+  "result": "EXPECTED_FAIL",
+  "purpose": "Negative control proving the Vite-preview offline regression rejects the original Cache.match(request) behavior.",
+  "server": "vite preview serving production dist-web",
+  "testedChange": "Only generated dist-web/sw.js was temporarily changed from cache.match(request, { ignoreVary: true }) to cache.match(request); tracked public/sw.js was not changed for this control.",
+  "response": { "url": "/assets/index-97tC4nio.js", "status": 200, "vary": "Origin" },
+  "sequence": "Online app load and cache warm succeeded; after Playwright setOffline(true) and reload, the page failed to render a canvas within 30000 ms.",
+  "observedFailure": "page.waitForFunction: Timeout 30000ms exceeded at offlineSmoke offline canvas check (scripts/t212-browser-evidence.mjs:305 in the control run).",
+  "exitCode": 1,
+  "conclusion": "PASS: the regression test fails with the original cache.match(request) lookup against the Vary: Origin preview response."
+}

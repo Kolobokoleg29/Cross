@@ -1,0 +1,1115 @@
+{
+  "result": "PASS",
+  "transitionFlows": 20,
+  "completedPuzzles": [
+    {
+      "id": "tutorial_ru",
+      "mode": "definition",
+      "answerCount": 4,
+      "locks": 0
+    },
+    {
+      "id": "nature-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1
+    },
+    {
+      "id": "history-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-01",
+      "mode": "definition",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-02",
+      "mode": "definition",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "nature-synonym-01",
+      "mode": "synonym",
+      "answerCount": 9,
+      "locks": 1
+    },
+    {
+      "id": "culture-synonym-01",
+      "mode": "synonym",
+      "answerCount": 8,
+      "locks": 1
+    },
+    {
+      "id": "history-synonym-01",
+      "mode": "synonym",
+      "answerCount": 8,
+      "locks": 1
+    },
+    {
+      "id": "nature-antonym-01",
+      "mode": "antonym",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "history-antonym-01",
+      "mode": "antonym",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "culture-antonym-01",
+      "mode": "antonym",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "science-compose-01",
+      "mode": "compose",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "culture-compose-01",
+      "mode": "compose",
+      "answerCount": 8,
+      "locks": 1
+    },
+    {
+      "id": "tutorial_ru",
+      "mode": "definition",
+      "answerCount": 4,
+      "locks": 0
+    },
+    {
+      "id": "nature-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1
+    },
+    {
+      "id": "history-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-01",
+      "mode": "definition",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-02",
+      "mode": "definition",
+      "answerCount": 6,
+      "locks": 1
+    },
+    {
+      "id": "nature-synonym-01",
+      "mode": "synonym",
+      "answerCount": 9,
+      "locks": 1
+    },
+    {
+      "id": "culture-synonym-01",
+      "mode": "synonym",
+      "answerCount": 8,
+      "locks": 1
+    }
+  ],
+  "sceneTransitions": {
+    "gameToFact": 20,
+    "factToGame": 19,
+    "factToHome": 2
+  },
+  "warmup": {
+    "at": 4340.599999997765,
+    "activeSceneKeys": [
+      "CrosswordHomeScene"
+    ],
+    "scenes": [
+      {
+        "key": "CrosswordHomeScene",
+        "displayObjects": 70,
+        "sceneListeners": {
+          "start": 11,
+          "destroy": 12,
+          "shutdown": 13,
+          "update": 4,
+          "preupdate": 3,
+          "transitionstart": 1,
+          "transitionout": 1,
+          "transitioncomplete": 1,
+          "pause": 1,
+          "sleep": 1
+        }
+      }
+    ],
+    "gameListeners": {
+      "destroy": 9,
+      "blur": 3,
+      "focus": 2,
+      "prestep": 2,
+      "visible": 2,
+      "poststep": 1,
+      "prerender": 1,
+      "boot": 1,
+      "hidden": 1
+    },
+    "jsHeapBytes": 23673181,
+    "canvasBacking": [
+      610,
+      1320
+    ]
+  },
+  "perFlowMetrics": [
+    {
+      "transition": 1,
+      "puzzleId": "tutorial_ru",
+      "at": 14241.89999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 12,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 23348483,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 2,
+      "puzzleId": "nature-definition-01",
+      "at": 22276.29999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 26552778,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 3,
+      "puzzleId": "history-definition-01",
+      "at": 28837.79999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 28518172,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 4,
+      "puzzleId": "science-definition-01",
+      "at": 35326.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 30017235,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 5,
+      "puzzleId": "science-definition-02",
+      "at": 41742.79999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 30561758,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 6,
+      "puzzleId": "nature-synonym-01",
+      "at": 45428.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 40739337,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 7,
+      "puzzleId": "culture-synonym-01",
+      "at": 48695.599999997765,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 31490721,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 8,
+      "puzzleId": "history-synonym-01",
+      "at": 52012.099999997765,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 25006259,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 9,
+      "puzzleId": "nature-antonym-01",
+      "at": 55394.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 27210325,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 10,
+      "puzzleId": "history-antonym-01",
+      "at": 58549.5,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 29403344,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 11,
+      "puzzleId": "culture-antonym-01",
+      "at": 61757.29999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 34922082,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 12,
+      "puzzleId": "science-compose-01",
+      "at": 64646.79999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 37748812,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 13,
+      "puzzleId": "culture-compose-01",
+      "at": 67376.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 22987493,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 14,
+      "puzzleId": "tutorial_ru",
+      "at": 73102.89999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 12,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 43746170,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 15,
+      "puzzleId": "nature-definition-01",
+      "at": 75780.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 49798939,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 16,
+      "puzzleId": "history-definition-01",
+      "at": 78518.39999999851,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 49964336,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 17,
+      "puzzleId": "science-definition-01",
+      "at": 81253.29999999702,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 22264043,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 18,
+      "puzzleId": "science-definition-02",
+      "at": 84216.5,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 53224975,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 19,
+      "puzzleId": "nature-synonym-01",
+      "at": 87049.09999999776,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 53337870,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    {
+      "transition": 20,
+      "puzzleId": "culture-synonym-01",
+      "at": 89877.5,
+      "activeSceneKeys": [
+        "CrosswordFactScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 13,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 26259286,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    }
+  ],
+  "after20": {
+    "at": 97276.89999999851,
+    "activeSceneKeys": [
+      "CrosswordHomeScene"
+    ],
+    "scenes": [
+      {
+        "key": "CrosswordHomeScene",
+        "displayObjects": 62,
+        "sceneListeners": {
+          "start": 11,
+          "destroy": 12,
+          "shutdown": 13,
+          "update": 4,
+          "preupdate": 3,
+          "transitionstart": 1,
+          "transitionout": 1,
+          "transitioncomplete": 1,
+          "pause": 1,
+          "sleep": 1
+        }
+      }
+    ],
+    "gameListeners": {
+      "destroy": 9,
+      "blur": 3,
+      "focus": 2,
+      "prestep": 2,
+      "visible": 2,
+      "poststep": 1,
+      "prerender": 1,
+      "boot": 1,
+      "hidden": 1
+    },
+    "jsHeapBytes": 44633869,
+    "canvasBacking": [
+      610,
+      1320
+    ]
+  },
+  "objectDelta": {
+    "CrosswordBootScene": 0,
+    "CrosswordPreloadScene": 0,
+    "CrosswordHomeScene": -8,
+    "CrosswordGameScene": 0,
+    "CrosswordFactScene": 0
+  },
+  "frameSamples": {
+    "warmup": {
+      "sampleCount": 9,
+      "p95Ms": 233.3,
+      "maxMs": 233.3,
+      "longFramesOver50ms": 9,
+      "samplesMs": [
+        199.9,
+        183.3,
+        200,
+        200.1,
+        233.3,
+        233.3,
+        200,
+        200,
+        200
+      ]
+    },
+    "after20": {
+      "sampleCount": 10,
+      "p95Ms": 200,
+      "maxMs": 200,
+      "longFramesOver50ms": 10,
+      "samplesMs": [
+        183.3,
+        200,
+        200,
+        183.3,
+        200,
+        200,
+        183.3,
+        200,
+        183.4,
+        199.9
+      ]
+    }
+  },
+  "profile": {
+    "solved": 13,
+    "coins": 120,
+    "stats": {
+      "solvedWords": 0,
+      "mistakes": 0,
+      "hintsUsed": 0,
+      "reviewsUsed": 0,
+      "levelsCompleted": 13,
+      "totalTimeMs": 0
+    }
+  },
+  "browserErrors": {
+    "page": [],
+    "console": [],
+    "failedRequests": [],
+    "external": []
+  }
+}

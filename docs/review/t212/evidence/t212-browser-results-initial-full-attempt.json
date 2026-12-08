@@ -1,0 +1,580 @@
+{
+  "generatedAt": "2026-12-08T06:52:28.240Z",
+  "platformSmoke": [
+    {
+      "platform": "web",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "expectedConsole": [],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "vk",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "expectedConsole": [],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "ok",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [
+        {
+          "type": "sdk-unavailable/adblock",
+          "url": "https://api.ok.ru/js/fapi5.js",
+          "simulation": "request aborted by harness"
+        }
+      ],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "platform-ok: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ],
+        "expectedConsole": [
+          "platform-ok: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ],
+        "failedRequests": [
+          {
+            "label": "platform-ok",
+            "url": "https://api.ok.ru/js/fapi5.js",
+            "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+          }
+        ],
+        "externalRequests": [
+          {
+            "label": "platform-ok",
+            "url": "https://api.ok.ru/js/fapi5.js"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "yandex",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [
+        {
+          "type": "init-timeout",
+          "url": "https://yandex.ru/games/sdk/v2",
+          "simulation": "fulfilled SDK shim with pending YaGames.init"
+        },
+        {
+          "type": "analytics-network-unavailable",
+          "url": "https://mc.yandex.ru/metrika/tag.js",
+          "simulation": "request aborted by harness; analytics is non-blocking"
+        }
+      ],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "platform-yandex: Failed to load resource: net::ERR_FAILED"
+        ],
+        "expectedConsole": [
+          "platform-yandex: Failed to load resource: net::ERR_FAILED"
+        ],
+        "failedRequests": [
+          {
+            "label": "platform-yandex",
+            "url": "https://mc.yandex.ru/metrika/tag.js",
+            "error": "net::ERR_FAILED"
+          }
+        ],
+        "externalRequests": [
+          {
+            "label": "platform-yandex",
+            "url": "https://yandex.ru/games/sdk/v2"
+          },
+          {
+            "label": "platform-yandex",
+            "url": "https://mc.yandex.ru/metrika/tag.js"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    }
+  ],
+  "offline": {
+    "result": "PASS",
+    "firstLoad": "online; static resources warmed after controller activation",
+    "offlineRefresh": "PASS after context.setOffline(true)",
+    "cacheVersion": "word-cross-web-shell-v1",
+    "cachePolicy": "navigation network-first with cached shell fallback; same-origin static assets cache-first/stale-refresh",
+    "cachedOnFirstSession": [
+      "/",
+      "/assets/audio/bgm_theme.ogg",
+      "/assets/crossword/BackButtonIcon.png",
+      "/assets/crossword/cell_background.png",
+      "/assets/crossword/cell_frame.png",
+      "/assets/fonts/DejaVuSans-Bold.ttf",
+      "/assets/fonts/DejaVuSans.ttf",
+      "/assets/index-97tC4nio.js",
+      "/assets/crossword/cell_select_frame.png",
+      "/assets/crossword/cell_shadow.png",
+      "/assets/crossword/phrase_bg.png",
+      "/assets/crossword/keyboard_button_T.png",
+      "/assets/crossword/keyboard_button_M.png",
+      "/assets/crossword/backspace_icon.png",
+      "/assets/crossword/hide_keyboard_icon.png",
+      "/assets/crossword/Hint.png",
+      "/assets/crossword/hint_icon.png",
+      "/assets/crossword/FiftyFifty.png",
+      "/assets/crossword/Coin.png",
+      "/assets/crossword/Lock.png",
+      "/assets/crossword/Button_Small.png",
+      "/assets/crossword/Button_Small_Secondary.png",
+      "/assets/crossword/home_icon.png",
+      "/assets/crossword/play_icon.png",
+      "/assets/crossword/settings_button_icon.png",
+      "/assets/crossword/logo.png",
+      "/assets/crossword/home.png",
+      "/assets/crossword/question_white.png",
+      "/assets/crossword/delete_icon.png",
+      "/assets/crossword/keyboard_icon.png",
+      "/assets/audio/tile_select.wav",
+      "/assets/audio/word_success.wav",
+      "/assets/audio/error.wav",
+      "/assets/audio/coin.wav",
+      "/assets/audio/victory.wav"
+    ],
+    "postReloadCanvas": true,
+    "externalRequests": [],
+    "errors": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    "note": "This is a production dist-web build served same-origin over loopback; it is not a dev-server offline simulation."
+  },
+  "transitions": {
+    "result": "PASS",
+    "transitionFlows": 20,
+    "completedPuzzles": [
+      {
+        "id": "tutorial_ru",
+        "mode": "definition",
+        "answerCount": 4,
+        "locks": 0
+      },
+      {
+        "id": "nature-definition-01",
+        "mode": "definition",
+        "answerCount": 7,
+        "locks": 1
+      },
+      {
+        "id": "history-definition-01",
+        "mode": "definition",
+        "answerCount": 7,
+        "locks": 1
+      },
+      {
+        "id": "science-definition-01",
+        "mode": "definition",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "science-definition-02",
+        "mode": "definition",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "nature-synonym-01",
+        "mode": "synonym",
+        "answerCount": 9,
+        "locks": 1
+      },
+      {
+        "id": "culture-synonym-01",
+        "mode": "synonym",
+        "answerCount": 8,
+        "locks": 1
+      },
+      {
+        "id": "history-synonym-01",
+        "mode": "synonym",
+        "answerCount": 8,
+        "locks": 1
+      },
+      {
+        "id": "nature-antonym-01",
+        "mode": "antonym",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "history-antonym-01",
+        "mode": "antonym",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "culture-antonym-01",
+        "mode": "antonym",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "science-compose-01",
+        "mode": "compose",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "culture-compose-01",
+        "mode": "compose",
+        "answerCount": 8,
+        "locks": 1
+      },
+      {
+        "id": "tutorial_ru",
+        "mode": "definition",
+        "answerCount": 4,
+        "locks": 0
+      },
+      {
+        "id": "nature-definition-01",
+        "mode": "definition",
+        "answerCount": 7,
+        "locks": 1
+      },
+      {
+        "id": "history-definition-01",
+        "mode": "definition",
+        "answerCount": 7,
+        "locks": 1
+      },
+      {
+        "id": "science-definition-01",
+        "mode": "definition",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "science-definition-02",
+        "mode": "definition",
+        "answerCount": 6,
+        "locks": 1
+      },
+      {
+        "id": "nature-synonym-01",
+        "mode": "synonym",
+        "answerCount": 9,
+        "locks": 1
+      },
+      {
+        "id": "culture-synonym-01",
+        "mode": "synonym",
+        "answerCount": 8,
+        "locks": 1
+      }
+    ],
+    "sceneTransitions": {
+      "gameToFact": 20,
+      "factToGame": 19,
+      "factToHome": 2
+    },
+    "warmup": {
+      "at": 4296.299999998882,
+      "activeSceneKeys": [
+        "CrosswordHomeScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordBootScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordPreloadScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordHomeScene",
+          "displayObjects": 70,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        },
+        {
+          "key": "CrosswordGameScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 21093801,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    "after20": {
+      "at": 101913,
+      "activeSceneKeys": [
+        "CrosswordHomeScene"
+      ],
+      "scenes": [
+        {
+          "key": "CrosswordBootScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordPreloadScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordHomeScene",
+          "displayObjects": 62,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 13,
+            "update": 4,
+            "preupdate": 3,
+            "transitionstart": 1,
+            "transitionout": 1,
+            "transitioncomplete": 1,
+            "pause": 1,
+            "sleep": 1
+          }
+        },
+        {
+          "key": "CrosswordGameScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        },
+        {
+          "key": "CrosswordFactScene",
+          "displayObjects": 0,
+          "sceneListeners": {
+            "start": 11,
+            "destroy": 12,
+            "shutdown": 1
+          }
+        }
+      ],
+      "gameListeners": {
+        "destroy": 9,
+        "blur": 3,
+        "focus": 2,
+        "prestep": 2,
+        "visible": 2,
+        "poststep": 1,
+        "prerender": 1,
+        "boot": 1,
+        "hidden": 1
+      },
+      "jsHeapBytes": 40469364,
+      "canvasBacking": [
+        610,
+        1320
+      ]
+    },
+    "objectDelta": {
+      "CrosswordBootScene": 0,
+      "CrosswordPreloadScene": 0,
+      "CrosswordHomeScene": -8,
+      "CrosswordGameScene": 0,
+      "CrosswordFactScene": 0
+    },
+    "frameSamples": {
+      "warmup": {
+        "sampleCount": 11,
+        "p95Ms": 216.7,
+        "maxMs": 216.7,
+        "longFramesOver50ms": 10,
+        "samplesMs": [
+          -2.6,
+          183.3,
+          200,
+          183.4,
+          199.9,
+          183.3,
+          200.1,
+          183.3,
+          216.7,
+          199.9,
+          200
+        ]
+      },
+      "after20": {
+        "sampleCount": 11,
+        "p95Ms": 216.7,
+        "maxMs": 216.7,
+        "longFramesOver50ms": 10,
+        "samplesMs": [
+          -10.1,
+          199.9,
+          183.4,
+          200,
+          216.7,
+          199.9,
+          200,
+          183.4,
+          199.9,
+          200,
+          200
+        ]
+      }
+    },
+    "profile": {
+      "solved": 13,
+      "coins": 120,
+      "stats": {
+        "solvedWords": 0,
+        "mistakes": 0,
+        "hintsUsed": 0,
+        "reviewsUsed": 0,
+        "levelsCompleted": 13,
+        "totalTimeMs": 0
+      }
+    },
+    "browserErrors": {
+      "page": [],
+      "console": [],
+      "failedRequests": [],
+      "external": []
+    }
+  },
+  "fiveMinuteSession": null,
+  "errors": [],
+  "result": "FAIL",
+  "error": {
+    "message": "Five minute session had unexpected errors: {\"logs\":{\"label\":\"five-minute-session\",\"origin\":\"http://127.0.0.1:4317\",\"pageErrors\":[],\"consoleErrors\":[],\"warnings\":[],\"failedRequests\":[{\"label\":\"five-minute-session\",\"url\":\"http://127.0.0.1:4317/\",\"error\":\"net::ERR_ABORTED\"}],\"externalRequests\":[]},\"expectedStorageErrors\":[],\"unexpectedConsole\":[]}",
+    "stack": "Error: Five minute session had unexpected errors: {\"logs\":{\"label\":\"five-minute-session\",\"origin\":\"http://127.0.0.1:4317\",\"pageErrors\":[],\"consoleErrors\":[],\"warnings\":[],\"failedRequests\":[{\"label\":\"five-minute-session\",\"url\":\"http://127.0.0.1:4317/\",\"error\":\"net::ERR_ABORTED\"}],\"externalRequests\":[]},\"expectedStorageErrors\":[],\"unexpectedConsole\":[]}\n    at fiveMinuteSession (file:///home/user/Cross/scripts/t212-browser-evidence.mjs:436:15)\n    at async file:///home/user/Cross/scripts/t212-browser-evidence.mjs:468:38"
+  }
+}

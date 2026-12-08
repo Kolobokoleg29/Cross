@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening — R-028 changes_requested**: clean tests/builds и browser smokes прошли, но offline reload на Vite preview с `Vary: Origin` получил 503 для основного JS. Исправление B2/J2 требуется до M-CROSS-1; T-210/T-211 остаются в backlog.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**; T-210/T-211 остаются в backlog.
 
 ### Факты, изменившие план
 

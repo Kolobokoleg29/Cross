@@ -35,11 +35,16 @@ export class BasePlatformAdapter {
         this.quests = quests;
     }
 
-    _withTimeout(promise, timeoutMs = 5000, fallback = null) {
-        return Promise.race([
-            Promise.resolve(promise),
-            new Promise((resolve) => setTimeout(() => resolve(fallback), timeoutMs)),
-        ]);
+    async _withTimeout(promise, timeoutMs = 5000, fallback = null) {
+        let timer;
+        try {
+            return await Promise.race([
+                Promise.resolve(promise),
+                new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), timeoutMs); }),
+            ]);
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     _exportData() {

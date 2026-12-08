@@ -86,11 +86,16 @@ export class YandexManager {
         }
     }
 
-    _withTimeout(promise, timeoutMs = 5000, fallback = null) {
-        return Promise.race([
-            promise,
-            new Promise((resolve) => setTimeout(() => resolve(fallback), timeoutMs))
-        ]);
+    async _withTimeout(promise, timeoutMs = 5000, fallback = null) {
+        let timer;
+        try {
+            return await Promise.race([
+                Promise.resolve(promise),
+                new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), timeoutMs); }),
+            ]);
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     async init() {
@@ -668,6 +673,7 @@ export class YandexManager {
         // к моменту его срабатывания реклама уже была признана "провалившейся" по таймауту,
         // мы не отдаём награду повторно и не дёргаем колбэк на уже отработавший UI.
         let settled = false;
+        let rewardDelivered = false;
         const finishOnce = (fn) => {
             if (settled) return;
             settled = true;
@@ -684,10 +690,11 @@ export class YandexManager {
                         resolve('opened');
                     },
                     onRewarded: () => {
-                        if (settled) {
-                            console.warn('[YandexManager] onRewarded пришёл после того как показ уже был закрыт по таймауту — награда проигнорирована');
+                        if (settled || rewardDelivered) {
+                            console.warn('[YandexManager] Повторный или поздний onRewarded проигнорирован');
                             return;
                         }
+                        rewardDelivered = true;
                         AnalyticsManager.logAdImpression('rewarded', 'completed');
                         if (onRewardCallback) onRewardCallback();
                         resolve('rewarded');
@@ -705,6 +712,7 @@ export class YandexManager {
                         finishOnce(() => {
                             this.muteGameSound(false);
                             this.startGameplay();
+                            this._adInProgress = false;
                             AnalyticsManager.logAdImpression('rewarded', 'failed');
                             if (onErrorCallback) onErrorCallback(error);
                             if (onCloseCallback) onCloseCallback();

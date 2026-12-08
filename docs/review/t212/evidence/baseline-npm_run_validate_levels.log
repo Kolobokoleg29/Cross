@@ -1,0 +1,12 @@
+
+> rebus-game@1.0.0 validate:levels
+> node scripts/validate-crossword-content.mjs
+
+Production: 13 puzzles, 87 answers, 228 unique symbols
+  by mode: definition=5, synonym=3, antonym=3, compose=2
+  by topic: tutorial=1, nature=3, history=3, science=3, culture=3
+WARN allow-unused-dev.json:puzzle.answers [UNUSED_DEV_SYMBOL]: Dev-only fixture содержит неиспользуемые коды: 3.
+Valid dev fixtures (10 files): 10 puzzles, 11 answers, 46 unique symbols
+  by mode: definition=4, antonym=2, compose=2, synonym=2
+  by topic: dev-definition=4, dev-antonym=2, dev-compose=2, dev-synonym=2
+Total checked: 23 valid puzzles.

@@ -1,8 +1,8 @@
 # T-210 — Daily levels, statistics, shop, rewarded economy
 
-**Статус:** assignment, implementation ещё не начат.  
-**Control base:** `a039ad363dc74c7fc62a849381fbf095b1a018f2` (R-029, core T-212 accepted, M-CROSS-1 closed).  
-**Worker branch:** `arena/b13eadef-cross`. **Control branch:** `arena/ff832f70-cross`.  
+**Статус:** assignment, implementation ещё не начат.
+**Control base:** `a039ad363dc74c7fc62a849381fbf095b1a018f2` (R-029, core T-212 accepted, M-CROSS-1 closed).
+**Worker branch:** `arena/b13eadef-cross`. **Control branch:** `arena/ff832f70-cross`.
 **Зависимости:** T-208/T-209 accepted, core T-212 accepted. T-211 не начинать до отдельного назначения после принятия T-210.
 
 ## Обязательный старт

@@ -1,0 +1,96 @@
+WinWindow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+  <Canvas> <GraphicRaycaster> <CanvasGroup> <WinWindow>
+  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <NonDrawingGraphic>
+  ColoredBackground [active=True] anchor=(0.5, 0.0)-(0.5, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <AspectRatioFitter>
+    Bg (1) [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <Image sprite=Bg(Pic) color=(1.0, 1.0, 1.0, 1.0)>
+    ColorImage [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <Image color=(0.812, 0.906, 1.0, 0.302)> <Gradient>
+  Content [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <CanvasGroup>
+    Flags [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <FlagsAnimation>
+      SkeletonGraphic (flags) [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(410.3, 240.0) pos=(204.3, -129.2)
+        <SkeletonGraphic> <SpineAnimator> <CanvasGroup>
+      SkeletonGraphic (flags) (1) [active=False] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(410.3, 240.0) pos=(-205.9, -129.2)
+        <SkeletonGraphic> <SpineAnimator> <CanvasGroup>
+    Safe Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <ClientSafeAreaOffset>
+      Banner Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+        <BannerAreaResizer>
+        Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-150.0, 0.0) pos=(0.0, 0.0)
+          Center Content [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -215.0) pos=(0.0, 107.5)
+            ContentContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -300.0) pos=(0.0, -100.0)
+              <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)>
+              Scroll View [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -200.0) pos=(0.0, 100.0)
+                <ScrollRect>
+                Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.0, 1.0) size=(0.0, -4.0) pos=(0.0, -1.0)
+                  <NonDrawingGraphic> <RectMask2D>
+                  Content [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.0, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <VerticalLayoutGroup> <ContentSizeFitter>
+                    FactImageParent [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(903.0, 411.0) pos=(487.5, -241.5)
+                      <LayoutElement>
+                      FactImage [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                        <RawImage>
+                      Rounding [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(48.0, 48.0) pos=(-1.5, 0.8)
+                        <Image sprite=NegativeRounding color=(1.0, 1.0, 1.0, 1.0)>
+                      Rounding (1) [active=True] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(48.0, 48.0) pos=(-22.5, -23.2)
+                        <Image sprite=NegativeRounding color=(1.0, 1.0, 1.0, 1.0)>
+                      Rounding (2) [active=True] anchor=(1.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.5) size=(48.0, 48.0) pos=(-22.5, 23.2)
+                        <Image sprite=NegativeRounding color=(1.0, 1.0, 1.0, 1.0)>
+                      Rounding (3) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(48.0, 48.0) pos=(22.5, 23.2)
+                        <Image sprite=NegativeRounding color=(1.0, 1.0, 1.0, 1.0)>
+                    Separator [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(903.0, 51.0) pos=(487.5, -472.5)
+                      <LayoutElement>
+                    Content [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <VerticalLayoutGroup>
+                      FactText [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                        <TextMeshProUGUI>
+                      TitleContainer [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                        <LayoutElement>
+                        background [active=True] anchor=(0.5, 0.0)-(0.5, 0.0) pivot=(0.5, 0.0) size=(0.0, 72.0) pos=(0.0, 0.0)
+                          <Image sprite=circle126_main color=(0.745, 0.796, 0.855, 1.0)> <HorizontalLayoutGroup> <ContentSizeFitter>
+                      SwitchTrigger [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                        <LayoutElement>
+                      AnswersContainer [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                        <VerticalLayoutGroup>
+                DynamicShadowSwitcher [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <DynamicShadowForScroll>
+                  TopShadow [active=False] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 0.0) size=(0.0, 100.0) pos=(0.0, 0.0)
+                    <Image sprite=scroll_shadow color=(0.949, 0.973, 1.0, 1.0)>
+                  BottomShadow [active=False] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 100.0) pos=(0.0, 0.0)
+                    <Image sprite=scroll_shadow color=(1.0, 1.0, 1.0, 1.0)>
+                MaskRounding [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(48.0, 48.0) pos=(-1.0, 1.0)
+                  <Image sprite=NegativeRounding color=(0.922, 0.957, 0.988, 1.0)>
+                MaskRounding (1) [active=True] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(48.0, 48.0) pos=(-23.0, -23.0)
+                  <Image sprite=NegativeRounding color=(0.949, 0.976, 1.0, 1.0)>
+                Scrollbar Vertical [active=True] anchor=(1.0, 0.0)-(1.0, 1.0) pivot=(1.0, 0.5) size=(20.0, -60.0) pos=(-20.0, 0.0)
+                  <Scrollbar> <ScrollBarHideAnimation>
+                  Sliding Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-20.0, -20.0) pos=(0.0, 0.0)
+                    Handle [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(15.0, 15.0) pos=(0.0, 0.0)
+                      <Image sprite=scroll_handle color=(0.859, 0.886, 0.91, 1.0)>
+              ButtonPanel [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 200.0) pos=(0.0, 0.0)
+                ScrollSwitchButton [active=False] anchor=(0.5, 0.0)-(0.5, 0.0) pivot=(0.5, 0.0) size=(700.0, 66.0) pos=(0.0, 60.0)
+                  <Image sprite=white_main color=(1.0, 1.0, 1.0, 1.0)> <Button>
+                  Text (TMP) [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-246.4, 0.0) pos=(0.0, 0.0)
+                    <TextMeshProUGUI text='Интересный факт'> <ContentSizeFitter>
+                    Image [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(0.0, 1.0) size=(24.0, 15.0) pos=(18.0, 0.0)
+                      <Image sprite=horizontal_triangle color=(0.31, 0.561, 0.851, 1.0)>
+                ShareButton [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(78.0, 78.0) pos=(-61.0, -3.0)
+                  <Image sprite=share_icon color=(0.31, 0.561, 0.851, 1.0)> <Button>
+          ContinueButton [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 165.0) pos=(0.0, 48.0)
+            <Button> <VerticalLayoutGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_16 color=(0.31, 0.561, 0.851, 1.0)> <LayoutElement>
+            Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_16 color=(0.31, 0.561, 0.851, 1.0)> <LayoutElement>
+            Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <TextMeshProUGUI text='continue'> <LocalizationText key='continue'>
+            Icon [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(30.0, 48.0) pos=(-75.0, 0.0)
+              <Image sprite=vertical cross color=(0.584, 0.737, 0.91, 1.0)> <LayoutElement>
+
+---

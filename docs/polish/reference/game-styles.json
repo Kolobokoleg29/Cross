@@ -1,0 +1,2882 @@
+{
+  "textStyles": [
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 2,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.51,
+        0.635,
+        0.784,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 45.0,
+      "font_size_base": 45.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.141,
+        0.224,
+        0.373,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 52.0,
+      "font_size_base": 52.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.314,
+        0.392,
+        0.506,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 34.0,
+      "font_size_base": 34.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "font_max": 90.0,
+      "font_min": 18.0,
+      "font_path": [
+        0,
+        13263
+      ],
+      "font_size": 51.4,
+      "font_size_base": 66.0
+    },
+    {
+      "count": 4,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.314,
+        0.392,
+        0.506,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 33.0,
+      "font_size_base": 36.0
+    },
+    {
+      "count": 2,
+      "align_flags": [
+        1,
+        1024
+      ],
+      "auto_size": 0,
+      "color": [
+        0.812,
+        0.263,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 42.0,
+      "font_size_base": 42.0
+    },
+    {
+      "count": 2,
+      "align_flags": [
+        1,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        0.263,
+        0.341,
+        0.451,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1351
+      ],
+      "font_size": 33.0,
+      "font_size_base": 33.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        1,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        0.263,
+        0.341,
+        0.451,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        0.263,
+        0.341,
+        0.451,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 42.0,
+      "font_size_base": 42.0
+    }
+  ],
+  "imageStyles": [
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Bg(Pic)",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.812,
+        0.906,
+        1.0,
+        0.302
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "0:0",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "0:0",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        0.871,
+        0.906,
+        0.949,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Circle",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Circle",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "home_icon",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.125,
+      "preserve_aspect": 0,
+      "sprite": "MenuBaseBackground",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Coin",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Add Token Button_0",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "SettingsButtonIcon",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.5,
+        0.5,
+        0.5,
+        0.176
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "phrase_bg",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.922,
+        0.957,
+        0.984,
+        1.0
+      ],
+      "ppu_multiplier": 1.5,
+      "preserve_aspect": 0,
+      "sprite": "rounded_12",
+      "type": 1
+    },
+    {
+      "count": 3,
+      "color": [
+        0.831,
+        0.902,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:169",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "cell_background",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.898,
+        0.929,
+        0.965,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "cell_frame",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "cell_select_frame",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.898,
+        0.929,
+        0.965,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "question_white",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.855,
+        0.89,
+        0.929,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "cell_circle_shadow",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.122,
+        0.651,
+        0.737,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 0
+    },
+    {
+      "count": 6,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "checkmark",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.831,
+        0.902,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "cell_circle_shadow",
+      "type": 0
+    },
+    {
+      "count": 9,
+      "color": [
+        0.51,
+        0.635,
+        0.784,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.51,
+        0.635,
+        0.784,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:151",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "question_white",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        0.675,
+        0.722,
+        0.776,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "scroll_handle",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "scroll_shadow",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.898,
+        0.898,
+        0.898,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "0:0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.377,
+        0.377,
+        0.377,
+        0.843
+      ],
+      "ppu_multiplier": 2.5,
+      "preserve_aspect": 0,
+      "sprite": "2:150",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "rounded_12",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "rounded_6_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "keyboard_tooltip_arrow_0",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Circle_r48_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:170",
+      "type": 0
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle_r40_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.965,
+        0.502,
+        0.078,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "border_r40_w1_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:189",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Hint_d",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        0.945,
+        0.631,
+        0.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "border_r40_w1_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "icon Play (2)_0",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        0.882,
+        0.82,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Circle_r48_0",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Border_r48_w3-1_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Ads",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "2:189",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        0.004
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        0.902,
+        0.882,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 1
+    }
+  ],
+  "textNodes": [
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Center/CoinsPanel/Value",
+      "text": "50",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Center/Title (1)",
+      "text": "New Text",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 45.0,
+        "font_size_base": 45.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/TitleContainer/Title",
+      "text": "New Text",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 45.0,
+        "font_size_base": 45.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/Letter",
+      "text": "",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.141,
+          0.224,
+          0.373,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 52.0,
+        "font_size_base": 52.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/IndexText",
+      "text": "0",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 34.0,
+        "font_size_base": 34.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/keyboardTooltip/arrow_container/body/KeyboardLetterView/Text (TMP)",
+      "text": "-",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 1,
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "font_max": 90.0,
+        "font_min": 18.0,
+        "font_path": [
+          0,
+          13263
+        ],
+        "font_size": 51.4,
+        "font_size_base": 66.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Shop/Badge/Counter",
+      "text": "1",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/HintBadge/Counter",
+      "text": "",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/CoinBadge/Counter",
+      "text": "100",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/AdBadge/Counter",
+      "text": "AD",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Ads/Container/Scale",
+      "text": "-50%",
+      "style": {
+        "align_flags": [
+          1,
+          1024
+        ],
+        "auto_size": 0,
+        "color": [
+          0.812,
+          0.263,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Ads/Container/Timer",
+      "text": "1h 23m",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          0.263,
+          0.341,
+          0.451,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1351
+        ],
+        "font_size": 33.0,
+        "font_size_base": 33.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Hint/Container/Scale",
+      "text": "-50%",
+      "style": {
+        "align_flags": [
+          1,
+          1024
+        ],
+        "auto_size": 0,
+        "color": [
+          0.812,
+          0.263,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Hint/Container/Timer",
+      "text": "1h 23m",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          0.263,
+          0.341,
+          0.451,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1351
+        ],
+        "font_size": 33.0,
+        "font_size_base": 33.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/Question",
+      "text": "something gone wrong",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          0.263,
+          0.341,
+          0.451,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/Letter",
+      "text": "",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.141,
+          0.224,
+          0.373,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 52.0,
+        "font_size_base": 52.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/IndexText",
+      "text": "0",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 34.0,
+        "font_size_base": 34.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/Question",
+      "text": "something gone wrong",
+      "style": {
+        "align_flags": [
+          2,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          0.263,
+          0.341,
+          0.451,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/Letter",
+      "text": "",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.141,
+          0.224,
+          0.373,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 52.0,
+        "font_size_base": 52.0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/IndexText",
+      "text": "0",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 34.0,
+        "font_size_base": 34.0
+      }
+    }
+  ],
+  "imageNodes": [
+    {
+      "path": "/GameWindow/ColoredBackground/Bg (1)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Bg(Pic)",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ColoredBackground/ColorImage",
+      "style": {
+        "color": [
+          0.812,
+          0.906,
+          1.0,
+          0.302
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "0:0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/BG",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "0:0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Left/HomeButton/frame",
+      "style": {
+        "color": [
+          0.871,
+          0.906,
+          0.949,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Left/HomeButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Left/HomeButton/Icon",
+      "style": {
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "home_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Center/CoinsPanel/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.125,
+        "preserve_aspect": 0,
+        "sprite": "MenuBaseBackground",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Center/CoinsPanel/Token",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Coin",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Center/CoinsPanel/Token/Add(Disabled from 7.4)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Add Token Button_0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Rigth/SettingGameButton/Frame",
+      "style": {
+        "color": [
+          0.871,
+          0.906,
+          0.949,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Rigth/SettingGameButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/Rigth/SettingGameButton/Icon",
+      "style": {
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "SettingsButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/GameTopPanel/Container/CHEAT_BUTTON",
+      "style": {
+        "color": [
+          0.5,
+          0.5,
+          0.5,
+          0.176
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/TitleContainer",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "0:0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/BG",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "phrase_bg",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/Background",
+      "style": {
+        "color": [
+          0.922,
+          0.957,
+          0.984,
+          1.0
+        ],
+        "ppu_multiplier": 1.5,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:169",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_background",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/LineFrame",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/BreakLineFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_select_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/LetterContainer/QuestionIcon",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/Shadow",
+      "style": {
+        "color": [
+          0.855,
+          0.89,
+          0.929,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/AdditionalCircleForCompleteAnimation",
+      "style": {
+        "color": [
+          0.122,
+          0.651,
+          0.737,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/CircleFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordNumberContainer/CheckmarkIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/LeftDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/RightDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/LockIcon",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:151",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/CircleLock/CircleFrame",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Word/WordLetter/WordLetterLock/CircleLock/QuestionIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/Scrollbar Vertical/Sliding Area/Handle",
+      "style": {
+        "color": [
+          0.675,
+          0.722,
+          0.776,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "scroll_handle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/DynamicShadowSwitcher",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "phrase_bg",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/DynamicShadowSwitcher/TopShadow",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "scroll_shadow",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Phrase/DynamicShadowSwitcher/BottomShadow",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "scroll_shadow",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Scroll/Scroll View/Viewport",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Scroll/Scroll View/Scrollbar Vertical/Sliding Area/Handle",
+      "style": {
+        "color": [
+          0.675,
+          0.722,
+          0.776,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "scroll_handle",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Content/Caret",
+      "style": {
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/ContentContainer/Background",
+      "style": {
+        "color": [
+          0.898,
+          0.898,
+          0.898,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "0:0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/keyboardTooltip/arrow_container/body/Shadow",
+      "style": {
+        "color": [
+          0.377,
+          0.377,
+          0.377,
+          0.843
+        ],
+        "ppu_multiplier": 2.5,
+        "preserve_aspect": 0,
+        "sprite": "2:150",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/keyboardTooltip/arrow_container/body/background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/keyboardTooltip/arrow_container/body/KeyboardLetterView/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_6_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/keyboardTooltip/arrow_container/arrow_image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "keyboard_tooltip_arrow_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Shop/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle_r48_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Shop/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:170",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Shop/Badge/BACKGROUND/bg",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Shop/Badge/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.965,
+          0.502,
+          0.078,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle_r48_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/Active",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:189",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/Inactive",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Hint_d",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/HintBadge/BACKGROUND/bg",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/HintBadge/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.945,
+          0.631,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/CoinBadge/BACKGROUND/bg",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/CoinBadge/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.945,
+          0.631,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/CoinBadge/CoinIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Coin",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/AdBadge/BACKGROUND/bg",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/AdBadge/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.945,
+          0.631,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Hint/AdBadge/CoinIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "icon Play (2)_0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Ads/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.882,
+          0.82,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle_r48_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Ads/Border",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Border_r48_w3-1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Ads/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Ads",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Hint/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.882,
+          0.82,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Circle_r48_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Hint/Border",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Border_r48_w3-1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/Content/Safe Area/Banner Area/MainWrapper/Keyboard/Booster Panel Base/Special Hint/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "2:189",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/Background",
+      "style": {
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.004
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/ColoredBackground",
+      "style": {
+        "color": [
+          1.0,
+          0.902,
+          0.882,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:169",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_background",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/LineFrame",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/BreakLineFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_select_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/LetterContainer/QuestionIcon",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/Shadow",
+      "style": {
+        "color": [
+          0.855,
+          0.89,
+          0.929,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/AdditionalCircleForCompleteAnimation",
+      "style": {
+        "color": [
+          0.122,
+          0.651,
+          0.737,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/CircleFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordNumberContainer/CheckmarkIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/LeftDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/RightDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/LockIcon",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:151",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/CircleLock/CircleFrame",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElement/DefaultContainer/AnswerContent/horizontal/WordLetter/WordLetterLock/CircleLock/QuestionIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/Background",
+      "style": {
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.004
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/ColoredBackground",
+      "style": {
+        "color": [
+          1.0,
+          0.902,
+          0.882,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:169",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_background",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/LineFrame",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/BreakLineFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_select_frame",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/LetterContainer/QuestionIcon",
+      "style": {
+        "color": [
+          0.898,
+          0.929,
+          0.965,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/Shadow",
+      "style": {
+        "color": [
+          0.855,
+          0.89,
+          0.929,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/AdditionalCircleForCompleteAnimation",
+      "style": {
+        "color": [
+          0.122,
+          0.651,
+          0.737,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/CircleFrame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordNumberContainer/CheckmarkIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/Shadow",
+      "style": {
+        "color": [
+          0.831,
+          0.902,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "cell_circle_shadow",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/LeftDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/RightDot",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/LockIcon",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:151",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/CircleLock/CircleFrame",
+      "style": {
+        "color": [
+          0.51,
+          0.635,
+          0.784,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/GameWindow/ScrollElementBigPreset/BigContainer/horizontal/WordLetter/WordLetterLock/CircleLock/QuestionIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "question_white",
+        "type": 0
+      }
+    }
+  ]
+}

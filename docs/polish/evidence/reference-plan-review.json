@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T12:49:18.074Z",
+  "head": "7282f33f8b6507d1b54517c2449a624fa57f0931",
+  "reviewType": "controller-style automated evidence validation",
+  "result": "PASS",
+  "summary": {
+    "checks": 203,
+    "passed": 203,
+    "failed": 0,
+    "sourcesHashed": 6,
+    "frames": 20,
+    "backlogTasks": 10
+  },
+  "failures": [],
+  "warnings": [
+    "Reference evidence is not a runtime/publication allowlist.",
+    "Live VK/OK analytics, real devices, legal/store approval and moderation remain external BLOCKED/UNVERIFIED gates.",
+    "This review validates the analysis/backlog, not the not-yet-authorized polish implementation."
+  ],
+  "checks": [
+    {
+      "id": "exists:docs/polish/REFERENCE_STUDY_PLAN.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/ACCEPTANCE.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/POLISH_BACKLOG.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/unknowns-and-risks.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/source-inventory.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/source-inventory.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/timeline.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/frames-index.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/contact-sheet-5s.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/contact-sheet-10s.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/screen-anatomy.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/screen-anatomy.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/game-anatomy.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/menu-anatomy.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/levels-anatomy.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/visual-system.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/measurements.csv",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/game-styles.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/menu-styles.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/levels-styles.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/image-construction.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/asset-inventory.csv",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/runtime-asset-inventory.csv",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/code-data-conventions.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/schema-mapping.csv",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/gap-analysis.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/current/layout-derived-metrics.json",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/comparison-home.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/comparison-game.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/comparison-statistics.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/comparison-fact.jpg",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "exists:docs/polish/reference/reference-plan-review.md",
+      "pass": true,
+      "details": "required R1–R9/evidence artifact"
+    },
+    {
+      "id": "R1:package-version",
+      "pass": true,
+      "details": "{\"name\":\"com.severex.cross.word.puzzle.logic\",\"appName\":\"Crostic\",\"versionCode\":75046,\"minSdk\":29,\"targetSdk\":36,\"mainActivity\":\"com.unity3d.player.UnityPlayerActivity\",\"versionName\":\"7.5.0\"}"
+    },
+    {
+      "id": "R1:missing-sources-explicit",
+      "pass": true,
+      "details": "source C#/CSV/catalog explicitly unavailable"
+    },
+    {
+      "id": "R1:size:reference/com.severex.cross.word.puzzle.logic_75046.xapk",
+      "pass": true,
+      "details": "108242698 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/com.severex.cross.word.puzzle.logic_75046.xapk",
+      "pass": true,
+      "details": "a9c9c6faafc49ef2c24e1bd2898a20af75b3f3147f9a414929eede27f99a8853"
+    },
+    {
+      "id": "R1:size:reference/apk/com.severex.cross.word.puzzle.logic-75046.apk",
+      "pass": true,
+      "details": "85599786 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/apk/com.severex.cross.word.puzzle.logic-75046.apk",
+      "pass": true,
+      "details": "3e1aa874eff5d6e9c1de67698b702605fddb8ab1d51bbbf62139f1075f7cb588"
+    },
+    {
+      "id": "R1:size:reference/apk/config.arm64_v8a-75046.apk",
+      "pass": true,
+      "details": "34285856 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/apk/config.arm64_v8a-75046.apk",
+      "pass": true,
+      "details": "1137790813c617da23778ad37d435e51937bb1140336d377e6489c11249b0af1"
+    },
+    {
+      "id": "R1:size:reference/apk/config.armeabi_v7a-75046.apk",
+      "pass": true,
+      "details": "32180566 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/apk/config.armeabi_v7a-75046.apk",
+      "pass": true,
+      "details": "7c7d6a2ec10d5bb73bf84591682df7180d53d84ad074a0418d9d3ca197acaa21"
+    },
+    {
+      "id": "R1:size:reference/reference-gameplay.mp4",
+      "pass": true,
+      "details": "181189419 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/reference-gameplay.mp4",
+      "pass": true,
+      "details": "afc33bc7c1b5db391072f73555cda56b43dba6103c07a8b72f4ad8ef6fd4554a"
+    },
+    {
+      "id": "R1:size:reference/apk/tutorial-content-ru.json",
+      "pass": true,
+      "details": "609 bytes"
+    },
+    {
+      "id": "R1:sha256:reference/apk/tutorial-content-ru.json",
+      "pass": true,
+      "details": "40eb189fed88d0e55716df8dea4ca91c15033cd4f5479de957b9bd153ce50ee8"
+    },
+    {
+      "id": "R2:20-frames",
+      "pass": true,
+      "details": "20 frames"
+    },
+    {
+      "id": "R2:frame-metadata:frames/tutorial-intro-t0000.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":0,\"state\":\"tutorial-intro\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/tutorial-intro-t0000.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/tutorial-guidance-t0010.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":10,\"state\":\"tutorial-guidance\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/tutorial-guidance-t0010.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/tutorial-complete-t0020.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":20,\"state\":\"tutorial-complete\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/tutorial-complete-t0020.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-early-t0030.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":30,\"state\":\"game-early\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-early-t0030.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-core-t0040.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":40,\"state\":\"game-core\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-core-t0040.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-acquisition-t0050.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":50,\"state\":\"game-acquisition\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-acquisition-t0050.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/ad-interstitial-t0060.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":60,\"state\":\"ad-interstitial\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/ad-interstitial-t0060.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/daily-competition-t0070.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":70,\"state\":\"daily-competition\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/daily-competition-t0070.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/statistics-t0080.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":80,\"state\":\"statistics\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/statistics-t0080.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/settings-t0090.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":90,\"state\":\"settings\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/settings-t0090.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/language-t0100.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":100,\"state\":\"language\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/language-t0100.jpg",
+      "pass": true,
+      "details": "1220x2712 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/leaderboard-t0105.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":105,\"state\":\"leaderboard\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/leaderboard-t0105.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-quote-t0110.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":110,\"state\":\"game-quote-locks\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-quote-t0110.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-progress-t0150.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":150,\"state\":\"game-progress\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-progress-t0150.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/fact-t0190.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":190,\"state\":\"fact\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/fact-t0190.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/fact-qa-t0195.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":195,\"state\":\"fact-qa-scroll\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/fact-qa-t0195.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-second-level-t0200.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":200,\"state\":\"game-second-level\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-second-level-t0200.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/special-offer-t0265.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":265,\"state\":\"special-offer\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/special-offer-t0265.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-third-level-t0270.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":270,\"state\":\"game-third-level\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-third-level-t0270.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R2:frame-metadata:frames/game-late-t0330.jpg",
+      "pass": true,
+      "details": "{\"timestamp\":330,\"state\":\"game-late-dense\",\"confidence\":\"observed\"}"
+    },
+    {
+      "id": "R2:frame-resolution:frames/game-late-t0330.jpg",
+      "pass": true,
+      "details": "540x960 actual"
+    },
+    {
+      "id": "R3:screen:game",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:game",
+      "pass": true,
+      "details": "reference/research/game-tree.json"
+    },
+    {
+      "id": "R3:screen:menu",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:menu",
+      "pass": true,
+      "details": "reference/research/menu-tree.json"
+    },
+    {
+      "id": "R3:screen:levels",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:levels",
+      "pass": true,
+      "details": "reference/research/levels-tree.json"
+    },
+    {
+      "id": "R3:screen:factWin",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:factWin",
+      "pass": true,
+      "details": "reference/research/win-tree.txt"
+    },
+    {
+      "id": "R3:screen:settings",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:settings",
+      "pass": true,
+      "details": "reference/research/settings-tree.txt"
+    },
+    {
+      "id": "R3:screen:statistics",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:statistics",
+      "pass": true,
+      "details": "reference/research/statistics-tree.txt"
+    },
+    {
+      "id": "R3:screen:tutorial",
+      "pass": true,
+      "details": "observed-prefab"
+    },
+    {
+      "id": "R3:source:tutorial",
+      "pass": true,
+      "details": "reference/research/tutorial-tree.txt"
+    },
+    {
+      "id": "R4:measurements-rows",
+      "pass": true,
+      "details": "279 rows"
+    },
+    {
+      "id": "R5:reference-asset-rows",
+      "pass": true,
+      "details": "274 rows"
+    },
+    {
+      "id": "R5:runtime-asset-rows",
+      "pass": true,
+      "details": "42 rows (34 images + 6 audio + 2 fonts)"
+    },
+    {
+      "id": "R6:schema-mapping-rows",
+      "pass": true,
+      "details": "33 rows"
+    },
+    {
+      "id": "R7:gap:G-01",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-02",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-03",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-04",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-05",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-06",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-07",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:gap:G-08",
+      "pass": true,
+      "details": "classified gap"
+    },
+    {
+      "id": "R7:severity:P0",
+      "pass": true,
+      "details": "severity present"
+    },
+    {
+      "id": "R7:severity:P1",
+      "pass": true,
+      "details": "severity present"
+    },
+    {
+      "id": "R7:severity:P2",
+      "pass": true,
+      "details": "severity present"
+    },
+    {
+      "id": "R7:severity:OUT",
+      "pass": true,
+      "details": "severity present"
+    },
+    {
+      "id": "R8:task-count",
+      "pass": true,
+      "details": "BP-01, BP-02, BP-03, BP-04A, BP-04B, BP-05A, BP-05B, BP-06, BP-07, BP-08"
+    },
+    {
+      "id": "R8:BP-01:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-01:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-01:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-01:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-01:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-01:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-01:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-02:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-02:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-02:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-02:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-02:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-02:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-02:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-03:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-03:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-03:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-03:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-03:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-03:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-03:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-04A:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-04A:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-04A:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-04A:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-04A:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-04A:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-04A:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-04B:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-04B:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-04B:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-04B:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-04B:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-04B:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-04B:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-05A:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-05A:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-05A:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-05A:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-05A:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-05A:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-05A:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-05B:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-05B:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-05B:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-05B:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-05B:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-05B:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-05B:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-06:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-06:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-06:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-06:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-06:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-06:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-06:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-07:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-07:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-07:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-07:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-07:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-07:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-07:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R8:BP-08:Gap:",
+      "pass": true,
+      "details": "Gap:"
+    },
+    {
+      "id": "R8:BP-08:Acceptance:",
+      "pass": true,
+      "details": "Acceptance:"
+    },
+    {
+      "id": "R8:BP-08:Зависимости:",
+      "pass": true,
+      "details": "Зависимости:"
+    },
+    {
+      "id": "R8:BP-08:Scope:",
+      "pass": true,
+      "details": "Scope:"
+    },
+    {
+      "id": "R8:BP-08:Non-goals:",
+      "pass": true,
+      "details": "Non-goals:"
+    },
+    {
+      "id": "R8:BP-08:Файлы-кандидаты:",
+      "pass": true,
+      "details": "Файлы-кандидаты:"
+    },
+    {
+      "id": "R8:BP-08:Evidence",
+      "pass": true,
+      "details": "Evidence"
+    },
+    {
+      "id": "R9:Production CSV",
+      "pass": true,
+      "details": "required risk/unknown section"
+    },
+    {
+      "id": "R9:Противоречия",
+      "pass": true,
+      "details": "required risk/unknown section"
+    },
+    {
+      "id": "R9:Risk register",
+      "pass": true,
+      "details": "required risk/unknown section"
+    },
+    {
+      "id": "R9:External gates",
+      "pass": true,
+      "details": "required risk/unknown section"
+    },
+    {
+      "id": "R9:non-goals",
+      "pass": true,
+      "details": "required risk/unknown section"
+    },
+    {
+      "id": "R7:metrics-v2",
+      "pass": true,
+      "details": "schema=2, profiles=5"
+    },
+    {
+      "id": "R7:fact-cta:360x640",
+      "pass": true,
+      "details": "44.26229508196721 CSS px"
+    },
+    {
+      "id": "R7:detected-small-quote-code:360x640",
+      "pass": true,
+      "details": "6.491803278688525 CSS px"
+    },
+    {
+      "id": "R7:fact-cta:390x844",
+      "pass": true,
+      "details": "44.114754098360656 CSS px"
+    },
+    {
+      "id": "R7:detected-small-quote-code:390x844",
+      "pass": true,
+      "details": "7.032786885245902 CSS px"
+    },
+    {
+      "id": "R7:fact-cta:430x932",
+      "pass": true,
+      "details": "44.40983606557377 CSS px"
+    },
+    {
+      "id": "R7:detected-small-quote-code:430x932",
+      "pass": true,
+      "details": "7.754098360655738 CSS px"
+    },
+    {
+      "id": "R7:fact-cta:596x1280",
+      "pass": true,
+      "details": "54.71475409836065 CSS px"
+    },
+    {
+      "id": "R7:fact-cta:1440x1000",
+      "pass": true,
+      "details": "51.66051660516605 CSS px"
+    },
+    {
+      "id": "scope:no-runtime-diff",
+      "pass": true,
+      "details": "no tracked runtime changes"
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "textStyles": [
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.55,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 60.0,
+      "font_size_base": 60.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.627,
+        0.639,
+        0.694,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 60.0,
+      "font_size_base": 60.0
+    }
+  ],
+  "imageStyles": [
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        0.906,
+        0.937,
+        0.976,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.1,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:179",
+      "type": 0
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        0.957,
+        0.91,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "daily_unlocked_icon",
+      "type": 0
+    },
+    {
+      "count": 4,
+      "color": [
+        0.31,
+        0.561,
+        0.851,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "checkmark",
+      "type": 0
+    }
+  ],
+  "textNodes": [
+    {
+      "path": "/LevelsPanel/CompletedLevelsTitle",
+      "text": "Completed levels",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.55,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 60.0,
+        "font_size_base": 60.0
+      }
+    },
+    {
+      "path": "/LevelsPanel/CompletedLevelsCount",
+      "text": "1 из 4",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.627,
+          0.639,
+          0.694,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 60.0,
+        "font_size_base": 60.0
+      }
+    }
+  ],
+  "imageNodes": [
+    {
+      "path": "/LevelsPanel/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/Background",
+      "style": {
+        "color": [
+          0.906,
+          0.937,
+          0.976,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/Frame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.1,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/LockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:179",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Unlocked/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.957,
+          0.91,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Unlocked/UnlockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "daily_unlocked_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Completed/Background",
+      "style": {
+        "color": [
+          0.31,
+          0.561,
+          0.851,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement/Completed/CompleteIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/Background",
+      "style": {
+        "color": [
+          0.906,
+          0.937,
+          0.976,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/Frame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.1,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/LockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:179",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Unlocked/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.957,
+          0.91,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Unlocked/UnlockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "daily_unlocked_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Completed/Background",
+      "style": {
+        "color": [
+          0.31,
+          0.561,
+          0.851,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Completed/CompleteIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/Background",
+      "style": {
+        "color": [
+          0.906,
+          0.937,
+          0.976,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/Frame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.1,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/LockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:179",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Unlocked/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.957,
+          0.91,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Unlocked/UnlockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "daily_unlocked_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Completed/Background",
+      "style": {
+        "color": [
+          0.31,
+          0.561,
+          0.851,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Completed/CompleteIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/Background",
+      "style": {
+        "color": [
+          0.906,
+          0.937,
+          0.976,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/Frame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.1,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/LockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:179",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Unlocked/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.957,
+          0.91,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Unlocked/UnlockedIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "daily_unlocked_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Completed/Background",
+      "style": {
+        "color": [
+          0.31,
+          0.561,
+          0.851,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Completed/CompleteIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    }
+  ]
+}

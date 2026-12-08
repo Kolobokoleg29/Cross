@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "source": "reference/video/evidence-frames",
+  "frameMapping": "frames1/fNNNN.jpg corresponds to t=(NNNN-1) seconds; verified by identical file sizes/content for sampled evidence frames",
+  "frames": [
+    {
+      "file": "frames/tutorial-intro-t0000.jpg",
+      "timestampSeconds": 0,
+      "status": "observed",
+      "state": "tutorial-intro",
+      "observation": "Tutorial: числовые коды, четыре clue/answer, цитата и ЙЦУКЕН; баланс монет.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/tutorial-intro-t0000.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0000.jpg"
+    },
+    {
+      "file": "frames/tutorial-guidance-t0010.jpg",
+      "timestampSeconds": 10,
+      "status": "observed",
+      "state": "tutorial-guidance",
+      "observation": "Tutorial guidance поверх поля; связь вводимых букв и quote cells.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/tutorial-guidance-t0010.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0010.jpg"
+    },
+    {
+      "file": "frames/tutorial-complete-t0020.jpg",
+      "timestampSeconds": 20,
+      "status": "observed",
+      "state": "tutorial-complete",
+      "observation": "Завершение tutorial, Q/A breakdown и CTA продолжения.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/tutorial-complete-t0020.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0020.jpg"
+    },
+    {
+      "file": "frames/game-early-t0030.jpg",
+      "timestampSeconds": 30,
+      "status": "observed",
+      "state": "game-early",
+      "observation": "Обычный уровень: компактная цитата, числовые ячейки, clue list, клавиатура.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/game-early-t0030.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0030.jpg"
+    },
+    {
+      "file": "frames/game-core-t0040.jpg",
+      "timestampSeconds": 40,
+      "status": "observed",
+      "state": "game-core",
+      "observation": "Основной игровой экран, частично введённые ответы.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/game-core-t0040.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0040.jpg"
+    },
+    {
+      "file": "frames/game-acquisition-t0050.jpg",
+      "timestampSeconds": 50,
+      "status": "observed",
+      "state": "game-acquisition",
+      "observation": "Игровой экран и предложение/пополнение ресурса; commerce OUT.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-acquisition-t0050.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0050.jpg"
+    },
+    {
+      "file": "frames/ad-interstitial-t0060.jpg",
+      "timestampSeconds": 60,
+      "status": "observed",
+      "state": "ad-interstitial",
+      "observation": "Сторонняя interstitial-реклама, не игровой UI.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/ad-interstitial-t0060.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0060.jpg"
+    },
+    {
+      "file": "frames/daily-competition-t0070.jpg",
+      "timestampSeconds": 70,
+      "status": "observed",
+      "state": "daily-competition",
+      "observation": "Соревнование дня, очки/награды, старт уровня 3.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/daily-competition-t0070.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0070.jpg"
+    },
+    {
+      "file": "frames/statistics-t0080.jpg",
+      "timestampSeconds": 80,
+      "status": "observed",
+      "state": "statistics",
+      "observation": "Статистика: базовые/завершённые уровни, слова, coins.",
+      "confidence": "observed",
+      "scope": "secondary",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/statistics-t0080.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0080.jpg"
+    },
+    {
+      "file": "frames/settings-t0090.jpg",
+      "timestampSeconds": 90,
+      "status": "observed",
+      "state": "settings",
+      "observation": "Settings: toggles, язык, privacy/support-related actions.",
+      "confidence": "observed",
+      "scope": "secondary",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/settings-t0090.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0090.jpg"
+    },
+    {
+      "file": "frames/language-t0100.jpg",
+      "timestampSeconds": 100,
+      "status": "observed",
+      "state": "language",
+      "observation": "Language selection; вне текущего RU-only scope.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        1220,
+        2712
+      ],
+      "screenshot": "frames/language-t0100.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0100.jpg"
+    },
+    {
+      "file": "frames/leaderboard-t0105.jpg",
+      "timestampSeconds": 105,
+      "status": "observed",
+      "state": "leaderboard",
+      "observation": "Leaderboard/внешний сервисный слой.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/leaderboard-t0105.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0105.jpg"
+    },
+    {
+      "file": "frames/game-quote-t0110.jpg",
+      "timestampSeconds": 110,
+      "status": "observed",
+      "state": "game-quote-locks",
+      "observation": "Поздний state: quote codes, answers, locks/question marks, clue list.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-quote-t0110.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0110.jpg"
+    },
+    {
+      "file": "frames/game-progress-t0150.jpg",
+      "timestampSeconds": 150,
+      "status": "observed",
+      "state": "game-progress",
+      "observation": "Прогресс внутри уровня, заполненные ответы.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-progress-t0150.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0150.jpg"
+    },
+    {
+      "file": "frames/fact-t0190.jpg",
+      "timestampSeconds": 190,
+      "status": "observed",
+      "state": "fact",
+      "observation": "Fact/Win: интересный факт, текст и Q/A, продолжение.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/fact-t0190.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0190.jpg"
+    },
+    {
+      "file": "frames/fact-qa-t0195.jpg",
+      "timestampSeconds": 195,
+      "status": "observed",
+      "state": "fact-qa-scroll",
+      "observation": "Прокрутка Fact/Q/A; доступ к полному тексту.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/fact-qa-t0195.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0195.jpg"
+    },
+    {
+      "file": "frames/game-second-level-t0200.jpg",
+      "timestampSeconds": 200,
+      "status": "observed",
+      "state": "game-second-level",
+      "observation": "Следующий уровень; 17 ответов/числовых позиций, плотная компоновка.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-second-level-t0200.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0200.jpg"
+    },
+    {
+      "file": "frames/special-offer-t0265.jpg",
+      "timestampSeconds": 265,
+      "status": "observed",
+      "state": "special-offer",
+      "observation": "Special offer/remove ads; monetization evidence.",
+      "confidence": "observed",
+      "scope": "out",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/special-offer-t0265.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0265.jpg"
+    },
+    {
+      "file": "frames/game-third-level-t0270.jpg",
+      "timestampSeconds": 270,
+      "status": "observed",
+      "state": "game-third-level",
+      "observation": "Третий уровень, locks/hints/numbers.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-third-level-t0270.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0270.jpg"
+    },
+    {
+      "file": "frames/game-late-t0330.jpg",
+      "timestampSeconds": 330,
+      "status": "observed",
+      "state": "game-late-dense",
+      "observation": "Поздний плотный уровень: quote и много answer rows.",
+      "confidence": "observed",
+      "scope": "core",
+      "videoResolution": [
+        1220,
+        2712
+      ],
+      "evidenceResolution": [
+        540,
+        960
+      ],
+      "screenshot": "frames/game-late-t0330.jpg",
+      "sourceFrame": "reference/video/evidence-frames/t0330.jpg"
+    }
+  ],
+  "requiredFields": "timestampSeconds, videoResolution, evidenceResolution, state, observation, screenshot/sourceFrame, confidence; scope=core|secondary|out",
+  "limitations": "Stable frames do not prove animation timing, pressed transitions or every wrong/disabled variant. Home is absent from video and is sourced from prefab export."
+}

@@ -1,0 +1,142 @@
+LevelsPanel [inactive]
+  Rect pos=[487.5,-1623] size=[975,942] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+  LevelChoicePanel
+  LayoutElement ignore_layout=0 min=[-1,942] preferred=[-1,-1] flexible=[-1,-1] priority=1
+  Background
+    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+    Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+  CompletedLevelsTitle
+    Rect pos=[0,-72] size=[0,81] anchors=[0,1]..[1,1] pivot=[0.5,1]
+    TextMeshProUGUI text="Completed levels" size=60.0 color=(1.0, 0.55, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+    LocalizationText
+  CompletedLevelsCount
+    Rect pos=[0,-153] size=[0,81] anchors=[0,1]..[1,1] pivot=[0.5,1]
+    TextMeshProUGUI text="1 из 4" size=60.0 color=(0.627, 0.639, 0.694, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+  BoxesPanel
+    Rect pos=[0,-270] size=[568,568] anchors=[0.5,1]..[0.5,1] pivot=[0.5,1]
+    AspectRatioFitter mode=1 ratio=1
+    GridLayoutGroup padding=[0,0,0,0] cell_size=[0,0] spacing=[234,234] start_corner=1108344832 axis=1 constraint_count=[2,None]
+    LevelElement
+      Rect pos=[149,-149] size=[234,234] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+      DailyLevelElement
+      Button
+      Locked
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.906, 0.937, 0.976, 1.0) type=1 ray=1
+        Frame
+          Rect pos=[0,0] size=[122,122] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+        LockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=2:179 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Unlocked [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 0.957, 0.91, 1.0) type=1 ray=1
+        UnlockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=daily_unlocked_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Completed [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.31, 0.561, 0.851, 1.0) type=1 ray=1
+        CompleteIcon
+          Rect pos=[0,0] size=[96,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+    LevelElement (1)
+      Rect pos=[419,-149] size=[234,234] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+      DailyLevelElement
+      Button
+      Locked
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.906, 0.937, 0.976, 1.0) type=1 ray=1
+        Frame
+          Rect pos=[0,0] size=[122,122] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+        LockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=2:179 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Unlocked [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 0.957, 0.91, 1.0) type=1 ray=1
+        UnlockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=daily_unlocked_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Completed [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.31, 0.561, 0.851, 1.0) type=1 ray=1
+        CompleteIcon
+          Rect pos=[0,0] size=[96,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+    LevelElement (2)
+      Rect pos=[149,-419] size=[234,234] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+      DailyLevelElement
+      Button
+      Locked
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.906, 0.937, 0.976, 1.0) type=1 ray=1
+        Frame
+          Rect pos=[0,0] size=[122,122] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+        LockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=2:179 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Unlocked [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 0.957, 0.91, 1.0) type=1 ray=1
+        UnlockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=daily_unlocked_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Completed [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.31, 0.561, 0.851, 1.0) type=1 ray=1
+        CompleteIcon
+          Rect pos=[0,0] size=[96,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+    LevelElement (3)
+      Rect pos=[419,-419] size=[234,234] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+      DailyLevelElement
+      Button
+      Locked
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.906, 0.937, 0.976, 1.0) type=1 ray=1
+        Frame
+          Rect pos=[0,0] size=[122,122] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+        LockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=2:179 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Unlocked [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(1.0, 0.957, 0.91, 1.0) type=1 ray=1
+        UnlockedIcon
+          Rect pos=[0,0] size=[102,102] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=daily_unlocked_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+      Completed [inactive]
+        Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+        Background
+          Rect pos=[0,0] size=[134,134] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          Image sprite=2:158 color=(0.31, 0.561, 0.851, 1.0) type=1 ray=1
+        CompleteIcon
+          Rect pos=[0,0] size=[96,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+          Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1

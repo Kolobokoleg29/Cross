@@ -31,7 +31,7 @@ yarn-error.log*
 *.swo
 *~
 
-# Reference study: large originals/splits
+# Reference study: large originals/splits/extraction caches
 reference/reference-gameplay.mp4
 reference/com.severex.cross.word.puzzle.logic_75046.xapk
 reference/apk/xapk/
@@ -48,6 +48,10 @@ reference/video/frames1/
 reference/video/full-keyframes/
 reference/video/contact-sheet-*.jpg
 reference/video/contact-sheet-full.jpg
+# Local extracted PNG/atlas caches; compact metadata/CSVs/contact sheets stay tracked
+reference/research/all-sprites/
+reference/research/atlas/
+reference/research/sprites/
 google_drive/*.part*
 
 # Keep small reference evidence (JSON/TXT/MD/selected-assets/evidence-frames)

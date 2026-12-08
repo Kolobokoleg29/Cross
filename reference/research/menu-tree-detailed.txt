@@ -1,0 +1,821 @@
+MenuWindow
+  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+  Canvas
+  GraphicRaycaster
+  MenuWindow
+  ColoredBackground
+    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+    AspectRatioFitter mode=2 ratio=1
+    Bg (1)
+      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+      Image sprite=Bg(Pic) color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+    ColorImage
+      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+      Image sprite=0:0 color=(0.812, 0.906, 1.0, 0.302) type=0 ray=1
+      Gradient
+  Content
+    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+    Safe Area
+      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+      SafeAreaResizer
+      Banner Area
+        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+        BannerAreaResizer
+        Top Panel
+          Rect pos=[0,0] size=[0,132] anchors=[0,1]..[1,1] pivot=[0.5,1]
+          MainTopPanel
+            Rect pos=[0,0] size=[0,132] anchors=[0,1]..[1,1] pivot=[0.5,1]
+            MainTopPanel
+            Container
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+              HorizontalLayoutGroup padding=[48,48,0,0] child_alignment=4 spacing=0 force_expand=[0,0] control_size=[1,1] scale_size=[0,0] reverse=0
+              Left
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                LayoutElement ignore_layout=0 min=[108,108] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                BackButton [inactive]
+                  Rect pos=[0,0] size=[108,108] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                  Button
+                  ButtonClickAudioTrigger
+                  ButtonPressAnimation
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                  Icon
+                    Rect pos=[0,0] size=[72,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                    Image sprite=BackButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                NoAdsButton
+                  Rect pos=[0,0] size=[108,108] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                  Button
+                  ButtonClickAudioTrigger
+                  ButtonPressAnimation
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  Icon [inactive]
+                    Rect pos=[0,0] size=[72,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                    Image sprite=BackButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                ClassesBadge [inactive]
+                  Rect pos=[0,0] size=[110,110] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                  AspectRatioFitter mode=2 ratio=1
+                  ClassBadge
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Classes
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Button
+                    icon
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                      Additional
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                        ClassIcon
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=2:178 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                  Image
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=Border_r48_w3_0 color=(0.0, 0.0, 0.0, 0.251) type=1 ray=0
+              Center
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                LayoutElement ignore_layout=0 min=[-1,96] preferred=[-1,-1] flexible=[999,-1] priority=1
+                HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=18 force_expand=[0,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                CurrencyLeadearboadPanel
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  Button
+                  HorizontalLayoutGroup padding=[6,6,6,6] child_alignment=3 spacing=12 force_expand=[0,0] control_size=[1,0] scale_size=[0,0] reverse=0
+                  LayoutElement ignore_layout=0 min=[96,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  PlaceLeaderboardPanel
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=Radius_Full_h32_0 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Token
+                    Rect pos=[0,0] size=[0,84] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    Image sprite=Medal_Bronze_0 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  Value
+                    Rect pos=[0,0] size=[0,60] anchors=[0,0]..[0,0] pivot=[0,1]
+                    TextMeshProUGUI text="0" size=48.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[132,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                CoinsPanel
+                  Rect pos=[478.5,-48] size=[0,96] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+                  Button
+                  HorizontalLayoutGroup padding=[6,18,6,6] child_alignment=3 spacing=12 force_expand=[0,0] control_size=[1,0] scale_size=[0,0] reverse=0
+                  ContentSizeFitter fit=[2,0]
+                  LayoutElement ignore_layout=0 min=[198,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  CoinsPanelShopHandler
+                  ButtonClickAudioTrigger
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Token
+                    Rect pos=[0,0] size=[0,84] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    Image sprite=Coin color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                    Add(Disabled from 7.4) [inactive]
+                      Rect pos=[6,0] size=[36,36] anchors=[1,0]..[1,0] pivot=[1,0]
+                      Image sprite=Add Token Button_0 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  Value
+                    Rect pos=[0,0] size=[0,60] anchors=[0,0]..[0,0] pivot=[0,1]
+                    TextMeshProUGUI text="50" size=48.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[132,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                StatisticButton
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  Button
+                  ButtonClickAudioTrigger
+                  ButtonPressAnimation
+                  LayoutElement ignore_layout=0 min=[96,96] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                  Icon
+                    Rect pos=[0,0] size=[-12,-12] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=StatisticButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+              Rigth
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                LayoutElement ignore_layout=0 min=[108,108] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                SettingsButton
+                  Rect pos=[0,0] size=[108,108] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                  Button
+                  ButtonClickAudioTrigger
+                  ButtonPressAnimation
+                  Viewport
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Background
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                  Icon
+                    Rect pos=[0,0] size=[72,72] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                    Image sprite=SettingsButtonIcon color=(0.294, 0.396, 0.518, 1.0) type=0 ray=0
+        MainContainer
+          Rect pos=[0,162] size=[0,-588] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+          VerticalLayoutGroup padding=[75,75,36,36] child_alignment=1 spacing=48 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+          Banners Container
+            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,1]
+            ScrollRect
+            LayoutElement ignore_layout=0 min=[-1,264] preferred=[-1,264] flexible=[-1,-1] priority=1
+            BannerContainerView
+            Viewport
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+              Content
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=24 force_expand=[0,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                ContentSizeFitter fit=[2,0]
+          Body
+            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+            LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+            VerticalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=48 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+            ThemesContainer
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+              LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,760] flexible=[-1,-1] priority=1
+              ThemeEntryPoint
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                ThemeEntryPointView
+                Button
+                VerticalLayoutGroup padding=[12,12,12,12] child_alignment=0 spacing=24 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                Background
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                Container
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                  LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,999] priority=1
+                  RectMask2D
+                  ThemeIcon
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    RawImage
+                    LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,999] priority=1
+                    AspectRatioFitter mode=4 ratio=1.75
+                  MaskRounding
+                    Rect pos=[0,0] size=[39,39] anchors=[0,1]..[0,1] pivot=[0,1]
+                    Image sprite=2:201 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  MaskRounding (1)
+                    Rect pos=[-19.5,-19.5] size=[39,39] anchors=[1,1]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=2:201 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  MaskRounding (2)
+                    Rect pos=[-19.5,19.5] size=[39,39] anchors=[1,0]..[1,0] pivot=[0.5,0.5]
+                    Image sprite=2:201 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                  MaskRounding (3)
+                    Rect pos=[19.5,19.5] size=[39,39] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    Image sprite=2:201 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                CoverUpCorner
+                  Rect pos=[14.2,-14.2] size=[4,6] anchors=[0,1]..[0,1] pivot=[1,0.5]
+                  Image sprite=white_main color=(0.914, 0.949, 0.976, 1.0) type=0 ray=0
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                CoverUpCorner (1)
+                  Rect pos=[-14.2,-14.2] size=[4,6] anchors=[1,1]..[1,1] pivot=[0,0.5]
+                  Image sprite=white_main color=(0.945, 0.973, 1.0, 1.0) type=0 ray=0
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                TitleContainer
+                  Rect pos=[0,-36] size=[0,84] anchors=[0.5,1]..[0.5,1] pivot=[0.5,1]
+                  HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[0,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  ContentSizeFitter fit=[2,0]
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Background
+                    Rect pos=[0,0] size=[70,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    Image sprite=circle126_main color=(1.0, 0.6, 0.0, 1.0) type=1 ray=1
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Title
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="Interesting" size=48.0 color=(1.0, 1.0, 1.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                ThemeProgressBarContainer
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0]
+                  ThemeProgressBar
+                  LayoutElement ignore_layout=0 min=[-1,84] preferred=[-1,84] flexible=[-1,-1] priority=1
+                  PointsHorizontalGroup
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[0,1] control_size=[1,1] scale_size=[0,0] reverse=0
+                    Point [inactive]
+                      Rect pos=[475.5,-42] size=[84,84] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+                      ThemeCheckBox
+                      LayoutElement ignore_layout=0 min=[84,84] preferred=[84,84] flexible=[-1,-1] priority=1
+                      Frame
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                      Background
+                        Rect pos=[0,0] size=[-12,-12] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                      LockedIcon
+                        Rect pos=[0,0] size=[-36,-36] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        Image sprite=2:151 color=(0.361, 0.6, 0.886, 1.0) type=0 ray=1
+                      PlayIcon [inactive]
+                        Rect pos=[0,0] size=[-36,-36] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        Image sprite=2:166 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                      CompletedIcon [inactive]
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        done
+                          Rect pos=[0,0] size=[-36,-48] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                FlowersAnimation [inactive]
+                  Rect pos=[0,0] size=[100,100] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                  FlowerAnimation
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Petal [inactive]
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+                  Petal(Clone)
+                    Rect pos=[0,0] size=[48,12] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                    Image
+                      Rect pos=[0,0] size=[30,0] anchors=[1,0]..[1,1] pivot=[1,0.5]
+                      Image sprite=2:188 color=(0.686, 0.741, 0.855, 1.0) type=0 ray=1
+            DailyGoalsView (1)
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0]
+              DailyGoalsView
+              LayoutElement ignore_layout=0 min=[-1,342] preferred=[-1,-1] flexible=[-1,-1] priority=1
+              Root
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                VerticalLayoutGroup padding=[12,12,24,12] child_alignment=0 spacing=24 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                LayoutElement ignore_layout=0 min=[-1,345] preferred=[-1,345] flexible=[-1,-1] priority=1
+                BG
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                Title
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  LayoutElement ignore_layout=0 min=[-1,60] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Button
+                  ButtonClickAudioTrigger
+                  Grawing
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    NonDrawingGraphic
+                  Title
+                    Rect pos=[12,0] size=[0,60] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                    TextMeshProUGUI text="Today's goals" size=42.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    ContentSizeFitter fit=[2,0]
+                    LocalizationText
+                    Image
+                      Rect pos=[-27,27] size=[54,54] anchors=[1,0.5]..[1,0.5] pivot=[0.5,1]
+                      Image sprite=2:186 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                  Timers
+                    Rect pos=[-12,0] size=[0,60] anchors=[1,0.5]..[1,0.5] pivot=[1,0.5]
+                    TextMeshProUGUI text="10h 12m 54s" size=42.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    ContentSizeFitter fit=[2,0]
+                    Image
+                      Rect pos=[0,0] size=[54,54] anchors=[1,0.5]..[1,0.5] pivot=[1,0.5]
+                      Image sprite=menu_timer_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                Containers
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0]
+                  LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+                  RectMask2D
+                  GoalsContainer
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    DailyGoalsContainer
+                    HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=12 force_expand=[1,1] control_size=[1,1] scale_size=[0,0] reverse=0
+                    DailyGoalCounter
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                      DailyGoalItem
+                      Container
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        VerticalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                        BG
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0) type=1 ray=1
+                          LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                        Space (1)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                        Top
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,82] preferred=[-1,82] flexible=[-1,-1] priority=1
+                          Active
+                            Rect pos=[0,0] size=[-172,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Counter
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                              Current
+                                Rect pos=[-16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[1,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Symbol
+                                Rect pos=[0,0] size=[20,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                                TextMeshProUGUI text="/" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Max
+                                Rect pos=[16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                          Completed
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Image
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                              Image sprite=2:190 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                              AspectRatioFitter mode=3 ratio=1
+                              Corerct
+                                Rect pos=[0,0] size=[-38,-50] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                                Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                        Space
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+                        Bottom
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,100] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                          Title
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0]
+                            TextMeshProUGUI text="Изученные факты" size=39.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                            LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,0.5] priority=1
+                        Space (2)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                    DailyGoalCounter (1)
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                      DailyGoalItem
+                      Container
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        VerticalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                        BG
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0) type=1 ray=1
+                          LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                        Space (1)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                        Top
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,82] preferred=[-1,82] flexible=[-1,-1] priority=1
+                          Active
+                            Rect pos=[0,0] size=[-172,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Counter
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                              Current
+                                Rect pos=[-16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[1,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Symbol
+                                Rect pos=[0,0] size=[20,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                                TextMeshProUGUI text="/" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Max
+                                Rect pos=[16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                          Completed
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Image
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                              Image sprite=2:190 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                              AspectRatioFitter mode=3 ratio=1
+                              Corerct
+                                Rect pos=[0,0] size=[-38,-50] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                                Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                        Space
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+                        Bottom
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,100] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                          Title
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0]
+                            TextMeshProUGUI text="Изученные факты" size=39.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                            LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,0.5] priority=1
+                        Space (2)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                    DailyGoalCounter (2)
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                      DailyGoalItem
+                      Container
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        VerticalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                        BG
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0) type=1 ray=1
+                          LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                        Space (1)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                        Top
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,82] preferred=[-1,82] flexible=[-1,-1] priority=1
+                          Active
+                            Rect pos=[0,0] size=[-172,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Counter
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                              Current
+                                Rect pos=[-16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[1,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Symbol
+                                Rect pos=[0,0] size=[20,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                                TextMeshProUGUI text="/" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                              Max
+                                Rect pos=[16,0] size=[90,66] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0,0.5]
+                                TextMeshProUGUI text="10" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                          Completed
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Image
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                              Image sprite=2:190 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                              AspectRatioFitter mode=3 ratio=1
+                              Corerct
+                                Rect pos=[0,0] size=[-38,-50] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                                Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                        Space
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+                        Bottom
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,100] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                          Title
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0]
+                            TextMeshProUGUI text="Изученные факты" size=39.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                            LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,0.5] priority=1
+                        Space (2)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                    DailyGoalQuiz
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                      DailyGoalQuiz
+                      Container
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                        VerticalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                        BG
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0) type=1 ray=1
+                          LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                        Space (1)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                        Top
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,82] preferred=[-1,82] flexible=[-1,-1] priority=1
+                          Active
+                            Rect pos=[0,0] size=[-172,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Hat
+                              Rect pos=[0,0] size=[108,96] anchors=[0.5,0.5]..[0.5,0.5] pivot=[0.5,0.5]
+                              Image sprite=education color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                              AspectRatioFitter mode=3 ratio=1
+                          Completed
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,1]
+                            Image
+                              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                              Image sprite=2:190 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                              AspectRatioFitter mode=3 ratio=1
+                              Corerct
+                                Rect pos=[0,0] size=[-38,-50] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                                Image sprite=checkmark color=(1.0, 1.0, 1.0, 1.0) type=0 ray=0
+                        Space
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,1] priority=1
+                        Bottom
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,100] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                          Title
+                            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0]
+                            TextMeshProUGUI text="Квиз" size=39.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                            LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,0.5] priority=1
+                        Space (2)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,24] flexible=[-1,1] priority=1
+                  QuizContainer
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    DailyGoalsQuizContainer
+                    Button
+                    BG
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=rounded_12 color=(1.0, 0.722, 0.0, 1.0) type=1 ray=1
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    InfoConatiner
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      VerticalLayoutGroup padding=[192,288,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                      Icon
+                        Rect pos=[48,0] size=[108,96] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                        Image sprite=education color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                        LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                      Title
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0,1]
+                        TextMeshProUGUIWithAnimation
+                        LocalizationText
+                      Description
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0,0]
+                        TextMeshProUGUIWithAnimation
+                        LocalizationText
+                    PlayQuiz
+                      Rect pos=[-30,0] size=[0,84] anchors=[1,0.5]..[1,0.5] pivot=[1,0.5]
+                      HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[1,1] control_size=[1,1] scale_size=[0,0] reverse=0
+                      ContentSizeFitter fit=[2,0]
+                      Container
+                        Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                        HorizontalLayoutGroup padding=[36,36,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                        BG
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                          Image sprite=circle_r16 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=1
+                          LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                        Text (TMP)
+                          Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                          TextMeshProUGUI text="Играть" size=45.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                          LocalizationText
+        Down Panel
+          Rect pos=[0.5,72] size=[975,384] anchors=[0.5,0]..[0.5,0] pivot=[0.5,0]
+          LayoutElement ignore_layout=0 min=[-1,366] preferred=[-1,366] flexible=[-1,-1] priority=1
+          VerticalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+          PanelWithShopAndButtons
+            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,1]
+            LayoutElement ignore_layout=0 min=[-1,168] preferred=[-1,168] flexible=[-1,-1] priority=1
+            HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=24 force_expand=[1,1] control_size=[1,1] scale_size=[0,0] reverse=0
+            MenuDownPanel
+            Container Button
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+              LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[999,-1] priority=1
+              NoAdsButton
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                StyledButton
+                LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[999,-1] priority=1
+                ButtonClickAudioTrigger
+                ButtonPressAnimation
+                Viewport
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  NonDrawingGraphic
+                Background
+                  Rect pos=[0,-1.5] size=[0,3] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                Icon
+                  Rect pos=[36,0] size=[96,96] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                  Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                Content
+                  Rect pos=[55.5,0] size=[-189,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Label
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="#FF9900\n" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LocalizationText
+                Scale [inactive]
+                  Rect pos=[6,9] size=[102.08,54] anchors=[1,1]..[1,1] pivot=[1,1]
+                  BadgeWithText
+                  ContentSizeFitter fit=[2,0]
+                  HorizontalLayoutGroup padding=[6,6,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  LayoutElement ignore_layout=0 min=[54,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  BACKGROUND
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    bg
+                      Rect pos=[0,0] size=[-2,-2] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=circle_r40_0 color=(0.937, 0.42, 0.275, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    border
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=border_r40_w1_0 color=(0.812, 0.263, 0.0, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Counter
+                    Rect pos=[51.04,-27] size=[90.08,44.94] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="-50%" size=33.0 color=(1.0, 1.0, 1.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[42,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+              ScaleNoAdsButton
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                StyledButton
+                LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[999,-1] priority=1
+                ButtonClickAudioTrigger
+                ButtonPressAnimation
+                Viewport
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  NonDrawingGraphic
+                Background
+                  Rect pos=[0,-1.5] size=[0,3] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                Icon
+                  Rect pos=[36,0] size=[96,96] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                  Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                Content
+                  Rect pos=[55.5,0] size=[-189,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  VerticalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[0,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  Label
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="#FF9900\n" size=42.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LocalizationText
+                  Description
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="1h 23m" size=36.0 color=(0.294, 0.396, 0.518, 1.0) font=(2, 1351) auto=0 min=18.0 max=72.0
+                    Icon Timer
+                      Rect pos=[0,0] size=[48,48] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                      Image sprite=Timer color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                Scale
+                  Rect pos=[6,9] size=[0,54] anchors=[1,1]..[1,1] pivot=[1,1]
+                  BadgeWithText
+                  ContentSizeFitter fit=[2,0]
+                  HorizontalLayoutGroup padding=[6,6,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  LayoutElement ignore_layout=0 min=[54,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  BACKGROUND
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    bg
+                      Rect pos=[0,0] size=[-2,-2] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=circle_r40_0 color=(0.937, 0.42, 0.275, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    border
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=border_r40_w1_0 color=(0.812, 0.263, 0.0, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Counter
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="-50%" size=33.0 color=(1.0, 1.0, 1.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[42,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+              HintsButton
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                StyledButton
+                LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[999,-1] priority=1
+                ButtonClickAudioTrigger
+                ButtonPressAnimation
+                Viewport
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  NonDrawingGraphic
+                Background
+                  Rect pos=[0,-1.5] size=[0,3] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                Icon
+                  Rect pos=[36,0] size=[96,96] anchors=[0,0.5]..[0,0.5] pivot=[0,0.5]
+                  Image sprite=bonus_hints_menu_icon_0 color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                Content
+                  Rect pos=[55.5,0] size=[-189,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Label
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="#FF9900\n" size=48.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                Scale [inactive]
+                  Rect pos=[6,9] size=[102.08,54] anchors=[1,1]..[1,1] pivot=[1,1]
+                  BadgeWithText
+                  ContentSizeFitter fit=[2,0]
+                  HorizontalLayoutGroup padding=[6,6,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  LayoutElement ignore_layout=0 min=[54,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  BACKGROUND
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    bg
+                      Rect pos=[0,0] size=[-2,-2] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=circle_r40_0 color=(0.937, 0.42, 0.275, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    border
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=border_r40_w1_0 color=(0.812, 0.263, 0.0, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Counter
+                    Rect pos=[51.04,-27] size=[90.08,44.94] anchors=[0,1]..[0,1] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="-50%" size=33.0 color=(1.0, 1.0, 1.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[42,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+            Container Shop
+              Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+              LayoutElement ignore_layout=0 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+              HorizontalLayoutGroup padding=[0,0,0,0] child_alignment=0 spacing=0 force_expand=[1,1] control_size=[1,0] scale_size=[0,0] reverse=0
+              ShopButton
+                Rect pos=[0,0] size=[0,165.105] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                MenuShopButton
+                StyledButton
+                ButtonClickAudioTrigger
+                ButtonPressAnimation
+                VerticalLayoutGroup padding=[36,36,18,12] child_alignment=4 spacing=9 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                Viewport
+                  Rect pos=[0,-7.62939e-06] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  NonDrawingGraphic
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                Background
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                  Image sprite=2:158 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                  LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                GameObject
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  LayoutElement ignore_layout=0 min=[72,72] preferred=[-1,72] flexible=[-1,-1] priority=1
+                  icon
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    Image sprite=shop_icon color=(1.0, 1.0, 1.0, 1.0) type=0 ray=1
+                    AspectRatioFitter mode=3 ratio=1
+                Content
+                  Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                  VerticalLayoutGroup padding=[0,0,0,0] child_alignment=4 spacing=0 force_expand=[1,1] control_size=[1,0] scale_size=[0,0] reverse=0
+                  Label
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="Toko" size=36.0 color=(1.0, 0.6, 0.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LocalizationText
+                Badge [inactive]
+                  Rect pos=[6,9] size=[54,54] anchors=[1,1]..[1,1] pivot=[1,1]
+                  BadgeWithText
+                  ContentSizeFitter fit=[2,0]
+                  HorizontalLayoutGroup padding=[6,6,0,0] child_alignment=4 spacing=0 force_expand=[1,0] control_size=[1,1] scale_size=[0,0] reverse=0
+                  LayoutElement ignore_layout=1 min=[54,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  BACKGROUND
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                    LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    bg
+                      Rect pos=[0,0] size=[-2,-2] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=circle_r40_0 color=(1.0, 1.0, 1.0, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                    border
+                      Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                      Image sprite=border_r40_w1_0 color=(0.965, 0.502, 0.078, 1.0) type=1 ray=0
+                      LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+                  Counter
+                    Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+                    TextMeshProUGUI text="1" size=33.0 color=(0.314, 0.392, 0.506, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+                    LayoutElement ignore_layout=0 min=[42,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1
+          Separator (3)
+            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+            LayoutElement ignore_layout=0 min=[-1,48] preferred=[-1,-1] flexible=[-1,-1] priority=1
+          ButtonsConatiner
+            Rect pos=[0,0] size=[0,0] anchors=[0,0]..[0,0] pivot=[0.5,0.5]
+            LayoutElement ignore_layout=0 min=[-1,168] preferred=[-1,-1] flexible=[-1,-1] priority=1
+            Start Button
+              Rect pos=[0,0] size=[0,168] anchors=[0,0.5]..[1,0.5] pivot=[0.5,0.5]
+              LayoutElement ignore_layout=0 min=[-1,168] preferred=[-1,-1] flexible=[-1,-1] priority=1
+              AnimatedButton
+              Viewport
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                NonDrawingGraphic
+              Shadow [inactive]
+                Rect pos=[0,-12.1] size=[132,132] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                Image sprite=2:150 color=(0.282, 0.584, 0.82, 0.737) type=1 ray=0
+              Bg
+                Rect pos=[0,0] size=[0,0] anchors=[0,0]..[1,1] pivot=[0.5,0.5]
+                Image sprite=2:158 color=(0.31, 0.561, 0.851, 1.0) type=1 ray=0
+              Title
+                Rect pos=[0,-15] size=[0,81] anchors=[0,1]..[1,1] pivot=[0.5,1]
+                TextMeshProUGUI text="Start game" size=60.0 color=(1.0, 1.0, 1.0, 1.0) font=(2, 1350) auto=0 min=18.0 max=72.0
+              Description
+                Rect pos=[0,24] size=[0,48] anchors=[0,0]..[1,0] pivot=[0.5,0]
+                TextMeshProUGUI text="Level 1" size=42.0 color=(1.0, 1.0, 1.0, 0.698) font=(2, 1351) auto=0 min=18.0 max=72.0
+              Icon
+                Rect pos=[-72,0] size=[30,48] anchors=[1,0.5]..[1,0.5] pivot=[1,0.5]
+                Image sprite=2:155 color=(1.0, 1.0, 1.0, 0.4) type=0 ray=0
+                LayoutElement ignore_layout=1 min=[-1,-1] preferred=[-1,-1] flexible=[-1,-1] priority=1

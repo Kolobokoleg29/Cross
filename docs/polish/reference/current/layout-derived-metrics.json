@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 2,
+  "baseline": "7282f33",
+  "method": "Derived from source constants and all 13 puzzles; not a screenshot assertion. CSS scale assumes aspect-fit canvas and centered letterboxing. Quote visual rows include wrapQuoteRowsForWidth at maxWidth 534. Touch zones reflect Math.max helpers in rendering code, not merely requested dimensions.",
+  "sources": [
+    "src/game/crosswordShellLayout.js",
+    "src/game/crosswordUiViewModels.js",
+    "src/components/crossword/QuoteView.js",
+    "src/components/crossword/AnswerRowsView.js",
+    "src/components/crossword/CluePanel.js",
+    "src/scenes/CrosswordFactScene.js",
+    "src/scenes/CrosswordGameScene.js",
+    "src/scenes/CrosswordHomeScene.js",
+    "src/scenes/crosswordShellHelpers.js"
+  ],
+  "maxVisualQuoteRows": 5,
+  "quoteRows": {
+    "tutorial_ru": {
+      "semantic": 2,
+      "visual": 2
+    },
+    "nature-definition-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "history-definition-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "science-definition-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "science-definition-02": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "nature-synonym-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "culture-synonym-01": {
+      "semantic": 2,
+      "visual": 5
+    },
+    "history-synonym-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "nature-antonym-01": {
+      "semantic": 2,
+      "visual": 3
+    },
+    "history-antonym-01": {
+      "semantic": 2,
+      "visual": 3
+    },
+    "culture-antonym-01": {
+      "semantic": 2,
+      "visual": 4
+    },
+    "science-compose-01": {
+      "semantic": 2,
+      "visual": 3
+    },
+    "culture-compose-01": {
+      "semantic": 2,
+      "visual": 4
+    }
+  },
+  "profiles": [
+    {
+      "name": "360x640",
+      "viewport": [
+        360,
+        640
+      ],
+      "logical": {
+        "width": 610,
+        "height": 1084
+      },
+      "cssScale": 0.5901639344262295,
+      "canvasCss": {
+        "width": 360,
+        "height": 639.7377049180328
+      },
+      "compact": true,
+      "touchTargetLogical": 75,
+      "touchTargetCss": 44.26229508196721,
+      "quote": {
+        "rowsEvaluated": 5,
+        "zoneHeightLogical": 180,
+        "availableLogical": 131,
+        "pitchLogical": 26.2,
+        "cellHeightLogical": 23.2,
+        "cellHeightCss": 13.691803278688523,
+        "symbolFontLogical": 11,
+        "symbolFontCss": 6.491803278688525,
+        "revealedFontLogical": 18,
+        "revealedFontCss": 10.62295081967213,
+        "punctuationFontCss": 11.21311475409836,
+        "headerFontCss": 7.672131147540983
+      },
+      "clue": {
+        "zoneHeightLogical": 64,
+        "zoneCssHeight": 37.77049180327869,
+        "fontLogical": 15,
+        "fontCss": 8.852459016393443,
+        "toggleZoneCssHeight": 37.77049180327869,
+        "expandAffordanceFontCss": 6.491803278688525,
+        "compactExpandedMaxLines": 3,
+        "nonCompactExpandedMaxLines": 5,
+        "clueTopOffsetLogical": 23,
+        "colonRendered": false
+      },
+      "answers": {
+        "zoneHeightLogical": 186,
+        "symbolFontCss": 4.721311475409836,
+        "enteredLetterFontCss": 12.39344262295082,
+        "rowClueFontCss": 10.032786885245901,
+        "compactZoneCssWidth": 44.26229508196721,
+        "compactZoneCssHeight": 44.26229508196721,
+        "nonCompactRowHeightLogical": null,
+        "nonCompactCellHeightLogical": null,
+        "nonCompactVariants": []
+      },
+      "help": {
+        "labelFontCss": 8.262295081967213,
+        "zoneLogicalHeight": 75,
+        "zoneCssHeight": 44.26229508196721
+      },
+      "fact": {
+        "requestedCtaLogicalHeight": 56,
+        "ctaZoneLogicalHeight": 75,
+        "ctaZoneCssHeight": 44.26229508196721,
+        "ctaLabelFontCss": 17.114754098360656,
+        "bodyFontCss": 11.803278688524589,
+        "scrollHintFontCss": 5.9016393442622945
+      },
+      "home": {
+        "heroTitleFontCss": 15.934426229508196,
+        "selectedTitleFontCss": 11.803278688524589,
+        "secondaryFontCss": 8.262295081967213,
+        "listTitleFontCss": 12.39344262295082,
+        "listDetailFontCss": 8.262295081967213,
+        "utilityLabelFontCss": 7.081967213114754,
+        "primaryLabelFontCss": 17.114754098360656,
+        "footerFontCss": 5.9016393442622945,
+        "listRowCssHeight": 44.85245901639344
+      }
+    },
+    {
+      "name": "390x844",
+      "viewport": [
+        390,
+        844
+      ],
+      "logical": {
+        "width": 610,
+        "height": 1320
+      },
+      "cssScale": 0.639344262295082,
+      "canvasCss": {
+        "width": 390,
+        "height": 843.9344262295083
+      },
+      "compact": true,
+      "touchTargetLogical": 69,
+      "touchTargetCss": 44.114754098360656,
+      "quote": {
+        "rowsEvaluated": 5,
+        "zoneHeightLogical": 219,
+        "availableLogical": 170,
+        "pitchLogical": 34,
+        "cellHeightLogical": 31,
+        "cellHeightCss": 19.81967213114754,
+        "symbolFontLogical": 11,
+        "symbolFontCss": 7.032786885245902,
+        "revealedFontLogical": 18,
+        "revealedFontCss": 11.508196721311476,
+        "punctuationFontCss": 12.147540983606557,
+        "headerFontCss": 8.311475409836067
+      },
+      "clue": {
+        "zoneHeightLogical": 78,
+        "zoneCssHeight": 49.868852459016395,
+        "fontLogical": 15,
+        "fontCss": 9.59016393442623,
+        "toggleZoneCssHeight": 49.868852459016395,
+        "expandAffordanceFontCss": 7.032786885245902,
+        "compactExpandedMaxLines": 3,
+        "nonCompactExpandedMaxLines": 5,
+        "clueTopOffsetLogical": 23,
+        "colonRendered": false
+      },
+      "answers": {
+        "zoneHeightLogical": 226,
+        "symbolFontCss": 5.114754098360656,
+        "enteredLetterFontCss": 13.426229508196723,
+        "rowClueFontCss": 10.868852459016395,
+        "compactZoneCssWidth": 44.114754098360656,
+        "compactZoneCssHeight": 44.114754098360656,
+        "nonCompactRowHeightLogical": null,
+        "nonCompactCellHeightLogical": null,
+        "nonCompactVariants": []
+      },
+      "help": {
+        "labelFontCss": 8.950819672131148,
+        "zoneLogicalHeight": 69,
+        "zoneCssHeight": 44.114754098360656
+      },
+      "fact": {
+        "requestedCtaLogicalHeight": 56,
+        "ctaZoneLogicalHeight": 69,
+        "ctaZoneCssHeight": 44.114754098360656,
+        "ctaLabelFontCss": 18.54098360655738,
+        "bodyFontCss": 12.78688524590164,
+        "scrollHintFontCss": 6.39344262295082
+      },
+      "home": {
+        "heroTitleFontCss": 17.262295081967213,
+        "selectedTitleFontCss": 12.78688524590164,
+        "secondaryFontCss": 8.950819672131148,
+        "listTitleFontCss": 13.426229508196723,
+        "listDetailFontCss": 8.950819672131148,
+        "utilityLabelFontCss": 7.672131147540984,
+        "primaryLabelFontCss": 18.54098360655738,
+        "footerFontCss": 6.39344262295082,
+        "listRowCssHeight": 44.114754098360656
+      }
+    },
+    {
+      "name": "430x932",
+      "viewport": [
+        430,
+        932
+      ],
+      "logical": {
+        "width": 610,
+        "height": 1322
+      },
+      "cssScale": 0.7049180327868853,
+      "canvasCss": {
+        "width": 430,
+        "height": 931.9016393442623
+      },
+      "compact": false,
+      "touchTargetLogical": 63,
+      "touchTargetCss": 44.40983606557377,
+      "quote": {
+        "rowsEvaluated": 5,
+        "zoneHeightLogical": 291,
+        "availableLogical": 242,
+        "pitchLogical": 39,
+        "cellHeightLogical": 35,
+        "cellHeightCss": 24.672131147540984,
+        "symbolFontLogical": 11,
+        "symbolFontCss": 7.754098360655738,
+        "revealedFontLogical": 18,
+        "revealedFontCss": 12.688524590163935,
+        "punctuationFontCss": 13.39344262295082,
+        "headerFontCss": 9.163934426229508
+      },
+      "clue": {
+        "zoneHeightLogical": 119,
+        "zoneCssHeight": 83.88524590163935,
+        "fontLogical": 20,
+        "fontCss": 14.098360655737705,
+        "toggleZoneCssHeight": 83.88524590163935,
+        "expandAffordanceFontCss": 7.754098360655738,
+        "compactExpandedMaxLines": 3,
+        "nonCompactExpandedMaxLines": 5,
+        "clueTopOffsetLogical": 37,
+        "colonRendered": false
+      },
+      "answers": {
+        "zoneHeightLogical": 271,
+        "symbolFontCss": 5.639344262295082,
+        "enteredLetterFontCss": 14.80327868852459,
+        "rowClueFontCss": 11.98360655737705,
+        "compactZoneCssWidth": null,
+        "compactZoneCssHeight": null,
+        "nonCompactRowHeightLogical": 82,
+        "nonCompactCellHeightLogical": 73,
+        "nonCompactVariants": [
+          {
+            "sourceWidth": 25,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 21.852459016393443,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 51.459016393442624,
+            "adjacentZoneOverlapLogical": 3,
+            "adjacentZoneOverlapCss": 2.1147540983606556
+          },
+          {
+            "sourceWidth": 28,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 21.852459016393443,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 51.459016393442624,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          },
+          {
+            "sourceWidth": 33,
+            "zoneLogicalWidth": 33,
+            "zoneCssWidth": 23.262295081967213,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 51.459016393442624,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          }
+        ]
+      },
+      "help": {
+        "labelFontCss": 9.868852459016393,
+        "zoneLogicalHeight": 63,
+        "zoneCssHeight": 44.40983606557377
+      },
+      "fact": {
+        "requestedCtaLogicalHeight": 56,
+        "ctaZoneLogicalHeight": 63,
+        "ctaZoneCssHeight": 44.40983606557377,
+        "ctaLabelFontCss": 20.442622950819672,
+        "bodyFontCss": 14.098360655737705,
+        "scrollHintFontCss": 7.049180327868853
+      },
+      "home": {
+        "heroTitleFontCss": 19.0327868852459,
+        "selectedTitleFontCss": 14.098360655737705,
+        "secondaryFontCss": 9.868852459016393,
+        "listTitleFontCss": 14.80327868852459,
+        "listDetailFontCss": 9.868852459016393,
+        "utilityLabelFontCss": 8.459016393442623,
+        "primaryLabelFontCss": 20.442622950819672,
+        "footerFontCss": 7.049180327868853,
+        "listRowCssHeight": 47.9344262295082
+      }
+    },
+    {
+      "name": "596x1280",
+      "viewport": [
+        596,
+        1280
+      ],
+      "logical": {
+        "width": 610,
+        "height": 1310
+      },
+      "cssScale": 0.9770491803278688,
+      "canvasCss": {
+        "width": 596,
+        "height": 1279.934426229508
+      },
+      "compact": false,
+      "touchTargetLogical": 46,
+      "touchTargetCss": 44.94426229508196,
+      "quote": {
+        "rowsEvaluated": 5,
+        "zoneHeightLogical": 288,
+        "availableLogical": 239,
+        "pitchLogical": 39,
+        "cellHeightLogical": 35,
+        "cellHeightCss": 34.19672131147541,
+        "symbolFontLogical": 11,
+        "symbolFontCss": 10.747540983606557,
+        "revealedFontLogical": 18,
+        "revealedFontCss": 17.586885245901637,
+        "punctuationFontCss": 18.56393442622951,
+        "headerFontCss": 12.701639344262295
+      },
+      "clue": {
+        "zoneHeightLogical": 118,
+        "zoneCssHeight": 115.29180327868852,
+        "fontLogical": 20,
+        "fontCss": 19.540983606557376,
+        "toggleZoneCssHeight": 115.29180327868852,
+        "expandAffordanceFontCss": 10.747540983606557,
+        "compactExpandedMaxLines": 3,
+        "nonCompactExpandedMaxLines": 5,
+        "clueTopOffsetLogical": 37,
+        "colonRendered": false
+      },
+      "answers": {
+        "zoneHeightLogical": 269,
+        "symbolFontCss": 7.81639344262295,
+        "enteredLetterFontCss": 20.518032786885247,
+        "rowClueFontCss": 16.60983606557377,
+        "compactZoneCssWidth": null,
+        "compactZoneCssHeight": null,
+        "nonCompactRowHeightLogical": 82,
+        "nonCompactCellHeightLogical": 73,
+        "nonCompactVariants": [
+          {
+            "sourceWidth": 25,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 30.288524590163934,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 71.32459016393442,
+            "adjacentZoneOverlapLogical": 3,
+            "adjacentZoneOverlapCss": 2.9311475409836065
+          },
+          {
+            "sourceWidth": 28,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 30.288524590163934,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 71.32459016393442,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          },
+          {
+            "sourceWidth": 33,
+            "zoneLogicalWidth": 33,
+            "zoneCssWidth": 32.24262295081967,
+            "zoneLogicalHeight": 73,
+            "zoneCssHeight": 71.32459016393442,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          }
+        ]
+      },
+      "help": {
+        "labelFontCss": 13.678688524590163,
+        "zoneLogicalHeight": 46,
+        "zoneCssHeight": 44.94426229508196
+      },
+      "fact": {
+        "requestedCtaLogicalHeight": 56,
+        "ctaZoneLogicalHeight": 56,
+        "ctaZoneCssHeight": 54.71475409836065,
+        "ctaLabelFontCss": 28.334426229508196,
+        "bodyFontCss": 19.540983606557376,
+        "scrollHintFontCss": 9.770491803278688
+      },
+      "home": {
+        "heroTitleFontCss": 26.380327868852458,
+        "selectedTitleFontCss": 19.540983606557376,
+        "secondaryFontCss": 13.678688524590163,
+        "listTitleFontCss": 20.518032786885247,
+        "listDetailFontCss": 13.678688524590163,
+        "utilityLabelFontCss": 11.724590163934426,
+        "primaryLabelFontCss": 28.334426229508196,
+        "footerFontCss": 9.770491803278688,
+        "listRowCssHeight": 66.43934426229508
+      }
+    },
+    {
+      "name": "1440x1000",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "logical": {
+        "width": 610,
+        "height": 1084
+      },
+      "cssScale": 0.922509225092251,
+      "canvasCss": {
+        "width": 562.730627306273,
+        "height": 1000
+      },
+      "compact": false,
+      "touchTargetLogical": 48,
+      "touchTargetCss": 44.28044280442805,
+      "quote": {
+        "rowsEvaluated": 5,
+        "zoneHeightLogical": 238,
+        "availableLogical": 189,
+        "pitchLogical": 37.8,
+        "cellHeightLogical": 34.8,
+        "cellHeightCss": 32.10332103321033,
+        "symbolFontLogical": 11,
+        "symbolFontCss": 10.14760147601476,
+        "revealedFontLogical": 18,
+        "revealedFontCss": 16.605166051660518,
+        "punctuationFontCss": 17.527675276752767,
+        "headerFontCss": 11.992619926199263
+      },
+      "clue": {
+        "zoneHeightLogical": 98,
+        "zoneCssHeight": 90.4059040590406,
+        "fontLogical": 20,
+        "fontCss": 18.45018450184502,
+        "toggleZoneCssHeight": 90.4059040590406,
+        "expandAffordanceFontCss": 10.14760147601476,
+        "compactExpandedMaxLines": 3,
+        "nonCompactExpandedMaxLines": 5,
+        "clueTopOffsetLogical": 37,
+        "colonRendered": false
+      },
+      "answers": {
+        "zoneHeightLogical": 222,
+        "symbolFontCss": 7.380073800738008,
+        "enteredLetterFontCss": 19.37269372693727,
+        "rowClueFontCss": 15.682656826568266,
+        "compactZoneCssWidth": null,
+        "compactZoneCssHeight": null,
+        "nonCompactRowHeightLogical": 72,
+        "nonCompactCellHeightLogical": 63,
+        "nonCompactVariants": [
+          {
+            "sourceWidth": 25,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 28.59778597785978,
+            "zoneLogicalHeight": 63,
+            "zoneCssHeight": 58.118081180811814,
+            "adjacentZoneOverlapLogical": 3,
+            "adjacentZoneOverlapCss": 2.767527675276753
+          },
+          {
+            "sourceWidth": 28,
+            "zoneLogicalWidth": 31,
+            "zoneCssWidth": 28.59778597785978,
+            "zoneLogicalHeight": 63,
+            "zoneCssHeight": 58.118081180811814,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          },
+          {
+            "sourceWidth": 33,
+            "zoneLogicalWidth": 33,
+            "zoneCssWidth": 30.442804428044283,
+            "zoneLogicalHeight": 63,
+            "zoneCssHeight": 58.118081180811814,
+            "adjacentZoneOverlapLogical": 0,
+            "adjacentZoneOverlapCss": 0
+          }
+        ]
+      },
+      "help": {
+        "labelFontCss": 12.915129151291513,
+        "zoneLogicalHeight": 48,
+        "zoneCssHeight": 44.28044280442805
+      },
+      "fact": {
+        "requestedCtaLogicalHeight": 56,
+        "ctaZoneLogicalHeight": 56,
+        "ctaZoneCssHeight": 51.66051660516605,
+        "ctaLabelFontCss": 26.752767527675278,
+        "bodyFontCss": 18.45018450184502,
+        "scrollHintFontCss": 9.22509225092251
+      },
+      "home": {
+        "heroTitleFontCss": 24.907749077490777,
+        "selectedTitleFontCss": 18.45018450184502,
+        "secondaryFontCss": 12.915129151291513,
+        "listTitleFontCss": 19.37269372693727,
+        "listDetailFontCss": 12.915129151291513,
+        "utilityLabelFontCss": 11.070110701107012,
+        "primaryLabelFontCss": 26.752767527675278,
+        "footerFontCss": 9.22509225092251,
+        "listRowCssHeight": 70.11070110701107
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "analysisDate": "2026-12-08",
+  "package": {
+    "name": "com.severex.cross.word.puzzle.logic",
+    "appName": "Crostic",
+    "versionCode": 75046,
+    "minSdk": 29,
+    "targetSdk": 36,
+    "mainActivity": "com.unity3d.player.UnityPlayerActivity",
+    "versionName": "7.5.0"
+  },
+  "sources": [
+    {
+      "path": "reference/com.severex.cross.word.puzzle.logic_75046.xapk",
+      "bytes": 108242698,
+      "sha256": "a9c9c6faafc49ef2c24e1bd2898a20af75b3f3147f9a414929eede27f99a8853"
+    },
+    {
+      "path": "reference/apk/com.severex.cross.word.puzzle.logic-75046.apk",
+      "bytes": 85599786,
+      "sha256": "3e1aa874eff5d6e9c1de67698b702605fddb8ab1d51bbbf62139f1075f7cb588"
+    },
+    {
+      "path": "reference/apk/config.arm64_v8a-75046.apk",
+      "bytes": 34285856,
+      "sha256": "1137790813c617da23778ad37d435e51937bb1140336d377e6489c11249b0af1"
+    },
+    {
+      "path": "reference/apk/config.armeabi_v7a-75046.apk",
+      "bytes": 32180566,
+      "sha256": "7c7d6a2ec10d5bb73bf84591682df7180d53d84ad074a0418d9d3ca197acaa21"
+    },
+    {
+      "path": "reference/reference-gameplay.mp4",
+      "bytes": 181189419,
+      "sha256": "afc33bc7c1b5db391072f73555cda56b43dba6103c07a8b72f4ad8ef6fd4554a"
+    },
+    {
+      "path": "reference/apk/tutorial-content-ru.json",
+      "bytes": 609,
+      "sha256": "40eb189fed88d0e55716df8dea4ca91c15033cd4f5479de957b9bd153ce50ee8"
+    }
+  ],
+  "video": {
+    "width": 1220.0,
+    "height": 2712.0,
+    "fps": 24.086504604248567,
+    "frames": 8106.0,
+    "duration": 336.537
+  },
+  "unityObjects": {
+    "bundle": "assets/bin/Data/data.unity3d",
+    "objects": 25187,
+    "types": {
+      "MonoBehaviour": 7241,
+      "GameObject": 5187,
+      "Transform": 5167,
+      "RectTransform": 3166,
+      "MonoScript": 3151,
+      "CanvasRenderer": 589,
+      "Sprite": 274,
+      "Texture2D": 79,
+      "Material": 107,
+      "TextAsset": 29,
+      "AudioClip": 17
+    }
+  },
+  "available": {
+    "baseAndSplitApks": true,
+    "gameplayVideo": true,
+    "unityAssetExports": true,
+    "il2cppMetadataAndStrings": true,
+    "monoBehaviourTypeDump": true,
+    "uiRectTransformTrees": true,
+    "tutorialRu": true,
+    "localizationRuEntries": 851,
+    "textAssets": 29,
+    "spriteMetadataRows": 274,
+    "sourceCSharpProject": false,
+    "productionCsv": false,
+    "productionLevelCatalog": false
+  },
+  "notes": [
+    "XAPK/APK/video are evidence only and are not runtime assets.",
+    "reference/research contains derived exports, including our generated sprite CSVs; it is not original source material.",
+    "No production CSV or C#/Unity source project was supplied. Source-file paths and IL2CPP strings do not reconstruct method bodies.",
+    "The previous manifest-report JSON contains extractor errors for version/sdk fields; AndroidManifest.pretty.xml is authoritative for minSdk/targetSdk.",
+    "runtimeContentPolicy: extracted assets remain reference-only-unverified and must be replaced before release."
+  ],
+  "xapkEntries": [
+    {
+      "name": "com.severex.cross.word.puzzle.logic-75046.apk",
+      "bytes": 85599786,
+      "compressedBytes": 43683563
+    },
+    {
+      "name": "config.arm64_v8a-75046.apk",
+      "bytes": 34285856,
+      "compressedBytes": 33426646
+    },
+    {
+      "name": "config.armeabi_v7a-75046.apk",
+      "bytes": 32180566,
+      "compressedBytes": 31132041
+    }
+  ]
+}

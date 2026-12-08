@@ -1,0 +1,873 @@
+MenuWindow
+  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+  Canvas:
+  GraphicRaycaster:
+  CanvasGroup:
+  MenuWindow:
+  ColoredBackground
+    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+    AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 639}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+    Bg (1)
+      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+    ColorImage
+      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+      Gradient:
+  Content
+    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+    CanvasGroup:
+    Safe Area
+      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+      SafeAreaResizer:
+      Banner Area
+        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+        BannerAreaResizer:
+        Top Panel
+          RECT pos=[0,0] size=[0,132] amin=[0,1] amax=[1,1] piv=[0.5,1] scale=[1,1]
+          MainTopPanel
+            RECT pos=[0,0] size=[0,132] amin=[0,1] amax=[1,1] piv=[0.5,1] scale=[1,1]
+            CanvasGroup:
+            MainTopPanel:
+            Container
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+              HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3637}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+              Left
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3195}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                BackButton
+                  RECT pos=[0,0] size=[108,108] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  ButtonClickAudioTrigger:
+                  ButtonPressAnimation:
+                  CanvasGroup:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Icon
+                    RECT pos=[0,0] size=[72,72] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                NoAdsButton
+                  RECT pos=[0,0] size=[108,108] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  ButtonClickAudioTrigger:
+                  ButtonPressAnimation:
+                  CanvasGroup:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Icon
+                    RECT pos=[0,0] size=[72,72] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                ClassesBadge
+                  RECT pos=[0,0] size=[110,110] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                  AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3467}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                  CanvasGroup:
+                  ClassBadge:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Classes
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Button:
+                    icon
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      Additional
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        ClassIcon
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Image
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+              Center
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 503}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 503}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                CurrencyLeadearboadPanel
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2640}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2640}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  PlaceLeaderboardPanel:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3841}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4112}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Token
+                    RECT pos=[0,0] size=[0,84] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    CanvasGroup:
+                  Value
+                    RECT pos=[0,0] size=[0,60] amin=[0,0] amax=[0,0] piv=[0,1] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4653}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                CoinsPanel
+                  RECT pos=[478.5,-48] size=[0,96] amin=[0,1] amax=[0,1] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4717}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4717}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4717}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  CoinsPanelShopHandler:
+                  ButtonClickAudioTrigger:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3614}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3192}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Token
+                    RECT pos=[0,0] size=[0,84] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    Add(Disabled from 7.4)
+                      RECT pos=[6,0] size=[36,36] amin=[1,0] amax=[1,0] piv=[1,0] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Value
+                    RECT pos=[0,0] size=[0,60] amin=[0,0] amax=[0,0] piv=[0,1] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2629}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                StatisticButton
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  ButtonClickAudioTrigger:
+                  ButtonPressAnimation:
+                  CanvasGroup:
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2272}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Icon
+                    RECT pos=[0,0] size=[-12,-12] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+              Rigth
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1654}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                SettingsButton
+                  RECT pos=[0,0] size=[108,108] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                  Button:
+                  ButtonClickAudioTrigger:
+                  ButtonPressAnimation:
+                  CanvasGroup:
+                  Viewport
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Background
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Icon
+                    RECT pos=[0,0] size=[72,72] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+        MainContainer
+          RECT pos=[0,162] size=[0,-588] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+          VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2064}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+          Banners Container
+            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,1] scale=[1,1]
+            ScrollRect:
+            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4493}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+            BannerContainerView:
+            CanvasGroup:
+            Viewport
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+              Content
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 449}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 449}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+          Body
+            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3286}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+            VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3286}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+            ThemesContainer
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+              LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1634}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              ThemeEntryPoint
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                ThemeEntryPointView:
+                CanvasGroup:
+                Button:
+                VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4027}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                Background
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1078}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                Container
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 288}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  RectMask2D:
+                  ThemeIcon
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    RawImage:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3336}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3336}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                  MaskRounding
+                    RECT pos=[0,0] size=[39,39] amin=[0,1] amax=[0,1] piv=[0,1] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  MaskRounding (1)
+                    RECT pos=[-19.5,-19.5] size=[39,39] amin=[1,1] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  MaskRounding (2)
+                    RECT pos=[-19.5,19.5] size=[39,39] amin=[1,0] amax=[1,0] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  MaskRounding (3)
+                    RECT pos=[19.5,19.5] size=[39,39] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                CoverUpCorner
+                  RECT pos=[14.2,-14.2] size=[4,6] amin=[0,1] amax=[0,1] piv=[1,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1125}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                CoverUpCorner (1)
+                  RECT pos=[-14.2,-14.2] size=[4,6] amin=[1,1] amax=[1,1] piv=[0,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3625}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                TitleContainer
+                  RECT pos=[0,-36] size=[0,84] amin=[0.5,1] amax=[0.5,1] piv=[0.5,1] scale=[1,1]
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 365}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 365}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 365}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Background
+                    RECT pos=[0,0] size=[70,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 334}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Title
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                ThemeProgressBarContainer
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0] scale=[1,1]
+                  ThemeProgressBar:
+                  CanvasGroup:
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1752}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  PointsHorizontalGroup
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2240}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                    Point
+                      RECT pos=[475.5,-42] size=[84,84] amin=[0,1] amax=[0,1] piv=[0.5,0.5] scale=[1,1]
+                      ThemeCheckBox:
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2143}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                      Frame
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      Background
+                        RECT pos=[0,0] size=[-12,-12] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LockedIcon
+                        RECT pos=[0,0] size=[-36,-36] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      PlayIcon
+                        RECT pos=[0,0] size=[-36,-36] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      CompletedIcon
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        done
+                          RECT pos=[0,0] size=[-36,-48] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                FlowersAnimation
+                  RECT pos=[0,0] size=[100,100] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                  FlowerAnimation:
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3618}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Petal
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Petal(Clone)
+                    RECT pos=[0,0] size=[48,12] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                    CanvasGroup:
+                    Image
+                      RECT pos=[0,0] size=[30,0] amin=[1,0] amax=[1,1] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+            DailyGoalsView (1)
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0] scale=[1,1]
+              DailyGoalsView:
+              LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 890}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              Root
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                CanvasGroup:
+                VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2801}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2801}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                BG
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4560}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                Title
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4592}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Button:
+                  ButtonClickAudioTrigger:
+                  Grawing
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    NonDrawingGraphic:
+                  Title
+                    RECT pos=[12,0] size=[0,60] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4305}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                    LocalizationText:
+                    Image
+                      RECT pos=[-27,27] size=[54,54] amin=[1,0.5] amax=[1,0.5] piv=[0.5,1] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  Timers
+                    RECT pos=[-12,0] size=[0,60] amin=[1,0.5] amax=[1,0.5] piv=[1,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 766}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                    Image
+                      RECT pos=[0,0] size=[54,54] amin=[1,0.5] amax=[1,0.5] piv=[1,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Containers
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0] scale=[1,1]
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1094}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  RectMask2D:
+                  GoalsContainer
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    DailyGoalsContainer:
+                    HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1571}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                    CanvasGroup:
+                    DailyGoalCounter
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                      DailyGoalItem:
+                      Container
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        CanvasGroup:
+                        VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1296}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                        BG
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 735}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (1)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4805}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Top
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3224}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Active
+                            RECT pos=[0,0] size=[-172,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Counter
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                              Current
+                                RECT pos=[-16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[1,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Symbol
+                                RECT pos=[0,0] size=[20,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Max
+                                RECT pos=[16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                          Completed
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Image
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                              Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                              AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2238}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                              Corerct
+                                RECT pos=[0,0] size=[-38,-50] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        Space
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3429}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Bottom
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3295}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Title
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0] scale=[1,1]
+                            TextMeshProUGUI:
+                            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 663}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (2)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4087}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    DailyGoalCounter (1)
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                      DailyGoalItem:
+                      Container
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        CanvasGroup:
+                        VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3894}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                        BG
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4352}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (1)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 302}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Top
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1901}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Active
+                            RECT pos=[0,0] size=[-172,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Counter
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                              Current
+                                RECT pos=[-16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[1,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Symbol
+                                RECT pos=[0,0] size=[20,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Max
+                                RECT pos=[16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                          Completed
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Image
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                              Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                              AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2738}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                              Corerct
+                                RECT pos=[0,0] size=[-38,-50] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        Space
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1657}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Bottom
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1798}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Title
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0] scale=[1,1]
+                            TextMeshProUGUI:
+                            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4432}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (2)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1012}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    DailyGoalCounter (2)
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                      DailyGoalItem:
+                      Container
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        CanvasGroup:
+                        VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2043}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                        BG
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1426}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (1)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3212}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Top
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4872}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Active
+                            RECT pos=[0,0] size=[-172,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Counter
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                              Current
+                                RECT pos=[-16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[1,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Symbol
+                                RECT pos=[0,0] size=[20,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                              Max
+                                RECT pos=[16,0] size=[90,66] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0,0.5] scale=[1,1]
+                                TextMeshProUGUI:
+                          Completed
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Image
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                              Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                              AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1019}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                              Corerct
+                                RECT pos=[0,0] size=[-38,-50] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        Space
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4599}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Bottom
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4726}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Title
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0] scale=[1,1]
+                            TextMeshProUGUI:
+                            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1515}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (2)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2795}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    DailyGoalQuiz
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                      DailyGoalQuiz:
+                      Container
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                        CanvasGroup:
+                        VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2599}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                        BG
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3121}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (1)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1512}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Top
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 714}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Active
+                            RECT pos=[0,0] size=[-172,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Hat
+                              RECT pos=[0,0] size=[108,96] amin=[0.5,0.5] amax=[0.5,0.5] piv=[0.5,0.5] scale=[1,1]
+                              Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                              AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1935}, "m_Enabled": 0, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                          Completed
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                            CanvasGroup:
+                            Image
+                              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                              Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                              AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4032}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                              Corerct
+                                RECT pos=[0,0] size=[-38,-50] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        Space
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 501}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Bottom
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 612}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                          Title
+                            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0] scale=[1,1]
+                            TextMeshProUGUI:
+                            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3215}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Space (2)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2177}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  QuizContainer
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    CanvasGroup:
+                    DailyGoalsQuizContainer:
+                    Button:
+                    BG
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1421}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    InfoConatiner
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      CanvasGroup:
+                      VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3661}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                      Icon
+                        RECT pos=[48,0] size=[108,96] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                        Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                        LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1281}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                      Title
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0,1] scale=[1,1]
+                        TextMeshProUGUIWithAnimation:
+                        LocalizationText:
+                      Description
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0,0] scale=[1,1]
+                        TextMeshProUGUIWithAnimation:
+                        LocalizationText:
+                    PlayQuiz
+                      RECT pos=[-30,0] size=[0,84] amin=[1,0.5] amax=[1,0.5] piv=[1,0.5] scale=[1,1]
+                      HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1347}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                      ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1347}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                      Container
+                        RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                        HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3204}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                        BG
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                          Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3072}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                        Text (TMP)
+                          RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                          TextMeshProUGUI:
+                          LocalizationText:
+        Down Panel
+          RECT pos=[0.5,72] size=[975,384] amin=[0.5,0] amax=[0.5,0] piv=[0.5,0] scale=[1,1]
+          LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2800}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+          VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2800}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+          PanelWithShopAndButtons
+            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,1] scale=[1,1]
+            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4896}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+            HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4896}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+            MenuDownPanel:
+            CanvasGroup:
+            Container Button
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+              LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3857}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              NoAdsButton
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                StyledButton:
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4946}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                ButtonClickAudioTrigger:
+                ButtonPressAnimation:
+                CanvasGroup:
+                Viewport
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  NonDrawingGraphic:
+                Background
+                  RECT pos=[0,-1.5] size=[0,3] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Icon
+                  RECT pos=[36,0] size=[96,96] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Content
+                  RECT pos=[55.5,0] size=[-189,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  CanvasGroup:
+                  Label
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LocalizationText:
+                Scale
+                  RECT pos=[6,9] size=[102.08,54] amin=[1,1] amax=[1,1] piv=[1,1] scale=[1,1]
+                  BadgeWithText:
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1720}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1720}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1720}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  BACKGROUND
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3026}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    bg
+                      RECT pos=[0,0] size=[-2,-2] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 562}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    border
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4416}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Counter
+                    RECT pos=[51.04,-27] size=[90.08,44.94] amin=[0,1] amax=[0,1] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4107}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              ScaleNoAdsButton
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                StyledButton:
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3830}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                ButtonClickAudioTrigger:
+                ButtonPressAnimation:
+                CanvasGroup:
+                Viewport
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  NonDrawingGraphic:
+                Background
+                  RECT pos=[0,-1.5] size=[0,3] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Icon
+                  RECT pos=[36,0] size=[96,96] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Content
+                  RECT pos=[55.5,0] size=[-189,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  CanvasGroup:
+                  VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3770}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                  Label
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LocalizationText:
+                  Description
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    Icon Timer
+                      RECT pos=[0,0] size=[48,48] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Scale
+                  RECT pos=[6,9] size=[0,54] amin=[1,1] amax=[1,1] piv=[1,1] scale=[1,1]
+                  BadgeWithText:
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2163}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2163}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2163}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  BACKGROUND
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3237}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    bg
+                      RECT pos=[0,0] size=[-2,-2] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1013}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    border
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4325}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Counter
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4584}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              HintsButton
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                StyledButton:
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3792}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                ButtonClickAudioTrigger:
+                ButtonPressAnimation:
+                CanvasGroup:
+                Viewport
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  NonDrawingGraphic:
+                Background
+                  RECT pos=[0,-1.5] size=[0,3] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Icon
+                  RECT pos=[36,0] size=[96,96] amin=[0,0.5] amax=[0,0.5] piv=[0,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                Content
+                  RECT pos=[55.5,0] size=[-189,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  CanvasGroup:
+                  Label
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                Scale
+                  RECT pos=[6,9] size=[102.08,54] amin=[1,1] amax=[1,1] piv=[1,1] scale=[1,1]
+                  BadgeWithText:
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2197}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2197}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2197}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  BACKGROUND
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3201}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    bg
+                      RECT pos=[0,0] size=[-2,-2] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1044}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    border
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4298}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Counter
+                    RECT pos=[51.04,-27] size=[90.08,44.94] amin=[0,1] amax=[0,1] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4622}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+            Container Shop
+              RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+              LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2886}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2886}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+              ShopButton
+                RECT pos=[0,0] size=[0,165.105] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                MenuShopButton:
+                StyledButton:
+                ButtonClickAudioTrigger:
+                ButtonPressAnimation:
+                CanvasGroup:
+                VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2773}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                Viewport
+                  RECT pos=[0,-7.62939e-06] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  NonDrawingGraphic:
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 439}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                Background
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                  Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4244}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                GameObject
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2562}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  CanvasGroup:
+                  icon
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                    AspectRatioFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1728}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1675}, "m_Name": ""}
+                Content
+                  RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                  CanvasGroup:
+                  VerticalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4672}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 1089}, "m_Name": ""}
+                  Label
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LocalizationText:
+                Badge
+                  RECT pos=[6,9] size=[54,54] amin=[1,1] amax=[1,1] piv=[1,1] scale=[1,1]
+                  BadgeWithText:
+                  ContentSizeFitter: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4042}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 608}, "m_Name": ""}
+                  HorizontalLayoutGroup: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4042}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 591}, "m_Name": ""}
+                  LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 4042}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  BACKGROUND
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 343}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    bg
+                      RECT pos=[0,0] size=[-2,-2] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2786}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                    border
+                      RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                      Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                      LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 2508}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+                  Counter
+                    RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+                    TextMeshProUGUI:
+                    LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1651}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+          Separator (3)
+            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 935}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+          ButtonsConatiner
+            RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[0,0] piv=[0.5,0.5] scale=[1,1]
+            LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 323}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+            Start Button
+              RECT pos=[0,0] size=[0,168] amin=[0,0.5] amax=[1,0.5] piv=[0.5,0.5] scale=[1,1]
+              CanvasGroup:
+              LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 1470}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}
+              AnimatedButton:
+              Viewport
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                NonDrawingGraphic:
+              Shadow
+                RECT pos=[0,-12.1] size=[132,132] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+              Bg
+                RECT pos=[0,0] size=[0,0] amin=[0,0] amax=[1,1] piv=[0.5,0.5] scale=[1,1]
+                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+              Title
+                RECT pos=[0,-15] size=[0,81] amin=[0,1] amax=[1,1] piv=[0.5,1] scale=[1,1]
+                TextMeshProUGUI:
+              Description
+                RECT pos=[0,24] size=[0,48] amin=[0,0] amax=[1,0] piv=[0.5,0] scale=[1,1]
+                TextMeshProUGUI:
+              Icon
+                RECT pos=[-72,0] size=[30,48] amin=[1,0.5] amax=[1,0.5] piv=[1,0.5] scale=[1,1]
+                Image: spr={} | col=(0, 0, 0, 0) | type=None | ray=None | mask=None
+                LayoutElement: {"m_GameObject": {"m_FileID": 0, "m_PathID": 3432}, "m_Enabled": 1, "m_Script": {"m_FileID": 1, "m_PathID": 592}, "m_Name": ""}

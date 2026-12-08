@@ -1,0 +1,2899 @@
+{
+  "textStyles": [
+    {
+      "count": 2,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 60.0
+    },
+    {
+      "count": 2,
+      "align_flags": [
+        1,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 42.0,
+      "font_size_base": 42.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        4,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        2,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        1,
+        256
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 4,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 39.0,
+      "font_size_base": 39.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        8192
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 45.0,
+      "font_size_base": 45.0
+    },
+    {
+      "count": 2,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 48.0,
+      "font_size_base": 48.0
+    },
+    {
+      "count": 3,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 33.0,
+      "font_size_base": 36.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 42.0,
+      "font_size_base": 42.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        1,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1351
+      ],
+      "font_size": 36.0,
+      "font_size_base": 36.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 36.0,
+      "font_size_base": 36.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        0.314,
+        0.392,
+        0.506,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 33.0,
+      "font_size_base": 36.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1350
+      ],
+      "font_size": 60.0,
+      "font_size_base": 60.0
+    },
+    {
+      "count": 1,
+      "align_flags": [
+        2,
+        512
+      ],
+      "auto_size": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.698
+      ],
+      "font_max": 72.0,
+      "font_min": 18.0,
+      "font_path": [
+        2,
+        1351
+      ],
+      "font_size": 42.0,
+      "font_size_base": 36.0
+    }
+  ],
+  "imageStyles": [
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Bg(Pic)",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.812,
+        0.906,
+        1.0,
+        0.302
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "0:0",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "MenuBaseBackground",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "BackButtonIcon",
+      "type": 0
+    },
+    {
+      "count": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "AdsButtonIcon",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:178",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        0.251
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Border_r48_w3_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Radius_Full_h32_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Medal_Bronze_0",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.125,
+      "preserve_aspect": 0,
+      "sprite": "MenuBaseBackground",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Coin",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "Add Token Button_0",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "StatisticButtonIcon",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.294,
+        0.396,
+        0.518,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 1,
+      "sprite": "SettingsButtonIcon",
+      "type": 0
+    },
+    {
+      "count": 6,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "rounded_12",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:201",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.914,
+        0.949,
+        0.976,
+        1.0
+      ],
+      "ppu_multiplier": 2.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.945,
+        0.973,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "white_main",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        0.6,
+        0.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.5,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 1
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle126_main",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        0.361,
+        0.6,
+        0.886,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:151",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:166",
+      "type": 0
+    },
+    {
+      "count": 5,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "checkmark",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:188",
+      "type": 0
+    },
+    {
+      "count": 8,
+      "color": [
+        0.686,
+        0.741,
+        0.855,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:188",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:186",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "menu_timer_icon",
+      "type": 0
+    },
+    {
+      "count": 4,
+      "color": [
+        0.941,
+        0.961,
+        0.988,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "rounded_12",
+      "type": 1
+    },
+    {
+      "count": 4,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:190",
+      "type": 0
+    },
+    {
+      "count": 2,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "education",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        0.722,
+        0.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "rounded_12",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle_r16",
+      "type": 1
+    },
+    {
+      "count": 3,
+      "color": [
+        0.937,
+        0.42,
+        0.275,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle_r40_0",
+      "type": 1
+    },
+    {
+      "count": 3,
+      "color": [
+        0.812,
+        0.263,
+        0.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "border_r40_w1_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "Timer",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "bonus_hints_menu_icon_0",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "shop_icon",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "circle_r40_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.965,
+        0.502,
+        0.078,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "border_r40_w1_0",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.282,
+        0.584,
+        0.82,
+        0.737
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:150",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        0.31,
+        0.561,
+        0.851,
+        1.0
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:158",
+      "type": 1
+    },
+    {
+      "count": 1,
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.4
+      ],
+      "ppu_multiplier": 1.0,
+      "preserve_aspect": 0,
+      "sprite": "2:155",
+      "type": 0
+    }
+  ],
+  "textNodes": [
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CurrencyLeadearboadPanel/Value",
+      "text": "0",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CoinsPanel/Value",
+      "text": "50",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/TitleContainer/Title",
+      "text": "Interesting",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 60.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Title/Title",
+      "text": "Today's goals",
+      "style": {
+        "align_flags": [
+          1,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Title/Timers",
+      "text": "10h 12m 54s",
+      "style": {
+        "align_flags": [
+          1,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Top/Active/Counter/Current",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          4,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Top/Active/Counter/Symbol",
+      "text": "/",
+      "style": {
+        "align_flags": [
+          2,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Top/Active/Counter/Max",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Bottom/Title",
+      "text": "Изученные факты",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 39.0,
+        "font_size_base": 39.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Top/Active/Counter/Current",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          4,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Top/Active/Counter/Symbol",
+      "text": "/",
+      "style": {
+        "align_flags": [
+          2,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Top/Active/Counter/Max",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Bottom/Title",
+      "text": "Изученные факты",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 39.0,
+        "font_size_base": 39.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Top/Active/Counter/Current",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          4,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Top/Active/Counter/Symbol",
+      "text": "/",
+      "style": {
+        "align_flags": [
+          2,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Top/Active/Counter/Max",
+      "text": "10",
+      "style": {
+        "align_flags": [
+          1,
+          256
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Bottom/Title",
+      "text": "Изученные факты",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 39.0,
+        "font_size_base": 39.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalQuiz/Container/Bottom/Title",
+      "text": "Квиз",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 39.0,
+        "font_size_base": 39.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/QuizContainer/PlayQuiz/Container/Text (TMP)",
+      "text": "Играть",
+      "style": {
+        "align_flags": [
+          2,
+          8192
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 45.0,
+        "font_size_base": 45.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Content/Label",
+      "text": "#FF9900\n",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Scale/Counter",
+      "text": "-50%",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Content/Label",
+      "text": "#FF9900\n",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 42.0,
+        "font_size_base": 42.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Content/Description",
+      "text": "1h 23m",
+      "style": {
+        "align_flags": [
+          1,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1351
+        ],
+        "font_size": 36.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Scale/Counter",
+      "text": "-50%",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Content/Label",
+      "text": "#FF9900\n",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 48.0,
+        "font_size_base": 48.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Scale/Counter",
+      "text": "-50%",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/Content/Label",
+      "text": "Toko",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 36.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/Badge/Counter",
+      "text": "1",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          0.314,
+          0.392,
+          0.506,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 33.0,
+        "font_size_base": 36.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/ButtonsConatiner/Start Button/Title",
+      "text": "Start game",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1350
+        ],
+        "font_size": 60.0,
+        "font_size_base": 60.0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/ButtonsConatiner/Start Button/Description",
+      "text": "Level 1",
+      "style": {
+        "align_flags": [
+          2,
+          512
+        ],
+        "auto_size": 0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          0.698
+        ],
+        "font_max": 72.0,
+        "font_min": 18.0,
+        "font_path": [
+          2,
+          1351
+        ],
+        "font_size": 42.0,
+        "font_size_base": 36.0
+      }
+    }
+  ],
+  "imageNodes": [
+    {
+      "path": "/MenuWindow/ColoredBackground/Bg (1)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Bg(Pic)",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/ColoredBackground/ColorImage",
+      "style": {
+        "color": [
+          0.812,
+          0.906,
+          1.0,
+          0.302
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "0:0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/BackButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "MenuBaseBackground",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/BackButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "BackButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/NoAdsButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "AdsButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/NoAdsButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "BackButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/ClassesBadge/Classes/icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/ClassesBadge/Classes/icon/Additional",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/ClassesBadge/Classes/icon/Additional/ClassIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:178",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Left/ClassesBadge/Image",
+      "style": {
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.251
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Border_r48_w3_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CurrencyLeadearboadPanel/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Radius_Full_h32_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CurrencyLeadearboadPanel/Token",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Medal_Bronze_0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CoinsPanel/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.125,
+        "preserve_aspect": 0,
+        "sprite": "MenuBaseBackground",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CoinsPanel/Token",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Coin",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/CoinsPanel/Token/Add(Disabled from 7.4)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "Add Token Button_0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/StatisticButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "MenuBaseBackground",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Center/StatisticButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "StatisticButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Rigth/SettingsButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "MenuBaseBackground",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Top Panel/MainTopPanel/Container/Rigth/SettingsButton/Icon",
+      "style": {
+        "color": [
+          0.294,
+          0.396,
+          0.518,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 1,
+        "sprite": "SettingsButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Container",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Container/MaskRounding",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:201",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Container/MaskRounding (1)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:201",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Container/MaskRounding (2)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:201",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/Container/MaskRounding (3)",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:201",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/CoverUpCorner",
+      "style": {
+        "color": [
+          0.914,
+          0.949,
+          0.976,
+          1.0
+        ],
+        "ppu_multiplier": 2.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/CoverUpCorner (1)",
+      "style": {
+        "color": [
+          0.945,
+          0.973,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "white_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/TitleContainer/Background",
+      "style": {
+        "color": [
+          1.0,
+          0.6,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.5,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/ThemeProgressBarContainer/PointsHorizontalGroup/Point/Frame",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/ThemeProgressBarContainer/PointsHorizontalGroup/Point/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle126_main",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/ThemeProgressBarContainer/PointsHorizontalGroup/Point/LockedIcon",
+      "style": {
+        "color": [
+          0.361,
+          0.6,
+          0.886,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:151",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/ThemeProgressBarContainer/PointsHorizontalGroup/Point/PlayIcon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:166",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/ThemeProgressBarContainer/PointsHorizontalGroup/Point/CompletedIcon/done",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/ThemesContainer/ThemeEntryPoint/FlowersAnimation/Petal(Clone)/Image",
+      "style": {
+        "color": [
+          0.686,
+          0.741,
+          0.855,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:188",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/BG",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Title/Title/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:186",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Title/Timers/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "menu_timer_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/BG",
+      "style": {
+        "color": [
+          0.941,
+          0.961,
+          0.988,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Top/Completed/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:190",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter/Container/Top/Completed/Image/Corerct",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/BG",
+      "style": {
+        "color": [
+          0.941,
+          0.961,
+          0.988,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Top/Completed/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:190",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (1)/Container/Top/Completed/Image/Corerct",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/BG",
+      "style": {
+        "color": [
+          0.941,
+          0.961,
+          0.988,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Top/Completed/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:190",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalCounter (2)/Container/Top/Completed/Image/Corerct",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalQuiz/Container/BG",
+      "style": {
+        "color": [
+          0.941,
+          0.961,
+          0.988,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalQuiz/Container/Top/Active/Hat",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "education",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalQuiz/Container/Top/Completed/Image",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:190",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/GoalsContainer/DailyGoalQuiz/Container/Top/Completed/Image/Corerct",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "checkmark",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/QuizContainer/BG",
+      "style": {
+        "color": [
+          1.0,
+          0.722,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "rounded_12",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/QuizContainer/InfoConatiner/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "education",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/MainContainer/Body/DailyGoalsView (1)/Root/Containers/QuizContainer/PlayQuiz/Container/BG",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r16",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "AdsButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Scale/BACKGROUND/bg",
+      "style": {
+        "color": [
+          0.937,
+          0.42,
+          0.275,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/NoAdsButton/Scale/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.812,
+          0.263,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "AdsButtonIcon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Content/Description/Icon Timer",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "Timer",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Scale/BACKGROUND/bg",
+      "style": {
+        "color": [
+          0.937,
+          0.42,
+          0.275,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/ScaleNoAdsButton/Scale/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.812,
+          0.263,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "bonus_hints_menu_icon_0",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Scale/BACKGROUND/bg",
+      "style": {
+        "color": [
+          0.937,
+          0.42,
+          0.275,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Button/HintsButton/Scale/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.812,
+          0.263,
+          0.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/Background",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/GameObject/icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "shop_icon",
+        "type": 0
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/Badge/BACKGROUND/bg",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "circle_r40_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/PanelWithShopAndButtons/Container Shop/ShopButton/Badge/BACKGROUND/border",
+      "style": {
+        "color": [
+          0.965,
+          0.502,
+          0.078,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "border_r40_w1_0",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/ButtonsConatiner/Start Button/Shadow",
+      "style": {
+        "color": [
+          0.282,
+          0.584,
+          0.82,
+          0.737
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:150",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/ButtonsConatiner/Start Button/Bg",
+      "style": {
+        "color": [
+          0.31,
+          0.561,
+          0.851,
+          1.0
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:158",
+        "type": 1
+      }
+    },
+    {
+      "path": "/MenuWindow/Content/Safe Area/Banner Area/Down Panel/ButtonsConatiner/Start Button/Icon",
+      "style": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          0.4
+        ],
+        "ppu_multiplier": 1.0,
+        "preserve_aspect": 0,
+        "sprite": "2:155",
+        "type": 0
+      }
+    }
+  ]
+}

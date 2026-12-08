@@ -1,0 +1,166 @@
+StatisticsWindow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+  <Canvas> <GraphicRaycaster> <StatisticsPopup>
+  Safe Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <SafeAreaResizer>
+    Banner Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <BannerAreaResizer>
+      Content [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+        <VerticalLayoutGroup> <ContentSizeFitter> <CanvasGroup>
+        Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 400.0) pos=(0.0, -200.0)
+          <Image sprite=rounded_20 color=(0.949, 0.973, 1.0, 1.0)> <LayoutElement>
+        CloseButtonForPopup [active=True] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(1.0, 1.0) size=(150.0, 150.0) pos=(-48.0, 48.0)
+          <LayoutElement> <ButtonWithScaled> <ButtonClickAudioTrigger>
+          Viewport [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(100.0, 100.0) pos=(0.0, 0.0)
+            <NonDrawingGraphic>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 0.6)>
+          Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0)>
+          Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-98.0, -98.0) pos=(0.0, 0.0)
+            <Image sprite=close_button_icon color=(0.533, 0.631, 0.769, 1.0)>
+        Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <TextMeshProUGUI text='Statistics'> <LocalizationText key='stats'> <LayoutElement>
+        Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          StatisticView [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <VerticalLayoutGroup> <StatisticView>
+            BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+            TitleImage [active=True] anchor=(0.5, 1.0)-(0.5, 1.0) pivot=(0.5, 1.0) size=(0.0, 72.0) pos=(0.0, 30.0)
+              <LayoutElement> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Border [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+              BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-12.0, -12.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(0.792, 0.221, 0.221, 1.0)> <LayoutElement>
+              Text (TMP) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Basic levels'>
+            CompletedLevels [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=сompleted_levels_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Completed levels'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+            Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.173, 0.247, 0.392, 0.059)> <LayoutElement>
+            SolvedWords [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=solved_words_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Solved words\n'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+          StatisticView (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <VerticalLayoutGroup> <StatisticView>
+            BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+            TitleImage [active=True] anchor=(0.5, 1.0)-(0.5, 1.0) pivot=(0.5, 1.0) size=(0.0, 72.0) pos=(0.0, 30.0)
+              <LayoutElement> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Border [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+              BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-12.0, -12.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(0.792, 0.221, 0.221, 1.0)> <LayoutElement>
+              Text (TMP) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Basic levels'>
+            CompletedLevels [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=сompleted_levels_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Completed levels'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+            Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.173, 0.247, 0.392, 0.059)> <LayoutElement>
+            SolvedWords [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=solved_words_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Solved words\n'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+          StatisticView (2) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <VerticalLayoutGroup> <StatisticView>
+            BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+            TitleImage [active=True] anchor=(0.5, 1.0)-(0.5, 1.0) pivot=(0.5, 1.0) size=(0.0, 72.0) pos=(0.0, 30.0)
+              <LayoutElement> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Border [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+              BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-12.0, -12.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(0.792, 0.221, 0.221, 1.0)> <LayoutElement>
+              Text (TMP) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Basic levels'>
+            CompletedLevels [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=сompleted_levels_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Completed levels'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+            Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.173, 0.247, 0.392, 0.059)> <LayoutElement>
+            SolvedWords [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=solved_words_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Solved words\n'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+          StatisticView (3) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <VerticalLayoutGroup> <StatisticView>
+            BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+            TitleImage [active=True] anchor=(0.5, 1.0)-(0.5, 1.0) pivot=(0.5, 1.0) size=(0.0, 72.0) pos=(0.0, 30.0)
+              <LayoutElement> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Border [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+              BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-12.0, -12.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_20 color=(0.792, 0.221, 0.221, 1.0)> <LayoutElement>
+              Text (TMP) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Basic levels'>
+            CompletedLevels [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=сompleted_levels_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Completed levels'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+            Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.173, 0.247, 0.392, 0.059)> <LayoutElement>
+            SolvedWords [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement> <Button>
+              Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Icon Wrapper [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(1.0, 0.5) size=(60.0, 60.0) pos=(-27.0, 0.0)
+                <Image sprite=solved_words_icon color=(0.949, 0.953, 0.965, 1.0)>
+              Text [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-132.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Solved words\n'>
+              Counter [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 100.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='n'>
+        BannerLine [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+          <Image color=(0.847, 0.89, 0.949, 1.0)> <LayoutElement>
+
+---

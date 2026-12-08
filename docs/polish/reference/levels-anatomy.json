@@ -1,0 +1,2286 @@
+{
+  "path": "/LevelsPanel",
+  "active": false,
+  "rect": {
+    "pos": [
+      487.5,
+      -1623.0
+    ],
+    "size": [
+      975.0,
+      942.0
+    ],
+    "anchor_min": [
+      0.0,
+      1.0
+    ],
+    "anchor_max": [
+      0.0,
+      1.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "components": {
+    "LevelChoicePanel": 1,
+    "LayoutElement": {
+      "ignore_layout": 0,
+      "min": [
+        -1.0,
+        942.0
+      ],
+      "preferred": [
+        -1.0,
+        -1.0
+      ],
+      "flexible": [
+        -1.0,
+        -1.0
+      ],
+      "priority": 1
+    }
+  },
+  "children": [
+    {
+      "path": "/LevelsPanel/Background",
+      "active": true,
+      "rect": {
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "Image": {
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast": 1,
+          "maskable": 1,
+          "sprite": "2:158",
+          "type": 1,
+          "preserve_aspect": 0,
+          "fill_center": 1,
+          "fill_method": 4,
+          "fill_origin": 1065353216,
+          "fill_amount": 0.0,
+          "use_sprite_alpha": 0,
+          "ppu_multiplier": 1.0
+        }
+      },
+      "children": []
+    },
+    {
+      "path": "/LevelsPanel/CompletedLevelsTitle",
+      "active": true,
+      "rect": {
+        "pos": [
+          0.0,
+          -72.0
+        ],
+        "size": [
+          0.0,
+          81.0
+        ],
+        "anchor_min": [
+          0.0,
+          1.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "TextMeshProUGUI": {
+          "text": "Completed levels",
+          "font_path": [
+            2,
+            1350
+          ],
+          "color": [
+            1.0,
+            0.55,
+            0.0,
+            1.0
+          ],
+          "font_size": 60.0,
+          "font_size_base": 60.0,
+          "auto_size": 0,
+          "font_min": 18.0,
+          "font_max": 72.0,
+          "align_flags": [
+            2,
+            512
+          ]
+        },
+        "LocalizationText": 1
+      },
+      "children": []
+    },
+    {
+      "path": "/LevelsPanel/CompletedLevelsCount",
+      "active": true,
+      "rect": {
+        "pos": [
+          0.0,
+          -153.0
+        ],
+        "size": [
+          0.0,
+          81.0
+        ],
+        "anchor_min": [
+          0.0,
+          1.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "TextMeshProUGUI": {
+          "text": "1 из 4",
+          "font_path": [
+            2,
+            1350
+          ],
+          "color": [
+            0.627,
+            0.639,
+            0.694,
+            1.0
+          ],
+          "font_size": 60.0,
+          "font_size_base": 60.0,
+          "auto_size": 0,
+          "font_min": 18.0,
+          "font_max": 72.0,
+          "align_flags": [
+            2,
+            512
+          ]
+        }
+      },
+      "children": []
+    },
+    {
+      "path": "/LevelsPanel/BoxesPanel",
+      "active": true,
+      "rect": {
+        "pos": [
+          0.0,
+          -270.0
+        ],
+        "size": [
+          568.0,
+          568.0
+        ],
+        "anchor_min": [
+          0.5,
+          1.0
+        ],
+        "anchor_max": [
+          0.5,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "AspectRatioFitter": {
+          "mode": 1,
+          "ratio": 1.0
+        },
+        "GridLayoutGroup": {
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "cell_size": [
+            0.0,
+            0.0
+          ],
+          "spacing": [
+            234.0,
+            234.0
+          ],
+          "start_corner": 1108344832,
+          "axis": 1,
+          "constraint_count": [
+            2,
+            null
+          ]
+        }
+      },
+      "children": [
+        {
+          "path": "/LevelsPanel/BoxesPanel/LevelElement",
+          "active": true,
+          "rect": {
+            "pos": [
+              149.0,
+              -149.0
+            ],
+            "size": [
+              234.0,
+              234.0
+            ],
+            "anchor_min": [
+              0.0,
+              1.0
+            ],
+            "anchor_max": [
+              0.0,
+              1.0
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "components": {
+            "DailyLevelElement": 1,
+            "Button": 1
+          },
+          "children": [
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked",
+              "active": true,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.906,
+                        0.937,
+                        0.976,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/Frame",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      122.0,
+                      122.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.1
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Locked/LockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:179",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement/Unlocked",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Unlocked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        0.957,
+                        0.91,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Unlocked/UnlockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "daily_unlocked_icon",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement/Completed",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {},
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Completed/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.31,
+                        0.561,
+                        0.851,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement/Completed/CompleteIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      96.0,
+                      72.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "checkmark",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/LevelsPanel/BoxesPanel/LevelElement (1)",
+          "active": true,
+          "rect": {
+            "pos": [
+              419.0,
+              -149.0
+            ],
+            "size": [
+              234.0,
+              234.0
+            ],
+            "anchor_min": [
+              0.0,
+              1.0
+            ],
+            "anchor_max": [
+              0.0,
+              1.0
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "components": {
+            "DailyLevelElement": 1,
+            "Button": 1
+          },
+          "children": [
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked",
+              "active": true,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.906,
+                        0.937,
+                        0.976,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/Frame",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      122.0,
+                      122.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.1
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Locked/LockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:179",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Unlocked",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Unlocked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        0.957,
+                        0.91,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Unlocked/UnlockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "daily_unlocked_icon",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Completed",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {},
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Completed/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.31,
+                        0.561,
+                        0.851,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (1)/Completed/CompleteIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      96.0,
+                      72.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "checkmark",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/LevelsPanel/BoxesPanel/LevelElement (2)",
+          "active": true,
+          "rect": {
+            "pos": [
+              149.0,
+              -419.0
+            ],
+            "size": [
+              234.0,
+              234.0
+            ],
+            "anchor_min": [
+              0.0,
+              1.0
+            ],
+            "anchor_max": [
+              0.0,
+              1.0
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "components": {
+            "DailyLevelElement": 1,
+            "Button": 1
+          },
+          "children": [
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked",
+              "active": true,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.906,
+                        0.937,
+                        0.976,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/Frame",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      122.0,
+                      122.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.1
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Locked/LockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:179",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Unlocked",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Unlocked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        0.957,
+                        0.91,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Unlocked/UnlockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "daily_unlocked_icon",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Completed",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {},
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Completed/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.31,
+                        0.561,
+                        0.851,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (2)/Completed/CompleteIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      96.0,
+                      72.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "checkmark",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/LevelsPanel/BoxesPanel/LevelElement (3)",
+          "active": true,
+          "rect": {
+            "pos": [
+              419.0,
+              -419.0
+            ],
+            "size": [
+              234.0,
+              234.0
+            ],
+            "anchor_min": [
+              0.0,
+              1.0
+            ],
+            "anchor_max": [
+              0.0,
+              1.0
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "components": {
+            "DailyLevelElement": 1,
+            "Button": 1
+          },
+          "children": [
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked",
+              "active": true,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.906,
+                        0.937,
+                        0.976,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/Frame",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      122.0,
+                      122.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.1
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Locked/LockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:179",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Unlocked",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {
+                "CanvasGroup": 1
+              },
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Unlocked/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        0.957,
+                        0.91,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Unlocked/UnlockedIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      102.0,
+                      102.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "daily_unlocked_icon",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Completed",
+              "active": false,
+              "rect": {
+                "pos": [
+                  0.0,
+                  0.0
+                ],
+                "size": [
+                  100.0,
+                  100.0
+                ],
+                "anchor_min": [
+                  0.5,
+                  0.5
+                ],
+                "anchor_max": [
+                  0.5,
+                  0.5
+                ],
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "components": {},
+              "children": [
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Completed/Background",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      134.0,
+                      134.0
+                    ],
+                    "anchor_min": [
+                      0.0,
+                      0.0
+                    ],
+                    "anchor_max": [
+                      1.0,
+                      1.0
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        0.31,
+                        0.561,
+                        0.851,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "2:158",
+                      "type": 1,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                },
+                {
+                  "path": "/LevelsPanel/BoxesPanel/LevelElement (3)/Completed/CompleteIcon",
+                  "active": true,
+                  "rect": {
+                    "pos": [
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      96.0,
+                      72.0
+                    ],
+                    "anchor_min": [
+                      0.5,
+                      0.5
+                    ],
+                    "anchor_max": [
+                      0.5,
+                      0.5
+                    ],
+                    "pivot": [
+                      0.5,
+                      0.5
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "components": {
+                    "Image": {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "raycast": 1,
+                      "maskable": 1,
+                      "sprite": "checkmark",
+                      "type": 0,
+                      "preserve_aspect": 0,
+                      "fill_center": 1,
+                      "fill_method": 4,
+                      "fill_origin": 1065353216,
+                      "fill_amount": 0.0,
+                      "use_sprite_alpha": 0,
+                      "ppu_multiplier": 1.0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

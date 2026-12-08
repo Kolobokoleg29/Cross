@@ -1,0 +1,359 @@
+ShopPopover [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+  <Canvas> <GraphicRaycaster> <ShopPopover>
+  Safe Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <SafeAreaResizer>
+    Banner Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <BannerAreaResizer>
+      Content [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+        <VerticalLayoutGroup> <ContentSizeFitter> <CanvasGroup>
+        Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 400.0) pos=(0.0, -200.0)
+          <Image sprite=rounded_20 color=(0.949, 0.973, 1.0, 1.0)> <LayoutElement>
+        CloseButton [active=True] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(1.0, 1.0) size=(150.0, 150.0) pos=(-48.0, 48.0)
+          <LayoutElement> <ButtonWithScaled> <ButtonClickAudioTrigger>
+          Viewport [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(100.0, 100.0) pos=(0.0, 0.0)
+            <NonDrawingGraphic>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 0.6)>
+          Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0)>
+          Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-98.0, -98.0) pos=(0.0, 0.0)
+            <Image sprite=close_button_icon color=(0.533, 0.631, 0.769, 1.0)>
+        Space (5) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        TitleConatiner [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <HorizontalLayoutGroup>
+          Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <TextMeshProUGUI text='Shop'> <LocalizationText key='shop'>
+        Space (4) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+          ShopExpertPassBase [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopExpertPurchaseItem>
+            Line [active=False] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=expert_pass_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='20 Hints, 50 Points '> <LayoutElement>
+                Description [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='and more with Expert Pas'> <LayoutElement>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Move [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=shop_vertical_cross_0 color=(0.51, 0.635, 0.784, 1.0)> <LayoutElement>
+            Line [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+          ShopNoAdsButton [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remove ads'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(82.7, -91.4)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+          ShopSpecialProductNoAds [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(945.0, 222.0) pos=(514.5, -555.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopDiscountPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            BG_1 [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(60.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 0.886, 0.702, 1.0)> <LayoutElement>
+            BG_2 [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(54.0, -6.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement> <Gradient>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Rays [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(192.0, 192.0) pos=(0.0, 0.0)
+                <Image sprite=Racing Challenge color=(1.0, 1.0, 1.0, 1.0)>
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(36.0, 126.0) pos=(144.0, -63.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(667.2, 126.0) pos=(495.6, -63.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(174.5, 69.1) pos=(87.2, -34.6)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(360.0, 56.9) pos=(180.0, -97.6)
+                  <TextMeshProUGUI text='1h 23m'> <LayoutElement>
+                  Icon Timer [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(48.0, 48.0) pos=(0.0, 0.0)
+                    <Image sprite=Timer color=(1.0, 1.0, 1.0, 1.0)>
+                  Scale [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(144.0, 60.0) pos=(0.0, 0.0)
+                    <Image sprite=rounded_20 color=(0.961, 0.573, 0.051, 1.0)>
+                    Text (TMP) [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='-50%'>
+              Container Details [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(115.8, 126.0) pos=(887.1, -63.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(115.8, 61.3) pos=(57.9, -39.2)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(89.6, 47.7) pos=(70.9, -93.6)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+          ShopTimerProductHint [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <FreeGiftButton>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=shop_gift_0 color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(148.8, 61.2) pos=(74.4, -95.4)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -36.0) pos=(0.0, 0.0)
+                  <Image sprite=circle_r16 color=(0.745, 0.796, 0.855, 1.0)> <LayoutElement>
+                TimerTitle [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='5:45:32'>
+                GetFreeTitle [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(175.0, 45.0) pos=(111.5, -85.5)
+                  <TextMeshProUGUI text='get'> <LocalizationText key='get'> <LayoutElement>
+                GetBonusTitle  [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(187.0, 45.0) pos=(117.5, -85.5)
+                  <TextMeshProUGUI text='Claim'> <LocalizationText key='claim_bonus_hints'>
+                  Image [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(42.0, 42.0) pos=(0.0, 0.0)
+                    <Image sprite=claime_icon_0 color=(1.0, 1.0, 1.0, 1.0)>
+          ShopProductCoin1000 [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=shop_coin_icon_0 color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+          ShopProductCoin2500 [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=shop_more_coins_0 color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+            BestValue [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(0.0, 60.0) pos=(-18.0, 39.0)
+              <Image sprite=Rectangle 19956914 (3)_0 color=(1.0, 1.0, 1.0, 1.0)> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 48.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Popular'> <LocalizationText key='shop_popuplar'>
+          ShopProductHints20 [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=Hint color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(82.7, -91.4)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+          ShopSpecialProductHints20 [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(945.0, 222.0) pos=(514.5, -1443.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopDiscountPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            BG_1 [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(60.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 0.886, 0.702, 1.0)> <LayoutElement>
+            BG_2 [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(54.0, -6.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_12 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement> <Gradient>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Rays [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(192.0, 192.0) pos=(0.0, 0.0)
+                <Image sprite=Racing Challenge color=(1.0, 1.0, 1.0, 1.0)>
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=Hint color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(36.0, 126.0) pos=(144.0, -63.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(667.2, 126.0) pos=(495.6, -63.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(174.5, 69.1) pos=(87.2, -34.6)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(360.0, 56.9) pos=(180.0, -97.6)
+                  <TextMeshProUGUI text='1h 23m'> <LayoutElement>
+                  Icon Timer [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(48.0, 48.0) pos=(0.0, 0.0)
+                    <Image sprite=Timer color=(1.0, 1.0, 1.0, 1.0)>
+                  Scale [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(144.0, 60.0) pos=(0.0, 0.0)
+                    <Image sprite=rounded_20 color=(0.961, 0.573, 0.051, 1.0)>
+                    Text (TMP) [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='-50%'>
+              Container Details [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(115.8, 126.0) pos=(887.1, -63.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(115.8, 61.3) pos=(57.9, -38.5)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(69.7, -93.6)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+          ShopProductHints50 [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=Hint color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(82.7, -91.4)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+            BestValue [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(0.0, 60.0) pos=(-18.0, -6.0)
+              <Image sprite=Rectangle 19956914 (2)_0 color=(1.0, 1.0, 1.0, 1.0)> <HorizontalLayoutGroup> <ContentSizeFitter>
+              Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 48.0) pos=(0.0, 0.0)
+                <TextMeshProUGUI text='Best Value'> <LocalizationText key='shop_best_value'>
+          ShopProductFifty10 [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=FiftyFifty color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(82.7, -91.4)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+          ShopProductFifty30 [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <ButtonWithMultipleGraphics> <LayoutElement> <ShopPurchaseItemView>
+            Line [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              <Image sprite=Rectangle_1 color=(0.941, 0.941, 0.941, 1.0)> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic> <LayoutElement>
+            Container Icons [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(126.0, 126.0) pos=(0.0, 0.0)
+                <Image sprite=FiftyFifty color=(1.0, 1.0, 1.0, 1.0)>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, -96.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+              Container Info [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <VerticalLayoutGroup> <LayoutElement>
+                Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='Remote'>
+                Description [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(170.0, 64.5) pos=(85.0, -96.8)
+                  <TextMeshProUGUI text='Remote'>
+              Container Details [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <VerticalLayoutGroup>
+                Price [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='$4.99'>
+                Old Price [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(92.2, 49.0) pos=(82.7, -91.4)
+                  <TextMeshProUGUI text='$4.99'>
+                  Image [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 3.0) pos=(0.0, 0.0)
+                    <Image sprite=Rectangle_1 color=(0.847, 0.396, 0.0, 1.0)>
+        BannerLine [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+          <Image color=(0.847, 0.89, 0.949, 1.0)> <LayoutElement>
+
+---

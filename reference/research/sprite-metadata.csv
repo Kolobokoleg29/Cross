@@ -1,0 +1,275 @@
+asset,path_id,name,width,height,border_left,border_bottom,border_right,border_top,pivot_x,pivot_y,pixels_per_unit,atlas,settings_raw
+sharedassets0.assets,46,keyboard_tooltip_arrow_0,78.0,78.0,38.0,38.0,38.0,38.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,47,shop_more_coins_0,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,48,claime_icon_0,31.0,34.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,49,Border_r48_w3_0,144.0,144.0,72.0,72.0,72.0,72.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,50,rounded_6_0,90.0,90.0,45.0,45.0,45.0,45.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,51,Quest Small_0,210.0,168.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,52,shop_coin_icon_0,124.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,53,Medal_Gold_0,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,54,Medal_Bronze_0,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,55,no_ads_expert_pass_0,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,56,Quest Large_0,280.0,226.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,57,Add Token Button_0,36.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,58,shop_gift_0,122.0,125.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,59,Lock,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,60,backspace_icon,73.0,54.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,61,Hint,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,62,shadow_rounded_12,64.0,64.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,63,privacy,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,64,RewardTitle,660.0,138.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,65,trophy1,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,66,SettingsButtonIcon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,67,17_1_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,68,rounded_12_shadow,126.0,132.0,62.0,65.0,62.0,65.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,69,Ads,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,70,Change Task Background,72.0,144.0,1.0,72.0,71.0,72.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,71,progress_live,42.0,15.0,6.0,0.0,6.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,72,16_1_candidate_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,73,cross_icon,52.0,52.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,74,Counter BG,72.0,48.0,36.0,0.0,36.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,75,checkmark,48.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,76,tooltip_arrow,90.0,30.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,77,shop_icon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,78,border_rounded_12,150.0,150.0,75.0,75.0,75.0,75.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,79,10_1_candidate_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,80,Bg(Pic),1024.0,1024.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,81,11_0_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,82,rounded_5,72.0,72.0,35.0,35.0,35.0,35.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,83,11_1_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,84,StatisticButtonIcon,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,85,Ad Sale,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,86,question_orange,30.0,45.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,87,shadow,32.0,32.0,0.0,0.0,0.0,0.0,0.5,0.5,50.0,Classes,64
+sharedassets0.assets,88,trophy2_inactive,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,89,keyboard_button_T,72.0,75.0,25.0,25.0,25.0,28.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,90,rounded_20,126.0,126.0,63.0,63.0,63.0,63.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,91,Button Small Shadow,84.0,48.0,42.0,0.0,42.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,92,Glow,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,93,home_icon,66.0,66.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,94,Daily Small,216.0,168.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,95,AdsButtonIcon,168.0,168.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,96,circle126_main,126.0,126.0,63.0,63.0,63.0,63.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,97,Exclamation Mark,36.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,98,pensil_icon,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,99,10_0_candidate_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,100,menu_timer_icon,54.0,54.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,101,settings_button_icon,54.0,12.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,102,Racing Challenge,192.0,192.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,103,Reward Glow,396.0,396.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,104,04_1_F,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,105,ray_white,50.0,350.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,106,keyboard_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,107,18_1_senior_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,108,menu_icon_daily_active,78.0,78.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,109,сompleted_levels_icon,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,110,rounded_12,126.0,126.0,62.0,62.0,62.0,62.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,111,15_0_senior_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,112,09_1_A,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,113,sound_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,114,quiz_done_choose_icon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,115,phrase_bg,192.0,144.0,87.0,71.0,87.0,72.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,116,Timer,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,117,Close Small,36.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,118,Fifty_in,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,119,cell_background,66.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,120,resore_purchases_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,121,question_white,30.0,45.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,122,lb-edit,39.0,39.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,123,share_icon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,124,white_main,4.0,4.0,1.0,1.0,1.0,1.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,125,Radius Full (H 28),96.0,84.0,48.0,42.0,48.0,42.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,126,achieved_icon_class,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,127,SplashLogo,524.0,524.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,128,cell_select_frame,66.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,129,trophy3,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,130,phrase_bottom_shadow,192.0,90.0,87.0,44.0,87.0,45.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,131,Sharp,24.0,24.0,12.0,12.0,12.0,12.0,0.5,0.5,100.0,,64
+sharedassets0.assets,132,Badge,60.0,60.0,30.0,0.0,30.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,133,18_0_senior_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,134,03_1_G,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,135,classes_cup,540.0,440.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,136,IQButtonIcon,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,137,13_0_candidate_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,138,daily_unlocked_icon,102.0,102.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,139,question,30.0,45.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,140,Daily Large,288.0,228.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,141,Progress Point,60.0,61.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,142,exit_game_icon,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,143,02_1_H,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,144,12_0_senior_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,145,Bonus Task Completed,216.0,216.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,146,05_1_E,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,147,08_1_B,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,148,lb-mask,12.0,3.0,1.0,1.0,1.0,1.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,149,menu_icon_daily,78.0,78.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,150,shadowTODO_compress,300.0,300.0,150.0,150.0,150.0,150.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,151,Lock small,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,152,expert_pass_icon,168.0,168.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,153,ray,30.0,210.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,154,keyboard_button_M,36.0,36.0,18.0,18.0,18.0,18.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,155,vertical cross,30.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,156,delete_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,157,progressBarEnd,64.0,64.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,158,rounded_16,126.0,126.0,62.0,62.0,62.0,62.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,159,quiz_select_icon,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,160,Daily Large,288.0,228.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,161,17_0_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,162,checkmark_2,57.0,45.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,163,Tail,48.0,24.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,164,trophy1_inactive,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,165,trophy3_inactive,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,166,play_icon,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,167,quiz_progress_faile,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,168,horizontal_triangle,24.0,15.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,169,cell_shadow,90.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,170,Shop,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,171,language_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,172,IQ_BIG_Icon,360.0,360.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,173,Change Task,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,174,trophy2,294.0,252.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,175,Bonus Task Background,327.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,176,Lives,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,177,Hint Sale,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,178,13_1_candidate_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,179,daily_locked_icon,102.0,102.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,180,Progress Point Inner,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,181,12_1_senior_expert,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,182,cell_frame_tutorial,66.0,72.0,33.0,36.0,33.0,36.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,183,Bonus Task,216.0,216.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,184,Daily Time Completed,216.0,216.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,185,06_1_D,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,186,menu_info_icon,54.0,54.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,187,07_1_C,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,188,petal,30.0,12.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,189,Hint,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,190,theme_checkpoint,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,191,FiftyFifty,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,192,Radius 12,96.0,96.0,48.0,48.0,48.0,48.0,0.5,0.5,100.0,,64
+sharedassets0.assets,193,hide_keyboard_icon,57.0,58.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,194,double_circle,186.0,186.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,195,close_button_icon,57.0,58.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,196,Gift,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,197,personal,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,198,00_1_J,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,199,close_button,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,200,14_1_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,201,NegativeRounding,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,202,rounded_30,132.0,132.0,66.0,66.0,66.0,66.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,203,circle,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,204,vibro_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,205,solved_words_icon,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,206,font_size_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,207,shop_icon,75.0,75.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,208,15_1_senior_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,209,home,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,210,terms,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,211,Coin,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,212,14_0_master,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,213,16_0_candidate_magister,200.0,200.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,214,MenuBaseBackground,108.0,108.0,54.0,54.0,54.0,54.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,215,Radius 12 Blur 10,156.0,156.0,78.0,78.0,78.0,78.0,0.5,0.5,100.0,,64
+sharedassets0.assets,216,cell_circle_shadow,66.0,66.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,217,Button Small,96.0,84.0,48.0,0.0,48.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,218,start_game_icon,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,219,contact_support_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,220,Checkmark,72.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,221,BackButtonIcon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,222,IQ,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,223,classes_back_icon,72.0,72.0,24.0,18.0,24.0,25.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,224,Button Small Secondary,96.0,84.0,48.0,0.0,48.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,225,shadow_rounded_5,96.0,96.0,44.0,44.0,44.0,44.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,226,hint_icon,48.0,66.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,227,scroll_handle,15.0,21.0,0.0,8.0,0.0,8.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,228,Play,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,229,Hint_d,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,230,back_button_icon,30.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,231,quiz_error_icon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,232,01_1_I,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,233,quiz_done_correct_icon,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,234,HomeButtonIcon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,235,classes_progress_icon,36.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Classes,64
+sharedassets0.assets,236,Daily Small,216.0,168.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,237,restart_icon,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,238,ad_icon,75.0,51.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,239,Radius 12 (1 pt),96.0,96.0,48.0,48.0,48.0,48.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,240,Coins,240.0,240.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,241,education,180.0,160.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,242,cell_frame,66.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,243,Timer,48.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+sharedassets0.assets,244,star_icon_1,2.0,14.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,245,circle_r40_0,54.0,54.0,27.0,27.0,27.0,27.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,246,quiz_border,192.0,192.0,96.0,96.0,96.0,96.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,247,bonus_hints_icon_0,126.0,126.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,248,border_r40_w1_0,54.0,54.0,27.0,27.0,27.0,27.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,249,Border_r48_w3-1_0,144.0,144.0,72.0,0.0,72.0,72.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,250,star_icon_0,64.0,64.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,251,rounded_8_0,84.0,84.0,42.0,42.0,42.0,42.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,252,find_icon_0,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,253,expert_pass_icon_button_0,60.0,56.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,254,cup_expert_pass_icon_0,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,255,icon Play (2)_0,338.0,376.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,256,bonus_hints_menu_icon_0,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,257,daily_quests_hat_0,120.0,120.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,DailyQuest,64
+sharedassets0.assets,258,Medal_Silver_0,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,259,quiz_card,192.0,192.0,96.0,96.0,96.0,96.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,260,shop_vertical_cross_0,60.0,60.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,261,Radius_Full_h32_0,96.0,96.0,48.0,48.0,48.0,48.0,0.5,0.5,100.0,MainAtlas,64
+sharedassets0.assets,262,Circle_r48_0,144.0,144.0,72.0,72.0,72.0,72.0,0.5,0.5,100.0,MainAtlas,64
+resources.assets,146,Rectangle 19956914 (2)_0,266.0,60.0,15.0,0.0,35.0,0.0,0.5,0.5,100.0,,64
+resources.assets,147,UISprite,16.0,16.0,5.0,5.0,5.0,5.0,0.5,0.5,100.0,,64
+resources.assets,148,Background,16.0,16.0,5.0,5.0,5.0,5.0,0.5,0.5,100.0,,64
+resources.assets,149,UIMask,16.0,16.0,5.0,5.0,5.0,5.0,0.5,0.5,100.0,,64
+resources.assets,150,Circle,132.0,132.0,66.0,66.0,66.0,66.0,0.5,0.5,100.0,,64
+resources.assets,151,Btn 58_3x,240.0,240.0,120.0,120.0,120.0,120.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,152,map,421.0,271.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Atlas2,64
+resources.assets,153,Button Shadow,168.0,96.0,84.0,0.0,84.0,0.0,0.5,0.5,100.0,,64
+resources.assets,154,Bank Background,108.0,96.0,54.0,0.0,54.0,0.0,0.5,0.5,100.0,,64
+resources.assets,155,Ellipse 180,102.0,102.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,156,scroll_shadow,4.0,128.0,2.0,0.0,2.0,0.0,0.5,0.5,100.0,,64
+resources.assets,157,Loading Big,144.0,136.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,158,medal,210.0,210.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,159,Life,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,160,Radius 12 (1 pt),96.0,96.0,48.0,48.0,48.0,48.0,0.5,0.5,100.0,,64
+resources.assets,161,Coin,84.0,84.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,162,cross,34.0,34.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,163,play,39.0,39.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,164,Btn 58 shadow_3x,240.0,240.0,120.0,120.0,120.0,120.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,165,Rectangle 2068,120.0,120.0,60.0,60.0,60.0,60.0,0.5,0.5,100.0,,64
+resources.assets,166,timer,201.0,210.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,167,timer_small,34.0,42.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,168,Radius Full (H 36),120.0,108.0,60.0,54.0,60.0,54.0,0.5,0.5,100.0,,64
+resources.assets,169,Radius 10,84.0,84.0,42.0,42.0,42.0,42.0,0.5,0.5,100.0,,64
+resources.assets,170,Radius 16,144.0,144.0,72.0,72.0,72.0,72.0,0.5,0.5,100.0,,64
+resources.assets,171,Radius 6,48.0,48.0,24.0,24.0,24.0,24.0,0.5,0.5,100.0,,64
+resources.assets,172,pixel,4.0,4.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,173,Radius Full (H 14),48.0,42.0,24.0,21.0,24.0,21.0,0.5,0.5,100.0,,64
+resources.assets,174,noads,156.0,114.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,175,circle_22_x3,66.0,66.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,176,Radius 16 (1 pt),144.0,144.0,72.0,72.0,72.0,72.0,0.5,0.5,100.0,,64
+resources.assets,177,border_map,228.0,228.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Atlas2,64
+resources.assets,178,Ray,156.0,588.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,179,Toggle,72.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,180,circle_r16,90.0,90.0,45.0,45.0,45.0,45.0,0.5,0.5,100.0,,64
+resources.assets,181,coin,45.0,46.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,182,Rectangle_1,4.0,4.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,183,logo,294.0,294.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,184,star,51.0,45.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,185,Round Button Background,108.0,108.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,186,TutorShadow,96.0,96.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,187,Rectangle,4.0,4.0,2.0,2.0,2.0,2.0,0.5,0.5,100.0,,64
+resources.assets,188,Rate Us,540.0,540.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,189,button,174.0,174.0,87.0,0.0,87.0,0.0,0.5,0.5,100.0,,64
+resources.assets,190,AD,108.0,72.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,191,Radius 20,180.0,180.0,90.0,90.0,90.0,90.0,0.5,0.5,100.0,,64
+resources.assets,192,like 1,264.0,264.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,193,circle_r20,66.0,66.0,33.0,33.0,33.0,33.0,0.5,0.5,100.0,,64
+resources.assets,194,circle_6,8.0,8.0,4.0,4.0,4.0,4.0,0.5,0.5,100.0,Cross Promo Atlas,64
+resources.assets,195,Unlim,60.0,48.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,196,tutorial_hand,180.0,156.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,197,daily_unlock_icon,480.0,492.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,198,image,186.0,186.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,199,Toggle Bg,90.0,90.0,45.0,0.0,45.0,0.0,0.5,0.5,100.0,,64
+resources.assets,200,Add Token Button,36.0,36.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64
+resources.assets,201,Rectangle 19956914 (3)_0,217.0,60.0,15.0,0.0,28.0,0.0,0.5,0.5,100.0,,64
+resources.assets,202,bg_game_0,701.0,224.0,0.0,0.0,0.0,0.0,0.5,0.5,100.0,,64

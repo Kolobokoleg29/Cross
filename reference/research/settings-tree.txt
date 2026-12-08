@@ -1,0 +1,208 @@
+SettingsWindow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+  <Canvas> <GraphicRaycaster> <SettingsWindow>
+  Safe Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <SafeAreaResizer>
+    Banner Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <BannerAreaResizer>
+      Content [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+        <VerticalLayoutGroup> <ContentSizeFitter> <CanvasGroup>
+        Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 400.0) pos=(0.0, -200.0)
+          <Image sprite=Rectangle 2068 color=(0.949, 0.973, 1.0, 1.0)> <LayoutElement>
+        CloseButtonForPopup [active=True] anchor=(1.0, 1.0)-(1.0, 1.0) pivot=(1.0, 1.0) size=(150.0, 150.0) pos=(-48.0, 42.0)
+          <LayoutElement> <ButtonWithScaled> <ButtonClickAudioTrigger>
+          Viewport [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(100.0, 100.0) pos=(0.0, 0.0)
+            <NonDrawingGraphic>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 0.6)>
+          Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=circle126_main color=(1.0, 1.0, 1.0, 1.0)>
+          Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-98.0, -98.0) pos=(0.0, 0.0)
+            <Image sprite=close_button_icon color=(0.533, 0.631, 0.769, 1.0)>
+        Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <TextMeshProUGUI text='settings_title'> <LocalizationText key='settings_title'>
+        Space (4) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        BackButtonsPanel [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 0.0) pos=(562.5, -201.7)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+          RestartLevelButton [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 168.0) pos=(514.5, -84.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=restart_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='settings_restart'> <LocalizationText key='settings_restart'>
+          Line [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.0) size=(1188.0, 3.0) pos=(594.0, -3.0)
+            <LayoutElement>
+            Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.941, 0.941, 0.941, 1.0)>
+          BackToMenuButton [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 168.0) pos=(514.5, -252.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=home color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='settings_home'> <LocalizationText key='settings_home'>
+        Space (3) [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1188.0, 40.0) pos=(642.0, -197.7)
+          <LayoutElement>
+        SoundsPanel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+          Sounds Panel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement>
+            Viewport [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon Wrapper [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=Ellipse 180 color=(0.949, 0.953, 0.965, 1.0)>
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=sound_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-342.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='Sounds'> <LocalizationText key='settings_sound'>
+            Toggle [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(144.0, 90.0) pos=(-48.0, 0.0)
+              <Toggle> <SwitchToggle> <Animator> <CanvasGroup> <ToggleClickAudioTrigger>
+              Viewport [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(180.0, 100.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Toggle [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(144.0, 90.0) pos=(0.0, 0.0)
+                <Animator>
+                Background [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 90.0) pos=(0.0, 0.0)
+                  <Image sprite=Toggle Bg color=(0.31, 0.561, 0.851, 1.0)>
+                Knob [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(72.0, 72.0) pos=(9.0, 0.0)
+                  <Image sprite=Toggle color=(1.0, 1.0, 1.0, 1.0)>
+          Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement>
+            Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.949, 0.953, 0.965, 1.0)>
+          Vibration Panel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement>
+            Viewport [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon Wrapper [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=Ellipse 180 color=(0.949, 0.953, 0.965, 1.0)>
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=vibro_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-342.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='Vibration'> <LocalizationText key='settings_vibro'>
+            Toggle [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(144.0, 90.0) pos=(-48.0, 0.0)
+              <Toggle> <SwitchToggle> <Animator> <CanvasGroup> <ToggleClickAudioTrigger>
+              Viewport [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(180.0, 100.0) pos=(0.0, 0.0)
+                <NonDrawingGraphic>
+              Toggle [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(144.0, 90.0) pos=(0.0, 0.0)
+                <Animator>
+                Background [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.5) size=(0.0, 90.0) pos=(0.0, 0.0)
+                  <Image sprite=Toggle Bg color=(0.859, 0.859, 0.859, 1.0)>
+                Knob [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(72.0, 72.0) pos=(9.0, 0.0)
+                  <Image sprite=Toggle color=(1.0, 1.0, 1.0, 1.0)>
+        Space (2) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        LanguagePanel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          Image [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+          FontSizeButton [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 168.0) pos=(514.5, -84.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=font_size_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='font_size_title'> <LocalizationText key='font_size_title'>
+            Line [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+                <Image color=(0.949, 0.953, 0.965, 1.0)>
+            FontSize [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(264.4, 50.0) pos=(-48.0, 0.0)
+              <TextMeshProUGUI text='Small'>
+          ChangeKeyboardTypeButton [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 168.0) pos=(514.5, -252.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=keyboard_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='keyboard'> <LocalizationText key='keyboard'>
+            Line [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+                <Image color=(0.949, 0.953, 0.965, 1.0)>
+            KeyboardType [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(264.4, 50.0) pos=(-48.0, 0.0)
+              <TextMeshProUGUI text='QWERTY'>
+          ChangeLanguageButton [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=language_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='language'> <LocalizationText key='language'>
+        Space (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <LayoutElement>
+        CommonPanel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          <VerticalLayoutGroup>
+          Shadow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(180.0, 130.0) pos=(0.0, -25.0)
+            <Image sprite=shadowTODO_compress color=(0.0, 0.0, 0.0, 0.082)> <LayoutElement>
+          Image [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+          Shop Button [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=circle126_main color=(1.0, 0.663, 0.349, 1.0)>
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-40.0, -40.0) pos=(0.0, 4.0)
+                <Image sprite=shop_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='shop'> <LocalizationText key='shop'>
+          Line [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement>
+            Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.949, 0.953, 0.965, 1.0)>
+          Restore Button [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1029.0, 168.0) pos=(514.5, -255.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=resore_purchases_icon color=(0.949, 0.953, 0.965, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='settings_restore'> <LocalizationText key='settings_restore'>
+            Line (1) [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.0) size=(1029.0, 3.0) pos=(514.5, -171.0)
+              <LayoutElement>
+              Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+                <Image color=(0.949, 0.953, 0.965, 1.0)>
+          Privacy Button [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=privacy color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='settings_privacy'> <LocalizationText key='settings_privacy'>
+          Line (2) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement>
+            Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.949, 0.953, 0.965, 1.0)>
+          Support Button [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <LayoutElement> <ButtonWithMultipleGraphics> <CanvasGroup>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Icon [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 1.0) size=(96.0, 96.0) pos=(48.0, -33.0)
+              <Image sprite=contact_support_icon color=(1.0, 1.0, 1.0, 1.0)>
+            Text (TMP) [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.0, 0.5) size=(-240.0, 100.0) pos=(192.0, 0.0)
+              <TextMeshProUGUI text='settings_support'> <LocalizationText key='settings_support'>
+          Line (3) [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.0) size=(1029.0, 3.0) pos=(514.5, -474.0)
+            <LayoutElement>
+            Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-96.0, 0.0) pos=(0.0, 0.0)
+              <Image color=(0.949, 0.953, 0.965, 1.0)>
+        BannerLine [active=True] anchor=(0.0, 0.0)-(1.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 3.0) pos=(0.0, 0.0)
+          <Image color=(0.847, 0.89, 0.949, 1.0)> <LayoutElement>
+
+---

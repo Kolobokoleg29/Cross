@@ -1,0 +1,34 @@
+domain,reference_evidence,reference_convention,our_contract,mapping_status,notes
+root,No production schema available,Unknown,`schemaVersion: 1`,proposed,Our explicit content contract version; not a Crostic field
+tutorial,`reference/apk/tutorial-content-ru.json` root `quote` string,"Одна строка цитаты; в fixture lowercase",`quoteCells[]` with symbol/fixed/line,inferred,"Runtime symbol codes and line breaks are not present in source; accepted tutorial reconstruction only"
+tutorial,same `questions[]` array,"Ordered flat array of 4 objects",`answers[]` array order,inferred,"Order is preserved semantically; stable answer IDs are ours"
+tutorial,same `questions[].clue` string,Russian clue text,`answers[].clue`,observed,Direct semantic mapping
+tutorial,same `questions[].answer` string,Russian answer lowercase in source,`answers[].answer`,observed,"Our normalizer uppercases; validator remains authoritative"
+tutorial,same `completion` string,Completion message,`completionText`; tutorial `fact.text`,inferred,Duplicating into fact is our presentation decision
+tutorial,same `trailing` array with numeric key,Unknown payload,No runtime field,unknown,"Quarantined; do not import"
+tutorial,No root id field,Absent,`puzzles[].id="tutorial_ru"`,proposed,Project stable ID
+tutorial,No per-puzzle schema version,Absent,`puzzles[].schemaVersion=1`,proposed,Project contract version
+tutorial,No topic fields,Absent,`topicId="tutorial"`; `topicTitle="Обучение"`,proposed,Project grouping metadata
+tutorial,No title field,Absent,`puzzles[].title`,proposed,Project-authored label
+tutorial,No order field,Absent,`puzzles[].order=0`,proposed,Project campaign order; frozen
+tutorial,No devOnly field,Absent,`puzzles[].devOnly=false`,proposed,Project development routing flag
+tutorial,Fixture path itself,Local RU tutorial source,`puzzles[].source`,observed,Source pointer only; not proof of production schema
+tutorial,No mode/type fields,Absent,`mode="definition"`; `answers[].type="definition"`,proposed,Default for this fixture; not proof all levels use this mode
+tutorial,No answer id field,Absent,`answers[].id=q1…q4`,proposed,Stable project IDs
+tutorial,No symbol map,Absent,`answers[].symbols[]`,proposed,Built by our content pipeline/validator
+tutorial,No locks,Absent,`answers[].locks[{letterIndex,kind}]`,proposed,No locks inferred from missing field
+tutorial,No compose groups,Absent,`answers[].composeGroups[]`,proposed,Only compose modes; accepted validator requires exact multiset
+tutorial,No quote cell records,Absent,`quoteCells[{symbol,line}]` or `{fixed,line}`,proposed,Explicit mapping authored/reconstructed by our pipeline
+tutorial,No fact title/source,Absent,`fact.title/source`,proposed,Project-authored metadata
+tutorial,No rewards,Absent,`reward.coins`,proposed,Accepted campaign economy; never infer from video
+tutorial,No lives field,Absent,`livesMode="off"`,proposed,T-211 remains out of scope
+tutorial,Quote string and answer data,Semantic text only,`completionText`,inferred,Tutorial completion text is authored in our pack
+localization,`reference/apk/localization-ru.json`,851 semantic key/value strings,Selected Russian UI labels only,inferred,"No wholesale runtime import; placeholders `{0}/{1}` need safe formatting"
+ui,Unity RectTransform export,`anchorMin/anchorMax/pivot/sizeDelta` and layout groups,Phaser logical layout/anchors,observed,Reference composition only; values measured in R3/R4
+ui,TextMeshPro export,`font_size/color/align_flags/auto_size`,Phaser text styles,observed,Font family and exact rasterization unknown
+assets,Sprite export,`border/pivot/pixelsPerUnit/atlas`,Our original asset manifest and anchors,observed,Construction evidence; not a license to copy pixels
+assets,Spine `.atlas` TextAssets,`size/bounds/offsets/rotate`,No gameplay data mapping,observed,Animation asset metadata only
+code,IL2CPP class/type names,`QuestionData`, `LevelData`, `PersistLevel` etc.,No direct runtime schema mapping,unknown,Names do not reveal fields/method bodies/production CSV
+code,MonoBehaviour/type-tree export,Serialized UI/component fields only,No direct gameplay-data mapping,unknown,Not editable Unity scenes and not C# bodies
+production_levels,No production CSV or catalog,Unavailable,13 project-authored/validated puzzles,unknown,Do not infer missing production data
+server,No captured production DTO/backend project,Unavailable,Local-first services,unknown,No server imitation or external runtime endpoint

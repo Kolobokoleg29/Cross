@@ -1,0 +1,698 @@
+[
+  {
+    "spec": {
+      "name": "360x640",
+      "width": 360,
+      "height": 640,
+      "dpr": 1
+    },
+    "scene": "Home",
+    "zones": [
+      {
+        "name": "home-settings",
+        "bounds": {
+          "type": 5,
+          "x": 510,
+          "y": 16,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-daily",
+        "bounds": {
+          "type": 5,
+          "x": 31,
+          "y": 324.5,
+          "width": 168,
+          "height": 75
+        }
+      },
+      {
+        "name": "home-stats",
+        "bounds": {
+          "type": 5,
+          "x": 221,
+          "y": 324.5,
+          "width": 168,
+          "height": 75
+        }
+      },
+      {
+        "name": "home-shop",
+        "bounds": {
+          "type": 5,
+          "x": 411,
+          "y": 324.5,
+          "width": 168,
+          "height": 75
+        }
+      },
+      {
+        "name": "home-primary",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 968,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:tutorial_ru",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 412,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:nature-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 494,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:history-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 576,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:science-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 658,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:science-definition-02",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 740,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-prev",
+        "bounds": {
+          "type": 5,
+          "x": 186,
+          "y": 842,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-next",
+        "bounds": {
+          "type": 5,
+          "x": 348,
+          "y": 842,
+          "width": 76,
+          "height": 76
+        }
+      }
+    ],
+    "errors": [],
+    "canvas": {
+      "rect": {
+        "x": 0,
+        "y": 0.125,
+        "width": 360,
+        "height": 639.734375,
+        "top": 0.125,
+        "right": 360,
+        "bottom": 639.859375,
+        "left": 0
+      },
+      "logical": [
+        610,
+        1084
+      ]
+    }
+  },
+  {
+    "spec": {
+      "name": "360x640",
+      "width": 360,
+      "height": 640,
+      "dpr": 1
+    },
+    "scene": "CrosswordHomeScene",
+    "errors": [],
+    "start": "home-settings",
+    "file": "next-after-primary-360x640.png"
+  },
+  {
+    "spec": {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "scene": "Home",
+    "zones": [
+      {
+        "name": "home-settings",
+        "bounds": {
+          "type": 5,
+          "x": 510,
+          "y": 16,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-daily",
+        "bounds": {
+          "type": 5,
+          "x": 31,
+          "y": 324.5,
+          "width": 168,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-stats",
+        "bounds": {
+          "type": 5,
+          "x": 221,
+          "y": 324.5,
+          "width": 168,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-shop",
+        "bounds": {
+          "type": 5,
+          "x": 411,
+          "y": 324.5,
+          "width": 168,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-primary",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 1204,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:tutorial_ru",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 405.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:nature-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 480.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:history-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 555.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:science-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 630.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:science-definition-02",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 705.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:nature-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 780.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:culture-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 855.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:history-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 930.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-level:nature-antonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 1005.5,
+          "width": 550,
+          "height": 69
+        }
+      },
+      {
+        "name": "home-page-prev",
+        "bounds": {
+          "type": 5,
+          "x": 186,
+          "y": 1097,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-next",
+        "bounds": {
+          "type": 5,
+          "x": 348,
+          "y": 1097,
+          "width": 76,
+          "height": 76
+        }
+      }
+    ],
+    "errors": [],
+    "canvas": {
+      "rect": {
+        "x": 0,
+        "y": 0.03125,
+        "width": 390,
+        "height": 843.921875,
+        "top": 0.03125,
+        "right": 390,
+        "bottom": 843.953125,
+        "left": 0
+      },
+      "logical": [
+        610,
+        1320
+      ]
+    }
+  },
+  {
+    "spec": {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "scene": "CrosswordHomeScene",
+    "errors": [],
+    "start": "home-settings",
+    "file": "next-after-primary-390x844.png"
+  },
+  {
+    "spec": {
+      "name": "430x932",
+      "width": 430,
+      "height": 932,
+      "dpr": 1
+    },
+    "scene": "Home",
+    "zones": [
+      {
+        "name": "home-settings",
+        "bounds": {
+          "type": 5,
+          "x": 510,
+          "y": 16,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-daily",
+        "bounds": {
+          "type": 5,
+          "x": 31,
+          "y": 324.5,
+          "width": 168,
+          "height": 63
+        }
+      },
+      {
+        "name": "home-stats",
+        "bounds": {
+          "type": 5,
+          "x": 221,
+          "y": 324.5,
+          "width": 168,
+          "height": 63
+        }
+      },
+      {
+        "name": "home-shop",
+        "bounds": {
+          "type": 5,
+          "x": 411,
+          "y": 324.5,
+          "width": 168,
+          "height": 63
+        }
+      },
+      {
+        "name": "home-primary",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 1206,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:tutorial_ru",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 400,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:nature-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 474,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:history-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 548,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:science-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 622,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:science-definition-02",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 696,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:nature-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 770,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:culture-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 844,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:history-synonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 918,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-level:nature-antonym-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 992,
+          "width": 550,
+          "height": 68
+        }
+      },
+      {
+        "name": "home-page-prev",
+        "bounds": {
+          "type": 5,
+          "x": 186,
+          "y": 1082,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-next",
+        "bounds": {
+          "type": 5,
+          "x": 348,
+          "y": 1082,
+          "width": 76,
+          "height": 76
+        }
+      }
+    ],
+    "errors": [],
+    "canvas": {
+      "rect": {
+        "x": 0,
+        "y": 0.046875,
+        "width": 430,
+        "height": 931.890625,
+        "top": 0.046875,
+        "right": 430,
+        "bottom": 931.9375,
+        "left": 0
+      },
+      "logical": [
+        610,
+        1322
+      ]
+    }
+  },
+  {
+    "spec": {
+      "name": "desktop-1440x1000",
+      "width": 1440,
+      "height": 1000,
+      "dpr": 1
+    },
+    "scene": "Home",
+    "zones": [
+      {
+        "name": "home-settings",
+        "bounds": {
+          "type": 5,
+          "x": 510,
+          "y": 16,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-daily",
+        "bounds": {
+          "type": 5,
+          "x": 31,
+          "y": 324,
+          "width": 168,
+          "height": 48
+        }
+      },
+      {
+        "name": "home-stats",
+        "bounds": {
+          "type": 5,
+          "x": 221,
+          "y": 324,
+          "width": 168,
+          "height": 48
+        }
+      },
+      {
+        "name": "home-shop",
+        "bounds": {
+          "type": 5,
+          "x": 411,
+          "y": 324,
+          "width": 168,
+          "height": 48
+        }
+      },
+      {
+        "name": "home-primary",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 968,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:tutorial_ru",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 384,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:nature-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 466,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:history-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 548,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:science-definition-01",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 630,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-level:science-definition-02",
+        "bounds": {
+          "type": 5,
+          "x": 30,
+          "y": 712,
+          "width": 550,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-prev",
+        "bounds": {
+          "type": 5,
+          "x": 186,
+          "y": 814,
+          "width": 76,
+          "height": 76
+        }
+      },
+      {
+        "name": "home-page-next",
+        "bounds": {
+          "type": 5,
+          "x": 348,
+          "y": 814,
+          "width": 76,
+          "height": 76
+        }
+      }
+    ],
+    "errors": [],
+    "canvas": {
+      "rect": {
+        "x": 438,
+        "y": 0,
+        "width": 562.71875,
+        "height": 1000,
+        "top": 0,
+        "right": 1000.71875,
+        "bottom": 1000,
+        "left": 438
+      },
+      "logical": [
+        610,
+        1084
+      ]
+    }
+  }
+]

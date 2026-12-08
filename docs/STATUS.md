@@ -6,6 +6,10 @@
 
 Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**. **T-210 daily/statistics/shop/rewarded economy принят (R-030)**; T-211 остаётся в backlog до отдельного назначения.
 
+**Новый этап 08.12.2026 — подготовка bounded polish:** решения владельца, обязательные R1–R9 reference-артефакты и критерии закрытого Web-теста зафиксированы в `docs/polish/REFERENCE_STUDY_PLAN.md` и `docs/polish/ACCEPTANCE.md`. Сейчас разрешены только анализ Crostic и формирование backlog; gameplay-код, контент и runtime-ассеты не меняются. Название: «Кейворд: кроссворды и цитаты»; VK/OK параллельно; 13 пазлов на закрытый тест, 30 на публичный релиз; платформенная аналитика; mobile-first. Live cabinets/real-device QA/legal approval остаются внешними `BLOCKED/UNVERIFIED`.
+
+**Research/plan stage завершён 08.12.2026:** R1–R9 заполнены, `POLISH_BACKLOG.md` содержит 10 bounded задач; controller-style validation `203/203 PASS` (`docs/polish/evidence/reference-plan-review.json`). Выявлены P0 readability/hit-area/brand/provenance/analytics gaps и P1 Home/long-content gaps. Это не разрешение на реализацию: gameplay остаётся заморожен, extracted PNG/atlas caches не добавляются в Git. Следующий шаг — отдельный owner/controller-approved implementation batch.
+
 ### Факты, изменившие план
 
 - Референс: `com.severex.cross.word.puzzle.logic`, versionCode `75046`, Unity; XAPK прошёл `unzip -t`.

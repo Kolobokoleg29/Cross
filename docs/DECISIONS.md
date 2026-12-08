@@ -64,3 +64,19 @@
 - **Review:** worker commit `a844d10508dcba02265575070bec18b58e5af6d2` проходит tests/builds и базовые Chromium Home/Game/Back сценарии, но top-level Phaser `resolution` не меняет canvas backing store.
 - **Решение:** `changes_requested` (R-007). На DPR2 фактический canvas остаётся 610×1356; диагностика `resolution: 2` не доказывает high-DPI. T-203+ не начинать.
 - **Исправление:** worker продолжает от текущего T-202 HEAD обычным fix commit, без force-push; реализует реальный high-DPI backing store и DPR2 runtime regression evidence. После accepted контролёр отдельно интегрирует T-202.
+
+## 08.12.2026 — Рамки подготовки polish после M-CROSS-1
+
+- **VK/OK:** подготовка идёт параллельно; live-service доступ пока отсутствует.
+- **Контент:** 13 пазлов для закрытого теста, 30 — для публичного релиза.
+- **Ассеты:** extracted runtime-ассеты будут заменены на собственные/лицензированные; reference evidence не является runtime allowlist.
+- **Монетизация:** разрешены rewarded, interstitial и banner; это не отменяет подтверждение rewarded callback и не разрешает fake ads/live-success.
+- **Первый проход:** только core gameplay и меню. Gameplay заморожен на принятом publishable vertical slice.
+- **Аналитика:** штатная аналитика VK/OK и единый безопасный каталог событий; без сторонней SDK и персональных данных.
+- **Название:** «Кейворд: кроссворды и цитаты»; короткое «Кейворд» для тесных экранов.
+- **Исходники:** доступны APK, видео и уже извлечённые ресурсы/данные; отдельного исходного C#/Unity-проекта и production CSV нет.
+- **Устройства:** mobile-first Android/iOS, портрет 360×640–430×932 CSS px, актуальные Chrome/Safari; desktop smoke.
+- **Приёмка:** первый проход принимается по критериям закрытого Web-теста, без pixel-perfect.
+- **Порядок:** сначала заполнить R1–R9 и сформировать bounded backlog, затем отдельно согласовать реализацию. План: `docs/polish/REFERENCE_STUDY_PLAN.md`; критерии: `docs/polish/ACCEPTANCE.md`.
+- **Статус:** принято; reference-анализ разрешён, реализация polish пока не разрешена.
+- **Результат research/plan 08.12.2026:** R1–R9, gap analysis и bounded backlog подготовлены; controller-style validation `203/203 PASS`. Ревью: `docs/polish/reference/reference-plan-review.md`. Runtime/gameplay/content/assets не изменены; extracted PNG/atlas caches исключены из Git. Для реализации требуется отдельное назначение.

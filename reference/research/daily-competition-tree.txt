@@ -1,0 +1,350 @@
+DailyCompetitionWindow [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+  <CanvasGroup> <Canvas> <GraphicRaycaster> <DailyCompetitionWindow> <DailyCompetitionWindowAnimator>
+  ColoredBackground [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <AspectRatioFitter>
+    Bg (1) [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <Image sprite=Bg(Pic) color=(1.0, 1.0, 1.0, 1.0)>
+    ColorImage [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <Image color=(0.812, 0.906, 1.0, 0.302)> <Gradient>
+  Content [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+    <CanvasGroup>
+    Safe Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+      <SafeAreaResizer>
+      Banner Area [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+        <BannerAreaResizer>
+        TopPanel [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 132.0) pos=(0.0, 0.0)
+          <LayoutElement>
+          MainTopPanel [active=True] anchor=(0.0, 1.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, 132.0) pos=(0.0, 0.0)
+            <CanvasGroup> <MainTopPanel>
+            Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <HorizontalLayoutGroup>
+              Left [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+                BackButton [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(108.0, 108.0) pos=(0.0, 0.0)
+                  <Button> <ButtonClickAudioTrigger> <ButtonPressAnimation> <CanvasGroup>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0)>
+                  Icon [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(72.0, 72.0) pos=(0.0, 0.0)
+                    <Image sprite=BackButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+                NoAdsButton [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(108.0, 108.0) pos=(0.0, 0.0)
+                  <Button> <ButtonClickAudioTrigger> <ButtonPressAnimation> <CanvasGroup>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=AdsButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+                  Icon [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(72.0, 72.0) pos=(0.0, 0.0)
+                    <Image sprite=BackButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+              Center [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <HorizontalLayoutGroup>
+                CurrencyLeadearboadPanel [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Button> <HorizontalLayoutGroup> <LayoutElement> <CanvasGroup> <PlaceLeaderboardPanel>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <LayoutElement> <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=Radius_Full_h32_0 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+                  Token [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 84.0) pos=(0.0, 0.0)
+                    <Image sprite=Medal_Bronze_0 color=(1.0, 1.0, 1.0, 1.0)> <CanvasGroup>
+                  Value [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 1.0) size=(0.0, 60.0) pos=(0.0, 0.0)
+                    <TextMeshProUGUI text='0'> <LayoutElement>
+                CoinsPanel [active=True] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 96.0) pos=(478.5, -48.0)
+                  <Button> <HorizontalLayoutGroup> <ContentSizeFitter> <LayoutElement> <CanvasGroup> <CoinsPanelShopHandler> <ButtonClickAudioTrigger>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <LayoutElement> <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+                  Token [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 84.0) pos=(0.0, 0.0)
+                    <Image sprite=Coin color=(1.0, 1.0, 1.0, 1.0)>
+                    Add(Disabled from 7.4) [active=False] anchor=(1.0, 0.0)-(1.0, 0.0) pivot=(1.0, 0.0) size=(36.0, 36.0) pos=(6.0, 0.0)
+                      <Image sprite=Add Token Button_0 color=(1.0, 1.0, 1.0, 1.0)>
+                  Value [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 1.0) size=(0.0, 60.0) pos=(0.0, 0.0)
+                    <TextMeshProUGUI text='50'> <LayoutElement>
+                StatisticButton [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Button> <ButtonClickAudioTrigger> <ButtonPressAnimation> <CanvasGroup> <LayoutElement>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0)>
+                  Icon [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(-12.0, -12.0) pos=(0.0, 0.0)
+                    <Image sprite=StatisticButtonIcon color=(1.0, 1.0, 1.0, 1.0)>
+              Rigth [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement>
+                SettingsButton [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(108.0, 108.0) pos=(0.0, 0.0)
+                  <Button> <ButtonClickAudioTrigger> <ButtonPressAnimation> <CanvasGroup>
+                  Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <NonDrawingGraphic>
+                  Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=MenuBaseBackground color=(1.0, 1.0, 1.0, 1.0)>
+                  Icon [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(72.0, 72.0) pos=(0.0, 0.0)
+                    <Image sprite=SettingsButtonIcon color=(0.294, 0.396, 0.518, 1.0)>
+        ContentContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 1.0) size=(0.0, -168.0) pos=(0.0, -168.0)
+          <VerticalLayoutGroup>
+          ThemesBlock [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <VerticalLayoutGroup> <LayoutElement>
+            Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+            TitleContainer [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <LayoutElement>
+              TitleBacground [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(0.0, 72.0) pos=(0.0, 0.0)
+                <Image sprite=circle126_main color=(0.51, 0.635, 0.784, 1.0)> <HorizontalLayoutGroup> <ContentSizeFitter>
+                Text [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <TextMeshProUGUI text='challenge_of_the_day'>
+            LayoutOffsetForTitle [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.5, 0.5) size=(1468.0, 144.0) pos=(734.0, -216.0)
+              <LayoutElement>
+            ThemeContainer [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <VerticalLayoutGroup>
+              DailyCompetitionThemeBlock 1 [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <DailyCompetitionTheme> <LayoutElement> <HorizontalLayoutGroup> <DailyCompetitionThemeAnimator> <DailyCompetitionThemeAppearance>
+                Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0)> <LayoutElement>
+                Frame [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=Radius 12 (1 pt) color=(0.835, 0.882, 0.949, 1.0)> <LayoutElement>
+                Left [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  icon [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <RawImage> <AspectRatioFitter>
+                  FlowersAnimation [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(264.0, 264.0) pos=(0.0, 0.0)
+                    <FlowerAnimation>
+                    Petal [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                Center [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  CenterContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.0, 0.5) size=(0.0, -114.0) pos=(0.0, 0.0)
+                    <VerticalLayoutGroup>
+                    NameText [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='Theme Name'> <LayoutElement>
+                    ThemeProgressBarContainer [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 0.5) size=(565.3, 72.0) pos=(0.0, -108.0)
+                      <ThemeProgressBar> <CanvasGroup> <VerticalLayoutGroup> <LayoutElement>
+                Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                Rigth (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <AspectRatioFitter> <ThemeCompetitionRankPointsBlock>
+                    ScoreBlock [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    CompletedScoreBlock [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              DailyCompetitionThemeBlock 1 (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <DailyCompetitionTheme> <LayoutElement> <HorizontalLayoutGroup> <DailyCompetitionThemeAnimator> <DailyCompetitionThemeAppearance>
+                Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0)> <LayoutElement>
+                Frame [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=Radius 12 (1 pt) color=(0.835, 0.882, 0.949, 1.0)> <LayoutElement>
+                Left [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  icon [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <RawImage> <AspectRatioFitter>
+                  FlowersAnimation [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(264.0, 264.0) pos=(0.0, 0.0)
+                    <FlowerAnimation>
+                    Petal [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                Center [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  CenterContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.0, 0.5) size=(0.0, -114.0) pos=(0.0, 0.0)
+                    <VerticalLayoutGroup>
+                    NameText [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='Theme Name'> <LayoutElement>
+                    ThemeProgressBarContainer [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 0.5) size=(565.3, 72.0) pos=(0.0, -108.0)
+                      <ThemeProgressBar> <CanvasGroup> <VerticalLayoutGroup> <LayoutElement>
+                Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                Rigth (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <AspectRatioFitter> <ThemeCompetitionRankPointsBlock>
+                    ScoreBlock [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    CompletedScoreBlock [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              DailyCompetitionThemeBlock 1 (2) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <DailyCompetitionTheme> <LayoutElement> <HorizontalLayoutGroup> <DailyCompetitionThemeAnimator> <DailyCompetitionThemeAppearance>
+                Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0)> <LayoutElement>
+                Frame [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=Radius 12 (1 pt) color=(0.835, 0.882, 0.949, 1.0)> <LayoutElement>
+                Left [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  icon [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <RawImage> <AspectRatioFitter>
+                  FlowersAnimation [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(264.0, 264.0) pos=(0.0, 0.0)
+                    <FlowerAnimation>
+                    Petal [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                Center [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  CenterContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.0, 0.5) size=(0.0, -114.0) pos=(0.0, 0.0)
+                    <VerticalLayoutGroup>
+                    NameText [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='Theme Name'> <LayoutElement>
+                    ThemeProgressBarContainer [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 0.5) size=(565.3, 72.0) pos=(0.0, -108.0)
+                      <ThemeProgressBar> <CanvasGroup> <VerticalLayoutGroup> <LayoutElement>
+                Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                Rigth (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <AspectRatioFitter> <ThemeCompetitionRankPointsBlock>
+                    ScoreBlock [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    CompletedScoreBlock [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              DailyCompetitionThemeBlock 1 (3) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <DailyCompetitionTheme> <LayoutElement> <HorizontalLayoutGroup> <DailyCompetitionThemeAnimator> <DailyCompetitionThemeAppearance>
+                Background [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=rounded_12 color=(0.941, 0.961, 0.988, 1.0)> <LayoutElement>
+                Frame [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <Image sprite=Radius 12 (1 pt) color=(0.835, 0.882, 0.949, 1.0)> <LayoutElement>
+                Left [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  icon [active=False] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <RawImage> <AspectRatioFitter>
+                  FlowersAnimation [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.5, 0.5) size=(264.0, 264.0) pos=(0.0, 0.0)
+                    <FlowerAnimation>
+                    Petal [active=False] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    Petal(Clone) [active=True] anchor=(0.5, 0.5)-(0.5, 0.5) pivot=(0.0, 0.5) size=(48.0, 12.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                Center [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  CenterContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.0, 0.5) size=(0.0, -114.0) pos=(0.0, 0.0)
+                    <VerticalLayoutGroup>
+                    NameText [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUI text='Theme Name'> <LayoutElement>
+                    ThemeProgressBarContainer [active=False] anchor=(0.0, 1.0)-(0.0, 1.0) pivot=(0.0, 0.5) size=(565.3, 72.0) pos=(0.0, -108.0)
+                      <ThemeProgressBar> <CanvasGroup> <VerticalLayoutGroup> <LayoutElement>
+                Space [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                Rigth (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <LayoutElement>
+                  Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <AspectRatioFitter> <ThemeCompetitionRankPointsBlock>
+                    ScoreBlock [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup>
+                    CompletedScoreBlock [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+          DailyGoalsView [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <DailyGoalsView> <HorizontalLayoutGroup>
+            Root [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <CanvasGroup> <VerticalLayoutGroup> <LayoutElement>
+              BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <Image sprite=rounded_16 color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+              Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <Button> <ButtonClickAudioTrigger>
+                Grawing [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <NonDrawingGraphic>
+                Title [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(0.0, 60.0) pos=(12.0, 0.0)
+                  <TextMeshProUGUI text="Today's goals"> <ContentSizeFitter> <LocalizationText key='todays_goals'>
+                  Image [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(0.5, 1.0) size=(54.0, 54.0) pos=(-27.0, 27.0)
+                    <Image sprite=menu_info_icon color=(1.0, 1.0, 1.0, 1.0)>
+                Timers [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(0.0, 60.0) pos=(-12.0, 0.0)
+                  <TextMeshProUGUI text='10h 12m 54s'> <ContentSizeFitter>
+                  Image [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(54.0, 54.0) pos=(0.0, 0.0)
+                    <Image sprite=menu_timer_icon color=(1.0, 1.0, 1.0, 1.0)>
+              Containers [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+                <LayoutElement> <RectMask2D>
+                GoalsContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <DailyGoalsContainer> <HorizontalLayoutGroup> <CanvasGroup>
+                  DailyGoalCounter [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <DailyGoalItem>
+                    Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup> <VerticalLayoutGroup>
+                  DailyGoalCounter (1) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <DailyGoalItem>
+                    Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup> <VerticalLayoutGroup>
+                  DailyGoalCounter (2) [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <DailyGoalItem>
+                    Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup> <VerticalLayoutGroup>
+                  DailyGoalQuiz [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <DailyGoalQuiz>
+                    Container [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <CanvasGroup> <VerticalLayoutGroup>
+                QuizContainer [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                  <CanvasGroup> <DailyGoalsQuizContainer> <Button>
+                  BG [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <Image sprite=rounded_12 color=(1.0, 0.722, 0.0, 1.0)> <LayoutElement>
+                  InfoConatiner [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                    <CanvasGroup> <VerticalLayoutGroup>
+                    Icon [active=True] anchor=(0.0, 0.5)-(0.0, 0.5) pivot=(0.0, 0.5) size=(108.0, 96.0) pos=(48.0, 0.0)
+                      <Image sprite=education color=(1.0, 1.0, 1.0, 1.0)> <LayoutElement>
+                    Title [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 1.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUIWithAnimation> <LocalizationText key='quize_title'>
+                    Description [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.0, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <TextMeshProUGUIWithAnimation> <LocalizationText key='quize_subtitle'>
+                  PlayQuiz [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(0.0, 84.0) pos=(-30.0, 0.0)
+                    <HorizontalLayoutGroup> <ContentSizeFitter>
+                    Container [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+                      <HorizontalLayoutGroup>
+          Start Button [active=True] anchor=(0.0, 0.0)-(0.0, 0.0) pivot=(0.5, 0.0) size=(0.0, 0.0) pos=(0.0, 0.0)
+            <CanvasGroup> <Button> <LayoutElement>
+            Viewport [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <NonDrawingGraphic>
+            Shadow [active=False] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(132.0, 132.0) pos=(0.0, -12.1)
+              <Image sprite=shadowTODO_compress color=(0.282, 0.584, 0.82, 0.737)>
+            Bg [active=True] anchor=(0.0, 0.0)-(1.0, 1.0) pivot=(0.5, 0.5) size=(0.0, 0.0) pos=(0.0, 0.0)
+              <Image sprite=rounded_16 color=(0.31, 0.561, 0.851, 1.0)>
+            Title [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 0.0) size=(-96.0, 66.0) pos=(0.0, -6.0)
+              <TextMeshProUGUI text='Start game'> <LocalizationText key='start_but'>
+            Description [active=True] anchor=(0.0, 0.5)-(1.0, 0.5) pivot=(0.5, 1.0) size=(-96.0, 48.0) pos=(0.0, -3.0)
+              <TextMeshProUGUI text='Level 1'>
+            Icon [active=True] anchor=(1.0, 0.5)-(1.0, 0.5) pivot=(1.0, 0.5) size=(30.0, 48.0) pos=(-72.0, 0.0)
+              <Image sprite=vertical cross color=(1.0, 1.0, 1.0, 0.4)> <LayoutElement>
+
+---

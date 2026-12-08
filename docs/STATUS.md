@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**; T-210/T-211 остаются в backlog.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**; **T-210 назначен** (`docs/review/t210/T210-WORKER-PROMPT.md`), T-211 остаётся в backlog.
 
 ### Факты, изменившие план
 
@@ -29,7 +29,8 @@
 | T-208: Home/progression/Fact/Win/coin loop | ✅ accepted (R-025) | Report `a63f59f`, control merge `b993304`; 125/125 tests, Home resume/Fact/replay regressions PASS |
 | T-209: visual/audio/responsive pass | ✅ accepted (R-027) | Report `ff59fdd`, control merge `7b495e226c114783447b44be826225f76493ccf1`; 140/140 tests, real wheel/44px touch/pointer/build PASS |
 | T-212: integration/platform hardening | ✅ accepted (R-029), M-CROSS-1 | Correction `317eb27`, merge `546409e`; 148/148 tests, Vary offline/gameplay, 20 transitions, 300007 ms session PASS |
-| T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
+| T-210: daily/statistics/shop/rewarded economy | 📌 assigned | Control base `a039ad3`; prompt `docs/review/t210/T210-WORKER-PROMPT.md`; T-211 после принятия T-210 |
+| T-211: lives/one-hand/free timer/daily quests | 🔲 backlog | Не начинать до отдельного назначения после T-210 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
 **Последняя проверка T-209/R-027:** correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`, integration merge `7b495e226c114783447b44be826225f76493ccf1`. Clean 140/140 tests, validator 13/87, build:all/bundle scans PASS. Реальный wheel на длинном Fact достиг max 106 px и вернулся в 0; critical touch targets — 44.26/44.11 CSS px на 360×640/390×844, включая DPR2; pointer taps/pagination и полный 13-puzzle flow подтверждены. Evidence: `docs/review/t209/controller-r027.json`.

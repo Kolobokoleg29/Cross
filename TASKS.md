@@ -32,6 +32,7 @@
 - **T-208 — ✅ accepted (R-025).** R-024 correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, final report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Home resume/Continue, exact `Поздравляем!` heading и immediate next-by-order независимо проверены; 125/125 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t208/controller-r025.json`.
 - **T-209 — ✅ accepted (R-027).** R-026 correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`; интегрирован control merge `7b495e226c114783447b44be826225f76493ccf1`. Реальные wheel до/от 106 px, 44+ CSS px targets на 360×640/390×844/DPR2, pointer taps, 9-answer/long-answer pagination независимо подтверждены; 140/140 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t209/controller-r027.json`.
 - **T-212 — ✅ accepted (R-029).** Correction base `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`, implementations `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` + `eceed90f47081634f742fdb2709d24c1ca0ddb13`, final HEAD `317eb2783646124f24f93d353173581c1d5b0622`; integrated merge `546409e9a376aaaaeabfd459c120b8f441bdf857`. Vary-bearing offline refresh/offline gameplay и negative control независимо подтверждены; **M-CROSS-1 закрыт**. Evidence: `docs/review/t212/controller-r029.json`.
+- **T-210 — 📌 assigned.** Daily levels, statistics, shop и rewarded economy. Control base `a039ad363dc74c7fc62a849381fbf095b1a018f2`; prompt: `docs/review/t210/T210-WORKER-PROMPT.md`. T-211 не начинать до отдельного назначения после принятия T-210.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -299,6 +300,8 @@
 # P1 — retention and monetization
 
 ## T-210 — Daily levels, statistics, shop, rewarded economy
+
+**Статус:** 📌 **assigned**, control base `a039ad363dc74c7fc62a849381fbf095b1a018f2`; worker prompt `docs/review/t210/T210-WORKER-PROMPT.md`. Implementation не начат; T-211 остаётся в backlog до принятия T-210.
 
 **Зависимости:** accepted T-208/T-209. **Приоритет:** P1.
 

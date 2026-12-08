@@ -4,8 +4,9 @@ import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { getCrosswordAssetPath } from '../data/crossword-assets.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { addText } from './crosswordShellHelpers.js';
+import { PRODUCT_NAME } from '../game/crosswordBrand.js';
 
-const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'cell_select_frame', 'cell_shadow', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'backspace_icon', 'hide_keyboard_icon', 'Hint', 'hint_icon', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'home_icon', 'play_icon', 'settings_button_icon', 'logo', 'home', 'question_white', 'delete_icon', 'keyboard_icon']);
+const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo']);
 const AUDIO_ASSETS = Object.freeze(['tile_select', 'word_success', 'error', 'victory', 'coin']);
 const PRELOAD_FALLBACK_MS = 3500;
 
@@ -21,10 +22,10 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         this.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
         this.add.graphics().fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1)
             .fillRect(0, 0, CROSSWORD_CANVAS.width, CROSSWORD_CANVAS.height);
-        addText(this, 305, 565, 'WORD CROSS', {
-            fontSize: '28px', fontStyle: 'bold', letterSpacing: 5, color: '#2869ae',
+        addText(this, 305, 565, PRODUCT_NAME, {
+            fontSize: '30px', fontStyle: 'bold', letterSpacing: 2, color: '#2869ae',
         });
-        addText(this, 305, 630, 'Загружаем оформление', { fontSize: '20px', color: '#aeb9ce' });
+        addText(this, 305, 630, 'Загружаем оформление', { fontSize: '20px', color: SHELL_COLORS.muted });
         const bar = this.add.graphics();
         const drawProgress = (value) => {
             bar.clear();
@@ -36,7 +37,7 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         drawProgress(0);
         this.load.on('progress', drawProgress);
         this.load.on('loaderror', (file) => {
-            console.warn(`[Word Cross] Optional asset unavailable (${file.key}); using vector fallback.`);
+            console.warn(`[Keyword] Optional asset unavailable (${file.key}); using vector fallback.`);
             setShellDiagnostic({ optionalAssetFallback: file.key });
         });
 
@@ -52,7 +53,7 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         this.load.once('complete', () => this.openHome());
         this.fallbackTimer = this.time.delayedCall(PRELOAD_FALLBACK_MS, () => {
             if (!this.transitionStarted) {
-                console.warn('[Word Cross] Asset preload timed out; continuing with vector fallbacks.');
+                console.warn('[Keyword] Asset preload timed out; continuing with vector fallbacks.');
                 setShellDiagnostic({ preloadFallback: true });
                 // Starting Home shuts down this optional loader with the scene; no API call is needed.
                 this.openHome();

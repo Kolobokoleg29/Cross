@@ -10,7 +10,7 @@ function warnOnce(value, reason, { dev, warn }) {
     const key = `${reason}:${String(value)}`;
     if (warnedValues.has(key)) return;
     warnedValues.add(key);
-    warn(`[Word Cross] ${reason} "${String(value)}" normalized to definition.`);
+    warn(`[Keyword] ${reason} "${String(value)}" normalized to definition.`);
 }
 
 function normalizeMode(value, options) {
@@ -72,21 +72,21 @@ export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, 
         return import('./crossword-dev-fixtures.js').then(({ getDevPuzzleById }) => {
             const fixture = getDevPuzzleById(puzzleId);
             if (!fixture) {
-                warn(`[Word Cross] Development puzzle "${puzzleId}" is unavailable; using tutorial_ru.`);
+                warn(`[Keyword] Development puzzle "${puzzleId}" is unavailable; using tutorial_ru.`);
                 return { puzzle: getProductionTutorial(options), isDevFixture: false, requestedPuzzleId: puzzleId };
             }
             const normalized = normalizePuzzleModes(fixture, options);
             if (normalized?.devOnly !== true || !validateRuntimePuzzle(normalized, { allowDevFixtures: true })) {
-                warn(`[Word Cross] Development puzzle "${puzzleId}" failed validation; using tutorial_ru.`);
+                warn(`[Keyword] Development puzzle "${puzzleId}" failed validation; using tutorial_ru.`);
                 return { puzzle: getProductionTutorial(options), isDevFixture: false, requestedPuzzleId: puzzleId };
             }
             return { puzzle: normalized, isDevFixture: true, requestedPuzzleId: puzzleId };
         }).catch((error) => {
-            warn(`[Word Cross] Development puzzle load failed; using tutorial_ru (${error?.name ?? 'Error'}).`);
+            warn(`[Keyword] Development puzzle load failed; using tutorial_ru (${error?.name ?? 'Error'}).`);
             return { puzzle: getProductionTutorial(options), isDevFixture: false, requestedPuzzleId: puzzleId };
         });
     }
-    if (requested && canLoadFixtures) warn(`[Word Cross] Development puzzle "${requested}" is unavailable; using tutorial_ru.`);
+    if (requested && canLoadFixtures) warn(`[Keyword] Development puzzle "${requested}" is unavailable; using tutorial_ru.`);
     return { puzzle: getProductionTutorial({ ...options, dev: canLoadFixtures }), isDevFixture: false, requestedPuzzleId: canLoadFixtures ? requested : null };
 }
 

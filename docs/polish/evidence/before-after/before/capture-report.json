@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "phase": "before",
+  "baseUrl": "http://127.0.0.1:3010",
+  "result": "PASS",
+  "longestClue": {
+    "puzzleId": "history-synonym-01",
+    "answerId": "a1",
+    "length": 70
+  },
+  "screenshots": [
+    {
+      "file": "home-360x640.png",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-360x640.png",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "game-culture-synonym-360x640.png",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "game-expanded-clue-360x640.png",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01",
+      "answerId": "a1",
+      "clueLength": 70,
+      "expanded": false
+    },
+    {
+      "file": "fact-long-360x640.png",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "home-390x844.png",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-390x844.png",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fact-long-390x844.png",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "home-390x844-dpr2.png",
+      "profile": {
+        "name": "390x844-dpr2",
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-390x844-dpr2.png",
+      "profile": {
+        "name": "390x844-dpr2",
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "home-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "game-culture-synonym-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "game-long-answer-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "answerId": "a5",
+      "state": "long answer"
+    },
+    {
+      "file": "game-expanded-clue-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01",
+      "answerId": "a1",
+      "clueLength": 70,
+      "expanded": false
+    },
+    {
+      "file": "fact-long-430x932.png",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "home-596x1280.png",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-596x1280.png",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "game-culture-synonym-596x1280.png",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "game-long-answer-596x1280.png",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "answerId": "a5",
+      "state": "long answer"
+    },
+    {
+      "file": "home-1440x1000.png",
+      "profile": {
+        "name": "1440x1000",
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "state": "Home"
+    },
+    {
+      "file": "game-tutorial-1440x1000.png",
+      "profile": {
+        "name": "1440x1000",
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    }
+  ],
+  "zoneReports": [
+    {
+      "file": "zones-game-tutorial-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "zones-game-culture-synonym-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "zones-game-expanded-clue-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01"
+    },
+    {
+      "file": "zones-fact-long-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "zones-game-tutorial-390x844.json",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "zones-fact-long-390x844.json",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "zones-game-tutorial-390x844-dpr2.json",
+      "profile": {
+        "name": "390x844-dpr2",
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "zones-game-tutorial-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "zones-game-culture-synonym-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "zones-game-long-answer-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "state": "long answer"
+    },
+    {
+      "file": "zones-game-expanded-clue-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01"
+    },
+    {
+      "file": "zones-fact-long-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "zones-game-tutorial-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "zones-game-culture-synonym-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "zones-game-long-answer-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "state": "long answer"
+    },
+    {
+      "file": "zones-game-tutorial-1440x1000.json",
+      "profile": {
+        "name": "1440x1000",
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    }
+  ],
+  "fontReports": [
+    {
+      "file": "fonts-game-tutorial-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fonts-game-culture-synonym-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "fonts-game-expanded-clue-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01"
+    },
+    {
+      "file": "fonts-fact-long-360x640.json",
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "fonts-game-tutorial-390x844.json",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fonts-fact-long-390x844.json",
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "fonts-game-tutorial-390x844-dpr2.json",
+      "profile": {
+        "name": "390x844-dpr2",
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fonts-game-tutorial-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fonts-game-culture-synonym-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "fonts-game-long-answer-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "state": "long answer"
+    },
+    {
+      "file": "fonts-game-expanded-clue-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "history-synonym-01"
+    },
+    {
+      "file": "fonts-fact-long-430x932.json",
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "Fact long content"
+    },
+    {
+      "file": "fonts-game-tutorial-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    },
+    {
+      "file": "fonts-game-culture-synonym-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "state": "max-row quote"
+    },
+    {
+      "file": "fonts-game-long-answer-596x1280.json",
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "puzzleId": "science-definition-01",
+      "state": "long answer"
+    },
+    {
+      "file": "fonts-game-tutorial-1440x1000.json",
+      "profile": {
+        "name": "1440x1000",
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "puzzleId": "tutorial_ru",
+      "state": "Game tutorial"
+    }
+  ],
+  "interactionReports": [
+    {
+      "file": "interactions-tutorial-360x640.json",
+      "label": "tutorial-360x640",
+      "taps": 5
+    },
+    {
+      "file": "interactions-tutorial-390x844.json",
+      "label": "tutorial-390x844",
+      "taps": 5
+    },
+    {
+      "file": "interactions-tutorial-390x844-dpr2.json",
+      "label": "tutorial-390x844-dpr2",
+      "taps": 5
+    },
+    {
+      "file": "interactions-tutorial-430x932.json",
+      "label": "tutorial-430x932",
+      "taps": 9
+    },
+    {
+      "file": "interactions-long-answer-430x932.json",
+      "label": "long-answer-430x932",
+      "taps": 16
+    },
+    {
+      "file": "interactions-tutorial-596x1280.json",
+      "label": "tutorial-596x1280",
+      "taps": 9
+    },
+    {
+      "file": "interactions-long-answer-596x1280.json",
+      "label": "long-answer-596x1280",
+      "taps": 16
+    },
+    {
+      "file": "interactions-tutorial-1440x1000.json",
+      "label": "tutorial-1440x1000",
+      "taps": 9
+    }
+  ],
+  "answerLeakReports": [
+    {
+      "file": "answer-leaks-tutorial-360x640.json",
+      "label": "tutorial-360x640",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-culture-synonym-360x640.json",
+      "label": "culture-synonym-360x640",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-tutorial-390x844.json",
+      "label": "tutorial-390x844",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-tutorial-390x844-dpr2.json",
+      "label": "tutorial-390x844-dpr2",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-tutorial-430x932.json",
+      "label": "tutorial-430x932",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-culture-synonym-430x932.json",
+      "label": "culture-synonym-430x932",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-long-answer-430x932.json",
+      "label": "long-answer-430x932",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-tutorial-596x1280.json",
+      "label": "tutorial-596x1280",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-culture-synonym-596x1280.json",
+      "label": "culture-synonym-596x1280",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-long-answer-596x1280.json",
+      "label": "long-answer-596x1280",
+      "leaks": 0
+    },
+    {
+      "file": "answer-leaks-tutorial-1440x1000.json",
+      "label": "tutorial-1440x1000",
+      "leaks": 0
+    }
+  ],
+  "errors": []
+}

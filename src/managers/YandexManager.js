@@ -2,6 +2,7 @@
 import { AnalyticsManager } from './AnalyticsManager.js';
 import { eventBus } from '../repositories/EventBus.js';
 import { devLog } from '../utils/logger.js';
+import { productInviteText, productShareText } from '../game/crosswordBrand.js';
 
 export class YandexManager {
     static instance = null;
@@ -427,7 +428,7 @@ export class YandexManager {
         try {
             await this._withTimeout(
                 this.ysdk.social.share({
-                    text: `Я прошёл уровень ${levelNumber} в игре "Экспедиция Ребусов"! Попробуй и ты! 🧩`
+                    text: productShareText(levelNumber)
                 }),
                 5000,
                 null
@@ -452,7 +453,7 @@ export class YandexManager {
             );
             if (canInvite && canInvite.value) {
                 await this._withTimeout(
-                    this.ysdk.social.invitePlayers({ message: 'Присоединяйся к "Экспедиции Ребусов"! 🧩' }),
+                    this.ysdk.social.invitePlayers({ message: productInviteText() }),
                     5000,
                     null
                 );

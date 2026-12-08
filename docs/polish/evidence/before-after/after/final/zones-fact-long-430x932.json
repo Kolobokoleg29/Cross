@@ -1,0 +1,49 @@
+{
+  "name": "fact-long-430x932",
+  "profile": {
+    "name": "430x932",
+    "width": 430,
+    "height": 932,
+    "dpr": 1
+  },
+  "puzzleId": "culture-synonym-01",
+  "state": "Fact long content",
+  "canvas": {
+    "width": 430,
+    "height": 931.890625,
+    "logicalWidth": 610,
+    "logicalHeight": 1322
+  },
+  "zones": [
+    {
+      "name": "shell-action:Следующая тема",
+      "logical": {
+        "x": 30,
+        "y": 1230.5,
+        "width": 550,
+        "height": 63
+      },
+      "css": {
+        "x": 21.15,
+        "y": 867.44,
+        "width": 387.7,
+        "height": 44.41
+      }
+    },
+    {
+      "name": "(anonymous)",
+      "logical": {
+        "x": 28,
+        "y": 164,
+        "width": 554,
+        "height": 1039
+      },
+      "css": {
+        "x": 19.74,
+        "y": 115.65,
+        "width": 390.52,
+        "height": 732.4
+      }
+    }
+  ]
+}

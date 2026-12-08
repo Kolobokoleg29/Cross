@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { cssFontSize, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { createProgressionModel } from '../game/ProgressionModel.js';
 import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
 import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNavigation.js';
@@ -28,7 +28,7 @@ export class CrosswordFactScene extends Phaser.Scene {
         const title = addText(this, 305, 48, 'Поздравляем!', { fontSize: '28px', fontStyle: 'bold', color: '#2869ae' });
         addText(this, 305, 94, puzzle.title, { fontSize: '23px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 510 } });
         addText(this, 305, 128, `${puzzle.topicTitle} · ${result.reward > 0 ? `+${result.reward} монет` : 'Повторное прохождение · без награды'}`, {
-            fontSize: '15px', fontStyle: 'bold', color: result.reward > 0 ? '#9a6a12' : SHELL_COLORS.muted,
+            fontSize: cssFontSize(this, 12), fontStyle: 'bold', color: result.reward > 0 ? '#8a5a0b' : SHELL_COLORS.muted,
         });
         if (result.reward > 0 && this.textures.exists('Coin')) this.add.image(112, 128, 'Coin').setDisplaySize(25, 25);
         const bodyTop = 164; const bodyBottom = this.viewportHeight - 119;
@@ -37,7 +37,7 @@ export class CrosswordFactScene extends Phaser.Scene {
         const breakdown = puzzle.answers.map((answer, index) => `${index + 1}. ${answer.clue}\n   ${answer.answer}`).join('\n\n');
         const body = `ВОПРОСЫ И ОТВЕТЫ\n${breakdown}\n\nРАЗГАДКА\n${puzzle.completionText ?? ''}\n\nИНТЕРЕСНЫЙ ФАКТ · ${puzzle.fact?.title ?? puzzle.title}\n${puzzle.fact?.text ?? ''}`;
         this.bodyText = this.add.text(this.bodyBounds.x + 18, this.bodyBounds.y + 18, body, {
-            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', color: '#30445b',
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(this, 14), color: '#30445b',
             lineSpacing: 4, wordWrap: { width: this.bodyBounds.width - 36 },
         }).setOrigin(0, 0);
         const mask = this.make.graphics({ x: 0, y: 0, add: false });
@@ -49,7 +49,9 @@ export class CrosswordFactScene extends Phaser.Scene {
         this.scrollZone.on('pointermove', (pointer) => { if (pointer.isDown && this.dragStartY !== undefined) this.setScrollOffset(this.dragStartOffset + (this.dragStartY - pointer.y) / (this.scale.displayScale?.y || 1)); });
         this.scrollZone.on('pointerup', () => { this.dragStartY = undefined; });
         this.scrollZone.setDepth(2);
-        addText(this, 305, bodyBottom - 14, 'ПРОКРУТИТЕ, ЧТОБЫ ПРОЧИТАТЬ ВСЁ', { fontSize: '10px', fontStyle: 'bold', color: SHELL_COLORS.subtle });
+        addText(this, 305, bodyBottom - 14, 'ПРОКРУТИТЕ, ЧТОБЫ ПРОЧИТАТЬ ВСЁ', {
+            fontSize: cssFontSize(this, 12), fontStyle: 'bold', color: SHELL_COLORS.subtle,
+        });
         const ctaY = this.viewportHeight - 60;
         const label = !this.nextPuzzle ? 'К списку пазлов' : (this.nextPuzzle.topicId === puzzle.topicId ? 'Далее' : 'Следующая тема');
         drawButton(this, { x: 305, y: ctaY, width: 550, height: 56, label, onPress: () => this.continueProgression() });

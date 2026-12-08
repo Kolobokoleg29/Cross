@@ -1,0 +1,806 @@
+{
+  "name": "game-culture-synonym-596x1280",
+  "profile": {
+    "name": "596x1280",
+    "width": 596,
+    "height": 1280,
+    "dpr": 1
+  },
+  "puzzleId": "culture-synonym-01",
+  "state": "max-row quote",
+  "scene": "CrosswordGameScene",
+  "fonts": [
+    {
+      "text": "Узор мастера",
+      "logicalFontPx": 15,
+      "cssFontPx": 14.66,
+      "x": 305,
+      "y": 61,
+      "visible": true
+    },
+    {
+      "text": "КУЛЬТУРА",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 305,
+      "y": 108,
+      "visible": true
+    },
+    {
+      "text": "ФРАЗА",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 42,
+      "y": 174,
+      "visible": true
+    },
+    {
+      "text": "1",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 109,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "2",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 140,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "3",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 171,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "4",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 202,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 233,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 264,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "3",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 305,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "7",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 336,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "8",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 367,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "9",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 398,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "2",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 429,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 460,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "4",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 491,
+      "y": 210,
+      "visible": true
+    },
+    {
+      "text": "10",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 85.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 116.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 147.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "11",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 178.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 209.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "2",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 240.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "3",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 271.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "12",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 302.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "13",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 333.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "14",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 364.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "15",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 405.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "8",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 436.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "7",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 467.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 498.5,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": ",",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 522,
+      "y": 254,
+      "visible": true
+    },
+    {
+      "text": "2",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 73,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "16",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 114,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 145,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 176,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 207,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "17",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 238,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "12",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 269,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "13",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 300,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "14",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 331,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "18",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 372,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "8",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 403,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "19",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 434,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "20",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 465,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "21",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 496,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "9",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 527,
+      "y": 298,
+      "visible": true
+    },
+    {
+      "text": "1/2",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 480,
+      "y": 174,
+      "visible": true
+    },
+    {
+      "text": "‹",
+      "logicalFontPx": 19,
+      "cssFontPx": 18.56,
+      "x": 509,
+      "y": 173,
+      "visible": true
+    },
+    {
+      "text": "›",
+      "logicalFontPx": 19,
+      "cssFontPx": 18.56,
+      "x": 563,
+      "y": 173,
+      "visible": true
+    },
+    {
+      "text": "ОТВЕТЫ",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 42,
+      "y": 503,
+      "visible": true
+    },
+    {
+      "text": "1–1 / 8",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 152,
+      "y": 503,
+      "visible": true
+    },
+    {
+      "text": "‹",
+      "logicalFontPx": 21,
+      "cssFontPx": 20.52,
+      "x": 516.4,
+      "y": 506,
+      "visible": true
+    },
+    {
+      "text": "›",
+      "logicalFontPx": 21,
+      "cssFontPx": 20.52,
+      "x": 567,
+      "y": 506,
+      "visible": true
+    },
+    {
+      "text": "1",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 182.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "2",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 231.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "3",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 280.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "4",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 329.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "5",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 378.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "6",
+      "logicalFontPx": 11,
+      "cssFontPx": 10.75,
+      "x": 427.5,
+      "y": 627.25,
+      "visible": true
+    },
+    {
+      "text": "Вопрос:",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 38,
+      "y": 353,
+      "visible": true
+    },
+    {
+      "text": "Умелец, ремесленник — человек, искусно работающий руками.",
+      "logicalFontPx": 15,
+      "cssFontPx": 14.66,
+      "x": 38,
+      "y": 372,
+      "visible": true
+    },
+    {
+      "text": "Й",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 158,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "Ц",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 207,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "У",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 256,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "К",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 305,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "Е",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 354,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "Н",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 403,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "Г",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 452,
+      "y": 805,
+      "visible": true
+    },
+    {
+      "text": "Ш",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 158,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "Щ",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 207,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "З",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 256,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "Х",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 305,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "Ъ",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 354,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "Ф",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 403,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "Ы",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 452,
+      "y": 897,
+      "visible": true
+    },
+    {
+      "text": "В",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 158,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "А",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 207,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "П",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 256,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "Р",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 305,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "О",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 354,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "Л",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 403,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "Д",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 452,
+      "y": 989,
+      "visible": true
+    },
+    {
+      "text": "Ж",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 158,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "Э",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 207,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "Я",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 256,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "Ч",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 305,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "С",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 354,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "М",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 403,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "И",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 452,
+      "y": 1081,
+      "visible": true
+    },
+    {
+      "text": "Т",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 231.5,
+      "y": 1173,
+      "visible": true
+    },
+    {
+      "text": "Ь",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 280.5,
+      "y": 1173,
+      "visible": true
+    },
+    {
+      "text": "Б",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 329.5,
+      "y": 1173,
+      "visible": true
+    },
+    {
+      "text": "Ю",
+      "logicalFontPx": 25,
+      "cssFontPx": 24.43,
+      "x": 378.5,
+      "y": 1173,
+      "visible": true
+    },
+    {
+      "text": "Удалить",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 135,
+      "y": 1287,
+      "visible": true
+    },
+    {
+      "text": "Дальше",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 305,
+      "y": 1287,
+      "visible": true
+    },
+    {
+      "text": "Скрыть",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 475,
+      "y": 1287,
+      "visible": true
+    },
+    {
+      "text": "Подсказка · 3",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 115,
+      "y": 728,
+      "visible": true
+    },
+    {
+      "text": "Проверка · 1",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 305,
+      "y": 728,
+      "visible": true
+    },
+    {
+      "text": "50/50 · 0",
+      "logicalFontPx": 13,
+      "cssFontPx": 12.7,
+      "x": 495,
+      "y": 728,
+      "visible": true
+    }
+  ]
+}

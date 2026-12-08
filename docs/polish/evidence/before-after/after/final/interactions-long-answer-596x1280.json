@@ -1,0 +1,135 @@
+{
+  "label": "long-answer-596x1280",
+  "records": [
+    {
+      "name": "answer-cell:a5:0",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          0
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:1",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          1
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 1,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:2",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          2
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 2,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:3",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          3
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 3,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:4",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          4
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 4,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:5",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          5
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 5,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:6",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          6
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:7",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          7
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 7,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:8",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          8
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 8,
+      "editable": true
+    },
+    {
+      "name": "answer-cell:a5:9",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          9
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 9,
+      "editable": true
+    }
+  ]
+}

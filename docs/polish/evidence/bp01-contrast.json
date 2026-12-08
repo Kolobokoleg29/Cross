@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-01",
+  "generatedAt": "2026-12-08T14:51:21.823Z",
+  "result": "PASS",
+  "rows": [
+    {
+      "name": "game title",
+      "foreground": "#172538",
+      "background": "#f3f6fa",
+      "ratio": 14.26,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "game badge",
+      "foreground": "#f6d98d",
+      "background": "#36445d",
+      "ratio": 7.11,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "quote header / secondary",
+      "foreground": "#5b6d82",
+      "background": "#ffffff",
+      "ratio": 5.31,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "quote fixed symbol",
+      "foreground": "#53657b",
+      "background": "#ffffff",
+      "ratio": 5.97,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "quote hidden numeric code",
+      "foreground": "#53657b",
+      "background": "#f0f5fa",
+      "ratio": 5.45,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "quote revealed letter",
+      "foreground": "#276f59",
+      "background": "#e2f3ed",
+      "ratio": 5.22,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "clue label",
+      "foreground": "#2f6697",
+      "background": "#ffffff",
+      "ratio": 6.05,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "clue body",
+      "foreground": "#172538",
+      "background": "#ffffff",
+      "ratio": 15.46,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "compose groups",
+      "foreground": "#8a5a0b",
+      "background": "#ffffff",
+      "ratio": 5.92,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer section label",
+      "foreground": "#5b6d82",
+      "background": "#ffffff",
+      "ratio": 5.31,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer range",
+      "foreground": "#53657b",
+      "background": "#ffffff",
+      "ratio": 5.97,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer entered letter",
+      "foreground": "#203b58",
+      "background": "#ffffff",
+      "ratio": 11.49,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer locked state",
+      "foreground": "#586b7e",
+      "background": "#e8edf3",
+      "ratio": 4.67,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer wrong state",
+      "foreground": "#a63d3d",
+      "background": "#ffe9e8",
+      "ratio": 5.38,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer revealed state",
+      "foreground": "#805816",
+      "background": "#fff3d9",
+      "ratio": 5.74,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "answer correct state",
+      "foreground": "#276c54",
+      "background": "#e4f4ed",
+      "ratio": 5.5,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "help normal label",
+      "foreground": "#354f6a",
+      "background": "#ffffff",
+      "ratio": 8.47,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "help pressed label",
+      "foreground": "#354f6a",
+      "background": "#e8f1ff",
+      "ratio": 7.45,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "help disabled label",
+      "foreground": "#5b6d82",
+      "background": "#f1f4f7",
+      "ratio": 4.81,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "pager enabled arrow",
+      "foreground": "#356aa7",
+      "background": "#eaf2fc",
+      "ratio": 4.93,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "pager disabled arrow",
+      "foreground": "#5b6d82",
+      "background": "#eaf2fc",
+      "ratio": 4.7,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard letter",
+      "foreground": "#203b58",
+      "background": "#ffffff",
+      "ratio": 11.49,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard correct letter",
+      "foreground": "#276c54",
+      "background": "#e4f4ed",
+      "ratio": 5.5,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard wrong letter",
+      "foreground": "#a63d3d",
+      "background": "#ffe9e8",
+      "ratio": 5.38,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard locked letter",
+      "foreground": "#586b7e",
+      "background": "#e8edf3",
+      "ratio": 4.67,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard disabled letter",
+      "foreground": "#5b6d82",
+      "background": "#f1f4f7",
+      "ratio": 4.81,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard action label",
+      "foreground": "#ffffff",
+      "background": "#2d68b7",
+      "ratio": 5.56,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard disabled action",
+      "foreground": "#53657b",
+      "background": "#e8edf2",
+      "ratio": 5.07,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "Fact title",
+      "foreground": "#2869ae",
+      "background": "#f3f6fa",
+      "ratio": 5.21,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "Fact meta / reward",
+      "foreground": "#8a5a0b",
+      "background": "#ffffff",
+      "ratio": 5.92,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "Fact body",
+      "foreground": "#30445b",
+      "background": "#ffffff",
+      "ratio": 9.98,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "Fact scroll hint",
+      "foreground": "#5b6d82",
+      "background": "#ffffff",
+      "ratio": 5.31,
+      "threshold": 4.5,
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard action hover",
+      "foreground": "#ffffff",
+      "background": "#356aa7",
+      "threshold": 4.5,
+      "ratio": 5.57,
+      "result": "PASS"
+    }
+  ],
+  "failures": []
+}

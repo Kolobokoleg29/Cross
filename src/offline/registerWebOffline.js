@@ -40,7 +40,7 @@ export function registerWebOfflineWorker({ navigatorObject = globalThis.navigato
         })
         .catch((error) => {
             registrationPromise = null;
-            if (import.meta.env.DEV) console.warn('[Word Cross] Offline app-shell cache unavailable:', error?.message ?? error);
+            if (import.meta.env.DEV) console.warn('[Keyword] Offline app-shell cache unavailable:', error?.message ?? error);
             return null;
         });
     return registrationPromise;

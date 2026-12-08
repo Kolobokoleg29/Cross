@@ -42,9 +42,9 @@ export function drawButton(scene, { x, y, width, height, label, secondary = fals
         graphics.clear();
         graphics.fillStyle(secondary ? 0x718096 : SHELL_COLORS.accentDark, secondary ? 0.1 : 0.2);
         graphics.fillRoundedRect(x - width / 2, y - height / 2 + 6, width, height, radius);
-        if (sprite) sprite.setTint(hovered && !secondary ? 0x5595e9 : fill).setY(y + (pressed ? 3 : 0));
+        if (sprite) sprite.setTint(hovered && !secondary ? 0x356aa7 : fill).setY(y + (pressed ? 3 : 0));
         else {
-            graphics.fillStyle(hovered && !secondary ? 0x5595e9 : fill, 1);
+            graphics.fillStyle(hovered && !secondary ? 0x356aa7 : fill, 1);
             graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 3 : 0), width, height, radius);
             if (secondary) { graphics.lineStyle(2, SHELL_COLORS.outline, 1); graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 3 : 0), width, height, radius); }
         }

@@ -1,5 +1,5 @@
-/* Word Cross Web-only static app-shell cache. Bump CACHE_NAME when policy changes. */
-const CACHE_NAME = 'word-cross-web-shell-v1';
+/* Кейворд: кроссворды и цитаты — Web app-shell cache. Bump CACHE_NAME when policy changes. */
+const CACHE_NAME = 'word-cross-web-shell-v2';
 const SCOPE_URL = new URL('./', self.registration.scope);
 const SHELL_URL = SCOPE_URL.href;
 const STATIC_EXTENSION = /\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu;
@@ -61,7 +61,7 @@ self.addEventListener('fetch', (event) => {
                 return response;
             } catch {
                 const cached = await caches.match(SHELL_URL);
-                return cached || new Response('Word Cross is not cached yet. Reconnect once to load the app.', {
+                return cached || new Response('Кейворд ещё не сохранён для офлайн-игры. Подключитесь к сети и откройте игру ещё раз.', {
                     status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                 });
             }
@@ -89,7 +89,7 @@ self.addEventListener('fetch', (event) => {
             if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
             return response;
         } catch {
-            return new Response('This asset is not cached. Reconnect to refresh the app.', { status: 503 });
+            return new Response('Этот файл ещё не сохранён. Подключитесь к сети, чтобы обновить игру.', { status: 503 });
         }
     })());
 });

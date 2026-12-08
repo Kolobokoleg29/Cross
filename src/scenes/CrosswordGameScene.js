@@ -9,7 +9,7 @@ import { EconomyService } from '../game/EconomyService.js';
 import { HelpService } from '../game/HelpService.js';
 import { platform as platformManager } from '../platform/PlatformManager.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
-import { logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { cssFontSize, logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
@@ -328,18 +328,30 @@ export class CrosswordGameScene extends Phaser.Scene {
             { label: `50/50 · ${counts.fiftyFifty}`, action: 'fiftyFifty', icon: 'FiftyFifty' },
         ];
         const centers = [zone.x - zone.width / 3, zone.x, zone.x + zone.width / 3];
+        const buttonWidth = Math.min(184, Math.floor(zone.width / 3) - 6);
         controls.forEach((control, index) => {
             const x = centers[index];
-            const g = this.add.graphics(); g.fillStyle(disabled ? 0xf1f4f7 : 0xffffff, 1);
-            g.fillRoundedRect(x - 76, zone.y - target / 2, 152, target, 16);
-            g.lineStyle(1.3, disabled ? 0xdce3eb : 0xc8d6e5, 1); g.strokeRoundedRect(x - 76, zone.y - target / 2, 152, target, 16); this.helpObjects.push(g);
-            if (this.textures.exists(control.icon)) this.helpObjects.push(this.add.image(x - 48, zone.y, control.icon).setDisplaySize(25, 25));
-            this.helpObjects.push(this.add.text(x + 10, zone.y, control.label, {
-                fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', fontStyle: 'bold',
-                color: disabled ? '#9ba8b6' : '#354f6a',
+            const g = this.add.graphics();
+            const paint = (pressed = false) => {
+                g.clear();
+                g.fillStyle(disabled ? 0xf1f4f7 : (pressed ? 0xe8f1ff : 0xffffff), 1);
+                g.fillRoundedRect(x - buttonWidth / 2, zone.y - target / 2, buttonWidth, target, 16);
+                g.lineStyle(1.3, disabled ? 0xdce3eb : (pressed ? 0x78a3d0 : 0xc8d6e5), 1);
+                g.strokeRoundedRect(x - buttonWidth / 2, zone.y - target / 2, buttonWidth, target, 16);
+            };
+            paint();
+            this.helpObjects.push(g);
+            if (this.textures.exists(control.icon)) this.helpObjects.push(this.add.image(x - 64, zone.y - 16, control.icon).setDisplaySize(25, 25));
+            this.helpObjects.push(this.add.text(x, zone.y + 13, control.label, {
+                fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(this, 12), fontStyle: 'bold',
+                color: disabled ? '#5b6d82' : '#354f6a',
             }).setOrigin(0.5));
-            const buttonZone = this.add.zone(x, zone.y, 180, target).setInteractive({ useHandCursor: !disabled }).setName(`help:${control.action}`);
-            buttonZone.on('pointerup', () => { if (!disabled) this.performHelp(control.action); }); this.helpObjects.push(buttonZone);
+            const buttonZone = this.add.zone(x, zone.y, buttonWidth, target).setInteractive({ useHandCursor: !disabled }).setName(`help:${control.action}`);
+            buttonZone.on('pointerdown', () => { if (!disabled) paint(true); });
+            buttonZone.on('pointerout', () => paint(false));
+            buttonZone.on('pointerup', () => { paint(false); if (!disabled) this.performHelp(control.action); });
+            buttonZone.on('pointerupoutside', () => paint(false));
+            this.helpObjects.push(buttonZone);
         });
     }
 
@@ -446,9 +458,9 @@ export class CrosswordGameScene extends Phaser.Scene {
         const target = logicalTouchTarget(this);
         const buttonHeight = Math.max(72, target);
         const g = this.add.graphics().setDepth(depth);
-        g.fillStyle(0x3978d4, 1);
+        g.fillStyle(SHELL_COLORS.accent, 1);
         g.fillRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
-        g.lineStyle(1, 0x2f69b6, 1);
+        g.lineStyle(1, SHELL_COLORS.accentDark, 1);
         g.strokeRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
         this.modalObjects.push(g);
         const text = this.add.text(x, y, label, {
@@ -488,10 +500,10 @@ export class CrosswordGameScene extends Phaser.Scene {
         backZone.on('pointerup', () => this.returnHome());
 
         this.gameTitleText = addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Загрузка пазла…', {
-            fontSize: '20px', fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 360 },
+            fontSize: cssFontSize(this, SHELL_LAYOUT.game.compactTouch ? 14 : 18), fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 360 },
         });
         this.gameBadgeText = addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
-            width: 150, height: 31, fontSize: '11px', color: '#f6d98d', fill: 0x36445d,
+            width: 150, height: 31, fontSize: cssFontSize(this, 12), color: '#f6d98d', fill: 0x36445d,
         });
     }
 

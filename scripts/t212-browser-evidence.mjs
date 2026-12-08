@@ -273,18 +273,18 @@ async function offlineSmoke(port) {
             try { const url = new URL(name); return url.origin === location.origin && /\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); }
             catch { return false; }
         });
-        const cached = new Set((await (await caches.open('word-cross-web-shell-v1')).keys()).map(({ url }) => new URL(url).pathname));
+        const cached = new Set((await (await caches.open('word-cross-web-shell-v2')).keys()).map(({ url }) => new URL(url).pathname));
         return eligible.length >= 8 && eligible.every((url) => cached.has(new URL(url).pathname));
     }, null, { timeout: 30000 });
     const onlineCache = await page.evaluate(async () => ({ controller: Boolean(navigator.serviceWorker.controller), caches: await caches.keys(),
-        cachedUrls: await (await caches.open('word-cross-web-shell-v1')).keys().then((items) => items.map(({ url }) => new URL(url).pathname)),
+        cachedUrls: await (await caches.open('word-cross-web-shell-v2')).keys().then((items) => items.map(({ url }) => new URL(url).pathname)),
         eligibleUrls: performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => { try { const url = new URL(name); return url.origin === location.origin && /\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); } catch { return false; } }) }));
     const missingFromCache = onlineCache.eligibleUrls.filter((url) => !onlineCache.cachedUrls.includes(new URL(url).pathname));
     if (missingFromCache.length) throw new Error(`Online warmup left static assets uncached: ${JSON.stringify(missingFromCache)}`);
     if (!onlineCache.cachedUrls.some((url) => /\.js$/u.test(url)) || !onlineCache.cachedUrls.some((url) => /\.(?:wav|ogg)$/u.test(url))) throw new Error(`Offline cache missing app/media assets: ${JSON.stringify(onlineCache.cachedUrls)}`);
     const jsPath = onlineCache.cachedUrls.find((url) => /\.js$/u.test(url));
     const cachedJsEvidence = await page.evaluate(async (pathname) => {
-        const cache = await caches.open('word-cross-web-shell-v1');
+        const cache = await caches.open('word-cross-web-shell-v2');
         const request = (await cache.keys()).find((item) => new URL(item.url).pathname === pathname);
         const response = request ? await cache.match(request, { ignoreVary: true }) : null;
         return { requestFound: Boolean(request), requestOriginHeader: request?.headers.get('origin') ?? null,
@@ -336,7 +336,7 @@ async function offlineSmoke(port) {
         firstLoad: 'online; static resources warmed after controller activation', offlineRefresh: 'PASS after context.setOffline(true)',
         gameplay: { action: 'primary Game CTA tapped offline after reload; tutorial continue/close tapped', visibleTransition: 'PASS',
             homeScreenshotSha256: homeVisualHash, ctaScreenshotSha256: ctaVisualHash, playableScreenshotSha256: gameVisualHash },
-        cacheVersion: 'word-cross-web-shell-v1', cachePolicy: 'navigation network-first with cached shell fallback; allowlisted same-origin static assets cache-first/stale-refresh; Vary ignored only for this static cache lookup',
+        cacheVersion: 'word-cross-web-shell-v2', cachePolicy: 'navigation network-first with cached shell fallback; allowlisted same-origin static assets cache-first/stale-refresh; Vary ignored only for this static cache lookup',
         cachedOnFirstSession: onlineCache.cachedUrls, postReloadCanvas: offlineReload.canvas, errors: unexpected,
         note: 'Production dist-web is served by Vite preview; at least one app JS response was verified to carry Vary: Origin.' };
     await fs.writeFile(path.join(outDir, 'web-offline-results.json'), `${JSON.stringify(evidence.offline, null, 2)}\n`);

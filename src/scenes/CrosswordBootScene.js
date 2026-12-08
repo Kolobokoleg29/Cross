@@ -4,6 +4,7 @@ import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { initializePlatformWithFallback, PLATFORM_INIT_TIMEOUT_MS, setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { platform } from '../platform/index.js';
 import { addText } from './crosswordShellHelpers.js';
+import { PRODUCT_NAME } from '../game/crosswordBrand.js';
 
 export class CrosswordBootScene extends Phaser.Scene {
     constructor() {
@@ -17,10 +18,10 @@ export class CrosswordBootScene extends Phaser.Scene {
         const graphics = this.add.graphics();
         graphics.fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1);
         graphics.fillRect(0, 0, CROSSWORD_CANVAS.width, CROSSWORD_CANVAS.height);
-        addText(this, 305, 565, 'WORD CROSS', {
-            fontSize: '28px', fontStyle: 'bold', letterSpacing: 5, color: '#2869ae',
+        addText(this, 305, 565, PRODUCT_NAME, {
+            fontSize: '30px', fontStyle: 'bold', letterSpacing: 2, color: '#2869ae',
         });
-        addText(this, 305, 632, 'Готовим поле…', { fontSize: '21px', color: '#aeb9ce' });
+        addText(this, 305, 632, 'Готовим поле…', { fontSize: '21px', color: SHELL_COLORS.muted });
         graphics.fillStyle(0xf6c65b, 0.2);
         graphics.fillRoundedRect(209, 690, 192, 6, 3);
         graphics.fillStyle(0xf6c65b, 0.9);
@@ -37,7 +38,7 @@ export class CrosswordBootScene extends Phaser.Scene {
         } else {
             const reason = result.timedOut ? 'timeout' : 'unavailable';
             setShellDiagnostic({ platformInit: reason });
-            console.warn(`[Word Cross] Platform SDK ${reason}; continuing in offline mode.`);
+            console.warn(`[Keyword] Platform SDK ${reason}; continuing in offline mode.`);
         }
         if (this.transitionStarted || !this.sys.isActive()) return;
         this.transitionStarted = true;

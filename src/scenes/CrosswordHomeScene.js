@@ -10,6 +10,7 @@ import { addText, drawButton, drawPanel, drawShellBackground } from './crossword
 import { getCrosswordAudio } from '../game/crosswordAudio.js';
 import { DailyLevelService } from '../game/DailyLevelService.js';
 import { ShopService } from '../game/ShopService.js';
+import { PRODUCT_NAME } from '../game/crosswordBrand.js';
 
 const notifyReadyOnce = createReadyNotifier(() => platform.notifyReady());
 
@@ -64,7 +65,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         });
         if (notifyReadyOnce()) {
             setShellDiagnostic({ notifyReadyCount: 1 });
-            if (import.meta.env.DEV) console.info('[Word Cross] platform.notifyReady() #1 after Home is ready.');
+            if (import.meta.env.DEV) console.info('[Keyword] platform.notifyReady() #1 after Home is ready.');
         }
     }
 
@@ -72,7 +73,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
 
     drawBrand() {
         const y = 54;
-        this.uiObjects.push(addText(this, 148, y, 'WORD CROSS', { fontSize: '21px', fontStyle: 'bold', letterSpacing: 1.4, color: '#285b94' }));
+        this.uiObjects.push(addText(this, 148, y, PRODUCT_NAME, { fontSize: '23px', fontStyle: 'bold', letterSpacing: 0.4, color: '#285b94' }));
         if (this.textures.exists('logo')) this.uiObjects.push(this.add.image(222, y, 'logo').setDisplaySize(32, 28).setTint(0xe0a33b));
         const profile = this.repository.getProfile();
         if (this.textures.exists('Coin')) this.uiObjects.push(this.add.image(428, y, 'Coin').setDisplaySize(27, 27));

@@ -1,6 +1,6 @@
-# Word Cross — authored offline crossword MVP
+# Кейворд: кроссворды и цитаты
 
-A Phaser 3 puzzle game built with Vite. The active P0 flow is **Home → Game → Fact → Next/Home** and the same local-first gameplay is packaged for Web, VK, OK, and Yandex. Live partner-cabinet behavior is environment-dependent; platform mocks and browser emulation are not live-platform verification.
+«Кейворд: кроссворды и цитаты» — a Phaser 3 puzzle game built with Vite. The active P0 flow is **Home → Game → Fact → Next/Home** and the same local-first gameplay is packaged for Web, VK, OK, and Yandex. Live partner-cabinet behavior is environment-dependent; platform mocks and browser emulation are not live-platform verification.
 
 ## Requirements and clean install
 
@@ -31,7 +31,7 @@ Build folders are `dist-web/`, `dist-vk/`, `dist-ok/`, and `dist-yandex/`. The b
 
 ## Web offline behavior
 
-The Web build registers a same-origin service worker when served from HTTPS or localhost. On first online visit it caches the app shell and warms same-origin JS/CSS/images/fonts/audio observed by the page. Subsequent app-shell navigation is network-first with a cached-shell fallback; static assets use cache-first with background refresh. Only static file extensions under the app scope are eligible. Cross-origin SDKs, API/cloud endpoints and ad/payment routes are not cached. The cache is versioned as `word-cross-web-shell-v1`; when the worker changes, activation removes older caches and the updated shell is fetched online before going offline again. Local save data remains governed by the existing version-1 repository; the worker does not simulate cloud saves.
+The Web build registers a same-origin service worker when served from HTTPS or localhost. On first online visit it caches the app shell and warms same-origin JS/CSS/images/fonts/audio observed by the page. Subsequent app-shell navigation is network-first with a cached-shell fallback; static assets use cache-first with background refresh. Only static file extensions under the app scope are eligible. Cross-origin SDKs, API/cloud endpoints and ad/payment routes are not cached. The cache is versioned as `word-cross-web-shell-v2`; when the worker changes, activation removes older caches and the updated shell is fetched online before going offline again. Local save data remains governed by the existing version-1 repository; the worker does not simulate cloud saves.
 
 ## Content and platform boundary
 

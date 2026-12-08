@@ -1,4 +1,4 @@
-import { logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
+import { cssFontSize, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { CYRILLIC_KEY_ROWS } from '../../game/crosswordUiViewModels.js';
 
 export const COMPACT_CYRILLIC_KEY_ROWS = Object.freeze(['ЙЦУКЕНГ', 'ШЩЗХЪФЫ', 'ВАПРОЛД', 'ЖЭЯЧСМИ', 'ТЬБЮ']);
@@ -65,14 +65,24 @@ export class CyrillicKeyboard {
             return;
         }
 
-        addButton(this.scene, this.objects, zone.x + 228, zone.y - zone.height / 2 + target / 2 + 8,
-            Math.max(88, target * 1.6), target, 'Скрыть', {
-                enabled: true, compact: true, onPress: () => this.onToggleVisibility?.(false), name: 'keyboard-hide',
-            });
-        const rowTop = zone.y - zone.height / 2 + target + 18;
+        // Wide non-touch layouts keep three balanced letter rows. Utility
+        // actions share the header so they never sit on top of the last row.
+        const headerY = zone.y - zone.height / 2 + target / 2 + 8;
+        addButton(this.scene, this.objects, zone.x - 104, headerY, Math.max(118, target * 1.8), target, 'Удалить', {
+            enabled, onPress: () => this.onBackspace?.(), name: 'keyboard-delete',
+        });
+        addButton(this.scene, this.objects, zone.x + 73, headerY, Math.max(128, target * 1.8), target, 'Дальше', {
+            enabled, onPress: () => this.onEnter?.(), name: 'keyboard-next',
+        });
+        addButton(this.scene, this.objects, zone.x + 228, headerY, Math.max(88, target * 1.6), target, 'Скрыть', {
+            enabled: true, compact: true, onPress: () => this.onToggleVisibility?.(false), name: 'keyboard-hide',
+        });
+        const rowTop = headerY + target + 4;
         const rowGap = target + 5;
         const rowY = [rowTop, rowTop + rowGap, rowTop + rowGap * 2];
-        const keyRows = CYRILLIC_KEY_ROWS;
+        const letters = CYRILLIC_KEY_ROWS.flat();
+        const perRow = Math.ceil(letters.length / rowY.length);
+        const keyRows = rowY.map((_, index) => letters.slice(index * perRow, (index + 1) * perRow));
         keyRows.forEach((row, rowIndex) => {
             const totalWidth = row.length * keyWidth + (row.length - 1) * keyGap;
             const startX = zone.x - totalWidth / 2 + keyWidth / 2;
@@ -83,12 +93,6 @@ export class CyrillicKeyboard {
                     if (enabled && style !== 'disabled') this.onLetter?.(letter);
                 });
             });
-        });
-        addButton(this.scene, this.objects, zone.x - 104, zone.y + zone.height / 2 - target / 2 - 8, Math.max(118, target * 1.8), target, 'Удалить', {
-            enabled, onPress: () => this.onBackspace?.(), name: 'keyboard-delete',
-        });
-        addButton(this.scene, this.objects, zone.x + 73, zone.y + zone.height / 2 - target / 2 - 8, Math.max(128, target * 1.8), target, 'Дальше', {
-            enabled, onPress: () => this.onEnter?.(), name: 'keyboard-next',
         });
     }
 
@@ -125,7 +129,7 @@ function addKey(scene, objects, x, y, width, height, letter, state, enabled, onP
         correct: [0xe4f4ed, 0x65aa8f, '#276c54'],
         wrong: [0xffe9e8, 0xe17a75, '#a63d3d'],
         locked: [0xe8edf3, 0x9aa8b7, '#586b7e'],
-        disabled: [0xf1f4f7, 0xd6dfe8, '#9aa8b7'],
+        disabled: [0xf1f4f7, 0xd6dfe8, '#5b6d82'],
     };
     const [fill, stroke, color] = colors[state] ?? colors.normal;
     const graphics = scene.add.graphics();
@@ -166,16 +170,16 @@ function addButton(scene, objects, x, y, width, height, label, { enabled, compac
     const graphics = scene.add.graphics();
     const paint = (pressed = false) => {
         graphics.clear();
-        graphics.fillStyle(enabled ? (label === 'Удалить' ? 0xf1f5f9 : 0x3978d4) : 0xe8edf2, 1);
+        graphics.fillStyle(enabled ? (label === 'Удалить' ? 0xf1f5f9 : SHELL_COLORS.accent) : 0xe8edf2, 1);
         graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, height / 2);
-        graphics.lineStyle(1.2, enabled ? (label === 'Удалить' ? 0xcbd7e3 : 0x2d68b7) : 0xd4dde6, 1);
+        graphics.lineStyle(1.2, enabled ? (label === 'Удалить' ? 0xcbd7e3 : SHELL_COLORS.accentDark) : 0xd4dde6, 1);
         graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, height / 2);
     };
     paint();
     objects.push(graphics);
     const text = scene.add.text(x, y, label, {
-        fontFamily: 'Crossword Sans, sans-serif', fontSize: compact ? '16px' : '18px',
-        fontStyle: 'bold', color: enabled ? SHELL_COLORS.text : '#718098',
+        fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(scene, SHELL_LAYOUT.game.compactTouch ? 12 : 14),
+        fontStyle: 'bold', color: enabled ? SHELL_COLORS.text : '#53657b',
     }).setOrigin(0.5);
     objects.push(text);
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: enabled });

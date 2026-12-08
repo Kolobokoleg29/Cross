@@ -13,11 +13,11 @@ export const SHELL_COLORS = Object.freeze({
     panel: 0xffffff,
     panelSoft: 0xf6f8fb,
     outline: 0xd5dfeb,
-    accent: 0x3978d4,
+    accent: 0x2d68b7,
     accentDark: 0x245eae,
     text: '#172538',
     muted: '#53657b',
-    subtle: '#75869a',
+    subtle: '#5b6d82',
     ink: '#ffffff',
     success: 0x2f9b78,
     error: 0xd95858,
@@ -30,21 +30,39 @@ export function createGameLayout(height = 1356, compactTouch = false, compactTou
     const back = Object.freeze({ x: 58, y: 63, radius: 34 });
     const title = Object.freeze({ x: 305, y: 61 });
     const badge = Object.freeze({ x: 305, y: 108 });
-    if (compactTouch) {
+    const viewportTarget = Number.isFinite(compactTouchTarget) ? compactTouchTarget
+        : (typeof window !== 'undefined' && window.innerHeight ? Math.ceil(44 * h / window.innerHeight) : 44);
+    // Wide/short hosts can need touch targets as large as a phone. Keep the
+    // touch-first stack there instead of forcing a wide keyboard to overflow.
+    const useCompactLayout = compactTouch || (compactTouchTarget === undefined && viewportTarget > 48);
+    if (useCompactLayout) {
         // Mobile touch-first stacking: quote → clue → one answer card → keyboard drawer.
         // The 522-unit drawer is sized for five 44 CSS px key rows plus help/actions.
         const scale = h / 1084;
         const keyboardHeight = Math.round(522 * scale);
-        const touchTarget = Number.isFinite(compactTouchTarget) ? compactTouchTarget
-            : (typeof window !== 'undefined' && window.innerHeight ? Math.ceil(44 * h / window.innerHeight) : 75);
+        const touchTarget = Math.max(44, Math.ceil(viewportTarget));
         const keyboard = Object.freeze({ x: 305, y: h - keyboardHeight / 2, width: 570, height: keyboardHeight });
+        // Quote and clue use larger CSS-aware type in compact mode. Keep their
+        // shared edges exact and give the clue three readable body lines.
+        const quoteTop = Math.round(130 * scale);
+        const quoteHeight = Math.round(150 * scale);
+        const clueHeight = Math.max(Math.round(120 * scale), touchTarget);
+        const clueTop = quoteTop + quoteHeight;
+        const answersTop = clueTop + clueHeight;
+        const keyboardTop = keyboard.y - keyboard.height / 2;
+        const helpCenter = keyboardTop + Math.round(30 * scale);
+        const helpHeight = Math.max(touchTarget, Math.round(60 * scale));
+        // Help targets can be taller than their visual pill. Reserve their real
+        // hit-area footprint so answer controls never sit underneath them.
+        const answersBottom = helpCenter - helpHeight / 2;
+        const answersHeight = Math.max(1, answersBottom - answersTop);
         return Object.freeze({
             compactTouch: true, back, title, badge,
-            quote: Object.freeze({ x: 305, y: Math.round(220 * scale), width: 570, height: Math.round(180 * scale) }),
-            clue: Object.freeze({ x: 305, y: Math.round(342 * scale), width: 570, height: Math.round(64 * scale) }),
-            answers: Object.freeze({ x: 305, y: Math.round(467 * scale), width: 570, height: Math.round(186 * scale) }),
+            quote: Object.freeze({ x: 305, y: quoteTop + quoteHeight / 2, width: 570, height: quoteHeight }),
+            clue: Object.freeze({ x: 305, y: clueTop + clueHeight / 2, width: 570, height: clueHeight }),
+            answers: Object.freeze({ x: 305, y: answersTop + answersHeight / 2, width: 570, height: answersHeight }),
             keyboard,
-            help: Object.freeze({ x: 305, y: keyboard.y - keyboard.height / 2 + Math.round(30 * scale), width: 570, height: touchTarget }),
+            help: Object.freeze({ x: 305, y: helpCenter, width: 570, height: helpHeight }),
             actions: Object.freeze({ x: 305, y: h - touchTarget / 2 }),
             keyGrid: Object.freeze({ top: keyboard.y - keyboard.height / 2 + Math.round(105 * scale), rowGap: Math.round(76 * scale) }),
         });
@@ -61,18 +79,55 @@ export function createGameLayout(height = 1356, compactTouch = false, compactTou
 }
 
 export function isCompactTouchViewport() {
-    return typeof window !== 'undefined' && window.innerWidth <= 420;
+    return typeof window !== 'undefined' && window.innerWidth <= 600;
 }
 
-/** Logical square target that maps to at least minCssPixels on the actual CSS canvas. */
-export function logicalTouchTarget(scene, minCssPixels = 44) {
+function sceneCssScale(scene) {
     const width = scene?.scale?.gameSize?.width ?? 610;
     const height = scene?.scale?.gameSize?.height ?? 1356;
     const rect = (scene?.game?.canvas ?? scene?.sys?.game?.canvas)?.getBoundingClientRect?.();
     const scaleX = rect?.width ? rect.width / width : (scene?.scale?.displayScale?.x || 1);
     const scaleY = rect?.height ? rect.height / height : (scene?.scale?.displayScale?.y || scaleX);
-    const cssScale = Math.min(scaleX, scaleY);
-    return Math.ceil(minCssPixels / Math.max(0.01, cssScale));
+    return Math.min(scaleX, scaleY);
+}
+
+/** Logical size that maps to at least cssPixels on the actual CSS canvas. */
+export function logicalSizeForCss(scene, cssPixels = 1) {
+    const requested = Math.max(1, Number(cssPixels) || 1);
+    return Math.ceil(requested / Math.max(0.01, sceneCssScale(scene)));
+}
+
+/** Logical square target that maps to at least minCssPixels on the actual CSS canvas. */
+export function logicalTouchTarget(scene, minCssPixels = 44) {
+    return logicalSizeForCss(scene, minCssPixels);
+}
+
+/** Phaser text size token: pass the desired CSS-pixel size, not a logical size. */
+export function cssFontSize(scene, cssPixels = 12) {
+    return `${logicalSizeForCss(scene, cssPixels)}px`;
+}
+
+function colorChannels(color) {
+    const value = typeof color === 'number' ? color : Number.parseInt(String(color).replace('#', ''), 16);
+    if (!Number.isFinite(value)) return null;
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+}
+
+export function relativeLuminance(color) {
+    const channels = colorChannels(color);
+    if (!channels) return 0;
+    const [r, g, b] = channels.map((channel) => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio for two #rrggbb/0xrrggbb colors. */
+export function contrastRatio(foreground, background) {
+    const a = relativeLuminance(foreground);
+    const b = relativeLuminance(background);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
 

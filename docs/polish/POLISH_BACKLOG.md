@@ -1,6 +1,6 @@
 # R8. Bounded polish backlog
 
-Дата: 08.12.2026. Baseline: `7282f33`. Статус: **READY FOR OWNER REVIEW; IMPLEMENTATION NOT AUTHORIZED**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
+Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A IMPLEMENTED; BP-04B И ПОСЛЕДУЮЩИЕ ЗАДАЧИ НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
 
 ## 1. Рамка и оценка
 
@@ -335,3 +335,17 @@ docs/polish/evidence/
 **GO только если:** BP-01…BP-08 PASS, нет открытых P0, provenance не содержит reference-only runtime assets, all 13 autoplay/builds/offline/analytics failure tests pass, before/after evidence доступно, P1 либо закрыты, либо письменно приняты владельцем.
 
 **NO-GO если:** любой frozen contract изменился, ответ/событие/награда дублируются, offline/platform build сломан, runtime asset остаётся reference-only, analytics требует network, stress content скрывает текст, либо фактический live success заявлен по mock.
+
+
+## 5. Первый implementation batch — BP-01/02/03/04A
+
+Авторизация владельца: «давай ты сделай». Реализация выполнена напрямую на `arena/ff832f70-cross`, без отдельного worker и без расширения frozen gameplay.
+
+- Runtime baseline: `ef8525962bf694d5d22199cb0ea4627e4c44e20b`.
+- Итог: `npm run verify` **PASS** (18 test files / 165 tests, 13 production + 10 dev = 23 valid puzzles, все builds и production scan).
+- BP-01 contrast: 33 pairs, minimum **4.67:1**, failures 0.
+- BP-02 zone matrix: before **98 undersized / 80 overlap pairs**, after **0 / 0**; 54 editable-cell taps дали ровно один `selectCell`, pager tap не изменил selection.
+- BP-03 offline v1→v2 activation/reload: **PASS**.
+- BP-04A: runtime manifest **34 → 18 keys**, image bytes **134 838 → 102 590**; удалены ровно 16 approved unused keys/files.
+- Полный отчёт: `evidence/bp01-bp04a-implementation-report.md`; screenshots/JSON: `evidence/before-after/`.
+- BP-04B, BP-05A/B, BP-06, BP-07, BP-08 и deferred items не входят в этот batch и требуют отдельного решения.

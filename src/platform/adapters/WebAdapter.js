@@ -4,6 +4,7 @@
 import { BasePlatformAdapter } from './BasePlatformAdapter.js';
 import { devLog } from '../../utils/logger.js';
 import { isLocalhost } from '../config.js';
+import { PRODUCT_SHARE_TITLE, productShareText } from '../../game/crosswordBrand.js';
 
 export class WebAdapter extends BasePlatformAdapter {
     constructor() {
@@ -38,8 +39,8 @@ export class WebAdapter extends BasePlatformAdapter {
         if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
             try {
                 await navigator.share({
-                    title: 'Экспедиция Ребусов',
-                    text: `Я прошёл уровень ${levelNumber} в игре "Экспедиция Ребусов"! Попробуй и ты! 🧩`,
+                    title: PRODUCT_SHARE_TITLE,
+                    text: productShareText(levelNumber),
                     url: window.location.href,
                 });
                 return true;

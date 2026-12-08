@@ -1,7 +1,7 @@
 {
   "name": "rebus-game",
   "version": "1.0.0",
-  "description": "Игра 'Ребусы: Угадай слово' на Phaser 3",
+  "description": "«Кейворд: кроссворды и цитаты» — игра на Phaser 3",
   "type": "module",
   "scripts": {
     "test": "vitest run",

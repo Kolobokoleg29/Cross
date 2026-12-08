@@ -16,38 +16,10 @@
       "licenseStatus": "reference-only-unverified"
     },
     {
-      "key": "cell_select_frame",
-      "path": "assets/crossword/cell_select_frame.png",
-      "source": "reference/apk/selected-assets/cell_select_frame.png",
-      "sha256": "fbde5f6e3e061cbe870a8c43cbe1e42c04a331ba15d6e72128d3ec1c664edfed",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "cell_frame_tutorial",
-      "path": "assets/crossword/cell_frame_tutorial.png",
-      "source": "reference/apk/selected-assets/cell_frame_tutorial.png",
-      "sha256": "af7fde27cbdb11d57620c0c002d11a938af7047572ab3b792d55b8a407de13c7",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "cell_shadow",
-      "path": "assets/crossword/cell_shadow.png",
-      "source": "reference/apk/selected-assets/cell_shadow.png",
-      "sha256": "4c07d0f4c426bd3772e339fe924496392dbccc5a89bd7432c9ea4222b4b232fd",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
       "key": "phrase_bg",
       "path": "assets/crossword/phrase_bg.png",
       "source": "reference/apk/selected-assets/phrase_bg.png",
       "sha256": "d410c48d58b352e318a2eab4ce6d4dcf2e895aa0c695e63e02263d0d591c636e",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "phrase_bottom_shadow",
-      "path": "assets/crossword/phrase_bottom_shadow.png",
-      "source": "reference/apk/selected-assets/phrase_bottom_shadow.png",
-      "sha256": "9b8b4561d41d61625026f4f05f435aa700a6c540146127848f4c0598a15fa07d",
       "licenseStatus": "reference-only-unverified"
     },
     {
@@ -65,20 +37,6 @@
       "licenseStatus": "reference-only-unverified"
     },
     {
-      "key": "backspace_icon",
-      "path": "assets/crossword/backspace_icon.png",
-      "source": "reference/apk/selected-assets/backspace_icon.png",
-      "sha256": "0bec31988b7c1b098e1919f89aab06c1c5ffff8bc7a085b524ff650961e5d228",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "hide_keyboard_icon",
-      "path": "assets/crossword/hide_keyboard_icon.png",
-      "source": "reference/apk/selected-assets/hide_keyboard_icon.png",
-      "sha256": "4b2a23a55e7654f26061613b46eb45c8e10884fd3cec28b4a8576ec3d264fcb6",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
       "key": "Hint",
       "path": "assets/crossword/Hint.png",
       "source": "reference/apk/selected-assets/Hint.png",
@@ -86,31 +44,10 @@
       "licenseStatus": "reference-only-unverified"
     },
     {
-      "key": "hint_icon",
-      "path": "assets/crossword/hint_icon.png",
-      "source": "reference/apk/selected-assets/hint_icon.png",
-      "sha256": "fd2c59c5cf099e32d66fededb8806863f7318fb27adb471c4f64371a4330678a",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
       "key": "checkmark",
       "path": "assets/crossword/checkmark.png",
       "source": "reference/apk/selected-assets/checkmark.png",
       "sha256": "8869c8bd47aeca0ff1806ced2650008e6fd9872fb6956619a1463805b0b78240",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "checkmark_2",
-      "path": "assets/crossword/checkmark_2.png",
-      "source": "reference/apk/selected-assets/checkmark_2.png",
-      "sha256": "c98b95d11370403e4a741b63b2f883b84391df9bf6ed435661140bba63c9d604",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "cross_icon",
-      "path": "assets/crossword/cross_icon.png",
-      "source": "reference/apk/selected-assets/cross_icon.png",
-      "sha256": "6fde7f2fe589eb78badd279b2c380cfef0671851d734dfb95d07387dc3da422c",
       "licenseStatus": "reference-only-unverified"
     },
     {
@@ -177,27 +114,6 @@
       "licenseStatus": "reference-only-unverified"
     },
     {
-      "key": "Border_r48_w3_0",
-      "path": "assets/crossword/Border_r48_w3_0.png",
-      "source": "reference/apk/selected-assets/Border_r48_w3_0.png",
-      "sha256": "3d177376d787bc7fc5a3c24ecac02c0a96b8f36f1915d900559128706c1999b6",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "home_icon",
-      "path": "assets/crossword/home_icon.png",
-      "source": "reference/apk/selected-assets/home_icon.png",
-      "sha256": "33ceb6eaabc6d2cb7cde97f96d5cd69237d255b9e723578652ba741de39f0f14",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "play_icon",
-      "path": "assets/crossword/play_icon.png",
-      "source": "reference/apk/selected-assets/play_icon.png",
-      "sha256": "85a36ff39a7481a9e3541b1c3afcb4d529e10dafd37feb609a59b3a5023711c2",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
       "key": "settings_button_icon",
       "path": "assets/crossword/settings_button_icon.png",
       "source": "reference/apk/selected-assets/settings_button_icon.png",
@@ -209,34 +125,6 @@
       "path": "assets/crossword/logo.png",
       "source": "reference/apk/selected-assets/logo.png",
       "sha256": "c7b2cdc9cd751c451ffdeefd3e7fdcc85f8fbb6947f428938e4a7a3748797551",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "home",
-      "path": "assets/crossword/home.png",
-      "source": "reference/apk/selected-assets/home.png",
-      "sha256": "39d4f4ad80d066c17e51772d5f606f6cf08867de85e921cfdb9d8421ca22d5c6",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "question_white",
-      "path": "assets/crossword/question_white.png",
-      "source": "reference/apk/selected-assets/question_white.png",
-      "sha256": "f3af36b620d2dcb8d53fb7dafd6cfdabaf5f29886b819981a10c54e8246662df",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "delete_icon",
-      "path": "assets/crossword/delete_icon.png",
-      "source": "reference/apk/selected-assets/delete_icon.png",
-      "sha256": "382adb031c6885bd85123ed4d2c016962d93f0fc6e6ff51c695d590780d5c46d",
-      "licenseStatus": "reference-only-unverified"
-    },
-    {
-      "key": "keyboard_icon",
-      "path": "assets/crossword/keyboard_icon.png",
-      "source": "reference/apk/selected-assets/keyboard_icon.png",
-      "sha256": "3969bf38e28789656986553e13bb4049030d96d642ab877498a4813b4985e56a",
       "licenseStatus": "reference-only-unverified"
     }
   ]

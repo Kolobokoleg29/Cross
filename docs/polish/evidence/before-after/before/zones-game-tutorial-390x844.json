@@ -1,0 +1,709 @@
+{
+  "name": "game-tutorial-390x844",
+  "profile": {
+    "name": "390x844",
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "puzzleId": "tutorial_ru",
+  "state": "Game tutorial",
+  "canvas": {
+    "width": 390,
+    "height": 843.921875,
+    "logicalWidth": 610,
+    "logicalHeight": 1320
+  },
+  "zones": [
+    {
+      "name": "game-back",
+      "logical": {
+        "x": 17,
+        "y": 22,
+        "width": 82,
+        "height": 82
+      },
+      "css": {
+        "x": 10.87,
+        "y": 14.1,
+        "width": 52.43,
+        "height": 52.43
+      }
+    },
+    {
+      "name": "answer-page-prev",
+      "logical": {
+        "x": 445.1,
+        "y": 457,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 284.57,
+        "y": 292.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-page-next",
+      "logical": {
+        "x": 521,
+        "y": 457,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 333.1,
+        "y": 292.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-cell:q1:0",
+      "logical": {
+        "x": 126.5,
+        "y": 566.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 80.88,
+        "y": 362.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-cell:q1:1",
+      "logical": {
+        "x": 198.5,
+        "y": 566.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 126.91,
+        "y": 362.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-cell:q1:2",
+      "logical": {
+        "x": 270.5,
+        "y": 566.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 172.94,
+        "y": 362.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-cell:q1:3",
+      "logical": {
+        "x": 342.5,
+        "y": 566.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 218.98,
+        "y": 362.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "answer-cell:q1:4",
+      "logical": {
+        "x": 414.5,
+        "y": 566.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 265.01,
+        "y": 362.21,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Й",
+      "logical": {
+        "x": 54.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 34.84,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ц",
+      "logical": {
+        "x": 126.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 80.88,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:У",
+      "logical": {
+        "x": 198.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 126.91,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:К",
+      "logical": {
+        "x": 270.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 172.94,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Е",
+      "logical": {
+        "x": 342.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 218.98,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Н",
+      "logical": {
+        "x": 414.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 265.01,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Г",
+      "logical": {
+        "x": 486.5,
+        "y": 777.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 311.04,
+        "y": 497.11,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ш",
+      "logical": {
+        "x": 54.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 34.84,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Щ",
+      "logical": {
+        "x": 126.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 80.88,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:З",
+      "logical": {
+        "x": 198.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 126.91,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Х",
+      "logical": {
+        "x": 270.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 172.94,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ъ",
+      "logical": {
+        "x": 342.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 218.98,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ф",
+      "logical": {
+        "x": 414.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 265.01,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ы",
+      "logical": {
+        "x": 486.5,
+        "y": 870.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 311.04,
+        "y": 556.57,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:В",
+      "logical": {
+        "x": 54.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 34.84,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:А",
+      "logical": {
+        "x": 126.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 80.88,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:П",
+      "logical": {
+        "x": 198.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 126.91,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Р",
+      "logical": {
+        "x": 270.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 172.94,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:О",
+      "logical": {
+        "x": 342.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 218.98,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Л",
+      "logical": {
+        "x": 414.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 265.01,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Д",
+      "logical": {
+        "x": 486.5,
+        "y": 963.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 311.04,
+        "y": 616.03,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ж",
+      "logical": {
+        "x": 54.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 34.84,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Э",
+      "logical": {
+        "x": 126.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 80.88,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Я",
+      "logical": {
+        "x": 198.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 126.91,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ч",
+      "logical": {
+        "x": 270.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 172.94,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:С",
+      "logical": {
+        "x": 342.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 218.98,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:М",
+      "logical": {
+        "x": 414.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 265.01,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:И",
+      "logical": {
+        "x": 486.5,
+        "y": 1056.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 311.04,
+        "y": 675.49,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Т",
+      "logical": {
+        "x": 162.5,
+        "y": 1149.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 103.89,
+        "y": 734.95,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ь",
+      "logical": {
+        "x": 234.5,
+        "y": 1149.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 149.93,
+        "y": 734.95,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Б",
+      "logical": {
+        "x": 306.5,
+        "y": 1149.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 195.96,
+        "y": 734.95,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-key:Ю",
+      "logical": {
+        "x": 378.5,
+        "y": 1149.5,
+        "width": 69,
+        "height": 69
+      },
+      "css": {
+        "x": 241.99,
+        "y": 734.95,
+        "width": 44.11,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-delete",
+      "logical": {
+        "x": 66,
+        "y": 1251,
+        "width": 138,
+        "height": 69
+      },
+      "css": {
+        "x": 42.2,
+        "y": 799.84,
+        "width": 88.23,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-next",
+      "logical": {
+        "x": 236,
+        "y": 1251,
+        "width": 138,
+        "height": 69
+      },
+      "css": {
+        "x": 150.89,
+        "y": 799.84,
+        "width": 88.23,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "keyboard-hide",
+      "logical": {
+        "x": 406,
+        "y": 1251,
+        "width": 138,
+        "height": 69
+      },
+      "css": {
+        "x": 259.57,
+        "y": 799.84,
+        "width": 88.23,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "help:hint",
+      "logical": {
+        "x": 25,
+        "y": 686.5,
+        "width": 180,
+        "height": 69
+      },
+      "css": {
+        "x": 15.98,
+        "y": 438.93,
+        "width": 115.08,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "help:review",
+      "logical": {
+        "x": 215,
+        "y": 686.5,
+        "width": 180,
+        "height": 69
+      },
+      "css": {
+        "x": 137.46,
+        "y": 438.93,
+        "width": 115.08,
+        "height": 44.11
+      }
+    },
+    {
+      "name": "help:fiftyFifty",
+      "logical": {
+        "x": 405,
+        "y": 686.5,
+        "width": 180,
+        "height": 69
+      },
+      "css": {
+        "x": 258.93,
+        "y": 438.93,
+        "width": 115.08,
+        "height": 44.11
+      }
+    }
+  ]
+}

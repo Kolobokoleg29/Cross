@@ -1,0 +1,132 @@
+{
+  "label": "long-answer-430x932",
+  "records": [
+    {
+      "name": "answer-cell:a5:0",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          0
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:1",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:2",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:3",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:4",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:5",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 0
+    },
+    {
+      "name": "answer-cell:a5:6",
+      "found": true,
+      "calls": [
+        [
+          "a5",
+          6
+        ]
+      ],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a5:7",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a5:8",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a5:9",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a6:0",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a6:1",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a6:2",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a5",
+      "selectedLetterIndex": 6
+    },
+    {
+      "name": "answer-cell:a6:3",
+      "found": true,
+      "calls": [
+        [
+          "a6",
+          3
+        ]
+      ],
+      "selectedAnswerId": "a6",
+      "selectedLetterIndex": 3
+    },
+    {
+      "name": "answer-cell:a6:4",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a6",
+      "selectedLetterIndex": 3
+    },
+    {
+      "name": "answer-cell:a6:5",
+      "found": true,
+      "calls": [],
+      "selectedAnswerId": "a6",
+      "selectedLetterIndex": 3
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-04A",
+  "baselineRef": "ef8525962bf694d5d22199cb0ea4627e4c44e20b",
+  "generatedAt": "2026-12-08T14:51:21.955Z",
+  "result": "PASS",
+  "baseline": {
+    "keys": 34,
+    "bytes": 134838
+  },
+  "current": {
+    "keys": 18,
+    "bytes": 102590
+  },
+  "removed": {
+    "keys": 16,
+    "bytes": 32248,
+    "assets": [
+      {
+        "key": "cell_select_frame",
+        "path": "assets/crossword/cell_select_frame.png",
+        "source": "reference/apk/selected-assets/cell_select_frame.png",
+        "sha256": "fbde5f6e3e061cbe870a8c43cbe1e42c04a331ba15d6e72128d3ec1c664edfed",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 827,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "cell_frame_tutorial",
+        "path": "assets/crossword/cell_frame_tutorial.png",
+        "source": "reference/apk/selected-assets/cell_frame_tutorial.png",
+        "sha256": "af7fde27cbdb11d57620c0c002d11a938af7047572ab3b792d55b8a407de13c7",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 806,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "cell_shadow",
+        "path": "assets/crossword/cell_shadow.png",
+        "source": "reference/apk/selected-assets/cell_shadow.png",
+        "sha256": "4c07d0f4c426bd3772e339fe924496392dbccc5a89bd7432c9ea4222b4b232fd",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 2435,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "phrase_bottom_shadow",
+        "path": "assets/crossword/phrase_bottom_shadow.png",
+        "source": "reference/apk/selected-assets/phrase_bottom_shadow.png",
+        "sha256": "9b8b4561d41d61625026f4f05f435aa700a6c540146127848f4c0598a15fa07d",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 4271,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "backspace_icon",
+        "path": "assets/crossword/backspace_icon.png",
+        "source": "reference/apk/selected-assets/backspace_icon.png",
+        "sha256": "0bec31988b7c1b098e1919f89aab06c1c5ffff8bc7a085b524ff650961e5d228",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 958,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "hide_keyboard_icon",
+        "path": "assets/crossword/hide_keyboard_icon.png",
+        "source": "reference/apk/selected-assets/hide_keyboard_icon.png",
+        "sha256": "4b2a23a55e7654f26061613b46eb45c8e10884fd3cec28b4a8576ec3d264fcb6",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 996,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "hint_icon",
+        "path": "assets/crossword/hint_icon.png",
+        "source": "reference/apk/selected-assets/hint_icon.png",
+        "sha256": "fd2c59c5cf099e32d66fededb8806863f7318fb27adb471c4f64371a4330678a",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 1255,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "checkmark_2",
+        "path": "assets/crossword/checkmark_2.png",
+        "source": "reference/apk/selected-assets/checkmark_2.png",
+        "sha256": "c98b95d11370403e4a741b63b2f883b84391df9bf6ed435661140bba63c9d604",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 709,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "cross_icon",
+        "path": "assets/crossword/cross_icon.png",
+        "source": "reference/apk/selected-assets/cross_icon.png",
+        "sha256": "6fde7f2fe589eb78badd279b2c380cfef0671851d734dfb95d07387dc3da422c",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 1209,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "Border_r48_w3_0",
+        "path": "assets/crossword/Border_r48_w3_0.png",
+        "source": "reference/apk/selected-assets/Border_r48_w3_0.png",
+        "sha256": "3d177376d787bc7fc5a3c24ecac02c0a96b8f36f1915d900559128706c1999b6",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 3975,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "home_icon",
+        "path": "assets/crossword/home_icon.png",
+        "source": "reference/apk/selected-assets/home_icon.png",
+        "sha256": "33ceb6eaabc6d2cb7cde97f96d5cd69237d255b9e723578652ba741de39f0f14",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 852,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "play_icon",
+        "path": "assets/crossword/play_icon.png",
+        "source": "reference/apk/selected-assets/play_icon.png",
+        "sha256": "85a36ff39a7481a9e3541b1c3afcb4d529e10dafd37feb609a59b3a5023711c2",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 797,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "home",
+        "path": "assets/crossword/home.png",
+        "source": "reference/apk/selected-assets/home.png",
+        "sha256": "39d4f4ad80d066c17e51772d5f606f6cf08867de85e921cfdb9d8421ca22d5c6",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 4914,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [
+          "src/components/HeaderUI.js"
+        ],
+        "assetApiReferences": [],
+        "referenceReview": "Exact token appears only in a non-asset legacy UI callback name."
+      },
+      {
+        "key": "question_white",
+        "path": "assets/crossword/question_white.png",
+        "source": "reference/apk/selected-assets/question_white.png",
+        "sha256": "f3af36b620d2dcb8d53fb7dafd6cfdabaf5f29886b819981a10c54e8246662df",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 634,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "delete_icon",
+        "path": "assets/crossword/delete_icon.png",
+        "source": "reference/apk/selected-assets/delete_icon.png",
+        "sha256": "382adb031c6885bd85123ed4d2c016962d93f0fc6e6ff51c695d590780d5c46d",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 4018,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      },
+      {
+        "key": "keyboard_icon",
+        "path": "assets/crossword/keyboard_icon.png",
+        "source": "reference/apk/selected-assets/keyboard_icon.png",
+        "sha256": "3969bf38e28789656986553e13bb4049030d96d642ab877498a4813b4985e56a",
+        "licenseStatus": "reference-only-unverified",
+        "bytes": 3592,
+        "fileExistsAfter": false,
+        "exactRuntimeReferences": [],
+        "assetApiReferences": [],
+        "referenceReview": "No exact runtime token or asset API reference."
+      }
+    ]
+  },
+  "keptAssets": [
+    {
+      "key": "cell_background",
+      "bytes": 615,
+      "sha256": "ad0c98f2b369a7fe7065fe8f2c87a00b587e1a13f3107a876bca6d4fa4aeeab7"
+    },
+    {
+      "key": "cell_frame",
+      "bytes": 785,
+      "sha256": "36467e00db6c64668636657362aa71c2d16bda575ed4ca9721e67b131654fdd5"
+    },
+    {
+      "key": "phrase_bg",
+      "bytes": 4249,
+      "sha256": "d410c48d58b352e318a2eab4ce6d4dcf2e895aa0c695e63e02263d0d591c636e"
+    },
+    {
+      "key": "keyboard_button_T",
+      "bytes": 1283,
+      "sha256": "6c9aa1c2c85e776255a5dacf86b9a6ed94baa72a157031a64c8ccb20966c7d66"
+    },
+    {
+      "key": "keyboard_button_M",
+      "bytes": 544,
+      "sha256": "af313c74bf0e77e28dd4fca4735f5c20a8d0ec75264f3d3e15f12a99aa719b4a"
+    },
+    {
+      "key": "Hint",
+      "bytes": 11414,
+      "sha256": "d2048fd8fbc44855ea9b137298b169ee93663666a7ea4ec17d13366aaca54a49"
+    },
+    {
+      "key": "checkmark",
+      "bytes": 495,
+      "sha256": "8869c8bd47aeca0ff1806ced2650008e6fd9872fb6956619a1463805b0b78240"
+    },
+    {
+      "key": "question",
+      "bytes": 1337,
+      "sha256": "87a0787916ff6c624573f765cf464e526b8e9812765336c7908fc11e1ba94f35"
+    },
+    {
+      "key": "question_orange",
+      "bytes": 788,
+      "sha256": "f9a1c731484f1c0d919a8958a7df34381d6d3b46f16eaa9cc7554213626866cc"
+    },
+    {
+      "key": "Lock",
+      "bytes": 717,
+      "sha256": "c79762cab3c931d7c09a788fb4b54a275ab332dbd5515ac471030679e8e69ebd"
+    },
+    {
+      "key": "FiftyFifty",
+      "bytes": 10054,
+      "sha256": "128bfee8fe3c5ee5bfcc59a2340badde251dab716c3169c4dade1dc3081f0572"
+    },
+    {
+      "key": "Coin",
+      "bytes": 13895,
+      "sha256": "4973e7f8198758b6b2bc4eabc159942482444beb3b581de1d83655bc8b53866b"
+    },
+    {
+      "key": "Button_Small",
+      "bytes": 5125,
+      "sha256": "f96757f96e07fed6257ae1457aac443b0f1562dbfcfadd164a9d9355e8d38b7d"
+    },
+    {
+      "key": "Button_Small_Secondary",
+      "bytes": 5906,
+      "sha256": "fb77b367729c697881407787130ea4638ffa6e304ad0e175b2d961af1253425c"
+    },
+    {
+      "key": "BackButtonIcon",
+      "bytes": 1421,
+      "sha256": "267102fd9d07243664b2d09be8ad22991bd7369bda14b51a64d0daa7f7139de2"
+    },
+    {
+      "key": "StatisticButtonIcon",
+      "bytes": 1165,
+      "sha256": "0c6a172409c4237d6a6c4e52a2932ef006038c908f18fc259992676c7e8e63c9"
+    },
+    {
+      "key": "settings_button_icon",
+      "bytes": 340,
+      "sha256": "7eb067822662670c6f60253af9e37c4c8e83d0697300ef6a156435791a838df8"
+    },
+    {
+      "key": "logo",
+      "bytes": 42457,
+      "sha256": "c7b2cdc9cd751c451ffdeefd3e7fdcc85f8fbb6947f428938e4a7a3748797551"
+    }
+  ],
+  "failures": []
+}

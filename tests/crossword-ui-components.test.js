@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { AnswerRowsView } from '../src/components/crossword/AnswerRowsView.js';
+import { AnswerRowsView, answerCellPageMetrics, nonCompactAnswerCellGeometry } from '../src/components/crossword/AnswerRowsView.js';
 import { CluePanel } from '../src/components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../src/components/crossword/CyrillicKeyboard.js';
 import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.js';
@@ -114,7 +114,7 @@ describe('T-204 Phaser UI components', () => {
         const zones = scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'));
         const zoneFor = (letter) => zones.find(({ name }) => name === `keyboard-key:${letter}`);
         for (const letter of ['В', 'Г']) {
-            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#9aa8b7');
+            expect(scene.texts.find(({ text }) => text === letter)?.style.color).toBe('#5b6d82');
             zoneFor(letter).emit('pointerup');
         }
         expect(onLetter).not.toHaveBeenCalled();
@@ -148,6 +148,31 @@ describe('T-204 Phaser UI components', () => {
         expect(scene.zones.filter(({ name }) => name.startsWith('keyboard-key:'))).toHaveLength(keyZoneCountBeforeHide);
     });
 
+    it('non-compact keyboard keys and utility actions have no intersecting hit areas', () => {
+        const scene = createMockScene();
+        const keyboard = new CyrillicKeyboard(scene, {
+            onLetter: vi.fn(), onBackspace: vi.fn(), onEnter: vi.fn(), onToggleVisibility: vi.fn(),
+        });
+        keyboard.render(modelState);
+        const zones = scene.zones;
+        expect(zones.filter(({ name }) => name.startsWith('keyboard-key:'))).toHaveLength(32);
+        expect(new Set(zones.filter(({ name }) => name.startsWith('keyboard-key:')).map(({ name }) => name)).size).toBe(32);
+        for (const zone of zones) {
+            expect(zone.width, zone.name).toBeGreaterThanOrEqual(44);
+            expect(zone.height, zone.name).toBeGreaterThanOrEqual(44);
+        }
+        for (let index = 0; index < zones.length; index += 1) {
+            const a = zones[index];
+            for (const b of zones.slice(index + 1)) {
+                const overlapWidth = Math.min(a.x + a.width / 2, b.x + b.width / 2)
+                    - Math.max(a.x - a.width / 2, b.x - b.width / 2);
+                const overlapHeight = Math.min(a.y + a.height / 2, b.y + b.height / 2)
+                    - Math.max(a.y - a.height / 2, b.y - b.height / 2);
+                expect(overlapWidth > 0 && overlapHeight > 0, `${a.name} overlaps ${b.name}`).toBe(false);
+            }
+        }
+    });
+
     it('editable answer cells select once while locked cells have no input callback', () => {
         const scene = createMockScene();
         const onSelectAnswer = vi.fn();
@@ -159,9 +184,12 @@ describe('T-204 Phaser UI components', () => {
         expect(onSelectAnswer).toHaveBeenCalledTimes(1);
         expect(onSelectAnswer).toHaveBeenCalledWith('a1');
 
-        const cellZones = scene.zones.filter(({ width }) => width === 33);
-        cellZones[0].emit('pointerup');
-        cellZones[1].emit('pointerup');
+        const firstCell = scene.zones.find(({ name }) => name === 'answer-cell:a1:0');
+        const lockedCell = scene.zones.find(({ name }) => name === 'answer-cell:a1:1');
+        firstCell.emit('pointerup');
+        lockedCell.emit('pointerup');
+        expect(firstCell.width).toBeGreaterThanOrEqual(44);
+        expect(firstCell.height).toBeGreaterThanOrEqual(44);
         expect(onSelectCell).toHaveBeenCalledTimes(1);
         expect(onSelectCell).toHaveBeenCalledWith('a1', 0);
     });
@@ -173,7 +201,10 @@ describe('T-204 Phaser UI components', () => {
         const longAnswer = { type: 'definition', clue: 'Очень длинная подсказка. '.repeat(6) };
         cluePanel.render(longAnswer);
         expect(cluePanel.expanded).toBe(false);
-        const toggle = scene.zones.at(-1);
+        const toggle = scene.zones.find(({ name }) => name === 'clue-expand');
+        expect(toggle).toBeDefined();
+        expect(toggle.width).toBeGreaterThanOrEqual(44);
+        expect(toggle.height).toBeGreaterThanOrEqual(44);
         toggle.emit('pointerup');
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(cluePanel.expanded).toBe(true);
@@ -181,5 +212,35 @@ describe('T-204 Phaser UI components', () => {
         expect(scene.texts.find(({ text }) => text === 'Свернуть')).toBeDefined();
         cluePanel.destroy();
         expect(cluePanel.objects).toHaveLength(0);
+    });
+
+    it('answer cell and pager hit areas stay at least 44px with zero intersection', () => {
+        for (const target of [44, 53, 63, 75, 90]) {
+            const geometry = nonCompactAnswerCellGeometry(10, target, 0);
+            const hitAreas = [
+                ...geometry.cells.map((cell) => ({ name: `cell:${cell.index}`, ...cell })),
+                ...geometry.pagers.map((pager) => ({ name: pager.name, ...pager })),
+            ];
+            expect(geometry.paged).toBe(true);
+            expect(geometry.cells.length).toBeGreaterThan(0);
+            for (const area of hitAreas) {
+                expect(area.width, `${target}px ${area.name} width`).toBeGreaterThanOrEqual(44);
+                expect(area.height, `${target}px ${area.name} height`).toBeGreaterThanOrEqual(44);
+            }
+            for (let index = 0; index < hitAreas.length; index += 1) {
+                const a = hitAreas[index];
+                for (const b of hitAreas.slice(index + 1)) {
+                    const overlapWidth = Math.min(a.x + a.width / 2, b.x + b.width / 2)
+                        - Math.max(a.x - a.width / 2, b.x - b.width / 2);
+                    const overlapHeight = Math.min(a.y + a.height / 2, b.y + b.height / 2)
+                        - Math.max(a.y - a.height / 2, b.y - b.height / 2);
+                    expect(overlapWidth > 0 && overlapHeight > 0, `${a.name} overlaps ${b.name}`).toBe(false);
+                }
+            }
+            const compact = answerCellPageMetrics(10, target, { compact: true });
+            expect(compact.pageSize).toBeGreaterThan(0);
+            const rowWidth = compact.pageSize * target + (compact.pageSize - 1) * 3;
+            expect(rowWidth).toBeLessThanOrEqual(compact.paged ? 550 - target - 86 : 550);
+        }
     });
 });

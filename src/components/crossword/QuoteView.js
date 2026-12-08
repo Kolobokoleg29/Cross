@@ -1,4 +1,4 @@
-import { SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
+import { cssFontSize, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { buildQuoteRows, wrapQuoteRowsForWidth } from '../../game/crosswordUiViewModels.js';
 
 export function buildQuotePresentation(definition, state, maxWidth = 528) {
@@ -7,26 +7,37 @@ export function buildQuotePresentation(definition, state, maxWidth = 528) {
 }
 
 export class QuoteView {
-    constructor(scene) { this.scene = scene; this.objects = []; }
+    constructor(scene) { this.scene = scene; this.objects = []; this.page = 0; }
 
     render(definition, state) {
         this.clear();
+        this.currentDefinition = definition;
+        this.currentState = state;
         const zone = SHELL_LAYOUT.game.quote;
         drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
-        addText(this.scene, this.objects, zone.x - zone.width / 2 + 22, zone.y - zone.height / 2 + 17, 'ФРАЗА', {
-            fontSize: '13px', fontStyle: 'bold', letterSpacing: 1.1, color: SHELL_COLORS.subtle,
+        const headerY = zone.y - zone.height / 2 + 17;
+        addText(this.scene, this.objects, zone.x - zone.width / 2 + 22, headerY, 'ФРАЗА', {
+            fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', letterSpacing: 1.1, color: SHELL_COLORS.subtle,
         }, 0, 0.5);
 
         const rows = buildQuotePresentation(definition, state, zone.width - 36);
         const headerHeight = 31;
         const available = Math.max(1, zone.height - headerHeight - 18);
-        const pitch = Math.min(39, available / Math.max(1, rows.length));
-        const cellHeight = SHELL_LAYOUT.game.compactTouch
-            ? Math.max(12, Math.min(35, pitch - 3))
-            : Math.max(22, Math.min(35, pitch - 3));
+        const numericFont = logicalCssFont(this.scene, 10);
+        const revealedFont = logicalCssFont(this.scene, 16);
+        const cellHeight = Math.max(34, numericFont + 6, revealedFont + 6);
+        const minPitch = cellHeight + 3;
+        const capacity = Math.max(1, Math.floor(available / minPitch));
+        const totalPages = Math.max(1, Math.ceil(rows.length / capacity));
+        this.page = Math.max(0, Math.min(totalPages - 1, this.page));
+        const pageRows = rows.slice(this.page * capacity, (this.page + 1) * capacity);
+        const pitch = Math.min(48, available / Math.max(1, pageRows.length));
+        const renderedCellHeight = Math.min(cellHeight, pitch - 3);
+        const contentTop = zone.y - zone.height / 2 + headerHeight;
+        const blockHeight = pitch * pageRows.length;
+        const startY = contentTop + Math.max(0, (available - blockHeight) / 2) + pitch / 2;
         const gap = 3;
-        const startY = zone.y - zone.height / 2 + headerHeight + pitch / 2;
-        rows.forEach((row, rowIndex) => {
+        pageRows.forEach((row, rowIndex) => {
             const widths = row.cells.map((cell) => cell.fixed
                 ? (String(cell.fixedValue ?? '').trim() ? 13 : 7)
                 : 28);
@@ -37,19 +48,53 @@ export class QuoteView {
                 const width = widths[cellIndex];
                 if (cell.fixed) {
                     if (String(cell.fixedValue ?? '').trim()) addText(this.scene, this.objects, x + width / 2, y, cell.fixedValue, {
-                        fontSize: '19px', fontStyle: 'bold', color: SHELL_COLORS.muted,
+                        fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
                     });
-                } else drawQuoteCell(this.scene, this.objects, x + width / 2, y, width, cellHeight, cell);
+                } else drawQuoteCell(this.scene, this.objects, x + width / 2, y, width, renderedCellHeight, cell, numericFont, revealedFont);
                 x += width + gap;
             });
         });
+        if (totalPages > 1) this.drawPager(zone, headerY, totalPages);
+    }
+
+    drawPager(zone, y, totalPages) {
+        const target = logicalTouchTarget(this.scene);
+        const nextX = zone.x + zone.width / 2 - target / 2 - 4;
+        const prevX = nextX - target - 8;
+        addText(this.scene, this.objects, prevX - target / 2 - 6, y, `${this.page + 1}/${totalPages}`, {
+            fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
+        }, 1, 0.5);
+        this.addPagerButton(prevX, y, '‹', this.page > 0, () => { this.page -= 1; this.render(this.currentDefinition, this.currentState); }, 'quote-page-prev', target);
+        this.addPagerButton(nextX, y, '›', this.page + 1 < totalPages, () => { this.page += 1; this.render(this.currentDefinition, this.currentState); }, 'quote-page-next', target);
+    }
+
+    addPagerButton(x, y, label, enabled, callback, name, target) {
+        const visualWidth = Math.min(34, target);
+        const visualHeight = Math.min(28, target);
+        const g = this.scene.add.graphics();
+        g.fillStyle(enabled ? 0xeaf2fc : 0xf3f6fa, 1);
+        g.fillRoundedRect(x - visualWidth / 2, y - visualHeight / 2, visualWidth, visualHeight, 9);
+        g.lineStyle(1, SHELL_COLORS.outline, 1);
+        g.strokeRoundedRect(x - visualWidth / 2, y - visualHeight / 2, visualWidth, visualHeight, 9);
+        this.objects.push(g);
+        addText(this.scene, this.objects, x, y - 1, label, {
+            fontSize: cssFontSize(this.scene, 18), fontStyle: 'bold', color: enabled ? '#356aa7' : '#5b6d82',
+        });
+        const zone = this.scene.add.zone(x, y, target, target).setInteractive({ useHandCursor: enabled });
+        zone.setName?.(name);
+        if (enabled) zone.on('pointerup', callback);
+        this.objects.push(zone);
     }
 
     clear() { destroyAll(this.objects); }
     destroy() { this.clear(); }
 }
 
-function drawQuoteCell(scene, objects, x, y, width, height, cell) {
+function logicalCssFont(scene, cssPixels) {
+    return Number.parseInt(cssFontSize(scene, cssPixels), 10);
+}
+
+function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, revealedFont) {
     const fill = cell.revealed ? 0xe2f3ed : 0xf0f5fa;
     const stroke = cell.revealed ? 0x52a88d : 0xc7d5e3;
     const image = scene.textures?.exists?.('cell_background') ? scene.add.image(x, y, 'cell_background').setDisplaySize(width, height).setTint(fill) : null;
@@ -62,10 +107,8 @@ function drawQuoteCell(scene, objects, x, y, width, height, cell) {
         graphics.lineStyle(1.4, stroke, 1); graphics.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 7);
         objects.push(graphics);
     }
-    const compact = height < 20;
     addText(scene, objects, x, y, cell.revealed ? cell.value ?? '' : String(cell.symbol), {
-        fontSize: cell.revealed ? (compact ? `${Math.max(8, Math.round(height * 0.72))}px` : '18px')
-            : (compact ? `${Math.max(7, Math.round(height * 0.58))}px` : '11px'),
+        fontSize: `${cell.revealed ? revealedFont : numericFont}px`,
         fontStyle: 'bold', color: cell.revealed ? '#276f59' : SHELL_COLORS.muted,
     });
 }

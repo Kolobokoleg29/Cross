@@ -1,0 +1,24 @@
+{
+  "task": "T-210 test-only correction for T-209 browser runner",
+  "baseHead": "d6c63a483d60f081e217f0a38b96b3b7aa4b10cd",
+  "implementationSha": "cc374c823de3f1454685e90d15702e2c510a13f6",
+  "sourceFileChanged": "scripts/t209-browser-evidence.mjs",
+  "replayTapOccurrencesReplaced": 2,
+  "replacement": "await tapNamed(page, 'home-level:tutorial_ru', 'CrosswordHomeScene');",
+  "fixedY365HomeListTapsRemaining": 0,
+  "primaryActionHMinus76Preserved": true,
+  "factNextHMinus60Preserved": true,
+  "subsequentPrimaryActionAndWaitPuzzlePreserved": true,
+  "assertionsAndScreenshotsRemoved": false,
+  "checks": {
+    "nodeCheck": "PASS",
+    "coordinateScan": "PASS",
+    "npmCi": { "status": "PASS", "exit": 0, "log": "npm-ci.log" },
+    "npmRunVerify": { "status": "PASS", "exit": 0, "testFiles": 17, "tests": 161, "log": "npm-verify.log" },
+    "gitDiffCheck": { "status": "PASS", "exit": 0, "log": "git-diff-check.exit" }
+  },
+  "browserRun": {
+    "status": "NOT RUN IN WORKER",
+    "reason": "Controller is expected to rerun the complete T-209 browser scenario; no new browser result or screenshot is claimed by this test-only correction."
+  }
+}

@@ -87,6 +87,36 @@ export function responsiveCanvasSize(width, height) {
     return { width: 610, height: logicalHeight };
 }
 
+export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount = 13, page = 0) {
+    const h = Math.max(1000, Number(height) || 1356);
+    const target = Math.max(44, Math.ceil(Number(utilityTarget) || 44));
+    const compact = h < 1160;
+    const rowHeight = Math.max(compact ? 76 : 68, target);
+    const pitch = Math.max(compact ? 78 : 70, rowHeight + 6);
+    const toolsY = Math.ceil(319 + target / 2 + 5);
+    const listTop = Math.ceil(Math.max(365, toolsY + target / 2 + rowHeight / 2 + 12));
+    const desiredCount = compact ? 5 : 9;
+    const maxFit = Math.max(1, Math.floor((h - listTop - 186) / pitch));
+    const visibleCount = Math.min(Math.max(1, puzzleCount), desiredCount, maxFit);
+    const maxPage = Math.max(0, Math.ceil(Math.max(1, puzzleCount) / visibleCount) - 1);
+    const activePage = Math.max(0, Math.min(Math.floor(page) || 0, maxPage));
+    const pagerY = puzzleCount > visibleCount ? listTop + visibleCount * pitch + 20 : null;
+    return Object.freeze({
+        utilityTarget: target,
+        utilityCenters: Object.freeze([115, 305, 495]),
+        utilityY: toolsY,
+        heroContentBottom: 319,
+        listTop,
+        pitch,
+        rowHeight,
+        visibleCount,
+        maxPage,
+        page: activePage,
+        pagerY,
+        primary: Object.freeze({ x: 305, y: h - 78, width: 550, height: 76 }),
+    });
+}
+
 export function responsiveBounds(width, height, viewportWidth, viewportHeight) {
     const sx = viewportWidth / width;
     const sy = viewportHeight / height;

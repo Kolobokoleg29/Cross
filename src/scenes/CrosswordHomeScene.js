@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { createHomeLayout, logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { createReadyNotifier, setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { platform } from '../platform/index.js';
@@ -84,7 +84,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
             for (let i = 0; i < 8; i += 1) { const a = i * Math.PI / 4; icon.lineBetween(548 + Math.cos(a) * 10, y + Math.sin(a) * 10, 548 + Math.cos(a) * 14, y + Math.sin(a) * 14); }
         }
         this.uiObjects.push(icon);
-        const settingsZone = this.add.zone(548, y, 76, 76).setInteractive({ useHandCursor: true });
+        const settingsSize = Math.max(76, logicalTouchTarget(this));
+        const settingsZone = this.add.zone(548, y, settingsSize, settingsSize).setInteractive({ useHandCursor: true }).setName('home-settings');
         settingsZone.on('pointerup', () => this.openSettings()); this.uiObjects.push(settingsZone);
     }
 
@@ -115,11 +116,13 @@ export class CrosswordHomeScene extends Phaser.Scene {
             { label: 'СТАТИСТИКА', name: 'stats', press: () => this.openStatistics() },
             { label: 'МАГАЗИН', name: 'shop', press: () => this.openShop() },
         ];
+        const layout = createHomeLayout(this.sceneHeight, logicalTouchTarget(this), this.progression.puzzles.length, this.listPage ?? 0);
+        this.homeLayout = layout;
         controls.forEach(({ label, name, press }, index) => {
-            const x = 115 + index * 190, y = 330;
-            const panel = drawPanel(this, x, y, 168, 48, { fill: 0xffffff, radius: 16, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
+            const x = layout.utilityCenters[index], y = layout.utilityY, target = layout.utilityTarget;
+            const panel = drawPanel(this, x, y, 168, target, { fill: 0xffffff, radius: 16, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
             const text = addText(this, x, y, label, { fontSize: '12px', fontStyle: 'bold', color: '#315f92' });
-            const zone = this.add.zone(x, y, 168, 56).setInteractive({ useHandCursor: true });
+            const zone = this.add.zone(x, y, 168, target).setInteractive({ useHandCursor: true });
             zone.setName?.(`home-${name}`);
             zone.on('pointerup', press);
             this.selectionObjects.push(panel, text, zone);
@@ -131,16 +134,17 @@ export class CrosswordHomeScene extends Phaser.Scene {
     drawPuzzleList() {
         const puzzles = this.selectedTopic === 'all' ? this.progression.puzzles
             : (this.progression.topics.find(({ id }) => id === this.selectedTopic)?.puzzles ?? []);
-        const compact = this.sceneHeight < 1160;
-        const pitch = compact ? 78 : 70;
-        const visibleCount = Math.min(puzzles.length, compact ? 5 : 9);
-        const maxPage = Math.max(0, Math.ceil(puzzles.length / visibleCount) - 1);
-        this.listPage = Math.max(0, Math.min(this.listPage ?? 0, maxPage));
+        const layout = createHomeLayout(this.sceneHeight, logicalTouchTarget(this), puzzles.length, this.listPage ?? 0);
+        const visibleCount = layout.visibleCount;
+        const maxPage = layout.maxPage;
+        this.listPage = layout.page;
+        this.homeLayout = layout;
+        const pitch = layout.pitch;
         const firstIndex = this.listPage * visibleCount;
         const shown = puzzles.slice(firstIndex, firstIndex + visibleCount);
         for (let index = 0; index < shown.length; index += 1) {
             const puzzle = shown[index];
-            const y = 365 + index * pitch;
+            const y = layout.listTop + index * pitch;
             const selected = puzzle.id === this.selectedPuzzleId;
             const fill = selected ? 0xe6f1ff : (puzzle.locked ? 0xf1f4f7 : 0xffffff);
             const panel = drawPanel(this, 305, y, 550, pitch - 4, { fill, radius: 13, strokeColor: selected ? 0x78a3d0 : SHELL_COLORS.outline, strokeAlpha: 1, lineWidth: selected ? 2 : 1 });
@@ -156,7 +160,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
             const detail = this.add.text(558, y - 1, `${prefix} · ${puzzle.completed ? 'Решён' : (puzzle.locked ? 'Закрыт' : (puzzle.current ? 'Доступен' : 'Открыт'))}`, {
                 fontFamily: 'Crossword Sans, sans-serif', fontSize: '14px', color: puzzle.locked ? '#9ba8b6' : '#75869a', align: 'right',
             }).setOrigin(1, 0.5);
-            const zone = this.add.zone(305, y, 550, Math.max(pitch - 2, logicalTouchTarget(this))).setInteractive({ useHandCursor: !puzzle.locked });
+            const zone = this.add.zone(305, y, 550, layout.rowHeight).setInteractive({ useHandCursor: !puzzle.locked });
             zone.setName?.(`home-level:${puzzle.id}`);
             zone.on('pointerup', () => {
                 if (puzzle.locked || this.transitionStarted) return;
@@ -166,14 +170,14 @@ export class CrosswordHomeScene extends Phaser.Scene {
             this.uiObjects.push(panel, main, detail, zone);
         }
         if (puzzles.length > visibleCount) {
-            const pagerY = Math.min(this.sceneHeight - 160, 365 + visibleCount * pitch + 20);
+            const pagerY = layout.pagerY;
             this.uiObjects.push(addText(this, 305, pagerY + 23, `${firstIndex + 1}–${Math.min(firstIndex + visibleCount, puzzles.length)} из ${puzzles.length}`, { fontSize: '16px', color: SHELL_COLORS.muted }));
             for (const [direction, x] of [['prev', 224], ['next', 386]]) {
                 const enabled = direction === 'prev' ? this.listPage > 0 : this.listPage < maxPage;
                 const label = direction === 'prev' ? '‹' : '›';
                 const button = this.add.graphics(); button.fillStyle(enabled ? 0xe6eef8 : 0xf3f6f9, 1); button.fillRoundedRect(x - 36, pagerY - 36, 72, 72, 16); button.lineStyle(1, SHELL_COLORS.outline, 1); button.strokeRoundedRect(x - 36, pagerY - 36, 72, 72, 16); this.uiObjects.push(button);
                 this.uiObjects.push(addText(this, x, pagerY - 1, label, { fontSize: '34px', fontStyle: 'bold', color: enabled ? '#356aa7' : '#bac5d0' }));
-                const zone = this.add.zone(x, pagerY, 76, 76).setInteractive({ useHandCursor: enabled });
+                const zone = this.add.zone(x, pagerY, 76, 76).setInteractive({ useHandCursor: enabled }).setName(`home-page-${direction}`);
                 zone.on('pointerup', () => { if (enabled) { this.listPage += direction === 'next' ? 1 : -1; this.refreshHome(); } }); this.uiObjects.push(zone);
             }
         }
@@ -182,10 +186,12 @@ export class CrosswordHomeScene extends Phaser.Scene {
     drawPrimaryAction() {
         const selected = this.progression.getPuzzle(this.selectedPuzzleId);
         const action = selected?.completed ? 'Повторить' : (selected && this.repository.getAttempt(selected.id) ? 'Продолжить' : 'Играть');
+        const layout = this.homeLayout ?? createHomeLayout(this.sceneHeight, logicalTouchTarget(this), this.progression.puzzles.length, this.listPage ?? 0);
         const button = drawButton(this, {
-            x: 305, y: this.sceneHeight - 78, width: 550, height: 76, label: selected ? action : 'Все пазлы пройдены',
+            ...layout.primary, label: selected ? action : 'Все пазлы пройдены',
             onPress: () => this.openGame(),
         });
+        button.zone.setName?.('home-primary');
         this.selectionObjects.push(button.graphics, button.text, button.zone);
         if (button.sprite) this.selectionObjects.push(button.sprite);
     }
@@ -239,7 +245,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
             });
             this.modalObjects.push(toggle);
         });
-        const close = drawButton(this, { x: cx, y: cy + 148, width: 280, height: 72, label: 'Закрыть', secondary: true, onPress: () => this.closeSettings() });
+        const close = drawButton(this, { x: cx, y: cy + 148, width: 280, height: Math.max(72, logicalTouchTarget(this)), label: 'Закрыть', secondary: true, onPress: () => this.closeSettings() });
         close.graphics.setDepth(1002); close.sprite?.setDepth(1002); close.text.setDepth(1003); close.zone.setDepth(1004);
         this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
@@ -279,7 +285,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
             `Среднее время уровня: ${this.formatDuration(average)}`,
         ];
         lines.forEach((line, index) => this.modalObjects.push(addText(this, 100, cy - 135 + index * 45, line, { fontSize: '18px', color: SHELL_COLORS.text }, 0, 0.5)));
-        const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: 64, label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
+        const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: logicalTouchTarget(this), label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
         close.zone.setName?.('utility-close');
         this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
@@ -292,22 +298,24 @@ export class CrosswordHomeScene extends Phaser.Scene {
         return `${Math.floor(totalSeconds / 60)} мин ${totalSeconds % 60} сек`;
     }
 
-    openShop() {
+    openShop(message = null) {
         if (this.modalOpen) return;
         this.modalOpen = true; this.modalObjects = [];
         const cx = 305, cy = this.sceneHeight / 2;
-        this.modalObjects.push(drawPanel(this, cx, cy, 550, 500, { fill: 0xffffff, radius: 28, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 }));
+        this.modalObjects.push(drawPanel(this, cx, cy, 550, 540, { fill: 0xffffff, radius: 28, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 }));
         this.modalObjects.push(addText(this, cx, cy - 190, 'Магазин за монеты', { fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text }));
         const offers = this.shopService.list();
         offers.forEach((offer, index) => {
-            const y = cy - 100 + index * 90;
+            const y = cy - 95 + index * 90;
             this.modalObjects.push(addText(this, 120, y, `${offer.label} · ${offer.unitPrice} монет`, { fontSize: '18px', color: SHELL_COLORS.text }, 0, 0.5));
-            const buy = drawButton(this, { x: 475, y, width: 145, height: 58, label: 'Купить', onPress: () => this.buyShopOffer(offer.item) });
+            const buy = drawButton(this, { x: 475, y, width: 145, height: logicalTouchTarget(this), label: 'Купить', onPress: () => this.buyShopOffer(offer.item) });
             buy.zone.setName?.(`shop-buy:${offer.item}`);
             this.modalObjects.push(buy.graphics, buy.text, buy.zone); if (buy.sprite) this.modalObjects.push(buy.sprite);
         });
-        this.modalObjects.push(addText(this, cx, cy + 100, `Баланс: ${this.repository.getProfile().coins} монет`, { fontSize: '16px', color: '#9a6a12' }));
-        const close = drawButton(this, { x: cx, y: cy + 190, width: 300, height: 60, label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
+        this.modalObjects.push(addText(this, cx, cy + 145, message ?? `Баланс: ${this.repository.getProfile().coins} монет`, {
+            fontSize: '16px', color: message ? '#bd4e4e' : '#9a6a12',
+        }));
+        const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: logicalTouchTarget(this), label: 'Закрыть', secondary: true, onPress: () => this.closeUtilityModal() });
         close.zone.setName?.('utility-close');
         this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
@@ -324,12 +332,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
         const result = this.shopService.buy(item, { operationId });
         this.pendingPurchases.delete(item);
         this.closeUtilityModal();
-        if (!result.ok) {
-            this.openShop();
-            this.modalObjects.push(addText(this, 305, this.sceneHeight / 2 + 150,
-                result.code === 'insufficient-funds' ? 'Недостаточно монет' : 'Покупка не выполнена',
-                { fontSize: '15px', fontStyle: 'bold', color: '#bd4e4e' }).setDepth(1001));
-        } else this.refreshHome();
+        if (!result.ok) this.openShop(result.code === 'insufficient-funds' ? 'Недостаточно монет' : 'Покупка не выполнена');
+        else this.refreshHome();
     }
 
     closeUtilityModal() {

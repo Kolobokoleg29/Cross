@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { readFile } from 'node:fs/promises';
 import { getOrderedPuzzles } from '../src/data/crossword-content.js';
-import { createGameLayout, logicalTouchTarget, responsiveBounds, responsiveCanvasSize } from '../src/game/crosswordShellLayout.js';
+import { createGameLayout, createHomeLayout, logicalTouchTarget, responsiveBounds, responsiveCanvasSize } from '../src/game/crosswordShellLayout.js';
 import { compactVisibleCellCount } from '../src/components/crossword/AnswerRowsView.js';
 import { COMPACT_CYRILLIC_KEY_ROWS } from '../src/components/crossword/CyrillicKeyboard.js';
 import { CYRILLIC_KEY_ROWS } from '../src/game/crosswordUiViewModels.js';
@@ -106,6 +107,58 @@ describe('T-209 responsive presentation layout', () => {
             const perPage = compactVisibleCellCount(550, target);
             expect(Math.ceil(10 / perPage)).toBe(2);
             expect(Math.floor(9 / perPage)).toBe(1); // last letter is reachable on page two
+        }
+    });
+
+    it.each([
+        { name: '360x640', cssWidth: 360, cssHeight: 640, logicalHeight: 1084, dpr: 1 },
+        { name: '390x844', cssWidth: 390, cssHeight: 844, logicalHeight: 1320, dpr: 1 },
+        { name: '390x844-dpr2', cssWidth: 390, cssHeight: 844, logicalHeight: 1320, dpr: 2 },
+        { name: 'logical-1160', cssWidth: 610, cssHeight: 1160, logicalHeight: 1160, dpr: 1 },
+        { name: 'logical-max', cssWidth: 610, cssHeight: 1356, logicalHeight: 1356, dpr: 1 },
+    ])('lays out Home utility/list/pager/primary zones without collision and sizes utilities for $name', ({ cssWidth, cssHeight, logicalHeight }) => {
+        const scene = {
+            scale: { gameSize: { width: 610, height: logicalHeight } },
+            game: { canvas: { getBoundingClientRect: () => ({ width: cssWidth, height: cssHeight }) } },
+        };
+        const target = logicalTouchTarget(scene);
+        const layout = createHomeLayout(logicalHeight, target, 13, 0);
+        expect(layout.utilityTarget).toBeGreaterThanOrEqual(target);
+        expect(layout.utilityTarget * Math.min(cssWidth / 610, cssHeight / logicalHeight)).toBeGreaterThanOrEqual(44);
+        expect(layout.utilityY - layout.utilityTarget / 2).toBeGreaterThanOrEqual(layout.heroContentBottom);
+        const zones = [
+            { name: 'settings', x: 548, y: 54, width: Math.max(76, target), height: Math.max(76, target) },
+            ...layout.utilityCenters.map((x, index) => ({ name: `utility-${index}`, x, y: layout.utilityY, width: 168, height: layout.utilityTarget })),
+            ...Array.from({ length: layout.visibleCount }, (_, index) => ({ name: `level-${index}`, x: 305,
+                y: layout.listTop + index * layout.pitch, width: 550, height: layout.rowHeight })),
+            ...(layout.pagerY === null ? [] : [224, 386].map((x, index) => ({ name: `pager-${index}`, x, y: layout.pagerY, width: 76, height: 76 }))),
+            { name: 'primary', ...layout.primary },
+        ];
+        for (const zone of zones) {
+            expect(zone.x - zone.width / 2, zone.name).toBeGreaterThanOrEqual(0);
+            expect(zone.x + zone.width / 2, zone.name).toBeLessThanOrEqual(610);
+            expect(zone.y - zone.height / 2, zone.name).toBeGreaterThanOrEqual(0);
+            expect(zone.y + zone.height / 2, zone.name).toBeLessThanOrEqual(logicalHeight);
+        }
+        for (let i = 0; i < zones.length; i += 1) for (let j = i + 1; j < zones.length; j += 1) {
+            const a = zones[i], b = zones[j];
+            const overlapX = Math.min(a.x + a.width / 2, b.x + b.width / 2) - Math.max(a.x - a.width / 2, b.x - b.width / 2);
+            const overlapY = Math.min(a.y + a.height / 2, b.y + b.height / 2) - Math.max(a.y - a.height / 2, b.y - b.height / 2);
+            expect(overlapX > 0 && overlapY > 0, `${a.name} overlaps ${b.name}`).toBe(false);
+        }
+    });
+
+    it('does not regress Home utility targets to the overlapping fixed 56-logical-unit layout', async () => {
+        const source = await readFile(new URL('../src/scenes/CrosswordHomeScene.js', import.meta.url), 'utf8');
+        expect(source).toContain('createHomeLayout');
+        expect(source).toContain('logicalTouchTarget(this)');
+        expect(source).toContain("height: logicalTouchTarget(this), label: 'Купить'");
+        expect(source).toContain("height: logicalTouchTarget(this), label: 'Закрыть'");
+        expect(source).not.toContain('this.add.zone(x, y, 168, 56)');
+        expect(source).not.toMatch(/const y = 330/);
+        for (const height of [1084, 1160, 1320, 1356]) {
+            const layout = createHomeLayout(height, 75, 13);
+            expect(layout.utilityY).not.toBe(330);
         }
     });
 

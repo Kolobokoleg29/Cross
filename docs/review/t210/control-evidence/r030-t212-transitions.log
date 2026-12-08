@@ -1,0 +1,9 @@
+{
+  "result": "PARTIAL:transitions",
+  "platformSmoke": [],
+  "offline": null,
+  "transitionCount": 20,
+  "fiveMinuteMs": null,
+  "screenshots": 24,
+  "evidence": "/tmp/t210-review/docs/review/t212/evidence"
+}

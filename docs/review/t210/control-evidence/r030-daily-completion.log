@@ -1,0 +1,15 @@
+daily id {
+  dateKey: '2026-12-08',
+  puzzleId: 'nature-antonym-01',
+  completed: false,
+  record: {
+    puzzleId: 'nature-antonym-01',
+    completedAt: null,
+    bestMistakes: 0,
+    bestTimeMs: 0,
+    attempt: null
+  }
+} answers 6 before {"coins":0,"stats":{"solvedWords":0,"mistakes":0,"hintsUsed":0,"reviewsUsed":0,"levelsCompleted":0,"totalTimeMs":0},"unlocked":{},"completed":{}}
+after first {"daily":{"puzzleId":"nature-antonym-01","completedAt":1796726470646,"bestMistakes":0,"bestTimeMs":783,"attempt":null},"coins":0,"stats":{"solvedWords":6,"mistakes":0,"hintsUsed":0,"reviewsUsed":0,"levelsCompleted":1,"totalTimeMs":783},"unlocked":{},"completed":{},"attempts":{},"ops":["daily-complete:2026-12-08"]}
+after replay {"daily":{"puzzleId":"nature-antonym-01","completedAt":1796726470646,"bestMistakes":0,"bestTimeMs":783,"attempt":null},"coins":0,"stats":{"solvedWords":6,"mistakes":0,"hintsUsed":0,"reviewsUsed":0,"levelsCompleted":1,"totalTimeMs":783},"unlocked":{},"completed":{},"attempts":{}}
+errors []

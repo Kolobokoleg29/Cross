@@ -1,134 +1,51 @@
-```markdown
-# 🧩 Экспедиция Ребусов (Word Crossword Game)
+# Word Cross — authored offline crossword MVP
 
-Казуальная HTML5 словесная игра-кроссворд на **Phaser 3** и **Vite**. Одна кодовая база собирается под **VK**, **Одноклассники (OK)** и **Яндекс Игры**.
+A Phaser 3 puzzle game built with Vite. The active P0 flow is **Home → Game → Fact → Next/Home** and the same local-first gameplay is packaged for Web, VK, OK, and Yandex. Live partner-cabinet behavior is environment-dependent; platform mocks and browser emulation are not live-platform verification.
 
-![Phaser 3](https://img.shields.io/badge/Phaser-v3.90.0-blue)
-![Vite](https://img.shields.io/badge/Vite-v5.4-purple)
-![Platforms](https://img.shields.io/badge/Platforms-VK%20%7C%20OK%20%7C%20Yandex-blue)
+## Requirements and clean install
 
----
-
-## 🚀 Особенности Проекта
-
-* **Бесконечная карта уровней (`MapScene`)**: Динамическая генерация и виртуализация узлов (Culling) — высокий FPS даже на мобильных устройствах.
-* **Генерация уровней в Web Worker**: Расчет кроссвордов вынесен в фоновый поток (`levelWorker.js`), что исключает фризы основного потока.
-* **Game Juice & Combo FX**: Система комбо (`x2`, `x3`, `x4+`), импакт-shake камеры, динамический pitch звуков и визуальные эффекты.
-* **Облачная синхронизация**: Пополевое слияние сейвов (P0 Merge) между `localStorage` и `Yandex Cloud`.
-* **Устойчивая монетизация**:
-  * Interstitial реклама с кулдауном и пропуском в туториале.
-  * Rewarded Video (Удвоение монет на экране победы, покупки подсказок).
-  * Безопасные фоллбэки для AdBlock и офлайн-режима.
-* **Оптимизированный Memory Management**: Безопасный `teardown`/`cleanup` на всех сценах и компонентах, предотвращающий утечки памяти.
-
----
-
-## 🛠️ Архитектура и Структура Проекта
-
-```text
-tab/
-├── public/
-│   ├── assets/              # Графические и аудио ресурсы (UI, звуки, фоны)
-│   ├── dictionary.json      # Базовый словарь
-│   └── index.html           # Точка входа HTML (Yandex SDK script)
-├── src/
-│   ├── components/          # Модальные окна и UI-элементы (VictoryModal, SettingsModal, CrosswordGrid)
-│   ├── controllers/         # Контроллеры ввода и воркера (InputController, LevelWorkerManager)
-│   ├── data/                # Конфиги глав, туториалов и артефактов (campaign-chapters.js, TutorialLevels.js)
-│   ├── fx/                  # Визуальные эффекты (VictoryFX)
-│   ├── managers/            # Singleton-менеджеры (AnalyticsManager, DailyQuestsManager, YandexManager)
-│   ├── platform/            # Платформенный слой: VK / OK / Yandex / Web адаптеры, SDK loader
-│   ├── scenes/              # Сцены Phaser (BootScene, PreloadScene, MenuScene, MapScene, GameScene)
-│   ├── utils/               # Утилиты и атомарный сторадж (Storage.js, SoundManager.js, UIBuilder.js)
-│   ├── workers/             # Фоновые процессы (levelWorker.js)
-│   └── main.js              # Инициализация Phaser.Game
-├── package.json
-└── vite.config.js
-
-```
-
----
-
-## ⚙️ Установка и Запуск
-
-### Требования
-
-* **Node.js**: v18.0.0 или выше
-* **npm**: v9.0.0 или выше
-
-### 1. Установка зависимостей
+- Node.js 18+ and npm 9+
+- A committed `package-lock.json`; no sandbox-only environment variables are required for install, tests, content validation, or builds.
 
 ```bash
-npm install
-
+npm ci
+npm run verify
 ```
 
-### 2. Запуск в режиме разработки (Dev Server)
+`npm run verify` runs, sequentially and fail-fast: `npm test`, `npm run validate:levels`, `npm run build:all`, and `npm run scan:production`. It does not suppress warnings or change test assertions. Run individual commands when diagnosing failures. Use `npm run test:watch` for test development.
+
+## Development and platform builds
 
 ```bash
-npm run dev
-
+npm run dev                 # local Vite server; no partner cabinet required
+npm run build:web
+npm run build:vk
+npm run build:ok
+npm run build:yandex
+npm run build:all
 ```
 
-Игра запустится по адресу: `http://localhost:3000/`
+Build folders are `dist-web/`, `dist-vk/`, `dist-ok/`, and `dist-yandex/`. The build copies only the explicit runtime asset allowlist, not the historical `public/assets` tree. The production scan records file and bundle sizes, checks the image/audio budgets, and rejects development fixtures, legacy-flow symbols/assets, credentials-like patterns, source paths and reference package strings.
 
-*(В локальном режиме используется `WebAdapter` — игра работает без SDK и с Mock-сохранениями).*
+`npm run test:e2e:t209` and `npm run test:e2e:t212` run browser evidence probes. They require Playwright and an installed Chromium; set `CHROMIUM_EXECUTABLE_PATH` only if Chromium is not at Playwright's default path. T-212 takes at least five minutes for its timed session; for focused reproduction set `T212_ONLY` to one of `platforms`, `offline`, `transitions`, or `session` before running the same command. The T-212 script writes JSON, logs and screenshots under `docs/review/t212/evidence/`. For a local live preview, bind Vite to `0.0.0.0`. E2E results include requested browser viewports, error/request logs and screenshots; a mocked SDK response is not a live-platform pass.
 
-### 3. Сборка для Продакшена (Production Build)
+## Web offline behavior
 
-```bash
-npm run build:vk       # dist-vk/  — VK Mini Apps / Direct Games
-npm run build:ok      # dist-ok/   — Одноклассники (HTML Mobile)
-npm run build:yandex  # dist-yandex/ — Яндекс Игры
-npm run build:web     # dist-web/  — обычный HTTPS-хостинг
-npm run build         # dist/     — обычная production-сборка (Yandex по умолчанию)
-```
+The Web build registers a same-origin service worker when served from HTTPS or localhost. On first online visit it caches the app shell and warms same-origin JS/CSS/images/fonts/audio observed by the page. Subsequent app-shell navigation is network-first with a cached-shell fallback; static assets use cache-first with background refresh. Only static file extensions under the app scope are eligible. Cross-origin SDKs, API/cloud endpoints and ad/payment routes are not cached. The cache is versioned as `word-cross-web-shell-v1`; when the worker changes, activation removes older caches and the updated shell is fetched online before going offline again. Local save data remains governed by the existing version-1 repository; the worker does not simulate cloud saves.
 
-Итоговые бандлы загружаются в кабинеты платформ из соответствующих папок. Подробная инструкция по публикации и монетизации: [`docs/PUBLISH_VK_OK.md`](docs/PUBLISH_VK_OK.md).
+## Content and platform boundary
 
----
+Production content is maintained in `src/data/crossword-content.json`, validated with `npm run validate:levels`, and kept separate from the development fixtures under `tests/fixtures/`. The four adapters live in `src/platform/`. If a partner SDK is missing, rejects initialization, times out, or cannot show an ad, the local game remains playable and rewarded inventory is not granted without the partner's confirmed reward callback. Real VK/OK/Yandex iframe/cabinet flows require the corresponding HTTPS/live account environment and are not represented by local mocks.
 
-## 💾 Паттерн Управления Состоянием (`Storage.commit`)
+The Web-only offline cache is an app-shell cache, not an online feature. The data checksum salt in `.env.example`/platform environment files is embedded in client code and is **not** a secret or encryption boundary. Never place credentials in `VITE_*` variables.
 
-Для предотвращения рассинхрона данных (State Divergence) все изменения баланса монет, уровня и прогресса выполняются через **атомарные транзакции**:
+## Frozen P0 semantics
 
-```javascript
-// Пример добавления монет
-Storage.commit((draft) => {
-    draft.coins += 50;
-});
+Do not edit authored production content/stable puzzle IDs, `QuotePuzzleModel`/validator rules, progression routes, save schema v1, rewards/economy/inventory, tutorial/replay reward 0, locks/50-50 guards, Fact heading/next order/final no-next, or the accepted T-209 responsive/audio/touch behavior without a separately reviewed task. T-210 daily/shop/statistics, T-211 lives/quests, and T-103 payments are not part of the P0 verification scripts.
 
-```
+## Documentation
 
-Любое изменение автоматически дублируется в `localStorage` и асинхронно отправляется в **Yandex Cloud**.
-
----
-
-## 📊 Рекламная Сетка (Monetization Matrix)
-
-| Тип рекламы | Место показа | Триггер / Условие |
-| --- | --- | --- |
-| **Interstitial** | `VictoryModal` -> `GameScene` | Пройден уровень + кулдаун 120 сек + Уровень > 3 |
-| **Rewarded (x2)** | `VictoryModal` | Кнопка «Удвоить (+X 🪙)» |
-| **Rewarded (Coins)** | `AdRewardModal` | Недостаточно монет при покупке подсказки |
-
----
-
-## 🐞 Горячие клавиши (Debug Mode)
-
-В режиме разработки (`localhost`) в `GameScene` доступна **Дебаг-панель**:
-
-* **Нажмите `D**` — открыть/закрыть панель дебага.
-* **Функции**: Авто-победа, выбор любого уровня, сброс прогресса, добавление монет.
-
----
-
-## 📝 Чек-лист перед засылкой на Модерацию Яндекса
-
-* [x] Проверен вызов `ysdk.features.LoadingAPI.ready()` на `PreloadScene`.
-* [x] Иконка и описание соответствуют требованиям Яндекса.
-* [x] Отсутствуют P0/P1 ошибки при сбоях сети / AdBlock.
-* [x] Корректно отрабатывает пауза звуков при свертывании вкладки.
-* [x] Объем `localStorage` сжат и зажат лимитами (`masterHistory.slice(-50)`).
-
-```
+- `docs/PLATFORMS.md` — platform architecture and integration boundaries.
+- `docs/PUBLISH_VK_OK.md` — publishing context; live cabinet requirements remain external.
+- `docs/review/t209/T209-WORKER-REPORT.md` — accepted T-209 implementation/evidence record.
+- `docs/review/t212/T212-WORKER-REPORT.md` — T-212 worker evidence and controller handoff report.

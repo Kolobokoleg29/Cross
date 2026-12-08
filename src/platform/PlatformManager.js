@@ -46,8 +46,14 @@ export class PlatformManager {
         this.adapter.setRepositories(...args);
     }
 
-    async init() {
-        return this.adapter.init();
+    init() {
+        if (!this.initPromise) {
+            this.initPromise = Promise.resolve().then(() => this.adapter.init()).catch((error) => {
+                this.initPromise = null;
+                throw error;
+            });
+        }
+        return this.initPromise;
     }
 
     async loadData() {

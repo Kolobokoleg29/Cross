@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. Следующий этап — **T-212 P0 integration hardening** после отдельного назначения; T-210/T-211 остаются в backlog.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening назначен и выполняется** на worker branch; это технический статус, не решение о приёмке. T-210/T-211 остаются в backlog.
 
 ### Факты, изменившие план
 

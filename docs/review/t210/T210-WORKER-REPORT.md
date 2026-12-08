@@ -2,7 +2,7 @@
 
 **Branch:** `arena/b13eadef-cross`
 **Base SHA:** `a22706dca23ab13f9f32908ceb93dd80c1e27d45`
-**Implementation SHA:** `c1b8042` (`Implement T-210 offline daily and economy features`)
+**Implementation SHA:** `c1b80425a26bb79792743bb56b6a1331580b6b6b` (`Implement T-210 offline daily and economy features`)
 **Review state:** worker handoff; not accepted.
 **Scope:** T-210 only. No T-211, payments, daily reward calendar, online features, SKU, leaderboard or x2-win UI.
 

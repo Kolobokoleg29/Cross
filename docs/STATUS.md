@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**; **T-210 назначен** (`docs/review/t210/T210-WORKER-PROMPT.md`), T-211 остаётся в backlog.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening принят (R-029)**; B2/J2 Vary-bearing offline correction независимо подтверждён. **M-CROSS-1 закрыт**. **T-210 daily/statistics/shop/rewarded economy принят (R-030)**; T-211 остаётся в backlog до отдельного назначения.
 
 ### Факты, изменившие план
 
@@ -29,13 +29,15 @@
 | T-208: Home/progression/Fact/Win/coin loop | ✅ accepted (R-025) | Report `a63f59f`, control merge `b993304`; 125/125 tests, Home resume/Fact/replay regressions PASS |
 | T-209: visual/audio/responsive pass | ✅ accepted (R-027) | Report `ff59fdd`, control merge `7b495e226c114783447b44be826225f76493ccf1`; 140/140 tests, real wheel/44px touch/pointer/build PASS |
 | T-212: integration/platform hardening | ✅ accepted (R-029), M-CROSS-1 | Correction `317eb27`, merge `546409e`; 148/148 tests, Vary offline/gameplay, 20 transitions, 300007 ms session PASS |
-| T-210: daily/statistics/shop/rewarded economy | 📌 assigned | Control base `a039ad3`; prompt `docs/review/t210/T210-WORKER-PROMPT.md`; T-211 после принятия T-210 |
-| T-211: lives/one-hand/free timer/daily quests | 🔲 backlog | Не начинать до отдельного назначения после T-210 |
+| T-210: daily/statistics/shop/rewarded economy | ✅ accepted (R-030) | Final HEAD `c4b86fd`, merge `9244306`; 161/161 tests, local daily/idempotency/statistics/atomic shop/rewarded boundaries, 44px Home controls and full T-209/T-212 regressions PASS |
+| T-211: lives/one-hand/free timer/daily quests | 🔲 backlog | Назначать отдельно после accepted T-210; не начинать без нового prompt |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
 **Последняя проверка T-209/R-027:** correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`, integration merge `7b495e226c114783447b44be826225f76493ccf1`. Clean 140/140 tests, validator 13/87, build:all/bundle scans PASS. Реальный wheel на длинном Fact достиг max 106 px и вернулся в 0; critical touch targets — 44.26/44.11 CSS px на 360×640/390×844, включая DPR2; pointer taps/pagination и полный 13-puzzle flow подтверждены. Evidence: `docs/review/t209/controller-r027.json`.
 
 **Последняя проверка T-212/R-029:** correction base `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`, implementations `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` + `eceed90f47081634f742fdb2709d24c1ca0ddb13`, final HEAD `317eb2783646124f24f93d353173581c1d5b0622`, integration merge `546409e9a376aaaaeabfd459c120b8f441bdf857`. `npm ci`/`npm run verify`: **148/148 tests**, validator 13/87/228, all builds/isolation PASS. Production audit 0 / dev 5. Web/VK/OK/Yandex smoke, 20 transitions, **300007 ms** session и T-209 regression независимо пройдены. **B2/J2 закрыт:** production `dist-web` через Vite preview (`Vary: Origin`) восстанавливается offline; реальный CTA/tutorial и ввод/сохранение буквы подтверждены, errors 0. Negative control с исходным `cache.match(request)` ожидаемо FAIL. Evidence: `docs/review/t212/controller-r029.json`, `docs/review/t212/controller-evidence/r029-*`.
+
+**Последняя проверка T-210/R-030:** original implementation `c1b80425a26bb79792743bb56b6a1331580b6b6b`, layout correction `97905b512b9e1d774bcb89671ed380ad8cf176fd`, T-209 runner follow-up `cc374c823de3f1454685e90d15702e2c510a13f6`, final report HEAD `c4b86fd3dc13a2aaac4cd11739c75f935dcc16cc`, integration merge `9244306`. Final и post-merge `npm run verify`: **161/161 tests**, validator **13/87/228**, all builds/isolation PASS. Daily local-date/offline/idempotency, statistics, atomic shop transactions, confirmed-callback-only rewarded grants и campaign isolation независимо подтверждены. Home utility targets теперь **44.262/44.114 CSS px**, real pointer/persistence PASS на 360×640, 390×844 и DPR2. Полный T-209 с обновлённым named-target runner, T-212 offline/platforms и 20 transitions PASS. Production audit 0 / dev 5. Evidence: `docs/review/t210/controller-r030.json`, `docs/review/t210/control-evidence/final/`, `docs/review/t210/control-evidence/correction/`. Live cabinets/native ads, audible output, OS/device background и target-device performance остаются BLOCKED/unverified.
 
 **Последняя проверка T-208/R-025:** correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Clean 125/125 tests, validator 13/87, build:all/bundle scans PASS. Home resume/Continue, exact `Поздравляем!` и immediate next-by-order после replay независимо подтверждены; page/console errors = 0. Evidence: `docs/review/t208/controller-r025.json`.
 
@@ -54,7 +56,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202…T-209 (последний — R-027) и **T-212 core P0 integration/platform hardening (R-029)**. ✅ **M-CROSS-1 закрыт.** Далее отдельно T-210/T-211, затем retention/hardening pass включая daily/lives и live platform checks T-103/T-104.
+5. Принять T-201…T-209, **T-212 core P0 integration/platform hardening (R-029)** и **T-210 daily/statistics/shop/rewarded economy (R-030)**. ✅ **M-CROSS-1 закрыт.** Далее отдельное назначение T-211, затем retention/hardening pass включая daily/lives и live platform checks T-103/T-104.
 
 ## Блокеры и риски
 

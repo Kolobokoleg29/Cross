@@ -1,0 +1,56 @@
+{
+  "task": "T-210",
+  "review": "R-030",
+  "date": "2026-12-08",
+  "result": "accepted",
+  "controlBranch": "arena/ff832f70-cross",
+  "workerBranch": "arena/b13eadef-cross",
+  "worker": {
+    "baseSha": "a22706dca23ab13f9f32908ceb93dd80c1e27d45",
+    "originalImplementationSha": "c1b80425a26bb79792743bb56b6a1331580b6b6b",
+    "originalReportHead": "6025f05bdef6c403b0e8a63a33859d5e126af847",
+    "layoutCorrectionImplementationSha": "97905b512b9e1d774bcb89671ed380ad8cf176fd",
+    "layoutCorrectionReportHead": "d6c63a483d60f081e217f0a38b96b3b7aa4b10cd",
+    "t209RunnerFollowupImplementationSha": "cc374c823de3f1454685e90d15702e2c510a13f6",
+    "finalReportHead": "c4b86fd3dc13a2aaac4cd11739c75f935dcc16cc",
+    "published": "origin/arena/b13eadef-cross fetched at the reviewed final report HEAD"
+  },
+  "integration": {
+    "merge": "9244306 Integrate T-210 daily statistics shop and rewarded economy",
+    "mergeSha": "9244306",
+    "pullRequest": "PR #2 remains open; not merged into main",
+    "postMergeVerify": "PASS: 161/161 tests in 17 files, validator 13/87, four builds and production isolation; evidence control-evidence/final/r030-post-merge-npm-verify.log/.exit"
+  },
+  "acceptedScope": {
+    "daily": "Deterministic local-date production puzzle selection with injectable clock/timezone; same-date refresh/offline stability, rollover, date-scoped attempts, zero coin reward, no campaign unlock/completion mutation, one completion/stat event per date, bounded newest 31 records, replay allowed without duplicate statistics.",
+    "statistics": "Completion-transaction counters for levels, solved answers/words, mistakes, hints and reviews; foreground ActivePlayClock with tutorial/modal/hidden/page-leave pause; total and average time; campaign replay excluded and existing campaign best-time semantics retained.",
+    "shop": "Central config prices hints=10, reviews=10, fiftyFifty=15 coins; repository-atomic funds/inventory transaction, insufficient-funds no-mutation, operation-ID idempotency and local persistence. No payments/SKU.",
+    "rewarded": "Hint/review inventory grants only after confirmed reward callback, once per operation; unavailable/close/error/timeout/late/duplicate and concurrent request boundaries covered. Live playback not claimed.",
+    "home": "Responsive createHomeLayout separates hero, utilities, list, pager and primary action; utility and shop/modal targets meet 44 CSS px. T-209 regression runner now uses the named tutorial-row target instead of stale fixed y=365.",
+    "save": "Schema version remains 1 with additive dailyLevel and existing stats defaults; frozen content/model/progression/reward paths and T-212 platform/offline code unchanged."
+  },
+  "independentChecks": {
+    "cleanInstallAndVerify": "PASS on final worker HEAD and again after integration: 161/161 tests, validator 13 production puzzles/87 answers/228 symbols, all four builds and isolation; git diff --check PASS. Evidence final/r030-final-* and final/r030-post-merge-*.",
+    "dailyIntegration": "PASS: first daily completion set daily completedAt, 6 solved words and stats levelsCompleted=1 with zero coins and campaign unlocked/completed unchanged; replay preserved completedAt and all counters. Evidence control-evidence/r030-daily-completion.log.",
+    "t210Browser": "PASS at 360x640 DPR1, 390x844 DPR1 and 390x844 DPR2: named-zone topmost hit-tests, no overlaps/clipping/hero overlap, real daily/stats/shop pointer taps, daily letter input/reload, stats/shop close, 50 coins + 3 hints -> 40 coins + 4 hints with reload persistence, page/console/request/HTTP errors empty. Evidence control-evidence/correction/r030c-t210-browser-results.json and screenshots.",
+    "touchTargets": "PASS: utility targets 99.148x44.262 CSS px at 360x640 and 107.410x44.114 CSS px at 390x844 DPR1/DPR2; shop purchase and modal close targets also at least 44 CSS px.",
+    "t209Regression": "PASS using the committed updated runner on final HEAD: complete 13-puzzle flow and final 13 completions/120 coins, replay and all-completed replay reward 0, next-by-order and final no-next, real wheel 0->106->0, touch targets, pointer/pagination/audio routing, settings persistence, zero page/console/network/external errors. Evidence final/r030-final-t209-results.json.",
+    "t212Offline": "PASS: Vary-bearing production Vite-preview offline warm/reload/playable path; evidence control-evidence/correction/r030c-t212-offline-results.json.",
+    "t212Platforms": "PASS: Web/VK/OK/Yandex boot/home/game and readyCount=1; VK/Yandex timeout fallback local play. Evidence control-evidence/correction/r030c-t212-platform-results.json.",
+    "t212Transitions": "PASS: 20 Game/Fact transitions; evidence control-evidence/correction/r030c-t212-transitions.log.",
+    "audit": "Production dependencies 0 advisories; full dev tree unchanged at 5 (2 moderate, 1 high, 2 critical); no npm audit fix --force.",
+    "frozenDiff": "No changes in production content, QuotePuzzleModel, QuoteContentValidator, ProgressionModel, platform adapters, service worker or package manifests relative to the accepted T-210 base."
+  },
+  "reviewHistory": [
+    "Initial R-030 found overlapping undersized Home utility targets; changes requested.",
+    "Layout correction resolved product blockers. Control then found stale T-209 fixed y=365 taps; test-only correction requested.",
+    "Final R-030 reran the committed updated T-209 harness on final HEAD and accepted after clean post-merge verification."
+  ],
+  "acceptedBoundaries": [
+    "T-210 does not authorize T-211; lives, regen, quests, free timer and one-hand mode remain unstarted.",
+    "Live VK/OK/Yandex cabinets, HTTPS iframe, partner/native ad playback and ready counters remain BLOCKED without live environments; adapter mocks are not live verification.",
+    "Audible output, native OS/device backgrounding and target-device performance remain unverified; headless results are not target-device claims.",
+    "Next sequence: separately assign T-211, then perform the planned hardening pass including daily/lives. PR #2 stays open/unmerged until final required review."
+  ],
+  "nextAction": "Push control with the T-210 acceptance and STATUS update. Do not start T-211 until its separate worker assignment."
+}

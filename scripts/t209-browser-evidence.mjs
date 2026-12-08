@@ -313,7 +313,7 @@ try {
     await screenshot(page, 'home-resume-390x844.png', { puzzleId: 'nature-definition-01', state: 'Continue after Back' });
 
     // Replay the tutorial from the Home list. It must show no celebratory +0 and pay zero.
-    await clickLogical(page, 305, 365);
+    await tapNamed(page, 'home-level:tutorial_ru', 'CrosswordHomeScene');
     await screenshot(page, 'home-replay-selected-390x844.png', { puzzleId: 'tutorial_ru', state: 'completed puzzle selected for replay' });
     await clickLogical(page, 305, h - 76); await waitPuzzle(page, 'tutorial_ru');
     const replay = await solveCurrent(page, 'tutorial_ru');
@@ -433,7 +433,7 @@ try {
     await screenshot(page, 'home-complete-390x844.png', { state: 'all 13 completed' });
 
     // Replay tutorial after all completions: immediate next is still order 1, reward remains zero.
-    await clickLogical(page, 305, 365); await clickLogical(page, 305, h - 76); await waitPuzzle(page, 'tutorial_ru');
+    await tapNamed(page, 'home-level:tutorial_ru', 'CrosswordHomeScene'); await clickLogical(page, 305, h - 76); await waitPuzzle(page, 'tutorial_ru');
     const allCompletedReplay = await solveCurrent(page, 'tutorial_ru');
     if (allCompletedReplay.reward !== 0 || allCompletedReplay.nextPuzzleId !== 'nature-definition-01') throw new Error(`all-completed replay skipped order-1: ${JSON.stringify(allCompletedReplay)}`);
     await screenshot(page, 'fact-all-completed-replay-next-order1-390x844.png', { puzzleId: 'tutorial_ru', state: 'all-completed replay immediate next' });

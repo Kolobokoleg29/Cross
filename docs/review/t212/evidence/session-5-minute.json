@@ -1,0 +1,138 @@
+{
+  "result": "PASS",
+  "durationMs": 300004,
+  "startedAt": "2026-12-08T07:16:52.161Z",
+  "puzzlesVisitedAndCompleted": [
+    {
+      "phase": "tutorial help/locks",
+      "locks": 0,
+      "hint": true,
+      "inventory": {
+        "hints": 2,
+        "reviews": 1,
+        "fiftyFifty": 0
+      },
+      "review": true
+    },
+    {
+      "phase": "refresh/resume",
+      "puzzleId": "tutorial_ru",
+      "hintsUsed": 1,
+      "reviewsUsed": 1,
+      "inventory": {
+        "hints": 2,
+        "reviews": 0,
+        "fiftyFifty": 0
+      },
+      "locked": 0
+    },
+    {
+      "phase": "complete",
+      "id": "tutorial_ru",
+      "mode": "definition",
+      "answerCount": 4,
+      "locks": 0,
+      "fact": {
+        "puzzleId": "tutorial_ru",
+        "heading": true,
+        "reward": 0,
+        "nextPuzzleId": "nature-definition-01"
+      }
+    },
+    {
+      "phase": "complete",
+      "id": "nature-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1,
+      "fact": {
+        "puzzleId": "nature-definition-01",
+        "heading": true,
+        "reward": 10,
+        "nextPuzzleId": "history-definition-01"
+      }
+    },
+    {
+      "phase": "complete",
+      "id": "history-definition-01",
+      "mode": "definition",
+      "answerCount": 7,
+      "locks": 1,
+      "fact": {
+        "puzzleId": "history-definition-01",
+        "heading": true,
+        "reward": 10,
+        "nextPuzzleId": "science-definition-01"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "atMs": 40481,
+      "scene": "CrosswordFactScene",
+      "visibility": {
+        "mode": "synthetic visibilitychange event in Playwright; not an OS/device background test",
+        "hidden": {
+          "state": "hidden",
+          "audioVisible": false,
+          "musicPlaying": false
+        },
+        "visible": {
+          "state": "visible",
+          "audioVisible": true,
+          "musicPlaying": true
+        },
+        "verified": true
+      }
+    },
+    {
+      "atMs": 52017,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 83527,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 123700,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 163802,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 205466,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 245626,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    },
+    {
+      "atMs": 286004,
+      "scene": "CrosswordFactScene",
+      "puzzleId": "history-definition-01",
+      "canvas": true
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedConsoleErrors": [],
+  "expectedMockedErrors": [],
+  "expectedNavigationAborts": [],
+  "unexpectedFailedRequests": [],
+  "externalRequests": [],
+  "note": "Measured wall-clock duration; three production puzzles completed in real Phaser scenes, help/review/locks exercised, page refresh restored mid-attempt state, and a synthetic visibilitychange event tested audio pause/resume. Native OS/device background and audible output are not verified."
+}

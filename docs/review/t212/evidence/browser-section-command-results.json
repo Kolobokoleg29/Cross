@@ -1,0 +1,10 @@
+{
+  "focusedRuns": [
+    { "section": "platforms", "command": "T212_ONLY=platforms LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t212", "exitCode": 0, "durationMs": 47448 },
+    { "section": "offline", "command": "T212_ONLY=offline LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t212", "exitCode": 0, "durationMs": 13730 },
+    { "section": "transitions", "command": "T212_ONLY=transitions LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t212", "exitCode": 0, "durationMs": 100981 },
+    { "section": "session", "command": "T212_ONLY=session LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t212", "exitCode": 0, "durationMs": 302590 },
+    { "section": "T-209 regression", "command": "LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t209", "exitCode": 0, "durationMs": 473059 }
+  ],
+  "unfilteredT212": { "command": "LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium npm run test:e2e:t212", "result": "NOT_PASS", "detail": "Initial executor call timed out while its process continued; full attempt eventually failed on a deliberate navigation ERR_ABORTED during page reload. Harness classification was corrected and the focused session rerun passed." }
+}

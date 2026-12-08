@@ -1,0 +1,83 @@
+
+> rebus-game@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/user/Cross
+
+ ✓ tests/quote-puzzle-model.test.js  (23 tests) 36ms
+stderr | tests/crossword-progress-repository.test.js > CrosswordProgressRepository single-document storage > quarantines corrupt JSON and hash mismatch into bounded raw backups, then uses defaults
+[StorageAdapter] Ошибка загрузки для ключа "web:cross:save:v1": SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at StorageAdapter._load (/home/user/Cross/src/repositories/StorageAdapter.js:88:33)
+    at new StorageAdapter (/home/user/Cross/src/repositories/StorageAdapter.js:52:26)
+    at new CrosswordProgressRepository (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:87:35)
+    at makeRepo (/home/user/Cross/tests/crossword-progress-repository.test.js:29:36)
+    at /home/user/Cross/tests/crossword-progress-repository.test.js:115:29
+    at file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:909:15)
+[StorageAdapter] Хэш не совпадает для ключа "vk:cross:save:v1", данные повреждены. Сброс.
+
+stderr | tests/crossword-progress-repository.test.js > CrosswordProgressRepository single-document storage > keeps memory-only state on quota and SecurityError failures without throwing
+[StorageAdapter] Ошибка записи в localStorage для ключа "web:cross:save:v1": Error [QuotaExceededError]: full
+    at Object.<anonymous> (/home/user/Cross/tests/crossword-progress-repository.test.js:16:58)
+    at Object.mockCall (file:///home/user/Cross/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as setItem] (file:///home/user/Cross/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter.save (/home/user/Cross/src/repositories/StorageAdapter.js:164:30)
+    at CrosswordProgressRepository.#commit (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:311:22)
+    at CrosswordProgressRepository.saveAttempt (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:151:21)
+    at /home/user/Cross/tests/crossword-progress-repository.test.js:129:27
+    at Proxy.assertThrows (/home/user/Cross/node_modules/chai/lib/chai/core/assertions.js:2644:7)
+    at Proxy.methodWrapper (/home/user/Cross/node_modules/chai/lib/chai/utils/addMethod.js:57:25)
+    at Proxy.<anonymous> (file:///home/user/Cross/node_modules/@vitest/expect/dist/index.js:850:16)
+[StorageAdapter] Превышен лимит localStorage для "web:cross:save:v1". Данные сохранены только в оперативной памяти и будут потеряны при перезагрузке страницы.
+[StorageAdapter] Ошибка загрузки для ключа "vk:cross:save:v1": Error [SecurityError]: blocked
+    at Object.<anonymous> (/home/user/Cross/tests/crossword-progress-repository.test.js:12:66)
+    at Object.mockCall (file:///home/user/Cross/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as getItem] (file:///home/user/Cross/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter._load (/home/user/Cross/src/repositories/StorageAdapter.js:85:87)
+    at new StorageAdapter (/home/user/Cross/src/repositories/StorageAdapter.js:52:26)
+    at new CrosswordProgressRepository (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:87:35)
+    at makeRepo (/home/user/Cross/tests/crossword-progress-repository.test.js:29:36)
+    at /home/user/Cross/tests/crossword-progress-repository.test.js:135:29
+    at file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///home/user/Cross/node_modules/@vitest/runner/dist/index.js:60:26
+[StorageAdapter] Ошибка записи в localStorage для ключа "vk:cross:save:v1": Error [SecurityError]: blocked
+    at Object.<anonymous> (/home/user/Cross/tests/crossword-progress-repository.test.js:17:67)
+    at Object.mockCall (file:///home/user/Cross/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as setItem] (file:///home/user/Cross/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter.save (/home/user/Cross/src/repositories/StorageAdapter.js:164:30)
+    at CrosswordProgressRepository.#commit (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:311:22)
+    at CrosswordProgressRepository.saveAttempt (/home/user/Cross/src/repositories/CrosswordProgressRepository.js:151:21)
+    at /home/user/Cross/tests/crossword-progress-repository.test.js:138:34
+    at Proxy.assertThrows (/home/user/Cross/node_modules/chai/lib/chai/core/assertions.js:2644:7)
+    at Proxy.methodWrapper (/home/user/Cross/node_modules/chai/lib/chai/utils/addMethod.js:57:25)
+    at Proxy.<anonymous> (file:///home/user/Cross/node_modules/@vitest/expect/dist/index.js:850:16)
+
+ ✓ tests/crossword-progress-repository.test.js  (15 tests) 71ms
+stdout | tests/crossword-scene-lifecycle.test.js > restart-safe navigation guards for Phaser scene reuse > allows another Home → Game after the same Home scene instance is re-entered
+[Word Cross] platform.notifyReady() #1 after Home is ready.
+
+stderr | tests/crossword-scene-lifecycle.test.js > restart-safe navigation guards for Phaser scene reuse > starts a completed replay fresh and discards a structurally invalid snapshot
+[CrosswordGameScene] Invalid saved tutorial attempt discarded.
+
+ ✓ tests/crossword-scene-lifecycle.test.js  (13 tests) 42ms
+ ✓ tests/crossword-ui-view-models.test.js  (9 tests) 21ms
+ ✓ tests/content-validator.test.js  (27 tests) 50ms
+ ✓ tests/crossword-ui-components.test.js  (6 tests) 11ms
+ ✓ tests/crossword-shell.test.js  (11 tests) 17ms
+ ✓ tests/help-service.test.js  (6 tests) 16ms
+ ✓ tests/crossword-presentation-layout.test.js  (12 tests) 18ms
+ ✓ tests/production-content-pack.test.js  (4 tests) 199ms
+ ✓ tests/crossword-runtime-content.test.js  (4 tests) 38ms
+ ✓ tests/crossword-progression-model.test.js  (4 tests) 5ms
+ ✓ tests/crossword-audio.test.js  (3 tests) 7ms
+ ✓ tests/crossword-scene-navigation.test.js  (2 tests) 6ms
+ ✓ tests/platform-adapters.test.js  (1 test) 3ms
+
+ Test Files  15 passed (15)
+      Tests  140 passed (140)
+   Start at  06:22:04
+   Duration  4.50s (transform 427ms, setup 4ms, collect 791ms, tests 540ms, environment 2ms, prepare 1.04s)

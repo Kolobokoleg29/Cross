@@ -1,0 +1,100 @@
+
+> rebus-game@1.0.0 build:all
+> npm run build:yandex && npm run build:vk && npm run build:ok && npm run build:web
+
+
+> rebus-game@1.0.0 build:yandex
+> vite build --mode yandex
+
+vite v5.4.21 building for yandex...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-yandex/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-yandex/index.html                    1.81 kB │ gzip:   0.91 kB
+dist-yandex/assets/index-f_1n4rpj.js      7.71 kB │ gzip:   3.17 kB
+dist-yandex/assets/218-MAi7FZKr.js       17.25 kB │ gzip:   5.98 kB
+dist-yandex/assets/index-lx3oP1ca.js  1,666.24 kB │ gzip: 395.97 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.74s
+
+> rebus-game@1.0.0 build:vk
+> vite build --mode vk
+
+vite v5.4.21 building for vk...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-vk/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-vk/index.html                    1.81 kB │ gzip:   0.92 kB
+dist-vk/assets/index-A9WUVhKd.js      7.71 kB │ gzip:   3.17 kB
+dist-vk/assets/218-BouzwwNU.js       17.25 kB │ gzip:   5.98 kB
+dist-vk/assets/index-DKCbf_Tm.js  1,665.14 kB │ gzip: 395.57 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.69s
+
+> rebus-game@1.0.0 build:ok
+> vite build --mode ok
+
+vite v5.4.21 building for ok...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-ok/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-ok/index.html                    1.81 kB │ gzip:   0.92 kB
+dist-ok/assets/index-BjhfMPGr.js      7.71 kB │ gzip:   3.17 kB
+dist-ok/assets/218-CkBvSot8.js       17.25 kB │ gzip:   5.98 kB
+dist-ok/assets/index-CkqvmEOm.js  1,665.73 kB │ gzip: 395.80 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.63s
+
+> rebus-game@1.0.0 build:web
+> vite build --mode web
+
+vite v5.4.21 building for web...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-web/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-web/index.html                    1.81 kB │ gzip:   0.91 kB
+dist-web/assets/index-Cx5fuZbK.js      7.71 kB │ gzip:   3.17 kB
+dist-web/assets/218-DjHVlCEk.js       17.25 kB │ gzip:   5.98 kB
+dist-web/assets/index-97tC4nio.js  1,666.30 kB │ gzip: 396.05 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.81s

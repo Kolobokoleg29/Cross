@@ -1,0 +1,55 @@
+{
+  "review": "R-029",
+  "task": "T-212 — Automated integration and platform hardening",
+  "result": "accepted",
+  "reviewedAt": "2026-12-08T09:52:00Z",
+  "controlBranch": "arena/ff832f70-cross",
+  "workerBranch": "arena/b13eadef-cross",
+  "worker": {
+    "correctionBase": "3818d1ac0044aadb6ca94d9f9c99d67075ccfb76",
+    "implementationCommits": [
+      "af09194573f7e9da3bb8d47d52a70e8b43d1dcea",
+      "eceed90f47081634f742fdb2709d24c1ca0ddb13"
+    ],
+    "finalReportHead": "317eb2783646124f24f93d353173581c1d5b0622",
+    "published": "origin/arena/b13eadef-cross at the reviewed final HEAD"
+  },
+  "integration": {
+    "merge": "546409e9a376aaaaeabfd459c120b8f441bdf857",
+    "result": "core T-212 accepted into the controller branch",
+    "pullRequest": "PR #2 remains open; not merged into main"
+  },
+  "milestone": "M-CROSS-1 accepted: T-201…T-209 plus core T-212",
+  "resolvedBlocker": {
+    "ids": ["B2", "J2"],
+    "sourceChange": "public/sw.js uses cache.match(request, { ignoreVary: true }) only inside the existing same-origin/in-scope static-extension allowlist, after SDK/API/ad/cloud/payment path exclusions. Navigation and dynamic SDK traffic are not made cache-first by this change.",
+    "regression": "scripts/t212-browser-evidence.mjs now serves production dist-web with vite preview, verifies a real Vary: Origin JS response and warmed cache entry, performs online warm → offline reload → real Home CTA/tutorial transition, checks visual changes and requires page/console/failed-request/HTTP error arrays to be empty."
+  },
+  "independentChecks": {
+    "cleanInstall": "npm ci PASS, 82 packages; evidence r029-npm-ci.log/.exit",
+    "verify": "npm run verify PASS: 148/148 tests in 16 files; validator 13 production puzzles/87 answers/228 unique symbols plus 10 valid dev fixtures; all four builds; production isolation scan PASS; evidence r029-npm-run-verify.log/.exit",
+    "offline": "PASS on production dist-web via vite preview. JS /assets/index-97tC4nio.js returned HTTP 200 with Vary: Origin and the warmed cached response retained Vary: Origin. Offline reload restored canvas and service-worker control. Real offline CTA and tutorial-close taps changed visual state; tapping the Cyrillic А key then produced a changed save in web:cross:save:v1 with attempts.tutorial_ru.snapshot.entries.q1[0].entered = А. Page/console/failed-request/HTTP errors were all empty. Evidence r029-offline-vite-preview.json and r029-worker-offline-focused-results.json",
+    "negativeControl": "The same production-preview regression was run against a temporary generated dist-web/sw.js using the original cache.match(request). It exited 1 with a 30-second offline-canvas timeout, proving the regression rejects the original behavior. Evidence r029-offline-original-lookup-control.json; worker control evidence/web-offline-original-lookup-control.json",
+    "platforms": "Focused Web/VK/OK/Yandex smoke PASS with readyCount 1 per mode and local play. OK SDK block and VK/Yandex init timeout/fallback stayed local-play capable. Evidence r029-platform-smoke-results.json and r029-platform-failure-matrix.json",
+    "stability": "20 real Game→Fact flows PASS; scene transitions gameToFact=20, factToGame=19, factToHome=2; final 13 completions/120 coins; Home display objects 70→62, listener counts stable, browser errors empty. Headless software-renderer frame samples remained poor (p95 200.1 ms) and are not target-device proof. Evidence r029-performance-20-transitions.json",
+    "session": "Real wall-clock session PASS at 300007 ms, completing tutorial plus two production puzzles, with hint/review/lock/resume and synthetic visibility/audio lifecycle checks; all unexpected error arrays empty. Evidence r029-session-5-minute.json",
+    "t209": "PASS in five viewport configurations: all 13 production puzzles, final 13 completions/120 coins, replay reward 0, real Fact wheel 0→106→0, touch targets 44.26/44.11 CSS px, pointer/pagination/audio routing and refresh persistence, errors empty. Evidence r029-t209-regression-results.json",
+    "bundleAndAudit": "Final production scan PASS for all four dist directories; Web total 6,944,328 bytes and initial JS/CSS graph 1,678,920 bytes; image/audio budgets PASS; fixture/legacy/secret/path findings empty. Production audit 0; full dev-tree audit remains 5 advisories (2 moderate, 1 high, 2 critical), with no forced upgrades. Evidence r029-bundle-isolation-results.json and r029-npm-audit*.json",
+    "diff": "git diff --check PASS. Correction diff is limited to public/sw.js and the T-212 evidence harness/report/evidence; frozen content/model/progression/save/economy and T-209 product behavior were not changed."
+  },
+  "partialOrEnvironmentBound": {
+    "J5": "One local ready notification per mode observed. Native VK/OK/Yandex ready counters remain live-container checks.",
+    "J6": "Synthetic visibilitychange drove the actual audio controller pause/resume. Native OS/device background and audible output remain unverified.",
+    "J8": "Listener/object counts are stable, but headless software-renderer frame times are poor/noisy; target-device performance is not established.",
+    "J10": "No new user-facing copy; accepted authored-content editorial evidence is inherited. Human editorial review was not repeated.",
+    "storage": "Quota/SecurityError fallback is covered by repository tests; the exact browser platform-localStorage-denial matrix was not run.",
+    "J13-J15": "BLOCKED with owner/reason as documented: no HTTPS VK/OK/Yandex live cabinets/accounts. Mocks and direct adapters are not represented as live verification or native ad playback."
+  },
+  "nonBlockingNotes": [
+    "Vite font-resolution and >500 kB chunk warnings remain documented.",
+    "No daily/statistics/shop/lives/quests/payments/leaderboards were added; T-210/T-211 remain unstarted.",
+    "Target-device performance, native background/audible output, live cabinets and native partner ads remain explicitly unverified or BLOCKED.",
+    "T-212 core acceptance closes M-CROSS-1 only; the separate retention/hardening pass follows T-210/T-211."
+  ],
+  "nextAction": "Push the accepted controller branch without merging PR #2. Start T-210/T-211 separately, then perform the planned follow-up hardening pass including daily/lives."
+}

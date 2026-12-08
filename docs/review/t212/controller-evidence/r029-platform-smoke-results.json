@@ -1,0 +1,172 @@
+{
+  "result": "PASS",
+  "platformSmoke": [
+    {
+      "platform": "web",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "expectedConsole": [],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "vk",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "expectedConsole": [],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "ok",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [
+        {
+          "type": "sdk-unavailable/adblock",
+          "url": "https://api.ok.ru/js/fapi5.js",
+          "simulation": "request aborted by harness"
+        }
+      ],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "platform-ok: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ],
+        "expectedConsole": [
+          "platform-ok: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ],
+        "failedRequests": [
+          {
+            "label": "platform-ok",
+            "url": "https://api.ok.ru/js/fapi5.js",
+            "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+          }
+        ],
+        "externalRequests": [
+          {
+            "label": "platform-ok",
+            "url": "https://api.ok.ru/js/fapi5.js"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "yandex",
+      "mode": "Vite development browser smoke; mock not live",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1,
+      "gameState": {
+        "modelLoaded": true,
+        "inputEnabled": true,
+        "inventory": {
+          "hints": 3,
+          "reviews": 1,
+          "fiftyFifty": 0
+        },
+        "saveStatus": "saved"
+      },
+      "sdkRequests": [
+        {
+          "type": "init-timeout",
+          "url": "https://yandex.ru/games/sdk/v2",
+          "simulation": "fulfilled SDK shim with pending YaGames.init"
+        },
+        {
+          "type": "analytics-network-unavailable",
+          "url": "https://mc.yandex.ru/metrika/tag.js",
+          "simulation": "request aborted by harness; analytics is non-blocking"
+        }
+      ],
+      "answerLeakFindings": [],
+      "logs": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "platform-yandex: Failed to load resource: net::ERR_FAILED"
+        ],
+        "expectedConsole": [
+          "platform-yandex: Failed to load resource: net::ERR_FAILED"
+        ],
+        "failedRequests": [
+          {
+            "label": "platform-yandex",
+            "url": "https://mc.yandex.ru/metrika/tag.js",
+            "error": "net::ERR_FAILED"
+          }
+        ],
+        "externalRequests": [
+          {
+            "label": "platform-yandex",
+            "url": "https://yandex.ru/games/sdk/v2"
+          },
+          {
+            "label": "platform-yandex",
+            "url": "https://mc.yandex.ru/metrika/tag.js"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    }
+  ]
+}

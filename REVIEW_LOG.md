@@ -1,5 +1,24 @@
 # REVIEW_LOG — контроль worker-задач воспроизведения
 
+## 08.12.2026 — R-029 — T-212 accepted; M-CROSS-1 closed
+
+**Worker correction:** base `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`, implementations `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` + `eceed90f47081634f742fdb2709d24c1ca0ddb13`, final report/HEAD `317eb2783646124f24f93d353173581c1d5b0622`. Опубликован обычным push и принят в control merge `546409e9a376aaaaeabfd459c120b8f441bdf857`.
+
+**Решение:** `accepted`. Блокер R-028 **B2/J2 закрыт**; **M-CROSS-1 принят** как T-201…T-209 + core T-212. T-210/T-211 не начаты; PR #2 в `main` не смержен.
+
+**Независимо подтверждено:**
+
+- production `dist-web` через `vite preview`: ответ главного JS `200` с `Vary: Origin`, warmed cache entry сохраняет Vary. Online warm → offline reload восстанавливает canvas/SW; реальные offline CTA и tutorial-close дают переходы, нажатие «А» меняет кадр и сохраняет `entries.q1[0].entered = "А"` в `web:cross:save:v1`; page/console/failed/HTTP errors = 0;
+- negative control с исходным `cache.match(request)` в изолированном generated `dist-web/sw.js` дал ожидаемый FAIL exit 1 (offline canvas timeout). Регрессия действительно отличает исходный дефект;
+- `npm ci` PASS; `npm run verify` PASS: **148/148 tests / 16 files**, validator 13/87/228 + 10 dev fixtures, все четыре builds и production isolation scan;
+- Web/VK/OK/Yandex focused smoke PASS, ready count 1; local fallback сохранён. 20 transitions PASS, listeners/objects стабильны, errors 0; real session **300007 ms**, three puzzles, errors 0;
+- T-209 regression PASS: five viewports, all 13 puzzles, 13 completions/120 coins, replay reward 0, real wheel 0→106→0, touch 44.26/44.11 CSS px, pointer/pagination/audio, errors 0;
+- final bundle scan PASS, production audit 0, dev audit 5 без forced upgrades; `git diff --check` PASS. Frozen content/model/progression/save/economy/UI behavior не изменены correction diff.
+
+**Границы:** native OS/device background и audible output не проверены; headless frame p95 200.1 ms не является target-device performance proof; live VK/OK/Yandex cabinets/native ads J13–J15 остаются BLOCKED. Exact browser localStorage-denial matrix не запускался; quota/SecurityError покрыты repository tests. Evidence: `docs/review/t212/controller-r029.json`, `docs/review/t212/controller-evidence/r029-*`.
+
+**Следующее действие:** push control branch без merge PR #2; отдельно назначить T-210/T-211, затем hardening pass включая daily/lives.
+
 ## 08.12.2026 — R-028 — T-212 changes requested: offline cache on Vary-bearing host
 
 **Worker:** base `2b777951be80b991b5115542ec24b4690ce9474e`, implementation `c4d9ac1dfd8086a0d298006fb82eb49e74d45765`, report/HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`.

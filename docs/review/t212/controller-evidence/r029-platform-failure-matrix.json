@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-08T09:45:19.418Z",
+  "modes": [
+    {
+      "platform": "web",
+      "sdkUnavailableOrTimeout": "WEB_NO_SDK_REQUIRED",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "expectedSdkFailures": [],
+      "unexpectedErrors": {
+        "page": [],
+        "console": [],
+        "failed": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "vk",
+      "sdkUnavailableOrTimeout": "VK_BRIDGE_ABSENT_INIT_TIMEOUT_LOCAL_PLAY_PASS",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1,
+      "expectedSdkFailures": [],
+      "unexpectedErrors": {
+        "page": [],
+        "console": [],
+        "failed": []
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "ok",
+      "sdkUnavailableOrTimeout": "SIMULATED_FAILURE_LOCAL_PLAY_PASS",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "ready",
+      "readyCount": 1,
+      "expectedSdkFailures": [
+        {
+          "type": "sdk-unavailable/adblock",
+          "url": "https://api.ok.ru/js/fapi5.js",
+          "simulation": "request aborted by harness"
+        }
+      ],
+      "unexpectedErrors": {
+        "page": [],
+        "console": [],
+        "failed": [
+          {
+            "label": "platform-ok",
+            "url": "https://api.ok.ru/js/fapi5.js",
+            "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    },
+    {
+      "platform": "yandex",
+      "sdkUnavailableOrTimeout": "SIMULATED_FAILURE_LOCAL_PLAY_PASS",
+      "boot": "PASS",
+      "home": "PASS",
+      "game": "PASS",
+      "initDiagnostic": "timeout",
+      "readyCount": 1,
+      "expectedSdkFailures": [
+        {
+          "type": "init-timeout",
+          "url": "https://yandex.ru/games/sdk/v2",
+          "simulation": "fulfilled SDK shim with pending YaGames.init"
+        },
+        {
+          "type": "analytics-network-unavailable",
+          "url": "https://mc.yandex.ru/metrika/tag.js",
+          "simulation": "request aborted by harness; analytics is non-blocking"
+        }
+      ],
+      "unexpectedErrors": {
+        "page": [],
+        "console": [],
+        "failed": [
+          {
+            "label": "platform-yandex",
+            "url": "https://mc.yandex.ru/metrika/tag.js",
+            "error": "net::ERR_FAILED"
+          }
+        ]
+      },
+      "liveVerification": "BLOCKED (no platform iframe/cabinet/account available)"
+    }
+  ],
+  "storageFailure": "covered by StorageAdapter quota/SecurityError repository tests; exact platform-localStorage deny browser matrix not run yet",
+  "rewarded": "confirmed/close/fail/skip callback boundary exercised by Base/VK/OK/Yandex adapter Vitest cases; no live ad was invoked",
+  "initRejectAndTimeout": "generic reject/timeout covered by runtime fallback tests; Yandex pending init timeout and OK blocked script simulated in browser",
+  "sdkNetworkUnavailable": "OK blocked script simulated in browser; VK bridge absence/reject stays local-play fallback tested indirectly by mock/direct adapter only",
+  "liveOnly": {
+    "VK": "BLOCKED: no HTTPS app cabinet/owner credentials",
+    "OK": "BLOCKED: no HTTPS app cabinet/owner credentials",
+    "Yandex": "BLOCKED: no production iframe/account"
+  }
+}

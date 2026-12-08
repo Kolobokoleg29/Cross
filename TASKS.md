@@ -31,7 +31,7 @@
 - **T-207 — ✅ accepted (R-022).** Worker implementation `69b85c14283382714bcd52f4274570ca72b4ff4e`, report/HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`; интегрирован в control merge `4b47244653217d648ada3be189af7dd01467a539`. Исправления 50/50 disabled precedence, BasePlatformAdapter fake reward и review pluralization независимо проверены; 116/116 tests, validator 13/87, build:all и targeted browser PASS. Evidence: `docs/review/t207/controller-r022.json`.
 - **T-208 — ✅ accepted (R-025).** R-024 correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, final report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Home resume/Continue, exact `Поздравляем!` heading и immediate next-by-order независимо проверены; 125/125 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t208/controller-r025.json`.
 - **T-209 — ✅ accepted (R-027).** R-026 correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`; интегрирован control merge `7b495e226c114783447b44be826225f76493ccf1`. Реальные wheel до/от 106 px, 44+ CSS px targets на 360×640/390×844/DPR2, pointer taps, 9-answer/long-answer pagination независимо подтверждены; 140/140 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t209/controller-r027.json`.
-- **T-212 — 🔍 changes_requested (R-028).** Worker HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`; clean verify/build/platform/session checks прошли, но B2/J2 offline refresh на Vite preview падает из-за `Vary: Origin` cache-match miss (основной JS 503 → нет offline canvas). Требуется correction commit и R-029. Evidence: `docs/review/t212/controller-r028.json`.
+- **T-212 — ✅ accepted (R-029).** Correction base `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`, implementations `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` + `eceed90f47081634f742fdb2709d24c1ca0ddb13`, final HEAD `317eb2783646124f24f93d353173581c1d5b0622`; integrated merge `546409e9a376aaaaeabfd459c120b8f441bdf857`. Vary-bearing offline refresh/offline gameplay и negative control независимо подтверждены; **M-CROSS-1 закрыт**. Evidence: `docs/review/t212/controller-r029.json`.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -331,20 +331,20 @@
 
 ## T-212 — Automated integration and platform hardening
 
-**Статус:** 🔍 review → **changes_requested (R-028)**. Worker HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`; offline cache B2/J2 fails on Vary-bearing Vite preview, остальные clean checks/smokes воспроизведены. Correction prompt: `docs/review/t212/T212-WORKER-CORRECTION-PROMPT.md`. Не интегрирован; M-CROSS-1 не принят.
+**Статус:** ✅ **accepted (R-029)**, integrated merge `546409e9a376aaaaeabfd459c120b8f441bdf857`; **M-CROSS-1 закрыт**. Correction final HEAD `317eb2783646124f24f93d353173581c1d5b0622`: `ignoreVary` только для allowlisted same-origin static assets, production Vite-preview offline/gameplay regression и negative control. Evidence: `docs/review/t212/controller-r029.json`.
 
 **Зависимости:** accepted T-209; repeat after T-210/T-211. **Приоритет:** P0 for M-CROSS-1, then P1.
 
 Сделать:
-- [ ] CI/script: `npm test`, `npm run validate:levels`, `npm run build:all`; clean install (`npm ci` при закоммиченном lockfile, иначе `npm install`), instructions.
-- [ ] Dependency risk assessment: зафиксировать production/dev `npm audit`, не использовать `audit fix --force` без review; оценить безопасный upgrade Vite/Vitest с regression tests. T-201 baseline: dev tree 5 advisories, production tree 0; `@vitest/ui` не установлен.
-- [ ] Integration: tutorial + all content autoplay, 4 types, save/restore, rewards, hint/review/locks/50-50, daily/lives if enabled.
-- [ ] Web/VK/OK/Yandex boot smoke: SDK unavailable, init reject, ad fail/skip/reward, storage unavailable.
-- [ ] Verify dynamic SDK loading, ready calls, audio pause, no third-party SEVEREX request, no secrets in dist.
-- [ ] Remove active legacy references or split unused legacy from production bundle; update README/env/docs/STATUS/publish screenshots.
-- [ ] Measure initial bundle and 20 transitions; record evidence.
+- [x] CI/script: `npm test`, `npm run validate:levels`, `npm run build:all`; clean install (`npm ci` при закоммиченном lockfile, иначе `npm install`), instructions.
+- [x] Dependency risk assessment: зафиксировать production/dev `npm audit`, не использовать `audit fix --force` без review; оценить безопасный upgrade Vite/Vitest с regression tests. T-201 baseline: dev tree 5 advisories, production tree 0; `@vitest/ui` не установлен.
+- [x] Integration: tutorial + all content autoplay, 4 types, save/restore, rewards, hint/review/locks/50-50, daily/lives if enabled.
+- [x] Web/VK/OK/Yandex boot smoke: SDK unavailable, init reject, ad fail/skip/reward; storage unavailable — repository quota/SecurityError tests (exact browser localStorage-denial matrix не запускался).
+- [x] Verify dynamic SDK loading, ready calls, audio pause, no third-party SEVEREX request, no secrets in dist.
+- [x] Remove active legacy references or split unused legacy from production bundle; update README/env/docs/STATUS/publish screenshots.
+- [x] Measure initial bundle and 20 transitions; record evidence.
 
-**Критерии:** clean tests/builds pass; offline refresh works; 5-minute session no console errors; no APK/MP4/RAR/secret/path `/home/user` in dist; report includes actual pass/fail evidence.
+**Критерии:** clean tests/builds pass; offline refresh works; 5-minute session no console errors; no APK/MP4/RAR/secret/path `/home/user` in dist; report includes actual pass/fail evidence. ✅ R-029: 148/148 tests, all builds/scans, Vary offline + offline input/save, 20 transitions, 300007 ms session, T-209 regression and negative control PASS. Live-only пункты остаются BLOCKED; T-210/T-211 не входят в core acceptance.
 
 ## T-103 — VK/OK server payments, leaderboards, invites/share
 

@@ -1,6 +1,6 @@
 # 📊 Статус проекта — воспроизведение Crostic/Cross
 
-**Дата обновления:** 07.12.2026 · **Ветка контролёра:** `arena/ff832f70-cross` · **Worker:** `arena/b13eadef-cross` · **Роль ассистента:** director/controller, без написания реализации
+**Дата обновления:** 08.12.2026 · **Ветка контролёра:** `arena/ff832f70-cross` · **Worker:** `arena/b13eadef-cross` · **Роль ассистента:** director/controller, без написания реализации
 
 ## Текущий этап
 
@@ -28,12 +28,13 @@
 | T-207: hints/review/locks/50-50/acquisition | ✅ accepted (R-022) | Merge `4b47244`; 116/116 tests, targeted browser/base adapter/pluralization PASS |
 | T-208: Home/progression/Fact/Win/coin loop | ✅ accepted (R-025) | Report `a63f59f`, control merge `b993304`; 125/125 tests, Home resume/Fact/replay regressions PASS |
 | T-209: visual/audio/responsive pass | ✅ accepted (R-027) | Report `ff59fdd`, control merge `7b495e226c114783447b44be826225f76493ccf1`; 140/140 tests, real wheel/44px touch/pointer/build PASS |
+| T-212: integration/platform hardening | ✅ accepted (R-029), M-CROSS-1 | Correction `317eb27`, merge `546409e`; 148/148 tests, Vary offline/gameplay, 20 transitions, 300007 ms session PASS |
 | T-210/T-211: daily/stats/shop/lives | 🔲 backlog | После P0 |
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
 **Последняя проверка T-209/R-027:** correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`, integration merge `7b495e226c114783447b44be826225f76493ccf1`. Clean 140/140 tests, validator 13/87, build:all/bundle scans PASS. Реальный wheel на длинном Fact достиг max 106 px и вернулся в 0; critical touch targets — 44.26/44.11 CSS px на 360×640/390×844, включая DPR2; pointer taps/pagination и полный 13-puzzle flow подтверждены. Evidence: `docs/review/t209/controller-r027.json`.
 
-**Последняя проверка T-212/R-028:** worker base `2b777951be80b991b5115542ec24b4690ce9474e`, implementation `c4d9ac1dfd8086a0d298006fb82eb49e74d45765`, report/HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`. Clean `npm ci`/`npm run verify`: **148/148 tests**, validator 13/87, all builds/isolation PASS. Audit 5 dev/0 production. Web/VK/OK/Yandex smoke, 20 transitions, 300003 ms session и T-209 regression независимо пройдены. **Блокер:** production Web offline refresh на Vite preview не загружает основной JS (`Vary: Origin` cache-match miss → 503), поэтому B2/J2 FAIL. Evidence: `docs/review/t212/controller-r028.json`; correction prompt: `docs/review/t212/T212-WORKER-CORRECTION-PROMPT.md`.
+**Последняя проверка T-212/R-029:** correction base `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`, implementations `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` + `eceed90f47081634f742fdb2709d24c1ca0ddb13`, final HEAD `317eb2783646124f24f93d353173581c1d5b0622`, integration merge `546409e9a376aaaaeabfd459c120b8f441bdf857`. `npm ci`/`npm run verify`: **148/148 tests**, validator 13/87/228, all builds/isolation PASS. Production audit 0 / dev 5. Web/VK/OK/Yandex smoke, 20 transitions, **300007 ms** session и T-209 regression независимо пройдены. **B2/J2 закрыт:** production `dist-web` через Vite preview (`Vary: Origin`) восстанавливается offline; реальный CTA/tutorial и ввод/сохранение буквы подтверждены, errors 0. Negative control с исходным `cache.match(request)` ожидаемо FAIL. Evidence: `docs/review/t212/controller-r029.json`, `docs/review/t212/controller-evidence/r029-*`.
 
 **Последняя проверка T-208/R-025:** correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Clean 125/125 tests, validator 13/87, build:all/bundle scans PASS. Home resume/Continue, exact `Поздравляем!` и immediate next-by-order после replay независимо подтверждены; page/console errors = 0. Evidence: `docs/review/t208/controller-r025.json`.
 
@@ -52,7 +53,7 @@
 2. Исследовать базовый проект, отделить reusable platform layer от legacy game. ✅
 3. Сформировать требования, worker backlog, acceptance и активное задание. ✅
 4. Принять T-201: content schema, tutorial fixture, validator/asset manifest. ✅
-5. Принять T-202 portrait shell (R-009), T-203 model (R-012), T-204 gameplay UI (R-014), T-205 save/economy (R-016), T-206A runtime (R-017), T-206B content (R-019), T-207 helps (R-022), T-208 Home/progression (R-025) и T-209 visual/audio/responsive (R-027). ✅ Выполнять **T-212** P0 integration hardening, затем T-210/T-211; затем retention/live platform checks, T-103/T-104.
+5. Принять T-202…T-209 (последний — R-027) и **T-212 core P0 integration/platform hardening (R-029)**. ✅ **M-CROSS-1 закрыт.** Далее отдельно T-210/T-211, затем retention/hardening pass включая daily/lives и live platform checks T-103/T-104.
 
 ## Блокеры и риски
 

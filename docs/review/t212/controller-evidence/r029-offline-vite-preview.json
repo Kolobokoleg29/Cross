@@ -1,0 +1,49 @@
+{
+  "review": "R-029",
+  "result": "PASS",
+  "origin": "http://127.0.0.1:4320",
+  "server": "vite preview --mode web serving production dist-web",
+  "varyProbe": {
+    "url": "/assets/index-97tC4nio.js",
+    "status": 200,
+    "vary": "Origin"
+  },
+  "cachedJs": {
+    "requestFound": true,
+    "requestOrigin": null,
+    "responseVary": "Origin"
+  },
+  "online": {
+    "canvas": true,
+    "controller": true
+  },
+  "offlineHome": {
+    "canvas": true,
+    "controller": true
+  },
+  "visual": {
+    "homeHash": "1f4f99fa714047921ae87f47fa6e1123634d6dc97c12c84ea8dfc4e3b098fdd2",
+    "ctaHash": "377b9c513f5c9b49cfd39966dca67f8a47da5d32596f426219310e95bd44a038",
+    "playableHash": "18a99bf250d1aea8ad7c1cdae1f391347338bedfb8ebabb72d542c822a0e9936",
+    "inputHash": "3a6887294beb272f312d48382aa97ba31a2cb90d22488ec14789f34d206b3119",
+    "homeToCtaChanged": true,
+    "ctaToPlayableChanged": true,
+    "inputChanged": true
+  },
+  "input": {
+    "key": "А",
+    "keyPoint": {
+      "x": 161,
+      "y": 998
+    },
+    "savedEnteredLetter": "А",
+    "saveKey": "web:cross:save:v1",
+    "saveChanged": true
+  },
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "httpErrors": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "review": "R-029",
+  "result": "EXPECTED_FAIL",
+  "purpose": "Independent negative control proving the Vary-bearing production-preview regression rejects the original Cache.match(request) lookup.",
+  "sourceHead": "546409e9a376aaaaeabfd459c120b8f441bdf857",
+  "workerImplementationHead": "317eb2783646124f24f93d353173581c1d5b0622",
+  "server": "vite preview --mode web --host 127.0.0.1 --port 4315 --strictPort, using an archived production dist-web",
+  "testedChange": "Only the generated temporary dist-web/sw.js was changed from cache.match(request, { ignoreVary: true }) to cache.match(request). The tracked worker source and test harness were not modified.",
+  "command": "LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chromium T212_ONLY=offline node scripts/t212-browser-evidence.mjs",
+  "exitCode": 1,
+  "observedFailure": {
+    "name": "TimeoutError",
+    "message": "page.waitForFunction: Timeout 30000ms exceeded.",
+    "location": "offlineSmoke, production offline canvas check",
+    "partialResult": "FAIL",
+    "offline": null
+  },
+  "conclusion": "PASS: the same online-warm/offline-reload regression fails with the original lookup and passes with the correction. This control was run in an isolated temporary archive so it did not alter controller or worker evidence.",
+  "workerControl": "docs/review/t212/evidence/web-offline-original-lookup-control.json"
+}

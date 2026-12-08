@@ -1,0 +1,68 @@
+{
+  "task": "T-210",
+  "review": "R-030",
+  "date": "2026-12-08",
+  "result": "changes_requested",
+  "controlBranch": "arena/ff832f70-cross",
+  "workerBranch": "arena/b13eadef-cross",
+  "worker": {
+    "baseSha": "a22706dca23ab13f9f32908ceb93dd80c1e27d45",
+    "implementationSha": "c1b80425a26bb79792743bb56b6a1331580b6b6b",
+    "finalReportHead": "6025f05bdef6c403b0e8a63a33859d5e126af847",
+    "published": "origin/arena/b13eadef-cross fetched and reviewed at the final report HEAD"
+  },
+  "integration": {
+    "merged": false,
+    "pullRequest": "PR #2 remains open; not merged into main",
+    "nextTask": "T-211 remains blocked until T-210 is accepted"
+  },
+  "blockers": [
+    {
+      "id": "T210-R030-B1",
+      "severity": "blocking",
+      "area": "Home daily/statistics/shop pointer access",
+      "finding": "All three utility hit areas at logical y=302..358 overlap the first puzzle row at y=327..403. At 360x640 real center taps on home-daily, home-stats and home-shop all failed to open their feature. At 390x844 the daily center tap still failed; statistics and shop happened to open despite the overlap. The worker browser runner timed out waiting for CrosswordGameScene after its real home-daily center tap.",
+      "evidence": [
+        "control-evidence/r030-ui-probe.json",
+        "control-evidence/r030-worker-browser-attempt.log",
+        "control-evidence/r030-home-overlap-360x640.png",
+        "control-evidence/r030-home-overlap-390x844.png"
+      ]
+    },
+    {
+      "id": "T210-R030-B2",
+      "severity": "blocking",
+      "area": "Touch target size",
+      "finding": "The custom daily/statistics/shop zones are 56 logical pixels high. Measured through the real canvas transform this is 33.049 CSS px at 360x640 and 35.803 CSS px at 390x844, below the accepted 44 CSS px minimum. Repositioning alone is insufficient; the interactive targets must also be enlarged.",
+      "evidence": [
+        "control-evidence/r030-ui-probe.json"
+      ]
+    }
+  ],
+  "independentChecks": {
+    "cleanInstall": "PASS: npm ci; evidence r030-npm-ci.log/.exit",
+    "verify": "PASS: 155/155 tests in 17 files; validator 13 production puzzles/87 answers; all four builds; production isolation scan PASS; evidence r030-npm-verify.log/.exit",
+    "diffCheck": "PASS: git diff --check a22706d..6025f05",
+    "dailyIntegration": "Programmatic entry bypass was used only to inspect behavior behind the blocked Home pointer target. Real daily Game completed with 6 solved words, daily completedAt set, zero coins, campaign unlocked/completed unchanged, stats levelsCompleted=1; replay preserved completedAt/stats and added nothing. Evidence r030-daily-completion.log",
+    "t209Regression": "PASS: full 13-puzzle browser regression, final 13 completions/120 coins, replay reward 0, real wheel 0->106->0, touch/pointer/pagination/audio routing and empty errors. Evidence r030-t209-regression-results.json",
+    "t212Offline": "PASS: production dist-web via vite preview offline warm/reload/playable path. Evidence r030-t212-offline-results.json",
+    "t212Platforms": "PASS: web/VK/OK/Yandex boot/home/game and readyCount=1 per mode; VK/Yandex timeout fallback remained local-play capable. Evidence r030-t212-platform-results.json",
+    "t212Transitions": "PASS: 20 Game/Fact transitions. Evidence r030-t212-transitions.log",
+    "audit": "Production dependencies: 0 advisories. Full tree: 5 pre-existing dev-tree advisories (2 moderate, 1 high, 2 critical); no audit fix. Evidence r030-npm-audit-production.json and r030-npm-audit-all.json",
+    "workerBrowserHarness": "FAIL/BLOCKED at the real home-daily center tap before the first Game scene; no passing worker browser screenshots accepted"
+  },
+  "requiredCorrection": [
+    "Move or otherwise lay out the three Home utility controls so they do not overlap any puzzle-list, pager, hero, primary-action or other interactive target at supported logical heights 1084..1356.",
+    "Make every utility hit target at least 44 CSS px in both dimensions at 360x640, 390x844 and 390x844 DPR2. Use the existing logicalTouchTarget/responsive conventions rather than fixed 56-logical-pixel zones.",
+    "Prove topmost/center real-pointer access to daily, statistics and shop. A hit-area audit must fail on overlap, out-of-canvas bounds and undersized targets.",
+    "Extend the browser runner to assert target dimensions and topmost access, open each feature by real pointer, close statistics/shop, exercise a shop purchase and reload persistence, and capture zero page/console/request/HTTP errors.",
+    "Keep normal commit history. Do not reset, rebase, amend published commits or force-push; do not merge PR #2 and do not start T-211."
+  ],
+  "preservedBoundaries": [
+    "No accepted T-210 result or integration is claimed by this decision.",
+    "The implementation's unit tests, daily completion/replay behavior, campaign isolation, production isolation and the T-209/T-212 targeted regressions listed above passed.",
+    "Live VK/OK/Yandex cabinets/native ads, audible output, OS/device backgrounding and target-device performance remain BLOCKED or unverified as previously recorded.",
+    "T-211 lives/regen/quests/free timer/one-hand mode remains unstarted."
+  ],
+  "nextAction": "Worker corrects the Home utility layout and touch/browser evidence, publishes a new ordinary report HEAD, then controller repeats R-030 verification."
+}

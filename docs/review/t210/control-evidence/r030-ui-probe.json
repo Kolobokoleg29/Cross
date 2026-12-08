@@ -1,0 +1,193 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "generatedAt": "2026-12-08T10:42:08.746Z",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "logicalCanvas": [
+        610,
+        1084
+      ],
+      "targets": [
+        {
+          "name": "home-daily",
+          "logical": {
+            "x": 31,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 99.14754098360656,
+            "height": 33.049008302583026
+          },
+          "hits": [
+            "home-daily",
+            "home-level:tutorial_ru"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        },
+        {
+          "name": "home-stats",
+          "logical": {
+            "x": 221,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 99.14754098360656,
+            "height": 33.049008302583026
+          },
+          "hits": [
+            "home-stats",
+            "home-level:tutorial_ru"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        },
+        {
+          "name": "home-shop",
+          "logical": {
+            "x": 411,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 99.14754098360656,
+            "height": 33.049008302583026
+          },
+          "hits": [
+            "home-shop",
+            "home-level:tutorial_ru"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        }
+      ],
+      "taps": [
+        {
+          "name": "home-daily",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": false
+        },
+        {
+          "name": "home-stats",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": false
+        },
+        {
+          "name": "home-shop",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": false
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "logicalCanvas": [
+        610,
+        1320
+      ],
+      "targets": [
+        {
+          "name": "home-daily",
+          "logical": {
+            "x": 31,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 107.40983606557377,
+            "height": 35.802746212121214
+          },
+          "hits": [
+            "home-daily"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        },
+        {
+          "name": "home-stats",
+          "logical": {
+            "x": 221,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 107.40983606557377,
+            "height": 35.802746212121214
+          },
+          "hits": [
+            "home-stats"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        },
+        {
+          "name": "home-shop",
+          "logical": {
+            "x": 411,
+            "y": 302,
+            "width": 168,
+            "height": 56
+          },
+          "css": {
+            "width": 107.40983606557377,
+            "height": 35.802746212121214
+          },
+          "hits": [
+            "home-shop"
+          ],
+          "overlapping": [
+            "home-level:tutorial_ru"
+          ]
+        }
+      ],
+      "taps": [
+        {
+          "name": "home-daily",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": false
+        },
+        {
+          "name": "home-stats",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": true
+        },
+        {
+          "name": "home-shop",
+          "scene": "CrosswordHomeScene",
+          "modalOpen": true
+        }
+      ]
+    }
+  ],
+  "result": "BLOCKED",
+  "assertions": {
+    "dailyCenterTapBlockedAtBothViewports": true,
+    "allThreeCenterTapsBlockedAt360": true,
+    "allTargetsOverlapPuzzleRow": true,
+    "allTargetsBelow44CssHeight": true,
+    "observedAt390": {
+      "daily": "CrosswordHomeScene",
+      "statsModalOpen": true,
+      "shopModalOpen": true
+    }
+  }
+}

@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +8,6 @@ import content from '../src/data/crossword-content.json' with { type: 'json' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'docs/review/t212/evidence');
-const distWeb = path.join(root, 'dist-web');
 const puzzles = content.puzzles.filter(({ devOnly }) => devOnly !== true).sort((a, b) => a.order - b.order);
 await fs.mkdir(outDir, { recursive: true });
 const browser = await chromium.launch({ headless: true,
@@ -57,27 +55,21 @@ async function startDev(platform, port) {
     throw new Error(`Vite dev ${platform} did not start: ${output}`);
 }
 
-async function startStatic(dist, port) {
-    const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-        '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
-    const server = http.createServer(async (request, response) => {
-        try {
-            const url = new URL(request.url, `http://${request.headers.host}`);
-            const decoded = decodeURIComponent(url.pathname);
-            const resolved = path.resolve(dist, `.${decoded}`);
-            if (!resolved.startsWith(`${path.resolve(dist)}${path.sep}`) && resolved !== path.resolve(dist, 'index.html') && resolved !== path.resolve(dist)) throw new Error('bad path');
-            let file = resolved;
-            try { const stat = await fs.stat(file); if (stat.isDirectory()) file = path.join(file, 'index.html'); }
-            catch { file = path.join(dist, 'index.html'); }
-            const bytes = await fs.readFile(file);
-            response.writeHead(200, { 'Content-Type': mime[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache',
-                ...(path.basename(file) === 'sw.js' ? { 'Service-Worker-Allowed': '/' } : {}) });
-            response.end(bytes);
-        } catch { response.writeHead(404); response.end('not found'); }
-    });
-    await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
-    activeServers.push({ kill: () => server.close() });
-    return `http://127.0.0.1:${port}`;
+async function startPreview(port) {
+    const child = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--mode', 'web',
+        '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+    let output = '';
+    child.stdout.on('data', (data) => { output += data.toString(); });
+    child.stderr.on('data', (data) => { output += data.toString(); });
+    activeServers.push(child);
+    const origin = `http://127.0.0.1:${port}`;
+    const until = Date.now() + 30000;
+    while (Date.now() < until) {
+        if (child.exitCode !== null) throw new Error(`Vite preview exited early: ${output}`);
+        try { const response = await fetch(origin); if (response.ok) return { child, origin, output: () => output }; } catch {}
+        await delay(200);
+    }
+    throw new Error(`Vite preview did not start: ${output}`);
 }
 
 const logicalTap = async (page, x, y) => {
@@ -269,48 +261,83 @@ async function platformSmoke(platform, port) {
 }
 
 async function offlineSmoke(port) {
-    const origin = await startStatic(distWeb, port);
+    const server = await startPreview(port);
+    const origin = server.origin;
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: 'allow' });
-    const page = await context.newPage(); const logs = newLog('web-offline', origin); attachLogs(page, 'web-offline', logs);
+    const page = await context.newPage(); const logs = newLog('web-offline-vite-preview', origin); attachLogs(page, 'web-offline-vite-preview', logs);
     await page.goto(origin, { waitUntil: 'networkidle', timeout: 60000 });
-    try { await page.waitForFunction(() => document.querySelector('canvas')?.width > 0, null, { timeout: 30000 }); }
-    catch (error) { throw new Error(`Offline first-load canvas timeout: ${JSON.stringify({ state: await page.evaluate(() => ({ url: location.href, canvas: document.querySelector('canvas')?.width ?? null, diag: window.__WORD_CROSS_DIAGNOSTICS__ ?? null, controller: Boolean(navigator.serviceWorker.controller) })), logs })}; ${error.message}`); }
+    await page.waitForFunction(() => document.querySelector('canvas')?.width > 0, null, { timeout: 30000 });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 30000 });
     await page.waitForFunction(async () => {
         const eligible = performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => {
-            try { const url = new URL(name); return url.origin === location.origin && /\\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); }
+            try { const url = new URL(name); return url.origin === location.origin && /\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); }
             catch { return false; }
         });
-        const cached = new Set((await (await caches.open('word-cross-web-shell-v1')).keys()).map(({ url }) => url));
-        return eligible.length >= 8 && eligible.every((url) => cached.has(url));
+        const cached = new Set((await (await caches.open('word-cross-web-shell-v1')).keys()).map(({ url }) => new URL(url).pathname));
+        return eligible.length >= 8 && eligible.every((url) => cached.has(new URL(url).pathname));
     }, null, { timeout: 30000 });
     const onlineCache = await page.evaluate(async () => ({ controller: Boolean(navigator.serviceWorker.controller), caches: await caches.keys(),
         cachedUrls: await (await caches.open('word-cross-web-shell-v1')).keys().then((items) => items.map(({ url }) => new URL(url).pathname)),
-        eligibleUrls: performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => { try { const url = new URL(name); return url.origin === location.origin && /\\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); } catch { return false; } }) }));
+        eligibleUrls: performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => { try { const url = new URL(name); return url.origin === location.origin && /\.(?:js|mjs|css|html|png|jpe?g|webp|svg|ico|ttf|woff2?|wav|ogg)$/iu.test(url.pathname) && !url.pathname.endsWith('/sw.js'); } catch { return false; } }) }));
     const missingFromCache = onlineCache.eligibleUrls.filter((url) => !onlineCache.cachedUrls.includes(new URL(url).pathname));
     if (missingFromCache.length) throw new Error(`Online warmup left static assets uncached: ${JSON.stringify(missingFromCache)}`);
     if (!onlineCache.cachedUrls.some((url) => /\.js$/u.test(url)) || !onlineCache.cachedUrls.some((url) => /\.(?:wav|ogg)$/u.test(url))) throw new Error(`Offline cache missing app/media assets: ${JSON.stringify(onlineCache.cachedUrls)}`);
+    const jsPath = onlineCache.cachedUrls.find((url) => /\.js$/u.test(url));
+    const cachedJsEvidence = await page.evaluate(async (pathname) => {
+        const cache = await caches.open('word-cross-web-shell-v1');
+        const request = (await cache.keys()).find((item) => new URL(item.url).pathname === pathname);
+        const response = request ? await cache.match(request, { ignoreVary: true }) : null;
+        return { requestFound: Boolean(request), requestOriginHeader: request?.headers.get('origin') ?? null,
+            responseVary: response?.headers.get('vary') ?? null };
+    }, jsPath);
+    if (!cachedJsEvidence.requestFound || !cachedJsEvidence.responseVary?.split(',').some((item) => item.trim().toLowerCase() === 'origin')) {
+        throw new Error(`Warmed JS cache entry did not retain Vary: Origin: ${JSON.stringify(cachedJsEvidence)}`);
+    }
+    const varyProbe = await fetch(`${origin}${jsPath}`, { headers: { Origin: origin } });
+    const varyHeader = varyProbe.headers.get('vary');
+    if (!varyProbe.ok || !varyHeader || !varyHeader.split(',').some((item) => item.trim().toLowerCase() === 'origin')) {
+        throw new Error(`Vite preview did not expose required Vary: Origin response for ${jsPath}: ${JSON.stringify({ status: varyProbe.status, vary: varyHeader })}`);
+    }
     await page.screenshot({ path: path.join(outDir, 'web-online-first-load.png') });
     await context.setOffline(true);
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForFunction(() => document.querySelector('canvas')?.width > 0, null, { timeout: 30000 });
-    await delay(1500);
-    const offlineReload = await page.evaluate(() => ({ canvas: Boolean(document.querySelector('canvas')), bodyText: document.body.innerText,
-        serviceWorkerController: Boolean(navigator.serviceWorker.controller), cacheKeys: performance.getEntriesByType('resource').map(({ name }) => new URL(name).pathname) }));
-    if (!offlineReload.canvas || !offlineReload.serviceWorkerController) throw new Error(`Offline refresh failed: ${JSON.stringify(offlineReload)}`);
-    await page.screenshot({ path: path.join(outDir, 'web-offline-refresh.png') });
+    await delay(1000);
+    const offlineReload = await page.evaluate(() => ({ canvas: Boolean(document.querySelector('canvas')),
+        serviceWorkerController: Boolean(navigator.serviceWorker.controller),
+        staticUrls: performance.getEntriesByType('resource').map(({ name }) => { try { const url = new URL(name); return url.origin === location.origin ? url.pathname : null; } catch { return null; } }).filter(Boolean) }));
+    if (!offlineReload.canvas || !offlineReload.serviceWorkerController) throw new Error(`Vary-bearing Vite preview offline refresh failed: ${JSON.stringify(offlineReload)}`);
+    const homeVisual = await page.screenshot({ path: path.join(outDir, 'web-offline-refresh.png') });
+    const crypto = await import('node:crypto');
+    const homeVisualHash = crypto.createHash('sha256').update(homeVisual).digest('hex');
+
     const canvas = await page.locator('canvas').boundingBox();
-    await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height * 0.92);
-    await delay(700);
-    await page.screenshot({ path: path.join(outDir, 'web-offline-after-reload-playable.png') });
-    const unexpected = { pageErrors: logs.pageErrors, consoleErrors: logs.consoleErrors.filter((line) => !/ERR_INTERNET_DISCONNECTED/iu.test(line)),
-        failedRequests: logs.failedRequests.filter(({ error }) => !/ERR_INTERNET_DISCONNECTED/iu.test(error)),
-        httpErrors: logs.httpErrors ?? [] };
-    if (unexpected.pageErrors.length || unexpected.consoleErrors.length || unexpected.failedRequests.length) throw new Error(`Unexpected errors during offline test: ${JSON.stringify(unexpected)}`);
-    evidence.offline = { result: 'PASS', firstLoad: 'online; static resources warmed after controller activation', offlineRefresh: 'PASS after context.setOffline(true)',
-        cacheVersion: 'word-cross-web-shell-v1', cachePolicy: 'navigation network-first with cached shell fallback; same-origin static assets cache-first/stale-refresh',
-        cachedOnFirstSession: onlineCache.cachedUrls, postReloadCanvas: offlineReload.canvas, externalRequests: logs.externalRequests,
-        errors: unexpected, note: 'This is a production dist-web build served same-origin over loopback; it is not a dev-server offline simulation.' };
+    const tapLogical = async (x, y) => page.mouse.click(canvas.x + canvas.width * x / 610, canvas.y + canvas.height * y / 1356);
+    // The home screen's primary Game CTA is at the bottom; this is a real canvas input, not a test hook.
+    await tapLogical(305, 1280);
+    await delay(900);
+    const afterCta = await page.screenshot({ path: path.join(outDir, 'web-offline-after-reload-game-cta.png') });
+    const ctaVisualHash = crypto.createHash('sha256').update(afterCta).digest('hex');
+    if (ctaVisualHash === homeVisualHash) throw new Error('Offline primary Game CTA produced no visible transition from Home');
+    // The first-puzzle tutorial overlay's close/continue button; its center is at logical y≈888.
+    await tapLogical(305, 888);
+    await delay(900);
+    const gameVisual = await page.screenshot({ path: path.join(outDir, 'web-offline-after-reload-playable.png') });
+    const gameVisualHash = crypto.createHash('sha256').update(gameVisual).digest('hex');
+    if (gameVisualHash === ctaVisualHash) throw new Error('Offline Game CTA did not produce a visible playable-screen transition');
+    const unexpected = { pageErrors: logs.pageErrors, consoleErrors: logs.consoleErrors,
+        failedRequests: logs.failedRequests, httpErrors: logs.httpErrors ?? [] };
+    if (unexpected.pageErrors.length || unexpected.consoleErrors.length || unexpected.failedRequests.length || unexpected.httpErrors.length) {
+        throw new Error(`Unexpected errors during Vary-bearing offline test: ${JSON.stringify(unexpected)}`);
+    }
+    evidence.offline = { result: 'PASS', server: 'vite preview serving production dist-web', varyHeader: varyHeader,
+        varyProbe: { url: jsPath, status: varyProbe.status, vary: varyHeader },
+        firstLoad: 'online; static resources warmed after controller activation', offlineRefresh: 'PASS after context.setOffline(true)',
+        gameplay: { action: 'primary Game CTA tapped offline after reload; tutorial continue/close tapped', visibleTransition: 'PASS',
+            homeScreenshotSha256: homeVisualHash, ctaScreenshotSha256: ctaVisualHash, playableScreenshotSha256: gameVisualHash },
+        cacheVersion: 'word-cross-web-shell-v1', cachePolicy: 'navigation network-first with cached shell fallback; allowlisted same-origin static assets cache-first/stale-refresh; Vary ignored only for this static cache lookup',
+        cachedOnFirstSession: onlineCache.cachedUrls, postReloadCanvas: offlineReload.canvas, errors: unexpected,
+        note: 'Production dist-web is served by Vite preview; at least one app JS response was verified to carry Vary: Origin.' };
     await fs.writeFile(path.join(outDir, 'web-offline-results.json'), `${JSON.stringify(evidence.offline, null, 2)}\n`);
     captures.push(logs); await context.close();
 }

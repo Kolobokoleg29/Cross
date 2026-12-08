@@ -72,7 +72,11 @@ self.addEventListener('fetch', (event) => {
     if (!cacheable(url)) return;
     event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
-        const cached = await cache.match(request);
+        // These same-origin, allowlisted static URLs are representation-invariant.
+        // Ignore response Vary metadata (notably Vite preview's Vary: Origin) so a
+        // warm fetch and a module request with an Origin header share the same entry.
+        // This branch is reached only after cacheable(url) rejects SDK/API/ad paths.
+        const cached = await cache.match(request, { ignoreVary: true });
         if (cached) {
             event.waitUntil(fetch(request).then((response) => {
                 if (response.ok && response.type === 'basic') return cache.put(request, response);

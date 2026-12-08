@@ -114,6 +114,22 @@ describe('confirmed rewarded acquisition', () => {
         expect(repo.grantInventory).toHaveBeenCalledTimes(1);
     });
 
+    it('settles timeout and ignores a later confirmed callback without granting inventory', () => {
+        const { model, repo, profile } = makeHarness({ inventory: { hints: 0, reviews: 1, fiftyFifty: 0 } });
+        let timeout;
+        const clearTimeoutFn = vi.fn();
+        const service = new HelpService({ model, repository: repo, puzzleId: 'help-test',
+            makeOperationId: () => 'timeout-op', setTimeoutFn: (fn) => { timeout = fn; return 7; }, clearTimeoutFn });
+        let reward; const settled = vi.fn();
+        service.acquireRewarded({ action: 'hint', platform: { capabilities: { ads: true } },
+            platformManager: { showRewardedVideo: (onReward) => { reward = onReward; } }, onSettled: settled });
+        timeout(); reward();
+        expect(settled).toHaveBeenCalledWith('timeout');
+        expect(clearTimeoutFn).toHaveBeenCalledWith(7);
+        expect(repo.grantInventory).not.toHaveBeenCalled();
+        expect(profile.inventory.hints).toBe(0);
+    });
+
     it('blocks double requests while active and gives each later user request a distinct operation id', () => {
         const { service, profile, repo } = makeHarness({ inventory: { hints: 0, reviews: 1, fiftyFifty: 0 } });
         const callbacks = [];

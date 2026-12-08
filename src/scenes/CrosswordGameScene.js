@@ -20,6 +20,8 @@ import { CluePanel } from '../components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../components/crossword/CyrillicKeyboard.js';
 import { ModeTutorialCard } from '../components/crossword/ModeTutorialCard.js';
 import { getCrosswordAudio } from '../game/crosswordAudio.js';
+import { DailyLevelService } from '../game/DailyLevelService.js';
+import { ActivePlayClock } from '../game/ActivePlayClock.js';
 
 export class CrosswordGameScene extends Phaser.Scene {
     #puzzleDefinition;
@@ -44,17 +46,30 @@ export class CrosswordGameScene extends Phaser.Scene {
         const devPuzzleId = import.meta.env.DEV
             ? new URLSearchParams(globalThis.location?.search ?? '').get('devPuzzle') : null;
         const requestedPuzzleId = this.routeData?.puzzleId ?? devPuzzleId ?? null;
+        this.isDailyRun = this.routeData?.daily === true;
+        this.dailyDateKey = this.routeData?.dailyDateKey ?? null;
         this.progressRepository = new CrosswordProgressRepository();
         enterCrosswordScene(this);
         const progression = createProgressionModel(this.progressRepository.getProfile());
-        const requestedProduction = requestedPuzzleId ? progression.getPuzzle(requestedPuzzleId) : progression.firstAvailable;
-        const devFixtureRoute = !this.routeData?.puzzleId && Boolean(devPuzzleId && !requestedProduction);
-        if (!devFixtureRoute && (!requestedProduction || !requestedProduction.unlocked)) {
-            // Deny unknown or locked routes before loading content, creating a model, or touching attempt storage.
-            this.progressRepository.dispose();
-            this.transitionStarted = true;
-            startCrosswordScene(this, 'CrosswordHomeScene');
-            return;
+        if (this.isDailyRun) {
+            this.dailyLevelService = new DailyLevelService(this.progressRepository);
+            const today = this.dailyLevelService.getToday();
+            if (!requestedPuzzleId || requestedPuzzleId !== today.puzzleId || this.dailyDateKey !== today.dateKey) {
+                this.progressRepository.dispose();
+                this.transitionStarted = true;
+                startCrosswordScene(this, 'CrosswordHomeScene');
+                return;
+            }
+        } else {
+            const requestedProduction = requestedPuzzleId ? progression.getPuzzle(requestedPuzzleId) : progression.firstAvailable;
+            const devFixtureRoute = !this.routeData?.puzzleId && Boolean(devPuzzleId && !requestedProduction);
+            if (!devFixtureRoute && (!requestedProduction || !requestedProduction.unlocked)) {
+                // Deny unknown or locked routes before loading content, creating a model, or touching attempt storage.
+                this.progressRepository.dispose();
+                this.transitionStarted = true;
+                startCrosswordScene(this, 'CrosswordHomeScene');
+                return;
+            }
         }
         const loaded = loadRuntimePuzzle({ puzzleId: requestedPuzzleId, dev: import.meta.env.DEV });
         if (loaded && typeof loaded.then === 'function') {
@@ -67,8 +82,11 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     initializePuzzle(loaded) {
-        this.#puzzleDefinition = loaded.puzzle;
+        this.campaignPuzzleId = loaded.puzzle.id;
+        this.activePlayClock = new ActivePlayClock({ now: () => this.performanceNow?.() ?? globalThis.performance?.now?.() ?? Date.now() });
         this.isDevFixture = loaded.isDevFixture;
+        this.dailyAttemptId = this.isDailyRun ? `daily:${this.dailyDateKey}` : null;
+        this.#puzzleDefinition = this.isDailyRun ? { ...loaded.puzzle, id: this.dailyAttemptId } : loaded.puzzle;
         this.gameTitleText?.setText(this.#puzzleDefinition.title);
         this.gameBadgeText?.setText(this.#puzzleDefinition.topicTitle?.toUpperCase() ?? 'ПАЗЛ');
         this.model = new QuotePuzzleModel(this.#puzzleDefinition);
@@ -88,7 +106,11 @@ export class CrosswordGameScene extends Phaser.Scene {
             model: this.model,
             repository: this.progressRepository,
             puzzleId: this.#puzzleDefinition.id,
-            metadata: { topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId, topicId: this.#puzzleDefinition.topicId },
+            metadata: {
+                topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId,
+                topicId: this.#puzzleDefinition.topicId,
+                ...(this.isDailyRun ? { dailyDateKey: this.dailyDateKey } : {}),
+            },
         });
         const canPersistModeTutorial = typeof this.progressRepository.hasSeenModeTutorial === 'function';
         const modeTutorialPending = canPersistModeTutorial
@@ -97,6 +119,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.createViews();
         this.renderFromModel();
         if (modeTutorialPending) this.showModeTutorial();
+        else this.resumeAttemptClock();
         this.attachPhysicalKeyboard();
         this.attachPersistenceLifecycle();
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.handleShutdown, this);
@@ -122,22 +145,27 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.modeTutorialCard.destroy();
         this.modeTutorialCard = null;
         this.inputEnabled = true;
+        this.resumeAttemptClock();
         this.renderFromModel();
     }
 
     restoreAttemptIfAvailable() {
         const puzzleId = this.#puzzleDefinition.id;
         const profile = this.progressRepository.getProfile();
-        if (profile.completed[puzzleId]?.rewardClaimed) {
+        if (!this.isDailyRun && profile.completed[puzzleId]?.rewardClaimed) {
             this.progressRepository.clearAttempt(puzzleId);
             return;
         }
-        const attempt = this.progressRepository.getAttempt(puzzleId);
+        const attempt = this.isDailyRun
+            ? this.progressRepository.getDailyRecord(this.dailyDateKey)?.attempt
+            : this.progressRepository.getAttempt(puzzleId);
         if (!attempt?.snapshot) return;
+        this.activePlayClock.restore(attempt.metadata?.activeTimeMs ?? 0);
         const result = this.model.restore(attempt.snapshot);
         // Wrong letters are a valid persisted attempt; only structural snapshot errors reject restore.
         if (result.errors.some(({ code }) => code !== 'WRONG_LETTER')) {
-            this.progressRepository.clearAttempt(puzzleId);
+            if (this.isDailyRun) this.progressRepository.clearDailyAttempt(this.dailyDateKey);
+            else this.progressRepository.clearAttempt(puzzleId);
             this.model = new QuotePuzzleModel(this.#puzzleDefinition);
             this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
             if (import.meta.env.DEV) console.warn('[CrosswordGameScene] Invalid saved tutorial attempt discarded.');
@@ -147,13 +175,23 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     attachPersistenceLifecycle() {
-        this.pageHideHandler = () => this.flushAttemptSave();
+        this.pageHideHandler = () => { this.pauseAttemptClock(); this.attemptDirty = !this.model?.getState().levelComplete; this.flushAttemptSave(); };
         this.visibilityHandler = () => {
-            if (globalThis.document?.visibilityState === 'hidden') this.flushAttemptSave();
+            if (globalThis.document?.visibilityState === 'hidden') {
+                this.pauseAttemptClock();
+                this.attemptDirty = !this.model?.getState().levelComplete;
+                this.flushAttemptSave();
+            } else if (!this.model?.getState().levelComplete && !this.modeTutorialCard) this.resumeAttemptClock();
         };
         globalThis.window?.addEventListener?.('pagehide', this.pageHideHandler);
         globalThis.document?.addEventListener?.('visibilitychange', this.visibilityHandler);
     }
+
+    resumeAttemptClock() { this.activePlayClock?.resume(); }
+
+    pauseAttemptClock() { this.activePlayClock?.pause(); }
+
+    getActiveTimeMs() { return this.activePlayClock?.elapsedMs() ?? 0; }
 
     scheduleAttemptSave() {
         if (!this.progressRepository || this.model?.getState().levelComplete) return;
@@ -172,10 +210,14 @@ export class CrosswordGameScene extends Phaser.Scene {
         }
         if (!this.attemptDirty || !this.progressRepository || !this.model) return this.progressRepository?.getSaveStatus?.() ?? 'saved';
         this.attemptDirty = false;
-        this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), {
+        const metadata = {
             topic: this.isDevFixture ? 'dev' : this.#puzzleDefinition.topicId,
             topicId: this.#puzzleDefinition.topicId,
-        });
+            activeTimeMs: this.getActiveTimeMs(),
+            ...(this.isDailyRun ? { dailyDateKey: this.dailyDateKey } : {}),
+        };
+        if (this.isDailyRun) this.progressRepository.saveDailyAttempt(this.dailyDateKey, this.model.serialize(), metadata);
+        else this.progressRepository.saveAttempt(this.#puzzleDefinition.id, this.model.serialize(), metadata);
         return this.progressRepository.flush();
     }
 
@@ -191,13 +233,30 @@ export class CrosswordGameScene extends Phaser.Scene {
             this.progressRepository.clearAttempt(this.#puzzleDefinition.id);
             return;
         }
-        const completionResult = this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
+        this.pauseAttemptClock();
+        const completion = {
             mistakes: state.mistakes,
-            timeMs: state.elapsedMs,
-            reward: this.#puzzleDefinition.reward?.coins ?? 0,
-            operationId: `complete:${this.#puzzleDefinition.id}`,
-        });
+            timeMs: this.getActiveTimeMs(),
+            solvedWords: state.completedAnswers.length,
+            hintsUsed: state.hintsUsed,
+            reviewsUsed: state.reviewsUsed,
+        };
+        const completionResult = this.isDailyRun
+            ? this.progressRepository.completeDaily(this.dailyDateKey, { ...completion, puzzleId: this.campaignPuzzleId })
+            : this.progressRepository.completePuzzle(this.#puzzleDefinition.id, {
+                ...completion,
+                timeMs: state.elapsedMs,
+                statsTimeMs: completion.timeMs,
+                reward: this.#puzzleDefinition.reward?.coins ?? 0,
+                operationId: `complete:${this.#puzzleDefinition.id}`,
+            });
         if (!completionResult.ok || this.transitionStarted) return;
+        if (this.isDailyRun) {
+            this.transitionStarted = true;
+            this.inputEnabled = false;
+            startCrosswordScene(this, 'CrosswordHomeScene');
+            return;
+        }
         this.audioController?.play('victory');
         if (completionResult.reward > 0) this.audioController?.play('coin');
         this.transitionStarted = true;
@@ -327,7 +386,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         const available = platformManager.capabilities?.ads === true && hasNativeSdk;
         this.showModal(title, available
             ? `Запустить рекламный ролик, чтобы получить ${label}? Награда зачислится только после подтверждённого просмотра.`
-            : `Сейчас нельзя получить ${label}: реклама недоступна на этой платформе. Магазин пока не доступен.`, {
+            : `Реклама недоступна на этой платформе. Предметы можно купить за монеты в магазине на главном экране.`, {
             primary: available ? 'Смотреть ролик' : null,
             onPrimary: () => this.requestRewarded(action),
         });
@@ -362,6 +421,7 @@ export class CrosswordGameScene extends Phaser.Scene {
 
     showModal(title, text, { primary = null, onPrimary = null } = {}) {
         if (this.modalOpen) this.closeModal();
+        this.pauseAttemptClock();
         this.modalRestoreInputEnabled = this.inputEnabled; this.modalOpen = true; this.inputEnabled = false; this.renderFromModel();
         const width = this.scale.gameSize.width, height = this.scale.gameSize.height, cx = width / 2, cy = height / 2;
         const overlay = this.add.graphics().setDepth(1000); overlay.fillStyle(0x24364c, 0.35); overlay.fillRect(0, 0, width, height); this.modalObjects.push(overlay);
@@ -408,6 +468,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.modalOpen = false;
         for (const object of this.modalObjects.splice(0)) object.destroy?.();
         this.inputEnabled = this.modalRestoreInputEnabled;
+        if (globalThis.document?.visibilityState !== 'hidden' && !this.model?.getState().levelComplete) this.resumeAttemptClock();
         if (this.keyboard) this.renderFromModel();
     }
 
@@ -423,7 +484,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         } else {
             addText(this, x, y - 3, '‹', { fontSize: '44px', fontStyle: 'bold', color: SHELL_COLORS.text });
         }
-        const backZone = this.add.zone(x, y, radius * 2 + 14, radius * 2 + 14).setInteractive({ useHandCursor: true });
+        const backZone = this.add.zone(x, y, radius * 2 + 14, radius * 2 + 14).setInteractive({ useHandCursor: true }).setName('game-back');
         backZone.on('pointerup', () => this.returnHome());
 
         this.gameTitleText = addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Загрузка пазла…', {
@@ -528,6 +589,7 @@ export class CrosswordGameScene extends Phaser.Scene {
     }
 
     handleShutdown() {
+        this.pauseAttemptClock();
         this.flushAttemptSave();
         globalThis.window?.removeEventListener?.('pagehide', this.pageHideHandler);
         globalThis.document?.removeEventListener?.('visibilitychange', this.visibilityHandler);
@@ -548,6 +610,8 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (this.transitionStarted || this.modalOpen) return;
         this.transitionStarted = true;
         this.inputEnabled = false;
+        this.pauseAttemptClock();
+        this.attemptDirty = !this.model?.getState().levelComplete;
         this.flushAttemptSave();
         startCrosswordScene(this, 'CrosswordHomeScene');
     }

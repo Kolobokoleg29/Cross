@@ -1,0 +1,21 @@
+{
+  "correction": "T-210 Home utility hit targets and layout",
+  "baseHead": "6025f05bdef6c403b0e8a63a33859d5e126af847",
+  "implementation": {
+    "homeLayout": "createHomeLayout packs utilities below hero, sizes their hit zones with logicalTouchTarget, computes fit-aware list row count/pitch, places pager between list and primary, and names all zones for browser hit testing",
+    "utilityTouchTargets": "daily/stats/shop, settings, shop purchases, and utility close buttons use responsive logical targets; their calculated minimum is 44 CSS px at all required device profiles",
+    "browserRunner": "measures CSS bounds, logical out-of-canvas and overlaps, checks hero/content separation and Phaser topmost hit-test, taps all required controls, seeds 50 test coins through repository, purchases hint with pointer input, verifies balances/inventory plus reload persistence and daily attempt state, records page/console/request/HTTP errors"
+  },
+  "layoutUnitMetrics": "layout-target-metrics.json",
+  "browserChecks": {
+    "t210": { "exit": 1, "status": "BLOCKED before launch", "detail": "Temporary @sparticuz/chromium launches but OS loader fails: libnspr4.so is absent; see t210-browser-final.stderr.log and t210-correction-browser-results.json. No viewport screenshots, pointer results or browser pass are claimed." },
+    "t209": { "exit": 1, "status": "BLOCKED before launch", "detail": "Same missing libnspr4.so; see t209-browser-final.stderr.log." },
+    "t212Offline": { "exit": 1, "status": "BLOCKED before launch", "detail": "Playwright-managed Chromium executable not installed; see t212-offline-browser-final.stderr.log." }
+  },
+  "commands": {
+    "npmCi": { "exit": 0, "log": "npm-ci-final.log", "auditNotices": "5 advisories reported (2 moderate, 1 high, 2 critical); no audit fix performed." },
+    "npmRunVerify": { "exit": 0, "log": "npm-verify-final.log", "result": "PASS; 17 test files, 161 tests; content validator, all four platform builds and production isolation scans passed." },
+    "gitDiffCheck": { "exit": 0 }
+  },
+  "preservedWorkspaceChanges": "Pre-existing unrelated .gitignore, T-212 evidence and untracked analysis/spec files were not staged or modified intentionally."
+}

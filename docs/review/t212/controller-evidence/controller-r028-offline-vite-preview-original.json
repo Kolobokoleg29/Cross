@@ -1,0 +1,59 @@
+{
+  "result": "FAIL",
+  "origin": "http://127.0.0.1:3110",
+  "serve": "vite preview --mode web (Vite emits Vary: Origin)",
+  "onlineCanvas": true,
+  "cache": {
+    "keys": [
+      "word-cross-web-shell-v1"
+    ],
+    "urls": [
+      "http://127.0.0.1:3110/",
+      "http://127.0.0.1:3110/assets/crossword/BackButtonIcon.png",
+      "http://127.0.0.1:3110/assets/crossword/cell_background.png",
+      "http://127.0.0.1:3110/assets/crossword/cell_frame.png",
+      "http://127.0.0.1:3110/assets/crossword/cell_select_frame.png",
+      "http://127.0.0.1:3110/assets/crossword/cell_shadow.png",
+      "http://127.0.0.1:3110/assets/crossword/phrase_bg.png",
+      "http://127.0.0.1:3110/assets/crossword/keyboard_button_T.png",
+      "http://127.0.0.1:3110/assets/crossword/hide_keyboard_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/keyboard_button_M.png",
+      "http://127.0.0.1:3110/assets/crossword/backspace_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/Hint.png",
+      "http://127.0.0.1:3110/assets/crossword/hint_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/FiftyFifty.png",
+      "http://127.0.0.1:3110/assets/crossword/Coin.png",
+      "http://127.0.0.1:3110/assets/crossword/Lock.png",
+      "http://127.0.0.1:3110/assets/crossword/Button_Small.png",
+      "http://127.0.0.1:3110/assets/fonts/DejaVuSans-Bold.ttf",
+      "http://127.0.0.1:3110/assets/crossword/Button_Small_Secondary.png",
+      "http://127.0.0.1:3110/assets/crossword/home_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/play_icon.png",
+      "http://127.0.0.1:3110/assets/fonts/DejaVuSans.ttf",
+      "http://127.0.0.1:3110/assets/crossword/settings_button_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/logo.png",
+      "http://127.0.0.1:3110/assets/crossword/home.png",
+      "http://127.0.0.1:3110/assets/crossword/question_white.png",
+      "http://127.0.0.1:3110/assets/crossword/delete_icon.png",
+      "http://127.0.0.1:3110/assets/crossword/keyboard_icon.png",
+      "http://127.0.0.1:3110/assets/audio/tile_select.wav",
+      "http://127.0.0.1:3110/assets/audio/word_success.wav",
+      "http://127.0.0.1:3110/assets/audio/error.wav",
+      "http://127.0.0.1:3110/assets/audio/coin.wav",
+      "http://127.0.0.1:3110/assets/index-97tC4nio.js",
+      "http://127.0.0.1:3110/assets/audio/victory.wav",
+      "http://127.0.0.1:3110/assets/audio/bgm_theme.ogg"
+    ]
+  },
+  "offlineCanvas": false,
+  "visualStateChanged": null,
+  "errors": [
+    "Failed to load resource: the server responded with a status of 503 ()"
+  ],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:3110/assets/index-97tC4nio.js",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

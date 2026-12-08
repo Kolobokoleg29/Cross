@@ -1,0 +1,82 @@
+{
+  "review": "R-028",
+  "task": "T-212 — Automated integration and platform hardening",
+  "result": "changes_requested",
+  "reviewedAt": "2026-12-08T08:40:00Z",
+  "controlBranch": "arena/ff832f70-cross",
+  "workerBranch": "arena/b13eadef-cross",
+  "worker": {
+    "baseSha": "2b777951be80b991b5115542ec24b4690ce9474e",
+    "implementationSha": "c4d9ac1dfd8086a0d298006fb82eb49e74d45765",
+    "reportHead": "3818d1ac0044aadb6ca94d9f9c99d67075ccfb76",
+    "integration": "NOT_MERGED — changes requested"
+  },
+  "milestone": "M-CROSS-1 NOT accepted in R-028",
+  "passed": [
+    "J1 clean install/tests/validator/all builds/isolation entrypoint",
+    "J3 local four-mode adapter smoke with mocked/failed SDK initialization",
+    "J4 mocked confirmed-only rewarded callback boundaries",
+    "J7 real 300003 ms session with zero unexpected browser errors",
+    "J9 measured asset budgets with documented Vite warnings",
+    "J11 local network/adblock fallback without fake reward",
+    "J12 production fixture/legacy/secret/binary/path isolation scans",
+    "T-209 regression: 5 viewports, full 13-puzzle flow, 120 coins, real wheel 0→106→0, touch targets, pointer/pagination/audio routing"
+  ],
+  "partialOrEnvironmentBound": {
+    "J5": "One local ready notification per mode observed. Native VK/OK/Yandex ready counters remain live-container checks.",
+    "J6": "Synthetic visibilitychange drives actual audio controller pause/resume. Native OS/device background and audible output remain unverified.",
+    "J8": "20 transitions keep listeners/object counts stable without errors; headless/software frame intervals remain poor and target-device performance is not established.",
+    "J10": "No new user-facing copy; accepted authored-content editorial evidence is inherited. Human editorial review was not repeated.",
+    "J13-J15": "BLOCKED with owner/reason as documented: no HTTPS VK/OK/Yandex live cabinets/accounts."
+  },
+  "failed": [
+    {
+      "ids": ["B2", "J2"],
+      "severity": "P0",
+      "title": "Web offline reload fails on the documented Vite preview because cached module responses miss on Vary: Origin",
+      "reproduction": [
+        "From a clean worker checkout: npm ci && npm run build:web",
+        "Start: npm run preview -- --mode web --host 127.0.0.1 --port 3110 --strictPort",
+        "Run controller evidence probe: node docs/review/t212/controller-evidence/controller-r028-offline-repro.mjs http://127.0.0.1:3110 /tmp/offline-result.json"
+      ],
+      "observed": {
+        "result": "FAIL",
+        "onlineCanvas": true,
+        "allObservedStaticUrlsPresentInCache": true,
+        "offlineCanvas": false,
+        "visualStateChanged": null,
+        "console": ["Failed to load resource: the server responded with a status of 503 ()"],
+        "failedRequests": [{"url": "/assets/index-97tC4nio.js", "error": "net::ERR_ABORTED"}],
+        "evidence": "docs/review/t212/controller-evidence/controller-r028-offline-vite-preview-original.json"
+      },
+      "expected": "After one complete online load, disabling network and refreshing the same production URL must restore the app shell and allow entry into the game.",
+      "rootCause": "Vite preview emits Vary: Origin. The main module request carries Origin, while the service-worker warm fetch used to populate the cache has a different request/Vary context. public/sw.js calls cache.match(request), so the URL key exists but the response misses and the fetch handler returns its 503 fallback. The worker's custom static server strips/omits Vary, which hides this production-relevant case.",
+      "diagnosticControl": {
+        "description": "Controller-only temporary dist-web/sw.js experiment, not a worker code change and not an acceptance substitute: changing only the static-asset lookup to cache.match(request, { ignoreVary: true }) made the identical Vite-preview offline probe PASS, including a visual state change after the offline CTA tap.",
+        "result": "PASS",
+        "offlineCanvas": true,
+        "visualStateChanged": true,
+        "errors": [],
+        "evidence": "docs/review/t212/controller-evidence/controller-r028-ignore-vary-control-probe.json"
+      },
+      "requiredCorrection": "Make static offline cache matching robust for normal Vary-bearing static hosts, and add a regression that fails on the original behavior. Verify the chosen fix on vite preview (or a server explicitly sending Vary: Origin), including actual offline gameplay entry rather than canvas-only presence. Do not hide the defect by removing Vary from the test server or narrowing the test to the custom header-less server."
+    }
+  ],
+  "independentChecks": {
+    "cleanInstall": "npm ci PASS (82 packages)",
+    "verify": "npm run verify PASS: 148/148 tests in 16 files; 13 production puzzles/87 answers/228 symbols; 10 dev fixtures; build:all; scan:production PASS",
+    "individualBuilds": "web/vk/ok/yandex and build:all PASS via npm run verify; production preview smoke PASS for all four modes",
+    "audit": "npm audit --omit=dev: 0 vulnerabilities; full dev-inclusive audit: 5 advisories (2 moderate, 1 high, 2 critical), exit 1; no forced upgrades",
+    "frozenDiff": "No diff in src/data, src/game, src/repositories, src/scenes between base and worker HEAD; frozen semantics preserved",
+    "browser": "Web/VK/OK/Yandex focused smokes PASS; 20 transitions PASS with stable listener counts; real 300003 ms session PASS; offline custom-server case PASS but B2/J2 Vite-preview case FAIL",
+    "t209": "Controller rerun on worker content PASS: 5 viewports, final 13/120, replay reward 0, exact heading, final no-next/all-completed replay, real wheel and touch/pagination/audio checks",
+    "evidence": "docs/review/t212/controller-evidence/controller-r028-verification-summary.json"
+  },
+  "nonBlockingNotes": [
+    "No forced dependency upgrades; the 5 advisories remain dev-tooling-only while the production audit is zero.",
+    "Vite font-resolution and >500 kB chunk warnings remain documented.",
+    "Target-device performance, native background/audio, live cabinets and native partner ads are not represented as verified.",
+    "The diagnostic ignoreVary experiment is evidence of the root cause only; it is not merged and is not a controller implementation."
+  ],
+  "nextAction": "Worker publishes an ordinary correction commit on arena/b13eadef-cross for the B2/J2 blocker, updates report/evidence with a Vary-bearing offline refresh and offline gameplay entry, then controller review R-029. Do not integrate T-212 or advance M-CROSS-1 before that correction is accepted."
+}

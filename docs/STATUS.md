@@ -4,7 +4,7 @@
 
 ## Текущий этап
 
-Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. Следующий этап — **T-212 P0 integration hardening** после отдельного назначения; T-210/T-211 остаются в backlog.
+Реализацию выполняет worker; контролёр назначает scope, проверяет commits и runtime. **T-201…T-209 приняты и интегрированы**. T-209/R-027 завершён: visual/audio/responsive polish, реальный Fact wheel и mobile touch targets. **T-212 core P0 integration/platform hardening — R-028 changes_requested**: clean tests/builds и browser smokes прошли, но offline reload на Vite preview с `Vary: Origin` получил 503 для основного JS. Исправление B2/J2 требуется до M-CROSS-1; T-210/T-211 остаются в backlog.
 
 ### Факты, изменившие план
 
@@ -32,6 +32,8 @@
 | T-103/T-104: платежи/публикация | ⛔ blocked | HTTPS, кабинеты, legal/backend, M-CROSS-1 |
 
 **Последняя проверка T-209/R-027:** correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`, integration merge `7b495e226c114783447b44be826225f76493ccf1`. Clean 140/140 tests, validator 13/87, build:all/bundle scans PASS. Реальный wheel на длинном Fact достиг max 106 px и вернулся в 0; critical touch targets — 44.26/44.11 CSS px на 360×640/390×844, включая DPR2; pointer taps/pagination и полный 13-puzzle flow подтверждены. Evidence: `docs/review/t209/controller-r027.json`.
+
+**Последняя проверка T-212/R-028:** worker base `2b777951be80b991b5115542ec24b4690ce9474e`, implementation `c4d9ac1dfd8086a0d298006fb82eb49e74d45765`, report/HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`. Clean `npm ci`/`npm run verify`: **148/148 tests**, validator 13/87, all builds/isolation PASS. Audit 5 dev/0 production. Web/VK/OK/Yandex smoke, 20 transitions, 300003 ms session и T-209 regression независимо пройдены. **Блокер:** production Web offline refresh на Vite preview не загружает основной JS (`Vary: Origin` cache-match miss → 503), поэтому B2/J2 FAIL. Evidence: `docs/review/t212/controller-r028.json`; correction prompt: `docs/review/t212/T212-WORKER-CORRECTION-PROMPT.md`.
 
 **Последняя проверка T-208/R-025:** correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Clean 125/125 tests, validator 13/87, build:all/bundle scans PASS. Home resume/Continue, exact `Поздравляем!` и immediate next-by-order после replay независимо подтверждены; page/console errors = 0. Evidence: `docs/review/t208/controller-r025.json`.
 

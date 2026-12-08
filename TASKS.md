@@ -31,6 +31,7 @@
 - **T-207 — ✅ accepted (R-022).** Worker implementation `69b85c14283382714bcd52f4274570ca72b4ff4e`, report/HEAD `69de0794b03db9542bc78f77ae205f33e6b98a46`; интегрирован в control merge `4b47244653217d648ada3be189af7dd01467a539`. Исправления 50/50 disabled precedence, BasePlatformAdapter fake reward и review pluralization независимо проверены; 116/116 tests, validator 13/87, build:all и targeted browser PASS. Evidence: `docs/review/t207/controller-r022.json`.
 - **T-208 — ✅ accepted (R-025).** R-024 correction implementation `841be5bf6eb69b1f2777544e92265371072d8922`, final report/HEAD `a63f59fc79b041f17422ebfbbdacf69c37c27cc0`. Home resume/Continue, exact `Поздравляем!` heading и immediate next-by-order независимо проверены; 125/125 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t208/controller-r025.json`.
 - **T-209 — ✅ accepted (R-027).** R-026 correction implementation `4beaef27107f0361b829f1984faa9a3d6ac8f23b`, final report/HEAD `ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`; интегрирован control merge `7b495e226c114783447b44be826225f76493ccf1`. Реальные wheel до/от 106 px, 44+ CSS px targets на 360×640/390×844/DPR2, pointer taps, 9-answer/long-answer pagination независимо подтверждены; 140/140 tests, validator/build:all/fixture scans PASS. Evidence: `docs/review/t209/controller-r027.json`.
+- **T-212 — 🔍 changes_requested (R-028).** Worker HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`; clean verify/build/platform/session checks прошли, но B2/J2 offline refresh на Vite preview падает из-за `Vary: Origin` cache-match miss (основной JS 503 → нет offline canvas). Требуется correction commit и R-029. Evidence: `docs/review/t212/controller-r028.json`.
 - **T-103 / T-104** остаются заблокированы HTTPS, кабинетами, юридическими данными и backend; не смешивать с игровым P0.
 - Использование extracted assets в публичном релизе требует отдельного legal approval; прототип обязан держать их заменяемыми.
 
@@ -329,6 +330,8 @@
 # P1/P2 — Platform and release
 
 ## T-212 — Automated integration and platform hardening
+
+**Статус:** 🔍 review → **changes_requested (R-028)**. Worker HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`; offline cache B2/J2 fails on Vary-bearing Vite preview, остальные clean checks/smokes воспроизведены. Correction prompt: `docs/review/t212/T212-WORKER-CORRECTION-PROMPT.md`. Не интегрирован; M-CROSS-1 не принят.
 
 **Зависимости:** accepted T-209; repeat after T-210/T-211. **Приоритет:** P0 for M-CROSS-1, then P1.
 

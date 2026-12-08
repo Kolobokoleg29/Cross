@@ -1,0 +1,328 @@
+{
+  "result": "PASS",
+  "sourceWorkerHead": "3818d1ac0044aadb6ca94d9f9c99d67075ccfb76",
+  "checkout": "git archive of worker HEAD into controller temp directory; local synthetic git HEAD only for evidence script metadata",
+  "baseUrl": "http://127.0.0.1:3014",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 640,
+      "dpr": 1,
+      "name": "360x640",
+      "logicalCanvas": [
+        610,
+        1084
+      ],
+      "backing": [
+        610,
+        1084
+      ],
+      "css": [
+        360,
+        639.734375
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "name": "390x844",
+      "logicalCanvas": [
+        610,
+        1320
+      ],
+      "backing": [
+        610,
+        1320
+      ],
+      "css": [
+        390,
+        843.921875
+      ]
+    },
+    {
+      "width": 596,
+      "height": 1280,
+      "dpr": 1,
+      "name": "596x1280",
+      "logicalCanvas": [
+        610,
+        1310
+      ],
+      "backing": [
+        610,
+        1310
+      ],
+      "css": [
+        596,
+        1279.921875
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "dpr": 1,
+      "name": "desktop-1440x1000",
+      "logicalCanvas": [
+        610,
+        1084
+      ],
+      "backing": [
+        610,
+        1084
+      ],
+      "css": [
+        562.71875,
+        1000
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "name": "390x844-dpr2",
+      "logicalCanvas": [
+        610,
+        1320
+      ],
+      "backing": [
+        1220,
+        2640
+      ],
+      "css": [
+        390,
+        843.921875
+      ]
+    }
+  ],
+  "finalProfile": {
+    "completed": 13,
+    "coins": 120,
+    "levelsCompleted": 13,
+    "note": "Values emitted by the controller run of scripts/t209-browser-evidence.mjs; the script writes its detailed JSON but only prints this final profile."
+  },
+  "replay": {
+    "puzzleId": "tutorial_ru",
+    "reward": 0,
+    "nextPuzzleId": "nature-definition-01",
+    "hasHeading": true,
+    "scrollHeight": 536,
+    "maskHeight": 1037,
+    "maxOffset": 0,
+    "scrollOffset": 0
+  },
+  "realWheel": {
+    "event": "page.mouse.wheel(0, 700)",
+    "puzzleId": "culture-synonym-01",
+    "bodyHeight": 1103,
+    "maskHeight": 1037,
+    "maxOffset": 106,
+    "firstOffset": 106,
+    "bottomOffset": 106,
+    "topOffset": 0,
+    "result": "PASS"
+  },
+  "touchTargetMinima": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1,
+        "name": "360x640"
+      },
+      "minTarget": {
+        "name": "mode-tutorial-close",
+        "width": 141.64,
+        "height": 44.26
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "minTarget": {
+        "name": "mode-tutorial-close",
+        "width": 153.44,
+        "height": 44.11
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "name": "390x844-dpr2"
+      },
+      "minTarget": {
+        "name": "mode-tutorial-close",
+        "width": 153.44,
+        "height": 44.11
+      },
+      "zoneAudit": {
+        "count": 45,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "minTarget": {
+        "name": "answer-cell-next:a3",
+        "width": 44.11,
+        "height": 44.11
+      },
+      "zoneAudit": {
+        "count": 47,
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "minTarget": {
+        "name": "Fact CTA Следующая тема",
+        "width": 351.64,
+        "height": 44.11
+      },
+      "zoneAudit": null
+    }
+  ],
+  "realTaps": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "dpr": 1,
+        "name": "360x640"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "name": "390x844"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "name": "390x844-dpr2"
+      },
+      "taps": [
+        "tap Й → q1[0]",
+        "tap Delete → cleared wrong letter",
+        "tap Ю → Delete",
+        "tap answer cell q1[4] → tap А → q2 auto-advance",
+        "tap Next → q3",
+        "tap answer pager next/prev → pages 1–4",
+        "tap Hide → tap Show"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "nature-synonym-01",
+      "taps": [
+        "8 × answer-page-next",
+        "tap answer-cell last-page"
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "puzzleId": "culture-synonym-01",
+      "taps": [
+        "answer-cell-next:a3",
+        "answer-cell:a3:9"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "audio": {
+    "audiblePlaybackVerified": false,
+    "observedEventCounts": {
+      "select": 25,
+      "error": 2,
+      "success": 1,
+      "victory": 15,
+      "coin": 12,
+      "musicSettings": {
+        "sound": true,
+        "music": true,
+        "reducedMotion": false,
+        "locale": "ru",
+        "oneHand": false,
+        "fontSize": "normal"
+      }
+    },
+    "settingsAfterRefresh": {
+      "sound": false,
+      "music": false,
+      "locale": "ru",
+      "oneHand": false,
+      "fontSize": "normal",
+      "reducedMotion": false
+    }
+  },
+  "errors": {
+    "page": [],
+    "console": [],
+    "failedRequests": [],
+    "externalRequests": []
+  },
+  "screenshots": 71
+}

@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "results": [
+    {
+      "platform": "web",
+      "canvas": true,
+      "visualStateChanged": true,
+      "expectedSdkRequests": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    {
+      "platform": "vk",
+      "canvas": true,
+      "visualStateChanged": true,
+      "expectedSdkRequests": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    {
+      "platform": "ok",
+      "canvas": true,
+      "visualStateChanged": true,
+      "expectedSdkRequests": [
+        "https://api.ok.ru/js/fapi5.js"
+      ],
+      "pageErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api.ok.ru/js/fapi5.js",
+          "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "externalRequests": [
+        "https://api.ok.ru/js/fapi5.js"
+      ]
+    },
+    {
+      "platform": "yandex",
+      "canvas": true,
+      "visualStateChanged": true,
+      "expectedSdkRequests": [
+        "https://yandex.ru/games/sdk/v2",
+        "https://mc.yandex.ru/metrika/tag.js"
+      ],
+      "pageErrors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://mc.yandex.ru/metrika/tag.js",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "externalRequests": [
+        "https://yandex.ru/games/sdk/v2",
+        "https://mc.yandex.ru/metrika/tag.js"
+      ]
+    }
+  ]
+}

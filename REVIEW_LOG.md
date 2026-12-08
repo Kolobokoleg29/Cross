@@ -1,5 +1,24 @@
 # REVIEW_LOG — контроль worker-задач воспроизведения
 
+## 08.12.2026 — R-028 — T-212 changes requested: offline cache on Vary-bearing host
+
+**Worker:** base `2b777951be80b991b5115542ec24b4690ce9474e`, implementation `c4d9ac1dfd8086a0d298006fb82eb49e74d45765`, report/HEAD `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`.
+
+**Решение:** `changes_requested`. Один блокирующий дефект **B2/J2**; T-212 не интегрирован, **M-CROSS-1 не принят**.
+
+**Независимо подтверждено:**
+
+- clean `npm ci`; `npm run verify` **PASS: 148/148 tests / 16 files**, validator **13 production puzzles / 87 answers / 228 symbols + 10 dev fixtures**, `build:all` и production scan всех четырёх dist;
+- audit: production **0**, dev tree 5 advisories; Vite font/chunk warnings сохранены;
+- Web/VK/OK/Yandex local smoke, production preview smoke, rewarded mock boundaries и SDK failure fallback; live cabinets J13–J15 остаются BLOCKED;
+- 20 transitions без роста listeners/objects, errors 0; реальная session **300003 ms**, 3 puzzles, unexpected errors 0;
+- T-209 regression на worker content: 5 viewports, 13/13 completions, 120 coins, real wheel **0 → 106 → 0**, touch/pagination/audio routing, errors 0;
+- frozen `src/data`, `src/game`, `src/repositories`, `src/scenes` byte-identical относительно base.
+
+**Блокер B2/J2:** worker offline test проходит только потому, что его static server не отправляет `Vary`. На документированном `npm run preview -- --mode web` Vite отправляет `Vary: Origin`; offline refresh получает `503` для главного JS и остаётся без canvas. URL при этом есть в `word-cross-web-shell-v1`, но `cache.match(request)` не находит ответ из-за Vary-контекста. Контрольный диагностический эксперимент с `ignoreVary` для static lookup дал PASS на том же сервере; он не является исправлением или приёмкой. Evidence: `docs/review/t212/controller-r028.json`, `docs/review/t212/controller-evidence/`.
+
+**Следующее действие:** worker исправляет service-worker cache matching обычными commits, добавляет Vary-bearing production preview regression и offline gameplay entry, повторяет checks и публикует новый HEAD. После этого — **R-029**. T-210/T-211 не начаты.
+
 ## 07.12.2026 — R-027 — T-209 accepted after R-026 correction
 
 **Worker correction:** `CORRECTION_BASE=bc1adb59fce04b50dcc11c29e29cc5dd9741056d`, `FIX_IMPLEMENTATION_SHA=4beaef27107f0361b829f1984faa9a3d6ac8f23b`, `FINAL_REPORT_HEAD=ff59fddf5f7105a2d969e6367ff3d8eface5b7d1`.

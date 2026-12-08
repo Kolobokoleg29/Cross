@@ -1,0 +1,214 @@
+{
+  "result": "PASS_WITH_ONE_RELEASE_BLOCKER",
+  "workerHead": "3818d1ac0044aadb6ca94d9f9c99d67075ccfb76",
+  "checkout": "git archive into controller temp directory",
+  "commands": [
+    {
+      "command": "npm ci",
+      "exitCode": 0,
+      "observed": "82 packages installed"
+    },
+    {
+      "command": "npm run verify",
+      "exitCode": 0,
+      "observed": "16 test files / 148 tests; validator 13 production puzzles / 87 answers / 228 symbols + 10 dev fixtures; build:all; scan:production"
+    },
+    {
+      "command": "npm audit --omit=dev --json",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    {
+      "command": "npm audit --json",
+      "exitCode": 1,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 1,
+        "critical": 2,
+        "total": 5
+      }
+    },
+    {
+      "command": "git diff --check 2b77795..3818d1a",
+      "exitCode": 0
+    },
+    {
+      "command": "T212_ONLY=platforms npm run test:e2e:t212",
+      "exitCode": 0,
+      "observed": "web/vk/ok/yandex boot/Home/Game PASS; local ready count 1 each"
+    },
+    {
+      "command": "T212_ONLY=offline npm run test:e2e:t212",
+      "exitCode": 0,
+      "observed": "worker custom static server without Vary: Origin: PASS; not sufficient for B2/J2"
+    },
+    {
+      "command": "T212_ONLY=transitions npm run test:e2e:t212",
+      "exitCode": 0,
+      "observed": "20 flows; listeners constant; errors 0"
+    },
+    {
+      "command": "T212_ONLY=session npm run test:e2e:t212",
+      "exitCode": 0,
+      "observed": "300003 ms; 3 puzzles; unexpected errors 0"
+    },
+    {
+      "command": "T209_BASE_URL=http://127.0.0.1:3014 npm run test:e2e:t209",
+      "exitCode": 0,
+      "observed": "5 viewports; 13/13 completions; 120 coins; real wheel 0→106→0; errors 0"
+    },
+    {
+      "command": "controller production smoke against vite preview for all four modes",
+      "exitCode": 0,
+      "observed": "canvas + visual transition after CTA; expected mocked SDK failures only"
+    }
+  ],
+  "validator": {
+    "productionPuzzles": 13,
+    "productionAnswers": 87,
+    "uniqueSymbols": 228,
+    "devFixtures": 10,
+    "modes": {
+      "definition": 5,
+      "synonym": 3,
+      "antonym": 3,
+      "compose": 2
+    }
+  },
+  "builds": [
+    {
+      "name": "dist-web",
+      "fileCount": 49,
+      "totalBytes": 6943965,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1678920
+    },
+    {
+      "name": "dist-vk",
+      "fileCount": 48,
+      "totalBytes": 6939028,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1677761
+    },
+    {
+      "name": "dist-ok",
+      "fileCount": 48,
+      "totalBytes": 6939681,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1678414
+    },
+    {
+      "name": "dist-yandex",
+      "fileCount": 48,
+      "totalBytes": 6940224,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1678957
+    }
+  ],
+  "isolation": {
+    "result": "PASS",
+    "failures": []
+  },
+  "stability": {
+    "transitionFlows": 20,
+    "sceneTransitions": {
+      "gameToFact": 20,
+      "factToGame": 19,
+      "factToHome": 2
+    },
+    "gameListenersBefore": {
+      "destroy": 9,
+      "blur": 3,
+      "focus": 2,
+      "prestep": 2,
+      "visible": 2,
+      "poststep": 1,
+      "prerender": 1,
+      "boot": 1,
+      "hidden": 1
+    },
+    "gameListenersAfter": {
+      "destroy": 9,
+      "blur": 3,
+      "focus": 2,
+      "prestep": 2,
+      "visible": 2,
+      "poststep": 1,
+      "prerender": 1,
+      "boot": 1,
+      "hidden": 1
+    },
+    "jsHeapBefore": 22777737,
+    "jsHeapAfter": 42733318,
+    "frameSamples": {
+      "warmup": {
+        "sampleCount": 10,
+        "p95Ms": 216.7,
+        "maxMs": 216.7,
+        "longFramesOver50ms": 10,
+        "samplesMs": [
+          200,
+          183.4,
+          200,
+          183.3,
+          200,
+          216.7,
+          183.3,
+          200,
+          183.3,
+          200
+        ]
+      },
+      "after20": {
+        "sampleCount": 10,
+        "p95Ms": 200.1,
+        "maxMs": 200.1,
+        "longFramesOver50ms": 10,
+        "samplesMs": [
+          183.3,
+          183.3,
+          183.3,
+          200.1,
+          183.2,
+          183.4,
+          183.3,
+          183.4,
+          183.3,
+          200
+        ]
+      }
+    },
+    "errors": {
+      "page": [],
+      "console": [],
+      "failedRequests": [],
+      "external": []
+    }
+  },
+  "session": {
+    "durationMs": 300003,
+    "completed": [
+      "tutorial_ru",
+      "nature-definition-01",
+      "history-definition-01"
+    ],
+    "pageErrors": [],
+    "unexpectedConsoleErrors": [],
+    "unexpectedFailedRequests": [],
+    "externalRequests": []
+  },
+  "blocker": "B2/J2 offline-after-first-load fails under vite preview because static cache match does not account for Vary: Origin; see controller-r028.json"
+}

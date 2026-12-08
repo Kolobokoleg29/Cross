@@ -1,0 +1,363 @@
+
+> rebus-game@1.0.0 verify
+> node scripts/verify.mjs
+
+
+=== unit and integration tests: npm test ===
+
+> rebus-game@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /tmp/t210-final
+
+ ✓ tests/quote-puzzle-model.test.js  (23 tests) 42ms
+stdout | tests/crossword-scene-lifecycle.test.js > restart-safe navigation guards for Phaser scene reuse > allows another Home → Game after the same Home scene instance is re-entered
+[Word Cross] platform.notifyReady() #1 after Home is ready.
+
+stderr | tests/crossword-scene-lifecycle.test.js > restart-safe navigation guards for Phaser scene reuse > starts a completed replay fresh and discards a structurally invalid snapshot
+[CrosswordGameScene] Invalid saved tutorial attempt discarded.
+
+ ✓ tests/crossword-scene-lifecycle.test.js  (13 tests) 41ms
+stderr | tests/crossword-progress-repository.test.js > CrosswordProgressRepository single-document storage > quarantines corrupt JSON and hash mismatch into bounded raw backups, then uses defaults
+[StorageAdapter] Ошибка загрузки для ключа "web:cross:save:v1": SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at StorageAdapter._load (/tmp/t210-final/src/repositories/StorageAdapter.js:88:33)
+    at new StorageAdapter (/tmp/t210-final/src/repositories/StorageAdapter.js:52:26)
+    at new CrosswordProgressRepository (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:126:35)
+    at makeRepo (/tmp/t210-final/tests/crossword-progress-repository.test.js:29:36)
+    at /tmp/t210-final/tests/crossword-progress-repository.test.js:115:29
+    at file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:909:15)
+[StorageAdapter] Хэш не совпадает для ключа "vk:cross:save:v1", данные повреждены. Сброс.
+
+stderr | tests/crossword-progress-repository.test.js > CrosswordProgressRepository single-document storage > keeps memory-only state on quota and SecurityError failures without throwing
+[StorageAdapter] Ошибка записи в localStorage для ключа "web:cross:save:v1": Error [QuotaExceededError]: full
+    at Object.<anonymous> (/tmp/t210-final/tests/crossword-progress-repository.test.js:16:58)
+    at Object.mockCall (file:///tmp/t210-final/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as setItem] (file:///tmp/t210-final/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter.save (/tmp/t210-final/src/repositories/StorageAdapter.js:164:30)
+    at CrosswordProgressRepository.#commit (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:455:22)
+    at CrosswordProgressRepository.saveAttempt (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:275:21)
+    at /tmp/t210-final/tests/crossword-progress-repository.test.js:129:27
+    at Proxy.assertThrows (/tmp/t210-final/node_modules/chai/lib/chai/core/assertions.js:2644:7)
+    at Proxy.methodWrapper (/tmp/t210-final/node_modules/chai/lib/chai/utils/addMethod.js:57:25)
+    at Proxy.<anonymous> (file:///tmp/t210-final/node_modules/@vitest/expect/dist/index.js:850:16)
+[StorageAdapter] Превышен лимит localStorage для "web:cross:save:v1". Данные сохранены только в оперативной памяти и будут потеряны при перезагрузке страницы.
+[StorageAdapter] Ошибка загрузки для ключа "vk:cross:save:v1": Error [SecurityError]: blocked
+    at Object.<anonymous> (/tmp/t210-final/tests/crossword-progress-repository.test.js:12:66)
+    at Object.mockCall (file:///tmp/t210-final/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as getItem] (file:///tmp/t210-final/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter._load (/tmp/t210-final/src/repositories/StorageAdapter.js:85:87)
+    at new StorageAdapter (/tmp/t210-final/src/repositories/StorageAdapter.js:52:26)
+    at new CrosswordProgressRepository (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:126:35)
+    at makeRepo (/tmp/t210-final/tests/crossword-progress-repository.test.js:29:36)
+    at /tmp/t210-final/tests/crossword-progress-repository.test.js:135:29
+    at file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///tmp/t210-final/node_modules/@vitest/runner/dist/index.js:60:26
+[StorageAdapter] Ошибка записи в localStorage для ключа "vk:cross:save:v1": Error [SecurityError]: blocked
+    at Object.<anonymous> (/tmp/t210-final/tests/crossword-progress-repository.test.js:17:67)
+    at Object.mockCall (file:///tmp/t210-final/node_modules/@vitest/spy/dist/index.js:50:17)
+    at Object.spy [as setItem] (file:///tmp/t210-final/node_modules/tinyspy/dist/index.js:42:80)
+    at StorageAdapter.save (/tmp/t210-final/src/repositories/StorageAdapter.js:164:30)
+    at CrosswordProgressRepository.#commit (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:455:22)
+    at CrosswordProgressRepository.saveAttempt (/tmp/t210-final/src/repositories/CrosswordProgressRepository.js:275:21)
+    at /tmp/t210-final/tests/crossword-progress-repository.test.js:138:34
+    at Proxy.assertThrows (/tmp/t210-final/node_modules/chai/lib/chai/core/assertions.js:2644:7)
+    at Proxy.methodWrapper (/tmp/t210-final/node_modules/chai/lib/chai/utils/addMethod.js:57:25)
+    at Proxy.<anonymous> (file:///tmp/t210-final/node_modules/@vitest/expect/dist/index.js:850:16)
+
+ ✓ tests/crossword-progress-repository.test.js  (15 tests) 62ms
+ ✓ tests/crossword-ui-view-models.test.js  (9 tests) 21ms
+ ✓ tests/crossword-presentation-layout.test.js  (18 tests) 28ms
+ ✓ tests/content-validator.test.js  (27 tests) 53ms
+ ✓ tests/crossword-p0-integration.test.js  (3 tests) 229ms
+ ✓ tests/help-service.test.js  (7 tests) 15ms
+ ✓ tests/crossword-ui-components.test.js  (6 tests) 11ms
+ ✓ tests/crossword-shell.test.js  (11 tests) 17ms
+ ✓ tests/t210-daily-shop.test.js  (6 tests) 22ms
+ ✓ tests/production-content-pack.test.js  (4 tests) 190ms
+stdout | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > grants VK rewarded inventory only on confirmed result=true; false/reject/close grant nothing
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'started',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'completed',
+  placement: 'default'
+}
+
+stdout | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > grants VK rewarded inventory only on confirmed result=true; false/reject/close grant nothing
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'failed',
+  placement: 'default'
+}
+
+stdout | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > grants VK rewarded inventory only on confirmed result=true; false/reject/close grant nothing
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'failed',
+  placement: 'default'
+}
+
+stdout | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > grants OK rewarded once only after confirmed completion, never on skip/failure
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'completed',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'failed',
+  placement: 'default'
+}
+
+stdout | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > Yandex close and error do not grant reward; the confirmed onRewarded callback does once
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'failed',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'requested',
+  placement: 'default'
+}
+📡 [Analytics:yandex] ad_impression: {
+  platform: 'yandex',
+  type: 'rewarded',
+  status: 'completed',
+  placement: 'default'
+}
+
+stderr | tests/platform-adapters.test.js > platform hardening: init idempotency, timeout cleanup and confirmed reward boundaries > Yandex close and error do not grant reward; the confirmed onRewarded callback does once
+[YandexManager] Повторный или поздний onRewarded проигнорирован
+
+ ✓ tests/platform-adapters.test.js  (6 tests) 184ms
+ ✓ tests/crossword-runtime-content.test.js  (4 tests) 39ms
+ ✓ tests/crossword-progression-model.test.js  (4 tests) 5ms
+ ✓ tests/crossword-audio.test.js  (3 tests) 7ms
+ ✓ tests/crossword-scene-navigation.test.js  (2 tests) 6ms
+
+ Test Files  17 passed (17)
+      Tests  161 passed (161)
+   Start at  11:22:45
+   Duration  5.69s (transform 516ms, setup 0ms, collect 1.01s, tests 972ms, environment 3ms, prepare 1.27s)
+
+
+=== production level validation: npm run validate:levels ===
+
+> rebus-game@1.0.0 validate:levels
+> node scripts/validate-crossword-content.mjs
+
+Production: 13 puzzles, 87 answers, 228 unique symbols
+  by mode: definition=5, synonym=3, antonym=3, compose=2
+  by topic: tutorial=1, nature=3, history=3, science=3, culture=3
+WARN allow-unused-dev.json:puzzle.answers [UNUSED_DEV_SYMBOL]: Dev-only fixture содержит неиспользуемые коды: 3.
+Valid dev fixtures (10 files): 10 puzzles, 11 answers, 46 unique symbols
+  by mode: definition=4, antonym=2, compose=2, synonym=2
+  by topic: dev-definition=4, dev-antonym=2, dev-compose=2, dev-synonym=2
+Total checked: 23 valid puzzles.
+
+=== all platform production builds: npm run build:all ===
+
+> rebus-game@1.0.0 build:all
+> npm run build:yandex && npm run build:vk && npm run build:ok && npm run build:web
+
+
+> rebus-game@1.0.0 build:yandex
+> vite build --mode yandex
+
+vite v5.4.21 building for yandex...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-yandex/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-yandex/index.html                    1.81 kB │ gzip:   0.91 kB
+dist-yandex/assets/index-frCY_Aba.js      7.71 kB │ gzip:   3.17 kB
+dist-yandex/assets/218-D9HwSnSA.js       17.25 kB │ gzip:   5.98 kB
+dist-yandex/assets/index-D4UmD0Yn.js  1,682.70 kB │ gzip: 400.87 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.94s
+
+> rebus-game@1.0.0 build:vk
+> vite build --mode vk
+
+vite v5.4.21 building for vk...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-vk/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-vk/index.html                    1.81 kB │ gzip:   0.91 kB
+dist-vk/assets/index-DJBfpUwd.js      7.71 kB │ gzip:   3.17 kB
+dist-vk/assets/218-g-a38ozg.js       17.25 kB │ gzip:   5.98 kB
+dist-vk/assets/index-Co8sqfoR.js  1,681.60 kB │ gzip: 400.45 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.76s
+
+> rebus-game@1.0.0 build:ok
+> vite build --mode ok
+
+vite v5.4.21 building for ok...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-ok/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-ok/index.html                    1.81 kB │ gzip:   0.92 kB
+dist-ok/assets/index-B0gJG1_O.js      7.71 kB │ gzip:   3.17 kB
+dist-ok/assets/218-DCU6UfYf.js       17.25 kB │ gzip:   5.98 kB
+dist-ok/assets/index-BCIySGCo.js  1,682.19 kB │ gzip: 400.69 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.64s
+
+> rebus-game@1.0.0 build:web
+> vite build --mode web
+
+vite v5.4.21 building for web...
+transforming...
+
+./assets/fonts/DejaVuSans.ttf referenced in ./assets/fonts/DejaVuSans.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+./assets/fonts/DejaVuSans-Bold.ttf referenced in ./assets/fonts/DejaVuSans-Bold.ttf didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-web/.vite/manifest.json           0.71 kB │ gzip:   0.25 kB
+dist-web/index.html                    1.81 kB │ gzip:   0.92 kB
+dist-web/assets/index-CuiojIEm.js      7.71 kB │ gzip:   3.17 kB
+dist-web/assets/218-mSjanYdZ.js       17.25 kB │ gzip:   5.98 kB
+dist-web/assets/index-BJAI0JgS.js  1,682.76 kB │ gzip: 400.95 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.76s
+
+=== production fixture/legacy/secret/budget scan: npm run scan:production ===
+
+> rebus-game@1.0.0 scan:production
+> node scripts/scan-production.mjs
+
+{
+  "result": "PASS",
+  "builds": [
+    {
+      "name": "dist-web",
+      "fileCount": 49,
+      "totalBytes": 6961052,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1695644
+    },
+    {
+      "name": "dist-vk",
+      "fileCount": 48,
+      "totalBytes": 6955752,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1694485
+    },
+    {
+      "name": "dist-ok",
+      "fileCount": 48,
+      "totalBytes": 6956405,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1695138
+    },
+    {
+      "name": "dist-yandex",
+      "fileCount": 48,
+      "totalBytes": 6956948,
+      "imageBytes": 134838,
+      "audioBytes": 3626324,
+      "initialGraphJsCssBytes": 1695681
+    }
+  ],
+  "failures": []
+}
+
+verify: PASS (all sequential checks completed)

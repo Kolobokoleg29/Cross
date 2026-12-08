@@ -1,6 +1,6 @@
 # R8. Bounded polish backlog
 
-Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/06 IMPLEMENTED; BP-04B, BP-05A/B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
+Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/05A/06 IMPLEMENTED; BP-04B, BP-05B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
 
 ## 1. Рамка и оценка
 
@@ -362,3 +362,18 @@ docs/polish/evidence/
 - `npm run verify`: **PASS** (19 test files / 173 tests, 13 production + 10 dev = 23 valid puzzles, все builds и production scan).
 - Полный отчёт: `evidence/bp06/implementation-report.md`; before/after: `evidence/before-after/bp06/`.
 - Следующие независимые кандидаты: **BP-05A** либо зависимые **BP-07 → BP-04B**; финальный **BP-08** только после интеграции всех P0/P1.
+
+## 7. BP-05A implementation batch — analytics catalog и безопасный tracker core
+
+Авторизация владельца: «Продолжай» после закрытия BP-06. В scope входил только BP-05A; funnel instrumentation, live transport, BP-04B/05B/07/08 и deferred items не расширялись.
+
+- Runtime baseline: `b932963` на `arena/ff832f70-cross`.
+- Добавлены versioned catalog (10 событий) и human-readable schema: `src/analytics/crossword-event-catalog.js`, `docs/polish/evidence/analytics-events.md`.
+- Добавлены token-only sanitizer/allowlist, запрет ответов/вопросов/цитат/save/PII/URL/tokens, случайный in-memory `event_id`, bounded buffer/idempotency map и explicit operation/once guards.
+- Единая non-blocking граница: `PlatformManager.trackEvent` → adapter → `AnalyticsManager.trackEvent`; sync throw/async rejection транспорта изолированы, network await отсутствует.
+- Legacy `sendEvent/logEvent` сохранён для старого кода, получил sanitization и guard отсутствующего `window`; новые catalog events через legacy path не добавляются.
+- Live VK/OK остаётся `BLOCKED`; Yandex catalog transport отложен до BP-05B. Web/local — inspectable in-memory buffer, без network и persistent identifiers.
+- Before baseline (Web/VK/OK/Yandex mocks): `evidence/bp05a/before/legacy-events.json`; after payload/negative/failure: `evidence/analytics-events.json`.
+- `npm run verify`: **PASS** — 20 test files / 199 tests, 13 production + 10 dev = 23 valid puzzles, Web/VK/OK/Yandex builds и production scan PASS. Лог: `evidence/bp05a/verify.log`.
+- Focused analytics: 26 tests PASS; evidence script PASS; browser Web smoke PASS без page/console errors (`evidence/bp05a/browser-smoke.json`).
+- BP-05B funnel instrumentation и live/mock VK/OK/Yandex transport остаются следующими отдельными задачами; mock success не заявляется как live analytics.

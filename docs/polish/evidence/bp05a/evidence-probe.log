@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "output": "docs/polish/evidence/analytics-events.json",
+  "catalogEvents": 10,
+  "localWebEvents": 11,
+  "transportDeliveries": 11,
+  "checks": {
+    "allCatalogEventsExercised": true,
+    "duplicateDeliveredOnce": true,
+    "conflictNotDelivered": true,
+    "explicitEventRetryDeliveredOnce": true,
+    "forbiddenPayloadAbsent": true,
+    "sanitizerRejectedSensitiveCases": true,
+    "unknownBenignFieldDropped": true,
+    "asyncRejectionContained": true,
+    "platformBoundaryDeduped": true,
+    "liveVkOkBlocked": true
+  }
+}

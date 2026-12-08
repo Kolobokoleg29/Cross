@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:50:51.367Z",
+  "generatedAt": "2026-12-08T18:43:28.593Z",
   "result": "PASS",
   "fixtureIds": [
     "dev-allow-unused",
@@ -17,15 +17,15 @@
     {
       "name": "dist-web",
       "fileCount": 33,
-      "totalBytes": 6931648,
+      "totalBytes": 6949867,
       "imageBytes": 102590,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1727569,
-      "initialGraphJsCssBytes": 1698251,
+      "totalJsCssBytes": 1745788,
+      "initialGraphJsCssBytes": 1716470,
       "initialGraphFiles": [
         {
-          "path": "assets/index-CwIy6M0Q.js",
-          "bytes": 1698251
+          "path": "assets/index-BLnQX0gU.js",
+          "bytes": 1716470
         }
       ],
       "budgets": {
@@ -40,8 +40,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-CwIy6M0Q.js",
-          "bytes": 1698251
+          "path": "assets/index-BLnQX0gU.js",
+          "bytes": 1716470
         },
         {
           "path": "assets/audio/victory.wav",
@@ -72,7 +72,7 @@
           "bytes": 42457
         },
         {
-          "path": "assets/218-DJhDnRK6.js",
+          "path": "assets/218-BjHD8SPm.js",
           "bytes": 17274
         },
         {
@@ -88,7 +88,7 @@
           "bytes": 10054
         },
         {
-          "path": "assets/index-75J08IK7.js",
+          "path": "assets/index-D83aiznt.js",
           "bytes": 7708
         },
         {
@@ -172,15 +172,15 @@
     {
       "name": "dist-vk",
       "fileCount": 32,
-      "totalBytes": 6926153,
+      "totalBytes": 6944372,
       "imageBytes": 102590,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1722074,
-      "initialGraphJsCssBytes": 1697092,
+      "totalJsCssBytes": 1740293,
+      "initialGraphJsCssBytes": 1715311,
       "initialGraphFiles": [
         {
-          "path": "assets/index-r0stkLkC.js",
-          "bytes": 1697092
+          "path": "assets/index-FCJLTyEq.js",
+          "bytes": 1715311
         }
       ],
       "budgets": {
@@ -195,8 +195,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-r0stkLkC.js",
-          "bytes": 1697092
+          "path": "assets/index-FCJLTyEq.js",
+          "bytes": 1715311
         },
         {
           "path": "assets/audio/victory.wav",
@@ -227,7 +227,7 @@
           "bytes": 42457
         },
         {
-          "path": "assets/218-Cf1geHz_.js",
+          "path": "assets/218-Dr-vPUw6.js",
           "bytes": 17274
         },
         {
@@ -243,7 +243,7 @@
           "bytes": 10054
         },
         {
-          "path": "assets/index-CfdOR8Gm.js",
+          "path": "assets/index-yMz2uml7.js",
           "bytes": 7708
         },
         {
@@ -323,15 +323,15 @@
     {
       "name": "dist-ok",
       "fileCount": 32,
-      "totalBytes": 6926806,
+      "totalBytes": 6945025,
       "imageBytes": 102590,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1722727,
-      "initialGraphJsCssBytes": 1697745,
+      "totalJsCssBytes": 1740946,
+      "initialGraphJsCssBytes": 1715964,
       "initialGraphFiles": [
         {
-          "path": "assets/index-CzY-3wAu.js",
-          "bytes": 1697745
+          "path": "assets/index-CXqiq_7N.js",
+          "bytes": 1715964
         }
       ],
       "budgets": {
@@ -346,8 +346,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-CzY-3wAu.js",
-          "bytes": 1697745
+          "path": "assets/index-CXqiq_7N.js",
+          "bytes": 1715964
         },
         {
           "path": "assets/audio/victory.wav",
@@ -378,7 +378,7 @@
           "bytes": 42457
         },
         {
-          "path": "assets/218-B6Ga1f3C.js",
+          "path": "assets/218-BjQ8QT9J.js",
           "bytes": 17274
         },
         {
@@ -394,7 +394,7 @@
           "bytes": 10054
         },
         {
-          "path": "assets/index-CeU3JOhc.js",
+          "path": "assets/index-xQBKNf_I.js",
           "bytes": 7708
         },
         {
@@ -474,15 +474,15 @@
     {
       "name": "dist-yandex",
       "fileCount": 32,
-      "totalBytes": 6927349,
+      "totalBytes": 6945568,
       "imageBytes": 102590,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1723270,
-      "initialGraphJsCssBytes": 1698288,
+      "totalJsCssBytes": 1741489,
+      "initialGraphJsCssBytes": 1716507,
       "initialGraphFiles": [
         {
-          "path": "assets/index-Wt52Wb-F.js",
-          "bytes": 1698288
+          "path": "assets/index-s8JzfWt_.js",
+          "bytes": 1716507
         }
       ],
       "budgets": {
@@ -497,8 +497,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-Wt52Wb-F.js",
-          "bytes": 1698288
+          "path": "assets/index-s8JzfWt_.js",
+          "bytes": 1716507
         },
         {
           "path": "assets/audio/victory.wav",
@@ -529,7 +529,7 @@
           "bytes": 42457
         },
         {
-          "path": "assets/218-0VXNjt_9.js",
+          "path": "assets/218-B5t_HPPW.js",
           "bytes": 17274
         },
         {
@@ -545,7 +545,7 @@
           "bytes": 10054
         },
         {
-          "path": "assets/index-BdW1pSU_.js",
+          "path": "assets/index-BdlSkJml.js",
           "bytes": 7708
         },
         {

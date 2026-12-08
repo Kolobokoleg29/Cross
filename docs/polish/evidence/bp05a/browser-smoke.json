@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-05A",
+  "mode": "web-dev",
+  "url": "http://127.0.0.1:3009/",
+  "viewport": { "width": 390, "height": 844 },
+  "scene": "CrosswordHomeScene",
+  "analytics": {
+    "first": { "ok": true, "accepted": true, "platform": "web" },
+    "retry": { "accepted": false, "duplicate": true, "sameId": true },
+    "buffered": 1,
+    "delivered": 1,
+    "failed": { "ok": true, "accepted": true, "pending": true }
+  },
+  "errors": [],
+  "result": "PASS"
+}

@@ -156,4 +156,16 @@ export class BasePlatformAdapter {
     _logAd(status, placement = 'default', type = 'interstitial') {
         AnalyticsManager.logAdImpression(type, status, placement);
     }
+
+    /**
+     * Platform boundary для безопасного catalog tracker. Live VK/OK transport
+     * здесь намеренно не реализуется (BP-05B/BLOCKED).
+     */
+    trackEvent(eventName, params = {}, options = {}) {
+        return AnalyticsManager.trackEvent(eventName, params, options);
+    }
+
+    trackEventOnce(eventName, params = {}, idempotencyKey, options = {}) {
+        return AnalyticsManager.trackEventOnce(eventName, params, idempotencyKey, options);
+    }
 }

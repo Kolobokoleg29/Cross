@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-05A",
+  "baselineCommit": "b932963",
+  "note": "Legacy AnalyticsManager boundary before the catalog core. No production puzzle funnel calls are made by this probe.",
+  "platforms": [
+    {
+      "requestedPlatform": "web",
+      "managerPlatform": "web",
+      "metrikaConfigured": true,
+      "ymCalls": [],
+      "consoleCalls": [
+        [
+          "📡 [Analytics:web] cross_hint_use:",
+          {
+            "platform": "web",
+            "mode": "definition"
+          }
+        ],
+        [
+          "📡 [Analytics:web] session_start:",
+          {
+            "platform": "web",
+            "max_level_reached": 2
+          }
+        ],
+        [
+          "📡 [Analytics:web] session_end:",
+          {
+            "platform": "web",
+            "duration_sec": 42,
+            "levels_completed": 1
+          }
+        ]
+      ]
+    },
+    {
+      "requestedPlatform": "vk",
+      "managerPlatform": "vk",
+      "metrikaConfigured": true,
+      "ymCalls": [],
+      "consoleCalls": [
+        [
+          "📡 [Analytics:vk] cross_hint_use:",
+          {
+            "platform": "vk",
+            "mode": "definition"
+          }
+        ],
+        [
+          "📡 [Analytics:vk] session_start:",
+          {
+            "platform": "vk",
+            "max_level_reached": 2
+          }
+        ],
+        [
+          "📡 [Analytics:vk] session_end:",
+          {
+            "platform": "vk",
+            "duration_sec": 42,
+            "levels_completed": 1
+          }
+        ]
+      ]
+    },
+    {
+      "requestedPlatform": "ok",
+      "managerPlatform": "ok",
+      "metrikaConfigured": true,
+      "ymCalls": [],
+      "consoleCalls": [
+        [
+          "📡 [Analytics:ok] cross_hint_use:",
+          {
+            "platform": "ok",
+            "mode": "definition"
+          }
+        ],
+        [
+          "📡 [Analytics:ok] session_start:",
+          {
+            "platform": "ok",
+            "max_level_reached": 2
+          }
+        ],
+        [
+          "📡 [Analytics:ok] session_end:",
+          {
+            "platform": "ok",
+            "duration_sec": 42,
+            "levels_completed": 1
+          }
+        ]
+      ]
+    },
+    {
+      "requestedPlatform": "yandex",
+      "managerPlatform": "yandex",
+      "metrikaConfigured": true,
+      "ymCalls": [
+        [
+          111028773,
+          "params",
+          {
+            "cross_hint_use": {
+              "platform": "yandex",
+              "mode": "definition"
+            }
+          }
+        ],
+        [
+          111028773,
+          "reachGoal",
+          "cross_hint_use",
+          {
+            "platform": "yandex",
+            "mode": "definition"
+          }
+        ],
+        [
+          111028773,
+          "params",
+          {
+            "session_start": {
+              "platform": "yandex",
+              "max_level_reached": 2
+            }
+          }
+        ],
+        [
+          111028773,
+          "reachGoal",
+          "session_start",
+          {
+            "platform": "yandex",
+            "max_level_reached": 2
+          }
+        ],
+        [
+          111028773,
+          "params",
+          {
+            "session_end": {
+              "platform": "yandex",
+              "duration_sec": 42,
+              "levels_completed": 1
+            }
+          }
+        ],
+        [
+          111028773,
+          "reachGoal",
+          "session_end",
+          {
+            "platform": "yandex",
+            "duration_sec": 42,
+            "levels_completed": 1
+          }
+        ]
+      ],
+      "consoleCalls": [
+        [
+          "📊 [Analytics] Event: cross_hint_use",
+          {
+            "platform": "yandex",
+            "mode": "definition"
+          }
+        ],
+        [
+          "📊 [Analytics] Event: session_start",
+          {
+            "platform": "yandex",
+            "max_level_reached": 2
+          }
+        ],
+        [
+          "📊 [Analytics] Event: session_end",
+          {
+            "platform": "yandex",
+            "duration_sec": 42,
+            "levels_completed": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

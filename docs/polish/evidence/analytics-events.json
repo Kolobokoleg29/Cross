@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "task": "BP-05A",
+  "generatedAt": "2026-12-08T18:42:52.275Z",
+  "baselineCommit": "b932963",
+  "catalogVersion": 1,
+  "scope": {
+    "catalog": true,
+    "sanitizer": true,
+    "idempotencyCore": true,
+    "nonBlockingBoundary": true,
+    "funnelInstrumentation": false,
+    "liveTransport": false
+  },
+  "platformMapping": {
+    "web": {
+      "transport": "memory",
+      "live": false,
+      "status": "LOCAL_ONLY"
+    },
+    "yandex": {
+      "transport": "deferred",
+      "live": false,
+      "status": "DEFERRED_TO_BP_05B"
+    },
+    "vk": {
+      "transport": "none",
+      "live": false,
+      "status": "BLOCKED"
+    },
+    "ok": {
+      "transport": "none",
+      "live": false,
+      "status": "BLOCKED"
+    }
+  },
+  "localWeb": {
+    "platform": "web",
+    "transport": "in-memory",
+    "networkRequired": false,
+    "results": {
+      "session_start": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_82e8bd3f-a173-4d77-b994-984cb957c723",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "puzzle_start": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_35ced0af-d0ed-4660-8d68-cb2e8e00b876",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "hint_use": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_7068c5ec-20ff-43c4-aacd-cd03e74c65c0",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "review_use": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_416409c1-4276-458b-8171-4d2bdb10ce09",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "fifty_fifty_use": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_406dacbd-ceba-4c78-9d2a-bb2f7ba2bb6e",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "puzzle_abandon": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_a1808533-15d6-43a6-8ed4-1d9db874276e",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "puzzle_start_resumed": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_ec43fed2-c4a4-441d-87ea-57dcd8782508",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "puzzle_complete": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_c9f69b42-d0e8-4811-9a52-84693253891d",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "game_error": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_388f6df8-048b-44f0-b6db-c2c36a3700ad",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "game_recovered": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_882a32da-a5c9-453f-92e1-dcfa21e896cc",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      },
+      "session_end": {
+        "ok": true,
+        "accepted": true,
+        "duplicate": false,
+        "conflict": false,
+        "event_id": "evt_a0c75704-ecd0-451f-8858-db8c0103d525",
+        "reason": null,
+        "delivered": true,
+        "pending": false
+      }
+    },
+    "events": [
+      {
+        "schema_version": 1,
+        "event_id": "evt_82e8bd3f-a173-4d77-b994-984cb957c723",
+        "name": "session_start",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "entry": "home",
+          "platform": "web",
+          "app_version": "1.0.0"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_35ced0af-d0ed-4660-8d68-cb2e8e00b876",
+        "name": "puzzle_start",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "topic_id": "nature",
+          "mode": "definition",
+          "daily": false,
+          "resumed": false
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_7068c5ec-20ff-43c4-aacd-cd03e74c65c0",
+        "name": "hint_use",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "mode": "definition",
+          "remaining_bucket": "3_5"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_416409c1-4276-458b-8171-4d2bdb10ce09",
+        "name": "review_use",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "mode": "definition",
+          "wrong_count_bucket": "1_2"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_406dacbd-ceba-4c78-9d2a-bb2f7ba2bb6e",
+        "name": "fifty_fifty_use",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "mode": "definition"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_a1808533-15d6-43a6-8ed4-1d9db874276e",
+        "name": "puzzle_abandon",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "mode": "definition",
+          "daily": false,
+          "progress_bucket": "26_50",
+          "duration_sec": 31
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_ec43fed2-c4a4-441d-87ea-57dcd8782508",
+        "name": "puzzle_start",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "topic_id": "nature",
+          "mode": "definition",
+          "daily": false,
+          "resumed": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_c9f69b42-d0e8-4811-9a52-84693253891d",
+        "name": "puzzle_complete",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "puzzle_id": "nature-definition-01",
+          "mode": "definition",
+          "daily": false,
+          "duration_sec": 42,
+          "mistakes": 1,
+          "hints_used": 1,
+          "reviews_used": 1,
+          "reward": 20
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_388f6df8-048b-44f0-b6db-c2c36a3700ad",
+        "name": "game_error",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "code": "asset_missing",
+          "area": "assets",
+          "recoverable": true,
+          "platform": "web"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_882a32da-a5c9-453f-92e1-dcfa21e896cc",
+        "name": "game_recovered",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "code": "asset_missing",
+          "area": "assets",
+          "action": "fallback"
+        }
+      },
+      {
+        "schema_version": 1,
+        "event_id": "evt_a0c75704-ecd0-451f-8858-db8c0103d525",
+        "name": "session_end",
+        "occurred_at": "2026-12-08T12:00:00.000Z",
+        "params": {
+          "duration_sec": 120,
+          "levels_completed": 1,
+          "reason": "pagehide"
+        }
+      }
+    ],
+    "transportDeliveryCount": 11
+  },
+  "platformBoundary": {
+    "result": {
+      "ok": true,
+      "accepted": true,
+      "event_id": "evt_37712c5b-5ae2-4a54-8f4b-674f8e9d7d5a"
+    },
+    "retry": {
+      "ok": true,
+      "accepted": false,
+      "duplicate": true,
+      "event_id": "evt_37712c5b-5ae2-4a54-8f4b-674f8e9d7d5a"
+    },
+    "deliveryCount": 1,
+    "event": {
+      "schema_version": 1,
+      "event_id": "evt_37712c5b-5ae2-4a54-8f4b-674f8e9d7d5a",
+      "name": "session_start",
+      "occurred_at": "2026-12-08T12:00:00.000Z",
+      "params": {
+        "entry": "direct",
+        "platform": "web",
+        "app_version": "1.0.0"
+      }
+    }
+  },
+  "idempotency": {
+    "first": {
+      "accepted": true,
+      "event_id": "evt_df345617-1203-4eb3-bc68-d123de02ff93"
+    },
+    "retry": {
+      "accepted": false,
+      "duplicate": true,
+      "event_id": "evt_df345617-1203-4eb3-bc68-d123de02ff93"
+    },
+    "conflict": {
+      "ok": false,
+      "accepted": false,
+      "conflict": true,
+      "reason": "idempotency_conflict"
+    },
+    "explicitEventId": {
+      "first": {
+        "accepted": true,
+        "event_id": "evt_local_retry_0001"
+      },
+      "retry": {
+        "accepted": false,
+        "duplicate": true,
+        "event_id": "evt_local_retry_0001"
+      }
+    },
+    "deliveryCount": 2
+  },
+  "sanitizerCases": [
+    {
+      "name": "unknown_event",
+      "valid": false,
+      "params": {},
+      "errors": [
+        {
+          "param": "event",
+          "reason": "unknown_event"
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "missing_required",
+      "valid": false,
+      "params": {
+        "puzzle_id": "nature-definition-01"
+      },
+      "errors": [
+        {
+          "param": "topic_id",
+          "reason": "required_missing"
+        },
+        {
+          "param": "mode",
+          "reason": "required_missing"
+        },
+        {
+          "param": "daily",
+          "reason": "required_missing"
+        },
+        {
+          "param": "resumed",
+          "reason": "required_missing"
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "forbidden_answer",
+      "valid": false,
+      "params": {
+        "platform": "web",
+        "entry": "home",
+        "app_version": "1.0.0"
+      },
+      "errors": [
+        {
+          "param": "answer",
+          "reason": "forbidden_key"
+        }
+      ],
+      "dropped": [
+        "answer"
+      ]
+    },
+    {
+      "name": "forbidden_url",
+      "valid": false,
+      "params": {
+        "platform": "web",
+        "entry": "home",
+        "app_version": "1.0.0"
+      },
+      "errors": [
+        {
+          "param": "url",
+          "reason": "forbidden_key"
+        }
+      ],
+      "dropped": [
+        "url"
+      ]
+    },
+    {
+      "name": "answer_in_safe_field",
+      "valid": false,
+      "params": {
+        "topic_id": "nature",
+        "mode": "definition",
+        "daily": false,
+        "resumed": false
+      },
+      "errors": [
+        {
+          "param": "puzzle_id",
+          "reason": "unsafe_string"
+        },
+        {
+          "param": "puzzle_id",
+          "reason": "required_missing"
+        }
+      ],
+      "dropped": [
+        "puzzle_id"
+      ]
+    },
+    {
+      "name": "url_in_safe_field",
+      "valid": false,
+      "params": {
+        "topic_id": "nature",
+        "mode": "definition",
+        "daily": false,
+        "resumed": false
+      },
+      "errors": [
+        {
+          "param": "puzzle_id",
+          "reason": "unsafe_string"
+        },
+        {
+          "param": "puzzle_id",
+          "reason": "required_missing"
+        }
+      ],
+      "dropped": [
+        "puzzle_id"
+      ]
+    },
+    {
+      "name": "nested_save",
+      "valid": false,
+      "params": {
+        "puzzle_id": "nature-definition-01",
+        "mode": "definition",
+        "daily": false,
+        "duration_sec": 1,
+        "mistakes": 0,
+        "hints_used": 0,
+        "reviews_used": 0,
+        "reward": 0
+      },
+      "errors": [
+        {
+          "param": "save",
+          "reason": "forbidden_key"
+        }
+      ],
+      "dropped": [
+        "save"
+      ]
+    },
+    {
+      "name": "wrong_type",
+      "valid": false,
+      "params": {
+        "puzzle_id": "nature-definition-01",
+        "mode": "definition",
+        "duration_sec": 1,
+        "mistakes": 0,
+        "hints_used": 0,
+        "reviews_used": 0,
+        "reward": 0
+      },
+      "errors": [
+        {
+          "param": "daily",
+          "reason": "type_boolean"
+        },
+        {
+          "param": "daily",
+          "reason": "required_missing"
+        }
+      ],
+      "dropped": [
+        "daily"
+      ]
+    },
+    {
+      "name": "unknown_benign_dropped",
+      "valid": true,
+      "params": {
+        "puzzle_id": "nature-definition-01",
+        "mode": "definition"
+      },
+      "errors": [],
+      "dropped": [
+        "debug_note"
+      ]
+    }
+  ],
+  "failures": {
+    "syncThrow": {
+      "ok": true,
+      "accepted": true,
+      "delivered": false,
+      "reason": "transport_threw",
+      "bufferedEvents": 1
+    },
+    "asyncReject": {
+      "ok": true,
+      "accepted": true,
+      "pending": true,
+      "rejectionObserved": true,
+      "droppedTransportFailures": 1,
+      "bufferedEvents": 1
+    }
+  },
+  "checks": {
+    "allCatalogEventsExercised": true,
+    "duplicateDeliveredOnce": true,
+    "conflictNotDelivered": true,
+    "explicitEventRetryDeliveredOnce": true,
+    "forbiddenPayloadAbsent": true,
+    "sanitizerRejectedSensitiveCases": true,
+    "unknownBenignFieldDropped": true,
+    "asyncRejectionContained": true,
+    "platformBoundaryDeduped": true,
+    "liveVkOkBlocked": true
+  }
+}

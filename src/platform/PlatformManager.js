@@ -2,6 +2,7 @@
 // Единая точка входа для игрового кода. Внутри — адаптер текущей платформы.
 
 import { PLATFORM, PLATFORM_TITLES } from './config.js';
+import { AnalyticsManager } from '../managers/AnalyticsManager.js';
 import { WebAdapter } from './adapters/WebAdapter.js';
 import { YandexAdapter } from './adapters/YandexAdapter.js';
 import { VkAdapter } from './adapters/VkAdapter.js';
@@ -134,6 +135,48 @@ export class PlatformManager {
 
     onNetworkOnline() {
         this.adapter.onNetworkOnline();
+    }
+
+    /**
+     * Единая non-blocking граница catalog-аналитики. Adapter/transport failure
+     * не должен попадать в игровой flow или создавать unhandled rejection.
+     */
+    trackEvent(eventName, params = {}, options = {}) {
+        try {
+            if (typeof this.adapter?.trackEvent === 'function') {
+                // Adapter владеет доставкой. Даже undefined означает, что boundary
+                // обработан: fallback здесь мог бы создать дубль.
+                const result = this.adapter.trackEvent(eventName, params, options);
+                if (result && (typeof result === 'object' || typeof result === 'function') && typeof result.then === 'function') {
+                    Promise.resolve(result).catch(() => {});
+                }
+                return result;
+            }
+            return AnalyticsManager.trackEvent(eventName, params, options);
+        } catch {
+            return Object.freeze({
+                ok: false,
+                accepted: false,
+                duplicate: false,
+                reason: 'analytics_boundary_error',
+                event_id: null,
+            });
+        }
+    }
+
+    trackEventOnce(eventName, params = {}, idempotencyKey, options = {}) {
+        return this.trackEvent(eventName, params, {
+            ...(options && typeof options === 'object' ? options : {}),
+            idempotencyKey,
+        });
+    }
+
+    getAnalyticsEvents() {
+        return AnalyticsManager.getAnalyticsEvents();
+    }
+
+    clearAnalyticsEvents() {
+        AnalyticsManager.clearAnalyticsEvents();
     }
 }
 

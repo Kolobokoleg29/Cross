@@ -1,7 +1,7 @@
 {
   "result": "PASS",
-  "durationMs": 300004,
-  "startedAt": "2026-12-08T07:16:52.161Z",
+  "durationMs": 300002,
+  "startedAt": "2026-12-08T08:57:31.306Z",
   "puzzlesVisitedAndCompleted": [
     {
       "phase": "tutorial help/locks",
@@ -68,7 +68,7 @@
   ],
   "checkpoints": [
     {
-      "atMs": 40481,
+      "atMs": 42279,
       "scene": "CrosswordFactScene",
       "visibility": {
         "mode": "synthetic visibilitychange event in Playwright; not an OS/device background test",
@@ -86,43 +86,43 @@
       }
     },
     {
-      "atMs": 52017,
+      "atMs": 53661,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 83527,
+      "atMs": 85178,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 123700,
+      "atMs": 125436,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 163802,
+      "atMs": 165538,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 205466,
+      "atMs": 207073,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 245626,
+      "atMs": 247110,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true
     },
     {
-      "atMs": 286004,
+      "atMs": 287258,
       "scene": "CrosswordFactScene",
       "puzzleId": "history-definition-01",
       "canvas": true

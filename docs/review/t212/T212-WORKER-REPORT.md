@@ -6,6 +6,31 @@
 **Final report/evidence commit:** see completion message (separate commit after this implementation commit).
 **Decision boundary:** this is worker evidence for controller review, not a declaration of acceptance.
 
+## B2/J2 correction addendum
+
+**Correction base:** `3818d1ac0044aadb6ca94d9f9c99d67075ccfb76`
+
+**Correction implementation commits:** `af09194573f7e9da3bb8d47d52a70e8b43d1dcea` (worker cache lookup and Vite-preview regression) and `eceed90f47081634f742fdb2709d24c1ca0ddb13` (wait for the real Game scene render before capturing the CTA transition).
+
+**Final report/evidence commit:** see completion message (committed separately after implementation).
+
+**Controller R-028:** remains `changes_requested`; this addendum is not an acceptance claim.
+
+The prior offline smoke in this report used a custom header-less static server and did not cover Vite preview's `Vary: Origin` response. That evidence is superseded for B2/J2 by the focused correction test. The worker now uses `cache.match(request, { ignoreVary: true })` only in the existing same-origin, in-scope, static-extension allowlist, which continues to exclude SDK/API/ad/payment/cloud paths. The T-212 harness's offline scenario serves the production `dist-web` build with `vite preview`; it verifies an app JavaScript response and its warmed cache entry carry `Vary: Origin`, warms online, reloads offline, taps the actual Home Game CTA, dismisses the first-puzzle tutorial, and asserts visible Home→Game/playable screen transitions. The correction run recorded zero page errors, console errors, failed requests, or HTTP errors. Machine result and screenshots: `evidence/web-offline-results.json`, `web-offline-refresh.png`, `web-offline-after-reload-game-cta.png`, and `web-offline-after-reload-playable.png`.
+
+A negative control temporarily used the original `cache.match(request)` in generated `dist-web/sw.js` only. Against the same Vite preview `Vary: Origin` JS response, the online warm succeeded but offline reload timed out before a canvas appeared (exit 1). The tracked worker was not modified by that control and was restored before the passing run. Machine record: `evidence/web-offline-original-lookup-control.json`.
+
+Correction verification status: `npm run verify` passed (148/148 tests, validator, all platform builds, production scan); focused T-212 Vite-preview offline correction passed; focused T-212 five-minute session passed at 300002 ms, completing the tutorial plus two production puzzles and recording zero page/console/failed-request/external-request errors; the synthetic visibility-change audio pause/resume check passed. T-209 regression passed in five viewport configurations with all 13 puzzles, paging/touch and real Fact-wheel checks, audio settings persistence, and zero page/console/failed-request/external-request errors. Headless audible output and native OS/device background remain unverified. No changes were made to frozen content/model/progression/save schema/economy/reward behavior or T-209 product UI/audio/touch behavior.
+
+| Correction rerun | Result | Evidence / limitation |
+|---|---|---|
+| `npm run verify` | **PASS, exit 0** | 148/148 tests; production validator; all four production builds; production scan. |
+| `LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chrome-wrapper T212_ONLY=offline npm run test:e2e:t212` | **PASS, exit 0** | Vite preview `dist-web`; JS response `Vary: Origin`; online warm → offline reload → real Home Game CTA and tutorial continue → visible playable Game screen; all error arrays empty. `evidence/web-offline-results.json`. |
+| Original-lookup negative control | **EXPECTED FAIL, exit 1** | Same preview response; only generated `dist-web/sw.js` temporarily used `cache.match(request)`. Offline reload timed out before canvas; worker restored before the passing run. `evidence/web-offline-original-lookup-control.json`. |
+| T-209 browser regression | **PASS in machine evidence** | Five viewports; all 13 production puzzles; real Fact wheel reached offset 106 and returned to 0; independent sound/music settings persisted; page, console, failed-request, and external-request arrays empty. Tool's 300-second foreground wait elapsed before the still-running runner finished; its process later exited and wrote PASS JSON, which was checked before restoring generated T-209 artifacts. |
+| `LD_LIBRARY_PATH=/tmp/al2023/lib CHROMIUM_EXECUTABLE_PATH=/tmp/chrome-wrapper T212_ONLY=session npm run test:e2e:t212` | **PASS, exit 0** | 300002 ms; session JSON `evidence/session-5-minute.json`; zero page, unexpected console, failed-request, and external-request errors. |
+| `node --check scripts/t212-browser-evidence.mjs`; `git diff --check` | **PASS** | Final source/report diff checked before report/evidence commit. |
+
 > The task context date is 2026-12-07 UTC. The sandbox clock and generated browser evidence timestamps reported 2026-12-08 UTC; raw timestamps are retained as produced.
 
 ## Summary

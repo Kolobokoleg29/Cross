@@ -67,7 +67,8 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         }
         const audioBase = `${assetBase}assets/audio/`;
         for (const key of AUDIO_ASSETS) this.load.audio(key, `${audioBase}${key}.wav`);
-        this.load.audio('bgm_theme', `${audioBase}bgm_theme.ogg`);
+        // BGM is intentionally outside the boot queue: the audio controller
+        // loads it after the first gesture when music is enabled.
 
         this.load.once('complete', () => this.openHome());
         this.fallbackTimer = this.time.delayedCall(PRELOAD_FALLBACK_MS, () => {

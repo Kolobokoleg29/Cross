@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const shellMocks = vi.hoisted(() => ({
     addPill: vi.fn(),
@@ -64,6 +64,7 @@ vi.mock('../src/game/EconomyService.js', () => ({ EconomyService: class MockEcon
 import { CrosswordGameScene } from '../src/scenes/CrosswordGameScene.js';
 import { QuotePuzzleModel } from '../src/game/QuotePuzzleModel.js';
 import { getPuzzleById } from '../src/data/crossword-content.js';
+import { preloadRuntimeContent } from '../src/data/crossword-runtime-content.js';
 import { AnalyticsTracker } from '../src/analytics/index.js';
 import { resetCrosswordFunnelForTests } from '../src/analytics/index.js';
 import { AnalyticsManager } from '../src/managers/AnalyticsManager.js';
@@ -83,6 +84,10 @@ function makeGameScene() {
 function eventsNamed(name) {
     return AnalyticsManager.getAnalyticsEvents().filter((event) => event.name === name);
 }
+
+beforeAll(async () => {
+    await preloadRuntimeContent();
+});
 
 beforeEach(() => {
     vi.clearAllMocks();

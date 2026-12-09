@@ -1,4 +1,4 @@
-import { getOrderedPuzzles } from '../data/crossword-content.js';
+import { getOrderedPuzzles } from '../data/crossword-catalog.js';
 
 const DAY_MS = 86_400_000;
 const DATE_KEY = /^(\d{4})-(\d{2})-(\d{2})$/u;

@@ -1,9 +1,10 @@
-import { getPuzzleById } from './crossword-content.js';
 import { validatePuzzle } from '../game/QuoteContentValidator.js';
 
 const CLUE_MODES = new Set(['definition', 'synonym', 'antonym', 'compose']);
 const warnedValues = new Set();
 const FALLBACK_ID = 'tutorial_ru';
+let contentApi = null;
+let contentPromise = null;
 
 function warnOnce(value, reason, { dev, warn }) {
     if (!dev) return;
@@ -41,8 +42,34 @@ function validateRuntimePuzzle(puzzle, { allowDevFixtures }) {
     return validatePuzzle(puzzle, { allowDevFixtures }).ok;
 }
 
+/**
+ * Load the full puzzle pack once. Boot code only needs the small catalog; the
+ * answer/fact payload is fetched when a puzzle is opened (or by an explicit
+ * idle/prefetch caller), not as part of the initial app graph.
+ */
+export function preloadRuntimeContent() {
+    if (contentApi) return Promise.resolve(contentApi);
+    if (!contentPromise) {
+        contentPromise = import('./crossword-content.js')
+            .then((module) => {
+                contentApi = module;
+                return module;
+            })
+            .catch((error) => {
+                contentPromise = null;
+                throw error;
+            });
+    }
+    return contentPromise;
+}
+
+/** Synchronous read used by scenes after their load boundary. Null before load. */
+export function getLoadedPuzzleById(id) {
+    return contentApi?.getPuzzleById(id) ?? null;
+}
+
 function getProductionPuzzle(puzzleId, options) {
-    const source = getPuzzleById(puzzleId) ?? getPuzzleById(FALLBACK_ID);
+    const source = contentApi.getPuzzleById(puzzleId) ?? contentApi.getPuzzleById(FALLBACK_ID);
     if (!source) throw new Error('The embedded tutorial_ru puzzle is unavailable.');
     const normalized = normalizePuzzleModes(source, options);
     if (!validateRuntimePuzzle(normalized, { allowDevFixtures: false })) {
@@ -53,15 +80,8 @@ function getProductionPuzzle(puzzleId, options) {
 
 function getProductionTutorial(options) { return getProductionPuzzle(FALLBACK_ID, options); }
 
-/**
- * Resolve the embedded tutorial by default. The only fixture access path is an
- * explicit DEV query and a lazily loaded development-only fixture registry.
- */
-export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, warn = console.warn } = {}) {
-    const canLoadFixtures = dev === true && import.meta.env.DEV === true;
-    const options = { dev: canLoadFixtures, warn };
-    const requested = typeof puzzleId === 'string' && puzzleId.length > 0 ? puzzleId : null;
-    if (requested && getPuzzleById(requested)) {
+function resolveRuntimePuzzle({ requested, canLoadFixtures, options, warn, puzzleId }) {
+    if (requested && contentApi.getPuzzleById(requested)) {
         return {
             puzzle: getProductionPuzzle(requested, options),
             isDevFixture: false,
@@ -88,6 +108,21 @@ export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, 
     }
     if (requested && canLoadFixtures) warn(`[Keyword] Development puzzle "${requested}" is unavailable; using tutorial_ru.`);
     return { puzzle: getProductionTutorial({ ...options, dev: canLoadFixtures }), isDevFixture: false, requestedPuzzleId: canLoadFixtures ? requested : null };
+}
+
+/**
+ * Resolve the embedded tutorial by default. The only fixture access path is an
+ * explicit DEV query and a lazily loaded development-only fixture registry.
+ * Once the pack is loaded this remains synchronous so scene creation and tests
+ * keep their existing lifecycle.
+ */
+export function loadRuntimePuzzle({ puzzleId = null, dev = import.meta.env.DEV, warn = console.warn } = {}) {
+    const canLoadFixtures = dev === true && import.meta.env.DEV === true;
+    const options = { dev: canLoadFixtures, warn };
+    const requested = typeof puzzleId === 'string' && puzzleId.length > 0 ? puzzleId : null;
+    const request = { requested, canLoadFixtures, options, warn, puzzleId };
+    if (contentApi) return resolveRuntimePuzzle(request);
+    return preloadRuntimeContent().then(() => resolveRuntimePuzzle(request));
 }
 
 export function clearModeNormalizationWarningsForTests() {

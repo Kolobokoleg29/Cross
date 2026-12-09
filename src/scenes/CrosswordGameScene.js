@@ -319,6 +319,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.inputEnabled = false;
         startCrosswordScene(this, 'CrosswordFactScene', {
             puzzleId: this.#puzzleDefinition.id,
+            puzzleDefinition: this.#puzzleDefinition,
             completionResult,
         });
     }

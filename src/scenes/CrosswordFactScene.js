@@ -3,7 +3,7 @@ import { cssFontSize, logicalTouchTarget, SHELL_COLORS } from '../game/crossword
 import { createProgressionModel } from '../game/ProgressionModel.js';
 import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRepository.js';
 import { enterCrosswordScene, startCrosswordScene } from './crosswordSceneNavigation.js';
-import { getPuzzleById } from '../data/crossword-content.js';
+import { getLoadedPuzzleById, loadRuntimePuzzle } from '../data/crossword-runtime-content.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { addText, drawButton, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
 import { maxScrollOffset } from '../game/crosswordLongContent.js';
@@ -17,10 +17,59 @@ export class CrosswordFactScene extends Phaser.Scene {
         this.transitionStarted = false;
         configureCrosswordCamera(this); drawShellBackground(this);
         this.repository = new CrosswordProgressRepository(); enterCrosswordScene(this);
-        const puzzle = getPuzzleById(this.routeData?.puzzleId); const result = this.routeData?.completionResult;
+        const requestedId = this.routeData?.puzzleId;
+        const result = this.routeData?.completionResult;
+        const supplied = this.routeData?.puzzleDefinition;
+        const puzzle = supplied?.id === requestedId
+            ? supplied
+            : (typeof requestedId === 'string' ? getLoadedPuzzleById(requestedId) : null);
+        if (puzzle) {
+            this.showFact(puzzle, result);
+            return;
+        }
+        if (typeof requestedId !== 'string' || requestedId.length === 0) {
+            this.leaveInvalidFact();
+            return;
+        }
+        // Direct Fact links are allowed, but they fetch the content pack on
+        // demand instead of keeping all answers/facts in the boot bundle.
+        this.factLoadingText = addText(this, 305, 565, 'Открываем факт…', {
+            fontSize: cssFontSize(this, 20), color: SHELL_COLORS.muted,
+        });
+        let loading;
+        try {
+            loading = loadRuntimePuzzle({ puzzleId: requestedId, dev: import.meta.env.DEV });
+        } catch {
+            this.leaveInvalidFact();
+            return;
+        }
+        Promise.resolve(loading).then((loaded) => {
+            if (this.transitionStarted) return;
+            if (this.sys?.isActive?.() === false) {
+                this.repository?.dispose();
+                return;
+            }
+            if (loaded?.puzzle?.id !== requestedId) {
+                this.leaveInvalidFact();
+                return;
+            }
+            this.showFact(loaded.puzzle, result);
+        }).catch(() => this.leaveInvalidFact());
+    }
+
+    leaveInvalidFact() {
+        if (this.transitionStarted) return;
+        this.transitionStarted = true;
+        this.repository?.dispose();
+        startCrosswordScene(this, 'CrosswordHomeScene');
+    }
+
+    showFact(puzzle, result) {
+        this.factLoadingText?.destroy?.();
+        this.factLoadingText = null;
         const profile = this.repository.getProfile();
-        if (!puzzle || !profile.completed[puzzle.id]?.rewardClaimed || !result?.ok) {
-            this.repository.dispose(); startCrosswordScene(this, 'CrosswordHomeScene'); return;
+        if (!profile.completed[puzzle.id]?.rewardClaimed || !result?.ok) {
+            this.leaveInvalidFact(); return;
         }
         this.puzzle = puzzle; const progression = createProgressionModel(profile);
         this.nextPuzzle = progression.getNextPuzzle(puzzle.id);

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "puzzles": [
+    {
+      "id": "tutorial_ru",
+      "schemaVersion": 1,
+      "topicId": "tutorial",
+      "topicTitle": "Обучение",
+      "mode": "definition",
+      "title": "Первый пазл",
+      "order": 0,
+      "devOnly": false,
+      "reward": {
+        "coins": 0
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-definition-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "definition",
+      "title": "Лесная тишина",
+      "order": 1,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-definition-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "definition",
+      "title": "Письма времени",
+      "order": 2,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Звук и пауза",
+      "order": 3,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-02",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Мир частиц",
+      "order": 4,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "synonym",
+      "title": "Источник в долине",
+      "order": 5,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "synonym",
+      "title": "Узор мастера",
+      "order": 6,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "synonym",
+      "title": "Смелый рассказ",
+      "order": 7,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "antonym",
+      "title": "Противоположности природы",
+      "order": 8,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "antonym",
+      "title": "Выбор общества",
+      "order": 9,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "antonym",
+      "title": "Эмоциональный контраст",
+      "order": 10,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-compose-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "compose",
+      "title": "Цвет после дождя",
+      "order": 11,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-compose-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "compose",
+      "title": "Вечер в театре",
+      "order": 12,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    }
+  ]
+}

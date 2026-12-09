@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import productionContent from '../src/data/crossword-content.json';
 import { getOrderedPuzzles } from '../src/data/crossword-content.js';
+import catalog from '../src/data/crossword-catalog.json';
 import { QuotePuzzleModel } from '../src/game/QuotePuzzleModel.js';
 import {
     autoSolvePuzzle,
@@ -109,6 +110,23 @@ describe('T-206B authored production content pack', () => {
         }
         expect(records).toHaveLength(13);
         expect(records.filter(({ id }) => id !== 'tutorial_ru')).toHaveLength(12);
+    });
+
+    it('keeps the lightweight boot catalog exact while excluding answer/fact payloads', () => {
+        const fields = ['id', 'schemaVersion', 'topicId', 'topicTitle', 'mode', 'title', 'order', 'devOnly', 'reward', 'livesMode'];
+        const expected = productionContent.puzzles
+            .filter((puzzle) => puzzle.devOnly !== true)
+            .map((puzzle) => Object.fromEntries(fields
+                .filter((field) => Object.hasOwn(puzzle, field))
+                .map((field) => [field, puzzle[field]])));
+        expect(catalog.puzzles).toEqual(expected);
+        expect(catalog.puzzles).toHaveLength(13);
+        for (const puzzle of catalog.puzzles) {
+            expect(puzzle).not.toHaveProperty('answers');
+            expect(puzzle).not.toHaveProperty('quoteCells');
+            expect(puzzle).not.toHaveProperty('fact');
+            expect(puzzle).not.toHaveProperty('completionText');
+        }
     });
 
     it('keeps static production helpers at 13 puzzles and excludes every dev fixture ID', () => {

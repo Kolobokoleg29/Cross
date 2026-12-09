@@ -3,23 +3,10 @@
 
 import { PLATFORM, PLATFORM_TITLES } from './config.js';
 import { AnalyticsManager } from '../managers/AnalyticsManager.js';
-import { WebAdapter } from './adapters/WebAdapter.js';
-import { YandexAdapter } from './adapters/YandexAdapter.js';
-import { VkAdapter } from './adapters/VkAdapter.js';
-import { OkAdapter } from './adapters/OkAdapter.js';
+import { PlatformAdapter } from './adapters/index.js';
 
 function createAdapter() {
-    switch (PLATFORM) {
-        case 'yandex':
-            return new YandexAdapter();
-        case 'vk':
-            return new VkAdapter();
-        case 'ok':
-            return new OkAdapter();
-        case 'web':
-        default:
-            return new WebAdapter();
-    }
+    return new PlatformAdapter();
 }
 
 export class PlatformManager {

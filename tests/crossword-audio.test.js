@@ -22,6 +22,32 @@ describe('T-209 audio routing/settings', () => {
         audio.dispose();
     });
 
+    it('loads BGM only after a gesture and only when music is enabled', () => {
+        let ready;
+        const loadMusic = vi.fn(() => false);
+        const sound = mockSound();
+        const audio = new CrosswordAudioController({ sound, documentTarget: null, loadMusic });
+        audio.setSettings({ music: true });
+        audio.unlockFromGesture();
+        audio.unlockFromGesture();
+        expect(loadMusic).toHaveBeenCalledTimes(1);
+        expect(sound.add).not.toHaveBeenCalled();
+        ready = loadMusic.mock.calls[0][0];
+        ready();
+        expect(sound.add).toHaveBeenCalledTimes(1);
+        expect(sound.add).toHaveBeenCalledWith('bgm_theme', { loop: true, volume: 0.18 });
+        expect(sound.music.isPlaying).toBe(true);
+
+        const mutedSound = mockSound();
+        const mutedLoad = vi.fn(() => false);
+        const muted = new CrosswordAudioController({ sound: mutedSound, documentTarget: null, loadMusic: mutedLoad });
+        muted.setSettings({ music: false });
+        muted.unlockFromGesture();
+        expect(mutedLoad).not.toHaveBeenCalled();
+        audio.dispose();
+        muted.dispose();
+    });
+
     it('creates one looping music instance, resumes on visibility and does not duplicate listeners', () => {
         const listeners = new Map();
         const target = { addEventListener: vi.fn((key, fn) => listeners.set(key, fn)), removeEventListener: vi.fn((key) => listeners.delete(key)), hidden: false };

@@ -1,4 +1,4 @@
-import { getOrderedPuzzles } from '../data/crossword-content.js';
+import { getOrderedPuzzles } from '../data/crossword-catalog.js';
 
 /** Pure view of ordered production progression. Repository completion markers are authoritative. */
 export function createProgressionModel(profile = {}, puzzles = getOrderedPuzzles()) {

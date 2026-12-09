@@ -45,8 +45,17 @@ export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
     const platform = env.VITE_PLATFORM || (mode === 'development' ? 'web' : 'yandex');
 
+    const adapterEntry = path.resolve(process.cwd(), `src/platform/adapters/index.${platform}.js`);
+
     return {
         base: './',
+        resolve: {
+            alias: [
+                // Keep one platform adapter in each production graph while
+                // preserving a Node-friendly fallback for utility scripts.
+                { find: /^\.\/adapters\/index\.js$/u, replacement: adapterEntry },
+            ],
+        },
         build: {
             // Обычный `npm run build` сохраняет старое поведение — dist/.
             // Платформенные сборки раскладываются по отдельным каталогам.

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const shellMocks = vi.hoisted(() => ({
     addPill: vi.fn(),
@@ -60,6 +60,7 @@ import { CrosswordHomeScene } from '../src/scenes/CrosswordHomeScene.js';
 import { CrosswordGameScene } from '../src/scenes/CrosswordGameScene.js';
 import { QuotePuzzleModel } from '../src/game/QuotePuzzleModel.js';
 import { getPuzzleById } from '../src/data/crossword-content.js';
+import { preloadRuntimeContent } from '../src/data/crossword-runtime-content.js';
 
 function makeHomeScene() {
     const scene = Object.create(CrosswordHomeScene.prototype);
@@ -117,6 +118,10 @@ describe('restart-safe navigation guards for Phaser scene reuse', () => {
         vi.useRealTimers();
         delete globalThis.window;
         delete globalThis.document;
+    });
+
+    beforeAll(async () => {
+        await preloadRuntimeContent();
     });
 
     it('allows another Home → Game after the same Home scene instance is re-entered', () => {

@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "analysisDate": "2026-12-09",
+  "reference": {
+    "app": "Crostic",
+    "package": "com.severex.cross.word.puzzle.logic",
+    "version": "7.5.0",
+    "versionCode": 75046
+  },
+  "scopeNotes": [
+    "Functional groups and icon flags are our classification, not Unity folders.",
+    "274 Sprite objects contain 265 distinct pixel payloads (9 redundant object copies).",
+    "79 Texture2D objects contain 78 distinct pixel payloads.",
+    "The 355 Sprite/Texture2D/Fact files contain 339 distinct pixel payloads after exact SHA-256 deduplication.",
+    "Raw Android resources are reported separately because most belong to ad SDKs and density variants.",
+    "No editable C# project is available; code-drawn counts are limited to serialized main prefab trees."
+  ],
+  "workspace": {
+    "referenceFiles": 1647,
+    "referencePng": 813,
+    "referenceJpg": 518,
+    "note": "Workspace PNG/JPG totals include duplicate export folders and video evidence frames; they are not unique game artwork."
+  },
+  "sprites": {
+    "metadataObjects": 274,
+    "uniqueDisplayNames": 267,
+    "uniquePixelPayloads": 265,
+    "groups": [
+      {
+        "id": "01",
+        "name": "Игровая механика: клетки, фраза, клавиатура, подсказки",
+        "images": 34,
+        "iconsOrEmblems": 24,
+        "otherImages": 10
+      },
+      {
+        "id": "02",
+        "name": "Иконки управления, навигации, настроек и статусов",
+        "images": 41,
+        "iconsOrEmblems": 41,
+        "otherImages": 0
+      },
+      {
+        "id": "03",
+        "name": "Панели, фоны, рамки, кнопки и геометрические формы",
+        "images": 69,
+        "iconsOrEmblems": 0,
+        "otherImages": 69
+      },
+      {
+        "id": "04",
+        "name": "Ранги, классы, медали, кубки и достижения",
+        "images": 50,
+        "iconsOrEmblems": 40,
+        "otherImages": 10
+      },
+      {
+        "id": "05",
+        "name": "Магазин, валюта, реклама и предложения",
+        "images": 26,
+        "iconsOrEmblems": 16,
+        "otherImages": 10
+      },
+      {
+        "id": "06",
+        "name": "Daily, задания, quiz, прогресс и награды",
+        "images": 31,
+        "iconsOrEmblems": 12,
+        "otherImages": 19
+      },
+      {
+        "id": "07",
+        "name": "Бренд, промо и крупные иллюстрации",
+        "images": 10,
+        "iconsOrEmblems": 1,
+        "otherImages": 9
+      },
+      {
+        "id": "08",
+        "name": "Свечения, лучи, частицы и декоративные эффекты",
+        "images": 13,
+        "iconsOrEmblems": 1,
+        "otherImages": 12
+      }
+    ],
+    "iconsOrEmblemsTotal": 135,
+    "nonIconTotal": 139
+  },
+  "textures": {
+    "objects": 79,
+    "uniquePixelPayloads": 78,
+    "packedAtlases": [
+      "MainAtlas",
+      "DailyQuest",
+      "Classes",
+      "Cross Promo Atlas",
+      "Atlas2"
+    ],
+    "fontAtlases": [
+      "OpenSans-SemiBold SDF Atlas",
+      "Roboto-Regular SDF Atlas",
+      "TMP_Placeholder_Bold Atlas"
+    ],
+    "standaloneOrOtherTextures": 71
+  },
+  "embeddedFactImages": {
+    "files": 2,
+    "names": [
+      "tutorial_fact_mobile.png",
+      "tutorial_fact_table.png"
+    ]
+  },
+  "extractedRasterUnion": {
+    "files": 355,
+    "uniquePixelPayloads": 339
+  },
+  "rawAndroidApk": {
+    "rasterFiles": 998,
+    "additionalIcoOrSvgFiles": [
+      "assets/favicon.ico",
+      "res/raw/shape_corner.svg"
+    ],
+    "allImageLikeResourcesIncludingIcoSvg": 1000,
+    "uniquePixelPayloads": 948,
+    "embeddedFactImages": 2,
+    "launcherDensityVariants": 28,
+    "otherAndroidSdkResources": 968,
+    "allRawPlusUnitySpriteTextureUniquePixelPayloads": 1285,
+    "note": "998 excludes resources inside the Unity data bundle and is not a count of unique artwork. The combined unique count is 948 common raster payloads + 274/79 Unity objects with exact SHA-256 deduplication; ICO/SVG are listed separately."
+  },
+  "engineComposedVisuals": {
+    "scope": "game-tree.json + menu-tree.json + levels-tree.json only",
+    "perTree": {
+      "game": {
+        "nodes": 220,
+        "active_nodes": 177,
+        "Canvas": 3,
+        "GraphicRaycaster": 2,
+        "CanvasGroup": 11,
+        "GameWindow": 1,
+        "AspectRatioFitter": 1,
+        "CanvasRenderer": 140,
+        "Image": 101,
+        "Image:with_sprite": 97,
+        "Image:no_sprite": 4,
+        "Gradient": 1,
+        "SafeAreaResizer": 1,
+        "BannerAreaResizer": 1,
+        "DefaultTopPanel": 1,
+        "HorizontalLayoutGroup": 18,
+        "LayoutElement": 77,
+        "Button": 11,
+        "ButtonClickAudioTrigger": 5,
+        "ButtonPressAnimation": 4,
+        "NonDrawingGraphic": 9,
+        "ContentSizeFitter": 12,
+        "CoinsPanelShopHandler": 1,
+        "TextMeshProUGUI": 20,
+        "VerticalLayoutGroup": 9,
+        "LevelPhraseView": 1,
+        "ScrollRect": 2,
+        "RectMask2D": 2,
+        "PhraseWordViewContainer": 1,
+        "WordView": 3,
+        "WordLetterView": 3,
+        "WordLetterCell": 3,
+        "WordLetterCircle": 3,
+        "WordLetterLock": 3,
+        "LevelPhraseRow": 1,
+        "Scrollbar": 2,
+        "DynamicShadowForScroll": 1,
+        "Mask": 1,
+        "Caret": 1,
+        "KeyboardView": 1,
+        "KeyboardCreatorHelper": 1,
+        "KeyboardLettersTooltip": 1,
+        "KeyboardTooltipLetterView": 1,
+        "KitTooltipLocalizedTextContent": 1,
+        "GameWindowDiscountButtons": 1,
+        "ButtonWithBadge": 1,
+        "BadgeWithText": 4,
+        "HintButtonWithBadge": 1,
+        "DiscountButton": 2,
+        "ConfettiAnimation": 1,
+        "SkeletonGraphic": 2,
+        "SpineAnimator": 2,
+        "GameplayScrollElement": 2,
+        "PresetChanger": 2,
+        "HintAnimation": 1
+      },
+      "menu": {
+        "nodes": 240,
+        "active_nodes": 227,
+        "Canvas": 1,
+        "GraphicRaycaster": 1,
+        "CanvasGroup": 52,
+        "MenuWindow": 1,
+        "AspectRatioFitter": 9,
+        "CanvasRenderer": 129,
+        "Image": 81,
+        "Image:with_sprite": 80,
+        "Image:no_sprite": 1,
+        "Gradient": 1,
+        "SafeAreaResizer": 1,
+        "BannerAreaResizer": 1,
+        "MainTopPanel": 1,
+        "HorizontalLayoutGroup": 16,
+        "LayoutElement": 95,
+        "Button": 10,
+        "ButtonClickAudioTrigger": 10,
+        "ButtonPressAnimation": 8,
+        "NonDrawingGraphic": 13,
+        "ClassBadge": 1,
+        "PlaceLeaderboardPanel": 1,
+        "TextMeshProUGUI": 30,
+        "ContentSizeFitter": 10,
+        "CoinsPanelShopHandler": 1,
+        "VerticalLayoutGroup": 13,
+        "ScrollRect": 1,
+        "BannerContainerView": 1,
+        "ThemeEntryPointView": 1,
+        "RectMask2D": 2,
+        "RawImage": 1,
+        "ThemeProgressBar": 1,
+        "ThemeCheckBox": 1,
+        "FlowerAnimation": 1,
+        "DailyGoalsView": 1,
+        "LocalizationText": 7,
+        "DailyGoalsContainer": 1,
+        "DailyGoalItem": 3,
+        "DailyGoalQuiz": 1,
+        "DailyGoalsQuizContainer": 1,
+        "TextMeshProUGUIWithAnimation": 2,
+        "MenuDownPanel": 1,
+        "StyledButton": 4,
+        "BadgeWithText": 4,
+        "MenuShopButton": 1,
+        "AnimatedButton": 1
+      },
+      "levels": {
+        "nodes": 49,
+        "active_nodes": 40,
+        "LevelChoicePanel": 1,
+        "LayoutElement": 1,
+        "CanvasRenderer": 31,
+        "Image": 29,
+        "Image:with_sprite": 29,
+        "TextMeshProUGUI": 2,
+        "LocalizationText": 1,
+        "AspectRatioFitter": 1,
+        "GridLayoutGroup": 1,
+        "DailyLevelElement": 4,
+        "Button": 4,
+        "CanvasGroup": 8
+      }
+    },
+    "totals": {
+      "nodes": 509,
+      "imageComponents": 211,
+      "imageWithSprite": 206,
+      "solidColorImageWithoutSprite": 5,
+      "textMeshPro": 52,
+      "textMeshProWithAnimation": 2,
+      "rawImage": 1,
+      "skeletonGraphic": 2,
+      "gradients": 2,
+      "nonDrawingGraphics": 22
+    },
+    "spine": {
+      "skeletalFiles": 13,
+      "atlasFiles": 10,
+      "note": "Runtime skeletal animation data, not pre-rendered PNG frames and not game puzzle JSON."
+    }
+  },
+  "allUnityBundleObjects": {
+    "objects": 25187,
+    "gameObjects": 5187,
+    "rectTransforms": 3166,
+    "sprites": 274,
+    "texture2D": 79,
+    "textAssets": 29,
+    "audioClips": 17
+  }
+}

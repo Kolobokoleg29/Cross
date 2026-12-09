@@ -41,7 +41,7 @@ describe('QuoteContentValidator: tutorial content', () => {
         expect(result.ok, JSON.stringify(result.errors, null, 2)).toBe(true);
         expect(result.errors).toEqual([]);
         expect(result.stats).toMatchObject({
-            puzzles: 33, answers: 208, symbols: 581,
+            puzzles: 33, answers: 208, symbols: 580,
             byMode: { definition: 13, synonym: 7, antonym: 7, compose: 6 },
             byTopic: { tutorial: 1, nature: 8, history: 8, science: 8, culture: 8 },
         });
@@ -153,7 +153,7 @@ describe('content loader and asset contract', () => {
         expect(getContentStats(contentData)).toEqual({
             puzzles: 33,
             answers: 208,
-            symbols: 581,
+            symbols: 580,
             byMode: { definition: 13, synonym: 7, antonym: 7, compose: 6 },
             byTopic: { tutorial: 1, nature: 8, history: 8, science: 8, culture: 8 },
         });

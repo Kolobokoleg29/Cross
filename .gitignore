@@ -62,3 +62,6 @@ google_drive/*.part*
 !reference/video/contact-sheet-5s.jpg
 !reference/video/contact-sheet-10s.jpg
 !reference/video/contact-sheet-full.jpg
+# Local playtest exports (aggregate only reports; raw events may contain session metadata)
+playtest-events-*.json
+docs/review/pilot-20/playtest-report.synthetic.json

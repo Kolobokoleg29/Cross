@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 const checks = [
     ['unit and integration tests', ['test']],
     ['production level validation', ['run', 'validate:levels']],
+    ['pilot rights/editorial audit', ['run', 'audit:pilot']],
     ['all platform production builds', ['run', 'build:all']],
     ['production fixture/legacy/secret/budget scan', ['run', 'scan:production']],
 ];

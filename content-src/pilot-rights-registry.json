@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "packId": "pilot-20",
+  "updatedAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "project-original",
+      "kind": "project-authored",
+      "rightsBasis": "Original project text; no external quotation, copied crossword grid, OCR, or third-party database extract.",
+      "commercialUse": "allowed-by-project-authorship",
+      "externalTextCopied": false,
+      "attribution": null,
+      "url": null,
+      "licenseEvidence": null,
+      "notes": "General-knowledge question/answer formulations written for this pack. Human legal review is still required before adding any external source."
+    }
+  ],
+  "defaults": {
+    "sourceId": "project-original",
+    "quoteSourceId": "project-original",
+    "questionSourceId": "project-original",
+    "factSourceId": "project-original",
+    "humanApproval": "pending"
+  },
+  "puzzles": {
+    "nature-definition-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "difficulty-playtest"
+      ]
+    },
+    "history-definition-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "science-definition-03": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "scientific-wording",
+        "long-answer-mobile"
+      ]
+    },
+    "culture-definition-01": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "long-answer-mobile"
+      ]
+    },
+    "nature-synonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "history-synonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "science-synonym-01": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "long-answer-mobile"
+      ]
+    },
+    "culture-synonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "long-answer-mobile"
+      ]
+    },
+    "nature-antonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "history-antonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "science-antonym-01": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "antonym-precision"
+      ]
+    },
+    "culture-antonym-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "antonym-precision"
+      ]
+    },
+    "nature-definition-03": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "history-definition-03": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "science-definition-04": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "scientific-wording"
+      ]
+    },
+    "culture-definition-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": []
+    },
+    "nature-compose-01": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "scientific-wording",
+        "compose-playtest"
+      ]
+    },
+    "history-compose-01": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "compose-playtest"
+      ]
+    },
+    "science-compose-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "scientific-wording",
+        "compose-playtest"
+      ]
+    },
+    "culture-compose-02": {
+      "sourceId": "project-original",
+      "quoteSourceId": "project-original",
+      "questionSourceId": "project-original",
+      "factSourceId": "project-original",
+      "editorialStatus": "agent-reviewed",
+      "reviewedAt": "2026-12-09",
+      "reviewer": "Arena agent",
+      "humanApproval": "pending",
+      "flags": [
+        "compose-playtest"
+      ]
+    }
+  },
+  "policy": {
+    "externalTextPolicy": "External text is blocked until source URL, license/permission evidence, attribution, commercial basis, and per-puzzle human approval are recorded.",
+    "registryDocumentation": "docs/review/pilot-20/rights-registry.md",
+    "runtimeExposure": false
+  }
+}

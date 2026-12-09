@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T14:41:30.826Z",
+  "generatedAt": "2026-12-09T15:16:17.172Z",
   "result": "PASS",
   "source": "real Vite browser; production static content; no runtime content generation",
   "phases": [
@@ -272,7 +272,7 @@
       "screenshot": "level-start-23-science-antonym-01.png",
       "title": "Точность исследования",
       "badge": "НАУКА",
-      "quoteCells": 41,
+      "quoteCells": 30,
       "answerCells": 5,
       "inputEnabled": true,
       "modeTutorial": false,
@@ -472,7 +472,7 @@
       "screenshot": "level-start-31-science-compose-02.png",
       "title": "Молекулы и кристаллы",
       "badge": "НАУКА",
-      "quoteCells": 39,
+      "quoteCells": 30,
       "answerCells": 5,
       "inputEnabled": true,
       "modeTutorial": false,
@@ -485,8 +485,8 @@
         610,
         1320
       ],
-      "factTitle": "Порядок в кристалле",
-      "factText": "В кристаллах частицы расположены упорядоченно. Такая структура влияет на форму, прочность и другие свойства материала.",
+      "factTitle": "Молекулы и кристаллы",
+      "factText": "Молекулы состоят из атомов и имеют пространственное строение. В кристаллах частицы расположены упорядоченно, образуя кристаллическую решетку.",
       "reward": 10,
       "nextPuzzleId": "culture-compose-02",
       "factScreenshot": "level-fact-31-science-compose-02.png"
@@ -651,7 +651,7 @@
       "screenshot": "compact-360x640-31-science-compose-02.png",
       "title": "Молекулы и кристаллы",
       "badge": "НАУКА",
-      "quoteCells": 25,
+      "quoteCells": 21,
       "answerCells": 5,
       "inputEnabled": true,
       "modeTutorial": false,

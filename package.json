@@ -31,7 +31,9 @@
     "build:all": "npm run build:yandex && npm run build:vk && npm run build:ok && npm run build:web",
     "preview": "vite preview",
     "art:export": "node scripts/export-owned-art.mjs",
-    "art:runtime-evidence": "node scripts/owned-art-runtime-evidence.mjs"
+    "art:runtime-evidence": "node scripts/owned-art-runtime-evidence.mjs",
+    "audit:pilot": "node scripts/pilot-quality-audit.mjs",
+    "playtest:analyze": "node scripts/analyze-pilot-playtest.mjs"
   },
   "dependencies": {
     "@vkontakte/vk-bridge": "^3.1.0",

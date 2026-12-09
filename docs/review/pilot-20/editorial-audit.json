@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T15:14:54.627Z",
+  "packId": "pilot-20",
+  "result": "PASS",
+  "rightsRegistry": "content-src/pilot-rights-registry.json",
+  "stats": {
+    "puzzles": 20,
+    "answers": 121,
+    "uniqueAnswers": 121,
+    "uniqueQuotes": 20,
+    "reviewFlags": {
+      "difficulty-playtest": 1,
+      "scientific-wording": 4,
+      "long-answer-mobile": 4,
+      "antonym-precision": 2,
+      "compose-playtest": 4
+    },
+    "humanApproval": {
+      "pending": 20,
+      "approved": 0
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.nature-definition-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.history-definition-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.science-definition-03",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.culture-definition-01",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.nature-synonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.history-synonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.science-synonym-01",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.culture-synonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.nature-antonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.history-antonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.science-antonym-01",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.culture-antonym-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.nature-definition-03",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.history-definition-03",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.science-definition-04",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.culture-definition-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.nature-compose-01",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.history-compose-01",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.science-compose-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "HUMAN_REVIEW_PENDING",
+      "path": "puzzles.culture-compose-02",
+      "message": "Human editorial approval is pending."
+    },
+    {
+      "code": "LONG_ANSWER_MOBILE",
+      "path": "puzzles.science-definition-03.answers[4]",
+      "message": "11 letters need compact-screen review."
+    },
+    {
+      "code": "LONG_ANSWER_MOBILE",
+      "path": "puzzles.culture-definition-01.answers[1]",
+      "message": "13 letters need compact-screen review."
+    },
+    {
+      "code": "LONG_ANSWER_MOBILE",
+      "path": "puzzles.culture-synonym-02.answers[0]",
+      "message": "11 letters need compact-screen review."
+    }
+  ],
+  "progression": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "puzzles": 20,
+      "locks": 24,
+      "maxSolvePasses": 2,
+      "allStartable": true,
+      "allComplete": true
+    },
+    "puzzles": [
+      {
+        "id": "nature-definition-02",
+        "order": 13,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 35,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "history-definition-02",
+        "order": 14,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 44,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "science-definition-03",
+        "order": 15,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 41,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "culture-definition-01",
+        "order": 16,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 51,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "nature-synonym-02",
+        "order": 17,
+        "mode": "synonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "question": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "question"
+          }
+        ],
+        "initialEditableCells": 42,
+        "fullyEditableAnswers": 6,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "history-synonym-02",
+        "order": 18,
+        "mode": "synonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "question": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "question"
+          }
+        ],
+        "initialEditableCells": 36,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "science-synonym-01",
+        "order": 19,
+        "mode": "synonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "question": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "question"
+          }
+        ],
+        "initialEditableCells": 46,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "culture-synonym-02",
+        "order": 20,
+        "mode": "synonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "question": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 1,
+            "kind": "question"
+          }
+        ],
+        "initialEditableCells": 40,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "nature-antonym-02",
+        "order": 21,
+        "mode": "antonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 32,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "history-antonym-02",
+        "order": 22,
+        "mode": "antonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 37,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "science-antonym-01",
+        "order": 23,
+        "mode": "antonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 41,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "culture-antonym-02",
+        "order": 24,
+        "mode": "antonym",
+        "lockCount": 1,
+        "lockKinds": {
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 39,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "nature-definition-03",
+        "order": 25,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "double": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "double"
+          }
+        ],
+        "initialEditableCells": 35,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 2,
+        "lockedAfterPass": [
+          0,
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "history-definition-03",
+        "order": 26,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "double": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "double"
+          }
+        ],
+        "initialEditableCells": 42,
+        "fullyEditableAnswers": 6,
+        "solvePasses": 2,
+        "lockedAfterPass": [
+          0,
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "science-definition-04",
+        "order": 27,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "double": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "double"
+          }
+        ],
+        "initialEditableCells": 36,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 2,
+        "lockedAfterPass": [
+          0,
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "culture-definition-02",
+        "order": 28,
+        "mode": "definition",
+        "lockCount": 1,
+        "lockKinds": {
+          "double": 1
+        },
+        "locks": [
+          {
+            "answerId": "a3",
+            "letterIndex": 1,
+            "kind": "double"
+          }
+        ],
+        "initialEditableCells": 42,
+        "fullyEditableAnswers": 5,
+        "solvePasses": 2,
+        "lockedAfterPass": [
+          0,
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "nature-compose-01",
+        "order": 29,
+        "mode": "compose",
+        "lockCount": 2,
+        "lockKinds": {
+          "question": 1,
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 2,
+            "kind": "question"
+          },
+          {
+            "answerId": "a4",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 32,
+        "fullyEditableAnswers": 3,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "history-compose-01",
+        "order": 30,
+        "mode": "compose",
+        "lockCount": 2,
+        "lockKinds": {
+          "question": 1,
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 2,
+            "kind": "question"
+          },
+          {
+            "answerId": "a4",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 41,
+        "fullyEditableAnswers": 4,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "science-compose-02",
+        "order": 31,
+        "mode": "compose",
+        "lockCount": 2,
+        "lockKinds": {
+          "question": 1,
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 2,
+            "kind": "question"
+          },
+          {
+            "answerId": "a4",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 43,
+        "fullyEditableAnswers": 4,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      },
+      {
+        "id": "culture-compose-02",
+        "order": 32,
+        "mode": "compose",
+        "lockCount": 2,
+        "lockKinds": {
+          "question": 1,
+          "single": 1
+        },
+        "locks": [
+          {
+            "answerId": "a2",
+            "letterIndex": 2,
+            "kind": "question"
+          },
+          {
+            "answerId": "a4",
+            "letterIndex": 1,
+            "kind": "single"
+          }
+        ],
+        "initialEditableCells": 36,
+        "fullyEditableAnswers": 4,
+        "solvePasses": 1,
+        "lockedAfterPass": [
+          0
+        ],
+        "completed": true
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "nature-definition-02",
+      "order": 13,
+      "mode": "definition",
+      "topicId": "nature",
+      "answerCount": 6,
+      "quoteCodedCells": 38,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "difficulty-playtest"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "history-definition-02",
+      "order": 14,
+      "mode": "definition",
+      "topicId": "history",
+      "answerCount": 6,
+      "quoteCodedCells": 47,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "science-definition-03",
+      "order": 15,
+      "mode": "definition",
+      "topicId": "science",
+      "answerCount": 6,
+      "quoteCodedCells": 43,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "scientific-wording",
+        "long-answer-mobile"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "culture-definition-01",
+      "order": 16,
+      "mode": "definition",
+      "topicId": "culture",
+      "answerCount": 6,
+      "quoteCodedCells": 53,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "long-answer-mobile"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "nature-synonym-02",
+      "order": 17,
+      "mode": "synonym",
+      "topicId": "nature",
+      "answerCount": 7,
+      "quoteCodedCells": 43,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "history-synonym-02",
+      "order": 18,
+      "mode": "synonym",
+      "topicId": "history",
+      "answerCount": 6,
+      "quoteCodedCells": 37,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "science-synonym-01",
+      "order": 19,
+      "mode": "synonym",
+      "topicId": "science",
+      "answerCount": 6,
+      "quoteCodedCells": 48,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "long-answer-mobile"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "culture-synonym-02",
+      "order": 20,
+      "mode": "synonym",
+      "topicId": "culture",
+      "answerCount": 6,
+      "quoteCodedCells": 43,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "long-answer-mobile"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "nature-antonym-02",
+      "order": 21,
+      "mode": "antonym",
+      "topicId": "nature",
+      "answerCount": 6,
+      "quoteCodedCells": 36,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "history-antonym-02",
+      "order": 22,
+      "mode": "antonym",
+      "topicId": "history",
+      "answerCount": 6,
+      "quoteCodedCells": 41,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "science-antonym-01",
+      "order": 23,
+      "mode": "antonym",
+      "topicId": "science",
+      "answerCount": 6,
+      "quoteCodedCells": 42,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "antonym-precision"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "culture-antonym-02",
+      "order": 24,
+      "mode": "antonym",
+      "topicId": "culture",
+      "answerCount": 6,
+      "quoteCodedCells": 43,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "antonym-precision"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "nature-definition-03",
+      "order": 25,
+      "mode": "definition",
+      "topicId": "nature",
+      "answerCount": 6,
+      "quoteCodedCells": 37,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "history-definition-03",
+      "order": 26,
+      "mode": "definition",
+      "topicId": "history",
+      "answerCount": 7,
+      "quoteCodedCells": 44,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "science-definition-04",
+      "order": 27,
+      "mode": "definition",
+      "topicId": "science",
+      "answerCount": 6,
+      "quoteCodedCells": 38,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "scientific-wording"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "culture-definition-02",
+      "order": 28,
+      "mode": "definition",
+      "topicId": "culture",
+      "answerCount": 6,
+      "quoteCodedCells": 44,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [],
+      "clueLint": "pass",
+      "composeGroups": "n/a"
+    },
+    {
+      "id": "nature-compose-01",
+      "order": 29,
+      "mode": "compose",
+      "topicId": "nature",
+      "answerCount": 5,
+      "quoteCodedCells": 34,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "scientific-wording",
+        "compose-playtest"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "pass"
+    },
+    {
+      "id": "history-compose-01",
+      "order": 30,
+      "mode": "compose",
+      "topicId": "history",
+      "answerCount": 6,
+      "quoteCodedCells": 44,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "compose-playtest"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "pass"
+    },
+    {
+      "id": "science-compose-02",
+      "order": 31,
+      "mode": "compose",
+      "topicId": "science",
+      "answerCount": 6,
+      "quoteCodedCells": 46,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "scientific-wording",
+        "compose-playtest"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "pass"
+    },
+    {
+      "id": "culture-compose-02",
+      "order": 32,
+      "mode": "compose",
+      "topicId": "culture",
+      "answerCount": 6,
+      "quoteCodedCells": 39,
+      "rights": "pending",
+      "editorialStatus": "agent-reviewed",
+      "flags": [
+        "compose-playtest"
+      ],
+      "clueLint": "pass",
+      "composeGroups": "pass"
+    }
+  ]
+}

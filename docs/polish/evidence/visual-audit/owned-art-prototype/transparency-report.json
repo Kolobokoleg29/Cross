@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "method": "SVG rasterized in Chromium canvas; no background fill",
+  "assets": [
+    {
+      "source": "art-src/icons/back.svg",
+      "output": "art-export/icons/back-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 13316,
+      "nonTransparentPixels": 3068,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/back.svg",
+      "output": "art-export/icons/back-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 53714,
+      "nonTransparentPixels": 11822,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/check.svg",
+      "output": "art-export/icons/check-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 8370,
+      "nonTransparentPixels": 8014,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/check.svg",
+      "output": "art-export/icons/check-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 33813,
+      "nonTransparentPixels": 31723,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/coin.svg",
+      "output": "art-export/icons/coin-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 6347,
+      "nonTransparentPixels": 10037,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/coin.svg",
+      "output": "art-export/icons/coin-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 25778,
+      "nonTransparentPixels": 39758,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/fifty-fifty.svg",
+      "output": "art-export/icons/fifty-fifty-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 7335,
+      "nonTransparentPixels": 9049,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/fifty-fifty.svg",
+      "output": "art-export/icons/fifty-fifty-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 29654,
+      "nonTransparentPixels": 35882,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/hint.svg",
+      "output": "art-export/icons/hint-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 10178,
+      "nonTransparentPixels": 6206,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/hint.svg",
+      "output": "art-export/icons/hint-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 41025,
+      "nonTransparentPixels": 24511,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/lock.svg",
+      "output": "art-export/icons/lock-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 9515,
+      "nonTransparentPixels": 6869,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/lock.svg",
+      "output": "art-export/icons/lock-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 38294,
+      "nonTransparentPixels": 27242,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/play.svg",
+      "output": "art-export/icons/play-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 11132,
+      "nonTransparentPixels": 5252,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/play.svg",
+      "output": "art-export/icons/play-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 44769,
+      "nonTransparentPixels": 20767,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/review.svg",
+      "output": "art-export/icons/review-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 10948,
+      "nonTransparentPixels": 5436,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/review.svg",
+      "output": "art-export/icons/review-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 44010,
+      "nonTransparentPixels": 21526,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/settings.svg",
+      "output": "art-export/icons/settings-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 11524,
+      "nonTransparentPixels": 4860,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/settings.svg",
+      "output": "art-export/icons/settings-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 46381,
+      "nonTransparentPixels": 19155,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/shop.svg",
+      "output": "art-export/icons/shop-128.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 9921,
+      "nonTransparentPixels": 6463,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/icons/shop.svg",
+      "output": "art-export/icons/shop-256.png",
+      "width": 256,
+      "height": 256,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 39927,
+      "nonTransparentPixels": 25609,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/illustrations/daily-card.svg",
+      "output": "art-export/illustrations/daily-card-320.png",
+      "width": 320,
+      "height": 240,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 35667,
+      "nonTransparentPixels": 41133,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "source": "art-src/illustrations/trophy.svg",
+      "output": "art-export/illustrations/trophy-320.png",
+      "width": 320,
+      "height": 240,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 51165,
+      "nonTransparentPixels": 25635,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    }
+  ],
+  "contactSheet": "docs/polish/evidence/visual-audit/owned-art-prototype/contact-sheet.png"
+}

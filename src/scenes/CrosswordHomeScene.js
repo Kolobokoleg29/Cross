@@ -11,6 +11,7 @@ import { getCrosswordAudio } from '../game/crosswordAudio.js';
 import { DailyLevelService } from '../game/DailyLevelService.js';
 import { ShopService } from '../game/ShopService.js';
 import { PRODUCT_NAME } from '../game/crosswordBrand.js';
+import { installCrosswordSessionLifecycle, startCrosswordSession } from '../analytics/index.js';
 
 const notifyReadyOnce = createReadyNotifier(() => platform.notifyReady());
 
@@ -67,6 +68,10 @@ export class CrosswordHomeScene extends Phaser.Scene {
             setShellDiagnostic({ notifyReadyCount: 1 });
             if (import.meta.env.DEV) console.info('[Keyword] platform.notifyReady() #1 after Home is ready.');
         }
+        // BP-05B: session_start после готовности Home; terminal listeners живут
+        // на page/window, а не на scene, чтобы переходы Home↔Game их не снимали.
+        startCrosswordSession({ tracker: platform, entry: 'home' });
+        installCrosswordSessionLifecycle({ tracker: platform });
     }
 
     get sceneHeight() { return this.scale?.gameSize?.height ?? 1356; }

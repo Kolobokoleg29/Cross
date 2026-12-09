@@ -79,6 +79,10 @@ export class AnalyticsManager {
         return this._tracker.setTransport(transport);
     }
 
+    static getAnalyticsTransport() {
+        return this._tracker.transport;
+    }
+
     static getAnalyticsEvents() {
         return this._tracker.getEvents();
     }

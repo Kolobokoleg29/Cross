@@ -4,6 +4,7 @@
 import { AnalyticsManager } from '../../managers/AnalyticsManager.js';
 import { PLATFORM_CAPABILITIES } from '../config.js';
 import { PLATFORM } from '../config.js';
+import { analyticsTransportStatus, isAnalyticsTransport } from '../../analytics/platform-transports.js';
 
 export class BasePlatformAdapter {
     constructor() {
@@ -14,6 +15,9 @@ export class BasePlatformAdapter {
         this._adInProgress = false;
         this._readyNotified = false;
         this._repos = {};
+        // BP-05B: в production всегда null. VK/OK mock инжектируется только в
+        // тестах/evidence; это не live transport и не подтверждение доставки.
+        this.analyticsTransport = null;
     }
 
     get platform() {
@@ -159,13 +163,39 @@ export class BasePlatformAdapter {
 
     /**
      * Platform boundary для безопасного catalog tracker. Live VK/OK transport
-     * здесь намеренно не реализуется (BP-05B/BLOCKED).
+     * намеренно не реализуется: официальный API не подтверждён, production
+     * остаётся BLOCKED. setAnalyticsTransport() предназначен только для mocks.
      */
+    setAnalyticsTransport(transport) {
+        const previous = this.analyticsTransport;
+        this.analyticsTransport = transport === null || isAnalyticsTransport(transport) ? transport : null;
+        return previous;
+    }
+
+    getAnalyticsTransport() {
+        return this.analyticsTransport;
+    }
+
+    getAnalyticsTransportStatus() {
+        return analyticsTransportStatus(this.platform, this.analyticsTransport);
+    }
+
     trackEvent(eventName, params = {}, options = {}) {
-        return AnalyticsManager.trackEvent(eventName, params, options);
+        if (!isAnalyticsTransport(this.analyticsTransport)) {
+            return AnalyticsManager.trackEvent(eventName, params, options);
+        }
+        const previous = AnalyticsManager.setAnalyticsTransport(this.analyticsTransport);
+        try {
+            return AnalyticsManager.trackEvent(eventName, params, options);
+        } finally {
+            AnalyticsManager.setAnalyticsTransport(previous);
+        }
     }
 
     trackEventOnce(eventName, params = {}, idempotencyKey, options = {}) {
-        return AnalyticsManager.trackEventOnce(eventName, params, idempotencyKey, options);
+        return this.trackEvent(eventName, params, {
+            ...(options && typeof options === 'object' ? options : {}),
+            idempotencyKey,
+        });
     }
 }

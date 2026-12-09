@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "generatedAt": "2026-12-09T10:39:41.688Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 1
+  },
+  "checks": {
+    "homeReady": true,
+    "puzzleStarted": true,
+    "helpTracked": true,
+    "completionTracked": true,
+    "sessionEnded": true,
+    "oneStartPerAttempt": true,
+    "oneCompletePerAttempt": true,
+    "noAbandonAfterComplete": true,
+    "oneSessionStart": true,
+    "oneSessionEnd": true,
+    "privacy": true,
+    "noExternalRequests": true,
+    "noBrowserErrors": true
+  },
+  "counts": {
+    "session_start": 1,
+    "puzzle_start": 1,
+    "hint_use": 1,
+    "puzzle_complete": 1,
+    "session_end": 1
+  },
+  "events": [
+    {
+      "schema_version": 1,
+      "event_id": "evt_e0a49a38-f102-49e5-9b5f-6769da1dcfca",
+      "name": "session_start",
+      "occurred_at": "2026-12-09T10:39:38.591Z",
+      "params": {
+        "entry": "home",
+        "platform": "web",
+        "app_version": "1.0.0"
+      }
+    },
+    {
+      "schema_version": 1,
+      "event_id": "evt_b9c9137e-660b-4878-867d-db0e24de28ad",
+      "name": "puzzle_start",
+      "occurred_at": "2026-12-09T10:39:39.264Z",
+      "params": {
+        "puzzle_id": "tutorial_ru",
+        "topic_id": "tutorial",
+        "mode": "definition",
+        "daily": false,
+        "resumed": false
+      }
+    },
+    {
+      "schema_version": 1,
+      "event_id": "evt_308abbd5-c8e2-49a5-8597-62d7477edee2",
+      "name": "hint_use",
+      "occurred_at": "2026-12-09T10:39:39.424Z",
+      "params": {
+        "puzzle_id": "tutorial_ru",
+        "mode": "definition",
+        "remaining_bucket": "1_2"
+      }
+    },
+    {
+      "schema_version": 1,
+      "event_id": "evt_8c9ad84c-25f3-4d7f-a5b9-a821c67c853d",
+      "name": "puzzle_complete",
+      "occurred_at": "2026-12-09T10:39:39.490Z",
+      "params": {
+        "puzzle_id": "tutorial_ru",
+        "mode": "definition",
+        "daily": false,
+        "duration_sec": 0,
+        "mistakes": 0,
+        "hints_used": 1,
+        "reviews_used": 0,
+        "reward": 0
+      }
+    },
+    {
+      "schema_version": 1,
+      "event_id": "evt_759cec1f-5609-405a-8e9a-6be683547b53",
+      "name": "session_end",
+      "occurred_at": "2026-12-09T10:39:41.682Z",
+      "params": {
+        "duration_sec": 3,
+        "levels_completed": 1,
+        "reason": "pagehide"
+      }
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}

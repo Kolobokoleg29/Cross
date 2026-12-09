@@ -5,6 +5,7 @@ import { BasePlatformAdapter } from './BasePlatformAdapter.js';
 import { devLog } from '../../utils/logger.js';
 import { isLocalhost } from '../config.js';
 import { PRODUCT_SHARE_TITLE, productShareText } from '../../game/crosswordBrand.js';
+import { analyticsTransportStatus, dispatchWebAnalyticsEvent } from '../../analytics/platform-transports.js';
 
 export class WebAdapter extends BasePlatformAdapter {
     constructor() {
@@ -78,6 +79,18 @@ export class WebAdapter extends BasePlatformAdapter {
 
     async checkNonConsumable() {
         return false;
+    }
+
+    getAnalyticsTransportStatus() {
+        return analyticsTransportStatus('web', null, { web: true });
+    }
+
+    trackEvent(eventName, params = {}, options = {}) {
+        const result = super.trackEvent(eventName, params, options);
+        // In-memory buffer остаётся каноническим; CustomEvent лишь даёт
+        // локальному/Web evidence наблюдаемый sanitized envelope.
+        if (result?.accepted && result.event) dispatchWebAnalyticsEvent(result.event);
+        return result;
     }
 
     notifyReady() {

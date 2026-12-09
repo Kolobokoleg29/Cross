@@ -30,3 +30,30 @@ export {
     trackEvent,
     trackEventOnce,
 } from './crossword-analytics.js';
+
+export {
+    analyticsMode,
+    beginCrosswordAttempt,
+    boundedCounter,
+    countBucket,
+    durationSeconds,
+    endCrosswordSession,
+    finishCrosswordAttempt,
+    getCrosswordFunnelState,
+    installCrosswordSessionLifecycle,
+    noteCrosswordLevelCompleted,
+    nextCrosswordAttemptOperation,
+    progressBucket,
+    resetCrosswordFunnelForTests,
+    safeAnalyticsToken,
+    startCrosswordSession,
+    trackControlledError,
+    trackGameRecovered,
+} from './crossword-funnel.js';
+
+export {
+    WEB_ANALYTICS_EVENT_NAME,
+    analyticsTransportStatus,
+    dispatchWebAnalyticsEvent,
+    isAnalyticsTransport,
+} from './platform-transports.js';

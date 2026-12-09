@@ -139,7 +139,9 @@ describe('T-204 safe UI view models', () => {
             .replace("import { EconomyService } from '../game/EconomyService.js';", '')
             .replace("import { HelpService } from '../game/HelpService.js';", '')
             .replace("import { platform as platformManager } from '../platform/PlatformManager.js';", '')
-            .replace("import { AnalyticsManager } from '../managers/AnalyticsManager.js';", '');
+            .replace("import { AnalyticsManager } from '../managers/AnalyticsManager.js';", '')
+            // BP-05B разрешает только публичный analytics boundary, но не SDK/transport.
+            .replace(/import\s*\{[^}]*\}\s*from\s*['"]\.\.\/analytics\/index\.js['"];/gmu, '');
         expect(sceneAllowedPersistenceImports).not.toMatch(/from ['"][^'"]*(?:WordWheel|GameScene|MapScene|VictoryModal|(?:Economy|Progress|Daily|Settings|Purchases|Quests|Cloud|Storage)Repository|platform|analytics)[^'"]*['"]/iu);
         expect(uiSource).not.toMatch(/\b(?:localStorage|sessionStorage|fetch|XMLHttpRequest|oncePerPuzzle)\b/u);
         expect(uiSource).not.toContain('answer.answer');

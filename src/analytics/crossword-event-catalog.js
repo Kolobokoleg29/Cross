@@ -48,10 +48,16 @@ const puzzleIdParam = () => stringParam('Стабильный ID пазла из
 const modeParam = () => enumParam(MODE_VALUES, 'Режим crossword-пазла.');
 
 export const ANALYTICS_PLATFORM_MAPPING = Object.freeze({
-    web: Object.freeze({ transport: 'memory', live: false, status: 'LOCAL_ONLY' }),
-    yandex: Object.freeze({ transport: 'deferred', live: false, status: 'DEFERRED_TO_BP_05B' }),
-    vk: Object.freeze({ transport: 'none', live: false, status: 'BLOCKED' }),
-    ok: Object.freeze({ transport: 'none', live: false, status: 'BLOCKED' }),
+    web: Object.freeze({
+        transport: 'memory', live: false, status: 'LOCAL_ONLY', customEvent: 'keyword:analytics',
+    }),
+    yandex: Object.freeze({ transport: 'deferred', live: false, status: 'DEFERRED' }),
+    vk: Object.freeze({
+        transport: 'none', live: false, status: 'BLOCKED', mockTransport: 'injectable',
+    }),
+    ok: Object.freeze({
+        transport: 'none', live: false, status: 'BLOCKED', mockTransport: 'injectable',
+    }),
 });
 
 export const CROSSWORD_EVENT_CATALOG = Object.freeze({

@@ -5,6 +5,12 @@ import { getCrosswordAssetPath } from '../data/crossword-assets.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { addText } from './crosswordShellHelpers.js';
 import { PRODUCT_NAME } from '../game/crosswordBrand.js';
+import { platform } from '../platform/index.js';
+import {
+    safeAnalyticsToken,
+    trackControlledError,
+    trackGameRecovered,
+} from '../analytics/index.js';
 
 const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo']);
 const AUDIO_ASSETS = Object.freeze(['tile_select', 'word_success', 'error', 'victory', 'coin']);
@@ -36,9 +42,22 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         };
         drawProgress(0);
         this.load.on('progress', drawProgress);
+        this.failedAssetFingerprints = new Set();
+        this.recoveredAssetFingerprints = new Set();
         this.load.on('loaderror', (file) => {
+            const fingerprint = safeAnalyticsToken(file?.key, 'unknown', 32);
+            this.failedAssetFingerprints.add(fingerprint);
             console.warn(`[Keyword] Optional asset unavailable (${file.key}); using vector fallback.`);
             setShellDiagnostic({ optionalAssetFallback: file.key });
+            trackControlledError({
+                tracker: platform,
+                attemptKey: 'preload',
+                code: 'asset_missing',
+                area: 'assets',
+                recoverable: true,
+                platform: platform.platform,
+                fingerprint,
+            });
         });
 
         const assetBase = import.meta.env.BASE_URL || '/';
@@ -55,6 +74,23 @@ export class CrosswordPreloadScene extends Phaser.Scene {
             if (!this.transitionStarted) {
                 console.warn('[Keyword] Asset preload timed out; continuing with vector fallbacks.');
                 setShellDiagnostic({ preloadFallback: true });
+                trackControlledError({
+                    tracker: platform,
+                    attemptKey: 'preload',
+                    code: 'asset_preload_timeout',
+                    area: 'assets',
+                    recoverable: true,
+                    platform: platform.platform,
+                    fingerprint: 'preload-timeout',
+                });
+                trackGameRecovered({
+                    tracker: platform,
+                    attemptKey: 'preload',
+                    code: 'asset_preload_timeout',
+                    area: 'assets',
+                    action: 'fallback',
+                    fingerprint: 'preload-timeout',
+                });
                 // Starting Home shuts down this optional loader with the scene; no API call is needed.
                 this.openHome();
             }
@@ -71,6 +107,18 @@ export class CrosswordPreloadScene extends Phaser.Scene {
         if (this.transitionStarted) return;
         this.transitionStarted = true;
         this.fallbackTimer?.remove(false);
+        for (const fingerprint of this.failedAssetFingerprints ?? []) {
+            if (this.recoveredAssetFingerprints?.has(fingerprint)) continue;
+            this.recoveredAssetFingerprints?.add(fingerprint);
+            trackGameRecovered({
+                tracker: platform,
+                attemptKey: 'preload',
+                code: 'asset_missing',
+                area: 'assets',
+                action: 'fallback',
+                fingerprint,
+            });
+        }
         setShellDiagnostic({ scene: 'CrosswordHomeScene', preload: 'complete' });
         this.scene.start('CrosswordHomeScene');
     }

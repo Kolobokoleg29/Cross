@@ -5,6 +5,7 @@ import { initializePlatformWithFallback, PLATFORM_INIT_TIMEOUT_MS, setShellDiagn
 import { platform } from '../platform/index.js';
 import { addText } from './crosswordShellHelpers.js';
 import { PRODUCT_NAME } from '../game/crosswordBrand.js';
+import { trackControlledError, trackGameRecovered } from '../analytics/index.js';
 
 export class CrosswordBootScene extends Phaser.Scene {
     constructor() {
@@ -37,8 +38,27 @@ export class CrosswordBootScene extends Phaser.Scene {
             setShellDiagnostic({ platformInit: 'ready', bootActive: this.sys.isActive() });
         } else {
             const reason = result.timedOut ? 'timeout' : 'unavailable';
+            const code = result.timedOut ? 'platform_init_timeout' : 'platform_init_unavailable';
             setShellDiagnostic({ platformInit: reason });
             console.warn(`[Keyword] Platform SDK ${reason}; continuing in offline mode.`);
+            trackControlledError({
+                tracker: platform,
+                attemptKey: 'boot',
+                code,
+                area: 'platform',
+                recoverable: true,
+                platform: platform.platform,
+                fingerprint: 'platform-init',
+            });
+            // Offline shell — реальное controlled recovery, а не live success.
+            trackGameRecovered({
+                tracker: platform,
+                attemptKey: 'boot',
+                code,
+                area: 'platform',
+                action: 'continue',
+                fingerprint: 'platform-init',
+            });
         }
         if (this.transitionStarted || !this.sys.isActive()) return;
         this.transitionStarted = true;

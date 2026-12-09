@@ -178,6 +178,20 @@ export class PlatformManager {
     clearAnalyticsEvents() {
         AnalyticsManager.clearAnalyticsEvents();
     }
+
+    setAnalyticsTransport(transport) {
+        if (typeof this.adapter?.setAnalyticsTransport === 'function') {
+            return this.adapter.setAnalyticsTransport(transport);
+        }
+        return AnalyticsManager.setAnalyticsTransport(transport);
+    }
+
+    getAnalyticsTransportStatus() {
+        if (typeof this.adapter?.getAnalyticsTransportStatus === 'function') {
+            return this.adapter.getAnalyticsTransportStatus();
+        }
+        return AnalyticsManager.getAnalyticsPlatformStatus();
+    }
 }
 
 export const platform = new PlatformManager();

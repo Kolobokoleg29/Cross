@@ -1,6 +1,6 @@
 # R8. Bounded polish backlog
 
-Дата: 08.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/05A/06 IMPLEMENTED; BP-04B, BP-05B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
+Дата: 09.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/05A/05B/06 IMPLEMENTED; BP-04B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
 
 ## 1. Рамка и оценка
 
@@ -377,3 +377,18 @@ docs/polish/evidence/
 - `npm run verify`: **PASS** — 20 test files / 199 tests, 13 production + 10 dev = 23 valid puzzles, Web/VK/OK/Yandex builds и production scan PASS. Лог: `evidence/bp05a/verify.log`.
 - Focused analytics: 26 tests PASS; evidence script PASS; browser Web smoke PASS без page/console errors (`evidence/bp05a/browser-smoke.json`).
 - BP-05B funnel instrumentation и live/mock VK/OK/Yandex transport остаются следующими отдельными задачами; mock success не заявляется как live analytics.
+
+## 8. BP-05B implementation batch — Crossword funnel instrumentation
+
+Авторизация владельца: «Давай заниматься потихоньку этим» после закрытия BP-05A. В scope входил только BP-05B; live VK/OK transport, BP-04B/07/08 и deferred items не расширялись.
+
+- Runtime baseline: `9b3d80a` на `arena/ff832f70-cross`.
+- Инструментированы Boot/Preload/Home/Game lifecycle: `session_start/session_end`, `puzzle_start/complete/abandon`, `hint_use/review_use/fifty_fifty_use`, `game_error/game_recovered`. Fact использует уже подтверждённый completion; отдельное недокументированное событие не добавлено.
+- `puzzle_start` отправляется после restore и содержит `resumed`; restore того же active attempt не создаёт второй start. `puzzle_complete` — только после успешной `completePuzzle/completeDaily`; double tap/replay/retry защищены attempt/operation keys и scene terminal guards. `puzzle_abandon` не отправляется после completion.
+- Help events используют catalog names и coarse buckets; активные `cross_hint_use`/`cross_review_use`/`cross_fifty_fifty_use` удалены.
+- Controlled recovery: platform init failure → offline continue; missing/timeout assets → vector/preload fallback; invalid save → restore/discard; runtime content failure → fallback Home. Raw error messages/save/answers/clues/quotes не передаются.
+- Web/local: memory buffer + `keyword:analytics` CustomEvent. VK/OK: injectable mock transport за adapter boundary, `live: false`, `status: BLOCKED`; официальный API не выдумывается.
+- Evidence: `evidence/analytics-events.json` содержит 11 Web/local, 11 VK mock и 11 OK mock событий, duplicate/retry, network abort, offline boot и negative sanitizer checks; все 10 catalog names exercised; человекочитаемый контракт обновлён в `evidence/analytics-events.md`.
+- Focused analytics/scene/platform tests: **74/74 PASS**. `npm run verify`: **PASS** — 23 test files / 219 tests, 13 production + 10 dev = 23 valid puzzles, Web/VK/OK/Yandex builds и production scan PASS. Лог: `evidence/bp05b/verify.log`.
+- Web browser smoke Home → Game → hint → Fact → session_end: **PASS**, 13/13 checks, один start/complete/session_end, no abandon after complete, no browser errors/external requests (`evidence/bp05b/browser-smoke.json`).
+- Полный отчёт: `evidence/bp05b/implementation-report.md`. Следующий независимый кандидат: **BP-07**; финальный **BP-08** только после интеграции всех P0/P1. Worker evidence не заменяет независимый controller review.

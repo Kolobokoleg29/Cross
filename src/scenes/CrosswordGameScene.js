@@ -8,7 +8,20 @@ import { CrosswordProgressRepository } from '../repositories/CrosswordProgressRe
 import { EconomyService } from '../game/EconomyService.js';
 import { HelpService } from '../game/HelpService.js';
 import { platform as platformManager } from '../platform/PlatformManager.js';
-import { AnalyticsManager } from '../managers/AnalyticsManager.js';
+import {
+    analyticsMode,
+    beginCrosswordAttempt,
+    boundedCounter,
+    countBucket,
+    durationSeconds,
+    finishCrosswordAttempt,
+    noteCrosswordLevelCompleted,
+    nextCrosswordAttemptOperation,
+    progressBucket,
+    safeAnalyticsToken,
+    trackControlledError,
+    trackGameRecovered,
+} from '../analytics/index.js';
 import { cssFontSize, logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
@@ -39,6 +52,12 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.keyboardVisible = true;
         this.uiInputCount = 0;
         this.modeTutorialCard = null;
+        this.analyticsAttemptKey = null;
+        this.analyticsAttemptScope = null;
+        this.analyticsAttemptTerminal = false;
+        this.analyticsCompleted = false;
+        this.analyticsResumed = false;
+        this.pendingRestoreRecovery = null;
         configureCrosswordCamera(this);
         drawShellBackground(this);
         this.drawTopBar();
@@ -75,6 +94,17 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (loaded && typeof loaded.then === 'function') {
             loaded.then((result) => {
                 if (!this.transitionStarted) this.initializePuzzle(result);
+            }).catch(() => {
+                this.trackGameError({
+                    code: 'content_load_failed', area: 'content', recoverable: true, fingerprint: 'runtime-load',
+                });
+                if (!this.transitionStarted) {
+                    this.trackGameRecovered({
+                        code: 'content_load_failed', area: 'content', action: 'fallback', fingerprint: 'runtime-load',
+                    });
+                    this.transitionStarted = true;
+                    startCrosswordScene(this, 'CrosswordHomeScene');
+                }
             });
             return;
         }
@@ -102,6 +132,13 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.attemptDirty = false;
         this.completionRecorded = false;
         this.restoreAttemptIfAvailable();
+        this.trackPuzzleStart();
+        if (this.pendingRestoreRecovery) {
+            const recovery = this.pendingRestoreRecovery;
+            this.pendingRestoreRecovery = null;
+            this.trackGameError(recovery);
+            this.trackGameRecovered({ ...recovery, action: 'restore' });
+        }
         this.helpService = new HelpService({
             model: this.model,
             repository: this.progressRepository,
@@ -151,6 +188,7 @@ export class CrosswordGameScene extends Phaser.Scene {
 
     restoreAttemptIfAvailable() {
         const puzzleId = this.#puzzleDefinition.id;
+        this.analyticsResumed = false;
         const profile = this.progressRepository.getProfile();
         if (!this.isDailyRun && profile.completed[puzzleId]?.rewardClaimed) {
             this.progressRepository.clearAttempt(puzzleId);
@@ -168,14 +206,26 @@ export class CrosswordGameScene extends Phaser.Scene {
             else this.progressRepository.clearAttempt(puzzleId);
             this.model = new QuotePuzzleModel(this.#puzzleDefinition);
             this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
+            this.pendingRestoreRecovery = {
+                code: 'saved_attempt_invalid',
+                area: 'storage',
+                recoverable: true,
+                fingerprint: this.isDailyRun ? 'daily-restore' : 'campaign-restore',
+            };
             if (import.meta.env.DEV) console.warn('[CrosswordGameScene] Invalid saved tutorial attempt discarded.');
             return;
         }
         this.completionRecorded = false;
+        this.analyticsResumed = true;
     }
 
     attachPersistenceLifecycle() {
-        this.pageHideHandler = () => { this.pauseAttemptClock(); this.attemptDirty = !this.model?.getState().levelComplete; this.flushAttemptSave(); };
+        this.pageHideHandler = () => {
+            this.trackPuzzleAbandon();
+            this.pauseAttemptClock();
+            this.attemptDirty = !this.model?.getState().levelComplete;
+            this.flushAttemptSave();
+        };
         this.visibilityHandler = () => {
             if (globalThis.document?.visibilityState === 'hidden') {
                 this.pauseAttemptClock();
@@ -251,6 +301,10 @@ export class CrosswordGameScene extends Phaser.Scene {
                 operationId: `complete:${this.#puzzleDefinition.id}`,
             });
         if (!completionResult.ok || this.transitionStarted) return;
+        // Gameplay completion уже подтверждён транзакцией; session counter не
+        // зависит от доступности analytics transport.
+        noteCrosswordLevelCompleted();
+        this.trackPuzzleComplete(completionResult, completion);
         if (this.isDailyRun) {
             this.transitionStarted = true;
             this.inputEnabled = false;
@@ -368,7 +422,7 @@ export class CrosswordGameScene extends Phaser.Scene {
             this.renderFromModel();
             return;
         }
-        AnalyticsManager.logEvent(`cross_${action === 'fiftyFifty' ? 'fifty_fifty' : action}_use`, { mode: this.#puzzleDefinition.mode });
+        this.trackHelpAnalytics(action, result);
         if (action === 'review' && result.result.errors?.some(({ code }) => code === 'WRONG_LETTER')) this.audioController?.play('error');
         this.renderFromModel();
         if (action === 'review') this.showReviewModal(result.result);
@@ -602,6 +656,7 @@ export class CrosswordGameScene extends Phaser.Scene {
 
     handleShutdown() {
         this.pauseAttemptClock();
+        this.trackPuzzleAbandon();
         this.flushAttemptSave();
         globalThis.window?.removeEventListener?.('pagehide', this.pageHideHandler);
         globalThis.document?.removeEventListener?.('visibilitychange', this.visibilityHandler);
@@ -623,9 +678,166 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.transitionStarted = true;
         this.inputEnabled = false;
         this.pauseAttemptClock();
+        this.trackPuzzleAbandon();
         this.attemptDirty = !this.model?.getState().levelComplete;
         this.flushAttemptSave();
         startCrosswordScene(this, 'CrosswordHomeScene');
+    }
+
+    analyticsPuzzleId() {
+        return this.isDailyRun ? this.campaignPuzzleId : this.#puzzleDefinition?.id;
+    }
+
+    analyticsTopicId() {
+        return safeAnalyticsToken(this.#puzzleDefinition?.topicId, 'unknown', 64);
+    }
+
+    analyticsModeName() {
+        return analyticsMode(this.#puzzleDefinition?.mode);
+    }
+
+    analyticsScope() {
+        if (this.analyticsAttemptScope) return this.analyticsAttemptScope;
+        return this.isDailyRun
+            ? `daily:${safeAnalyticsToken(this.dailyDateKey, 'unknown', 32)}`
+            : `campaign:${safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 64)}`;
+    }
+
+    trackPuzzleStart() {
+        try {
+            if (this.isDevFixture || !this.#puzzleDefinition) return;
+            const attempt = beginCrosswordAttempt({
+                tracker: platformManager,
+                puzzleId: this.analyticsPuzzleId(),
+                topicId: this.analyticsTopicId(),
+                mode: this.analyticsModeName(),
+                daily: this.isDailyRun === true,
+                dailyDateKey: this.dailyDateKey,
+                resumed: this.analyticsResumed === true,
+                attemptScope: this.analyticsScope(),
+            });
+            this.analyticsAttemptKey = attempt.attemptKey;
+            this.analyticsAttemptScope = attempt.attemptScope;
+            this.analyticsAttemptTerminal = false;
+        } catch {
+            // Analytics must never block initialization.
+        }
+    }
+
+    trackPuzzleComplete(completionResult, completion) {
+        try {
+            if (this.isDevFixture || this.analyticsCompleted || this.analyticsAttemptTerminal) return;
+            if (!this.analyticsAttemptKey) this.trackPuzzleStart();
+            if (!this.analyticsAttemptKey) return;
+            const state = this.model?.getState();
+            finishCrosswordAttempt({
+                tracker: platformManager,
+                attemptKey: this.analyticsAttemptKey,
+                attemptScope: this.analyticsScope(),
+                outcome: 'complete',
+                params: {
+                    puzzle_id: safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 64),
+                    mode: this.analyticsModeName(),
+                    daily: this.isDailyRun === true,
+                    duration_sec: durationSeconds(completion?.timeMs),
+                    mistakes: boundedCounter(state?.mistakes),
+                    hints_used: boundedCounter(state?.hintsUsed),
+                    reviews_used: boundedCounter(state?.reviewsUsed),
+                    reward: boundedCounter(completionResult?.reward, 1000000),
+                },
+            });
+            // Completion transaction уже успешна: даже ошибка sanitizer/transport
+            // не должна превращать последующий выход в puzzle_abandon.
+            this.analyticsCompleted = true;
+            this.analyticsAttemptTerminal = true;
+        } catch {
+            // Analytics must never block completion/reward.
+        }
+    }
+
+    trackPuzzleAbandon() {
+        try {
+            if (this.isDevFixture || this.analyticsCompleted || this.analyticsAttemptTerminal) return;
+            if (!this.analyticsAttemptKey || !this.model) return;
+            const state = this.model.getState();
+            const total = this.#puzzleDefinition?.answers?.length ?? 0;
+            finishCrosswordAttempt({
+                tracker: platformManager,
+                attemptKey: this.analyticsAttemptKey,
+                attemptScope: this.analyticsScope(),
+                outcome: 'abandon',
+                params: {
+                    puzzle_id: safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 64),
+                    mode: this.analyticsModeName(),
+                    daily: this.isDailyRun === true,
+                    progress_bucket: progressBucket(state.completedAnswers?.length ?? 0, total),
+                    duration_sec: durationSeconds(this.getActiveTimeMs()),
+                },
+            });
+            this.analyticsAttemptTerminal = true;
+        } catch {
+            // Leaving gameplay remains non-blocking.
+        }
+    }
+
+    trackHelpAnalytics(action, helpResult) {
+        try {
+            if (this.isDevFixture || this.analyticsCompleted || this.analyticsAttemptTerminal) return;
+            if (!this.analyticsAttemptKey) this.trackPuzzleStart();
+            if (!this.analyticsAttemptKey || !helpResult?.ok) return;
+            const params = {
+                puzzle_id: safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 64),
+                mode: this.analyticsModeName(),
+            };
+            let name;
+            if (action === 'hint') {
+                name = 'hint_use';
+                params.remaining_bucket = countBucket(helpResult.counters?.hints);
+            } else if (action === 'review') {
+                name = 'review_use';
+                const wrongCount = helpResult.result?.errors?.filter(({ code }) => code === 'WRONG_LETTER').length ?? 0;
+                params.wrong_count_bucket = countBucket(wrongCount);
+            } else if (action === 'fiftyFifty') {
+                name = 'fifty_fifty_use';
+            } else {
+                return;
+            }
+            const key = nextCrosswordAttemptOperation(this.analyticsAttemptKey, 'help');
+            platformManager.trackEventOnce(name, params, key);
+        } catch {
+            // Analytics must never block help/inventory transactions.
+        }
+    }
+
+    trackGameError({ code, area = 'gameplay', recoverable = true, fingerprint = 'default' } = {}) {
+        try {
+            trackControlledError({
+                tracker: platformManager,
+                attemptKey: this.analyticsAttemptKey ?? `game:${safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 48)}`,
+                code,
+                area,
+                recoverable,
+                platform: platformManager.platform,
+                fingerprint,
+            });
+        } catch {
+            // Controlled error reporting is best-effort.
+        }
+    }
+
+    trackGameRecovered({ code, area = 'gameplay', action = 'unknown', fingerprint = 'default' } = {}) {
+        try {
+            trackGameRecovered({
+                tracker: platformManager,
+                attemptKey: this.analyticsAttemptKey ?? `game:${safeAnalyticsToken(this.analyticsPuzzleId(), 'unknown', 48)}`,
+                code,
+                area,
+                action,
+                fingerprint,
+            });
+        } catch {
+            // Recovery reporting is best-effort.
+        }
     }
 }
 

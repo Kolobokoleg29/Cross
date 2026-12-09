@@ -1,5 +1,6 @@
 import { cssFontSize, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { buildAnswerRowsViewModel, paginateAnswerRows } from '../../game/crosswordUiViewModels.js';
+import { pageForIndex } from '../../game/crosswordLongContent.js';
 
 export const ANSWER_PAGE_SIZE = 2;
 const NON_COMPACT_CELL_AREA = Object.freeze({ left: 218, right: 570, gap: 3 });
@@ -28,7 +29,8 @@ export class AnswerRowsView {
             ? answerCellPageMetrics(selectedAnswerRow.cells.length, target, { compact })
             : null;
         if (selectedPaging && (selectionChanged || selectedCellIndex !== this.lastSelectedCellIndex) && selectedCellIndex >= 0) {
-            this.cellPageByAnswer.set(state.selectedAnswerId, Math.floor(selectedCellIndex / selectedPaging.pageSize));
+            this.cellPageByAnswer.set(state.selectedAnswerId,
+                pageForIndex(selectedCellIndex, selectedPaging.pageSize, selectedPaging.totalPages));
         }
         this.lastSelectedCellIndex = selectedCellIndex;
         addText(this.scene, this.objects, zone.x - zone.width / 2 + 22, zone.y - zone.height / 2 + 20, 'ОТВЕТЫ', {
@@ -214,8 +216,12 @@ function drawAnswerRow(scene, objects, row, y, rowHeight, target, page, onSelect
         fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(scene, 12),
         color: row.selected ? '#263e5a' : SHELL_COLORS.muted,
         wordWrap: { width: 160 }, maxLines: 2,
-    }).setOrigin(0, 0.5); objects.push(clue);
+    }).setOrigin(0, 0.5);
+    clue.setName?.(`answer-clue:${row.id}`);
+    clue.setData?.('fullText', row.clue);
+    objects.push(clue);
     const rowZone = scene.add.zone(117, y, 182, Math.max(logicalSizeForCss(scene, 44), rowHeight)).setInteractive({ useHandCursor: true });
+    rowZone.setName?.(`answer-row:${row.id}`);
     rowZone.on('pointerup', () => onSelectAnswer?.(row.id)); objects.push(rowZone);
     const geometry = nonCompactAnswerCellGeometry(row.cells.length, target, page);
     const visualHeight = Math.min(rowHeight - 9, target + 8);

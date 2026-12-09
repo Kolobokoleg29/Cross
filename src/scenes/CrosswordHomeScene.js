@@ -12,6 +12,7 @@ import { DailyLevelService } from '../game/DailyLevelService.js';
 import { ShopService } from '../game/ShopService.js';
 import { PRODUCT_NAME } from '../game/crosswordBrand.js';
 import { installCrosswordSessionLifecycle, startCrosswordSession } from '../analytics/index.js';
+import { wrappedTextLines } from '../game/crosswordLongContent.js';
 
 const notifyReadyOnce = createReadyNotifier(() => platform.notifyReady());
 
@@ -103,9 +104,41 @@ export class CrosswordHomeScene extends Phaser.Scene {
         settingsZone.on('pointerup', () => this.openSettings()); this.uiObjects.push(settingsZone);
     }
 
+    measureHeroTitle(value) {
+        const text = this.add.text(0, 0, value, {
+            fontFamily: 'Crossword Sans, sans-serif',
+            fontSize: this.homeFont(18),
+            fontStyle: 'bold',
+            color: '#315f92',
+        });
+        const fits = fitTextToWidth(this, text, 500, { maxCss: 18, minCss: 16 });
+        if (!fits) text.setWordWrapWidth?.(500);
+        const height = Math.max(1, Number(text.height) || 1);
+        const lineCount = Math.max(1, wrappedTextLines(text).length);
+        const singleLineHeight = Math.max(1, height / lineCount);
+        text.destroy?.();
+        return {
+            height,
+            lineCount,
+            // Preserve the normal one-line hero geometry. Wrapped titles only
+            // add their extra lines plus a small readable gap before status.
+            extra: lineCount > 1 ? Math.max(0, Math.ceil(height - singleLineHeight + 8)) : 0,
+        };
+    }
+
     drawHero() {
         const selected = this.progression.getPuzzle(this.selectedPuzzleId);
-        const layout = this.homeLayout ?? createHomeLayout(this.sceneHeight, logicalTouchTarget(this), this.progression.puzzles.length, this.listPage ?? 0);
+        const fullTitle = selected ? selected.title : 'Все пазлы решены';
+        const measuredTitle = this.measureHeroTitle(fullTitle);
+        const layout = createHomeLayout(
+            this.sceneHeight,
+            logicalTouchTarget(this),
+            this.progression.puzzles.length,
+            this.listPage ?? 0,
+            measuredTitle.extra,
+        );
+        this.homeLayout = layout;
+        this.heroExtraHeight = layout.heroExtraHeight;
         const hero = layout.hero;
         const tagline = this.homeText(305, 118, 'Собери слова. Открой историю.', 22, { fontStyle: 'bold', color: SHELL_COLORS.text });
         fitTextToWidth(this, tagline, 560, { maxCss: 22, minCss: 17 });
@@ -119,10 +152,12 @@ export class CrosswordHomeScene extends Phaser.Scene {
             ? (selected.isTutorial ? 'ОБУЧЕНИЕ' : `${selected.topicTitle.toUpperCase()} · УРОВЕНЬ ${selected.order}`)
             : 'КАМПАНИЯ ЗАВЕРШЕНА';
         this.selectionObjects.push(this.homeText(305, hero.topicY, topic, 12, { fontStyle: 'bold', color: SHELL_COLORS.muted, letterSpacing: 0.6 }));
-        const title = this.homeText(305, hero.titleY, selected ? selected.title : 'Все пазлы решены', 18, {
+        const title = this.homeText(305, hero.titleTop, fullTitle, 18, {
             fontStyle: 'bold', color: '#315f92',
-        });
+        }, 0.5, 0);
         title.setName?.('home-hero-title');
+        title.setData?.('fullText', fullTitle);
+        title.setData?.('lineCount', measuredTitle.lineCount);
         if (!fitTextToWidth(this, title, 500, { maxCss: 18, minCss: 16 })) title.setWordWrapWidth?.(500);
         this.selectionObjects.push(title);
         const attempt = selected ? this.repository.getAttempt(selected.id) : null;
@@ -143,8 +178,13 @@ export class CrosswordHomeScene extends Phaser.Scene {
             { label: 'СТАТИСТИКА', name: 'stats', press: () => this.openStatistics() },
             { label: 'МАГАЗИН', name: 'shop', press: () => this.openShop() },
         ];
-        const layout = createHomeLayout(this.sceneHeight, logicalTouchTarget(this), this.progression.puzzles.length, this.listPage ?? 0);
-        this.homeLayout = layout;
+        const layout = this.homeLayout ?? createHomeLayout(
+            this.sceneHeight,
+            logicalTouchTarget(this),
+            this.progression.puzzles.length,
+            this.listPage ?? 0,
+            this.heroExtraHeight ?? 0,
+        );
         controls.forEach(({ label, name, press }, index) => {
             const x = layout.utilityCenters[index], y = layout.utilityY, target = layout.utilityTarget;
             const panel = drawPanel(this, x, y, 168, target, { fill: 0xf8fafc, radius: 16, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
@@ -161,11 +201,17 @@ export class CrosswordHomeScene extends Phaser.Scene {
     drawPuzzleList() {
         const puzzles = this.selectedTopic === 'all' ? this.progression.puzzles
             : (this.progression.topics.find(({ id }) => id === this.selectedTopic)?.puzzles ?? []);
-        const layout = createHomeLayout(this.sceneHeight, logicalTouchTarget(this), puzzles.length, this.listPage ?? 0);
+        const layout = createHomeLayout(
+            this.sceneHeight,
+            logicalTouchTarget(this),
+            puzzles.length,
+            this.listPage ?? 0,
+            this.homeLayout?.heroExtraHeight ?? this.heroExtraHeight ?? 0,
+        );
+        this.homeLayout = layout;
         const visibleCount = layout.visibleCount;
         const maxPage = layout.maxPage;
         this.listPage = layout.page;
-        this.homeLayout = layout;
         const pitch = layout.pitch;
         const firstIndex = this.listPage * visibleCount;
         const shown = puzzles.slice(firstIndex, firstIndex + visibleCount);

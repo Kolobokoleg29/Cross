@@ -1,0 +1,495 @@
+{
+  "generatedAt": "2026-12-09T11:51:05.905Z",
+  "implementationSha": "abdcd9a38f508ba43085aa3c7be321c3f9692347",
+  "baseUrl": "http://127.0.0.1:3018",
+  "result": "PASS",
+  "profiles": [
+    {
+      "profile": {
+        "name": "360x640",
+        "width": 360,
+        "height": 640,
+        "dpr": 1
+      },
+      "home": {
+        "lines": 5,
+        "extraHeight": 144,
+        "visibleCount": 3,
+        "titleBottom": 402,
+        "statusTop": 416.5
+      },
+      "clue": {
+        "previewCharacters": 37,
+        "fullCharacters": 344,
+        "maxOffset": 269,
+        "wheelOffset": 269,
+        "dragOffset": 164.5,
+        "toggleCss": {
+          "x": 180,
+          "y": 200.77969326568265,
+          "width": 336.39344262295083,
+          "height": 70.81930350553506
+        }
+      },
+      "quote": {
+        "totalPages": 3,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 2,
+        "selectedCellVisible": true,
+        "zones": 6
+      },
+      "modal": {
+        "maxOffset": 1334,
+        "wheelOffset": 700,
+        "titleHeight": 328,
+        "bodyViewport": 68,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 763,
+          "width": 320,
+          "height": 75
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 661.5,
+        "wheelOffset": 600,
+        "syntheticMaxOffset": 1882.5,
+        "ctaY": 1024
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "home": {
+        "lines": 4,
+        "extraHeight": 104,
+        "visibleCount": 7,
+        "titleBottom": 360,
+        "statusTop": 377.5
+      },
+      "clue": {
+        "previewCharacters": 78,
+        "fullCharacters": 344,
+        "maxOffset": 192,
+        "wheelOffset": 192,
+        "dragOffset": 135.99999999999997,
+        "toggleCss": {
+          "x": 195,
+          "y": 264.7158380681818,
+          "width": 364.42622950819674,
+          "height": 93.3428740530303
+        }
+      },
+      "quote": {
+        "totalPages": 2,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 2,
+        "selectedCellVisible": true,
+        "zones": 6
+      },
+      "modal": {
+        "maxOffset": 1222,
+        "wheelOffset": 700,
+        "titleHeight": 304,
+        "bodyViewport": 104,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 887,
+          "width": 320,
+          "height": 69
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 272.5,
+        "wheelOffset": 273,
+        "syntheticMaxOffset": 1357.5,
+        "ctaY": 1260
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": {
+        "name": "390x844-dpr2",
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "home": {
+        "lines": 4,
+        "extraHeight": 104,
+        "visibleCount": 7,
+        "titleBottom": 360,
+        "statusTop": 377.5
+      },
+      "clue": {
+        "previewCharacters": 78,
+        "fullCharacters": 344,
+        "maxOffset": 192,
+        "wheelOffset": 192,
+        "dragOffset": 135.99999999999997,
+        "toggleCss": {
+          "x": 195,
+          "y": 264.7158380681818,
+          "width": 364.42622950819674,
+          "height": 93.3428740530303
+        }
+      },
+      "quote": {
+        "totalPages": 2,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 2,
+        "selectedCellVisible": true,
+        "zones": 6
+      },
+      "modal": {
+        "maxOffset": 1222,
+        "wheelOffset": 350,
+        "titleHeight": 304,
+        "bodyViewport": 104,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 887,
+          "width": 320,
+          "height": 69
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 272.5,
+        "wheelOffset": 273,
+        "syntheticMaxOffset": 1357.5,
+        "ctaY": 1260
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": {
+        "name": "430x932",
+        "width": 430,
+        "height": 932,
+        "dpr": 1
+      },
+      "home": {
+        "lines": 4,
+        "extraHeight": 92,
+        "visibleCount": 8,
+        "titleBottom": 344,
+        "statusTop": 367
+      },
+      "clue": {
+        "previewCharacters": 122,
+        "fullCharacters": 344,
+        "maxOffset": 137,
+        "wheelOffset": 137,
+        "dragOffset": 118.5,
+        "toggleCss": {
+          "x": 215,
+          "y": 292.5844010022693,
+          "width": 401.8032786885246,
+          "height": 102.91681637670197
+        }
+      },
+      "quote": {
+        "totalPages": 2,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 1,
+        "selectedCellVisible": true,
+        "zones": 10
+      },
+      "modal": {
+        "maxOffset": 998,
+        "wheelOffset": 700,
+        "titleHeight": 204,
+        "bodyViewport": 214,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 893,
+          "width": 320,
+          "height": 64
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 143.5,
+        "wheelOffset": 144,
+        "syntheticMaxOffset": 899.5,
+        "ctaY": 1262
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": {
+        "name": "596x1280",
+        "width": 596,
+        "height": 1280,
+        "dpr": 1
+      },
+      "home": {
+        "lines": 3,
+        "extraHeight": 50,
+        "visibleCount": 8,
+        "titleBottom": 295,
+        "statusTop": 328
+      },
+      "clue": {
+        "previewCharacters": 221,
+        "fullCharacters": 344,
+        "maxOffset": 43,
+        "wheelOffset": 43,
+        "dragOffset": 43,
+        "toggleCss": {
+          "x": 298,
+          "y": 401.1060054866412,
+          "width": 556.9180327868852,
+          "height": 141.67074188931298
+        }
+      },
+      "quote": {
+        "totalPages": 2,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 1,
+        "selectedCellVisible": true,
+        "zones": 8
+      },
+      "modal": {
+        "maxOffset": 253,
+        "wheelOffset": 253,
+        "titleHeight": 100,
+        "bodyViewport": 318,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 887,
+          "width": 320,
+          "height": 64
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 0,
+        "wheelOffset": 0,
+        "syntheticMaxOffset": 149,
+        "ctaY": 1250
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": {
+        "name": "1440x1000",
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "home": {
+        "lines": 3,
+        "extraHeight": 52,
+        "visibleCount": 4,
+        "titleBottom": 298,
+        "statusTop": 329.5
+      },
+      "clue": {
+        "previewCharacters": 37,
+        "fullCharacters": 344,
+        "maxOffset": 201,
+        "wheelOffset": 201,
+        "dragOffset": 140.5,
+        "toggleCss": {
+          "x": 719.359375,
+          "y": 675.2767527675277,
+          "width": 525.8191598360655,
+          "height": 90.4059040590406
+        }
+      },
+      "quote": {
+        "totalPages": 2,
+        "uniqueCells": 18
+      },
+      "answer": {
+        "cellPage": 2,
+        "selectedCellVisible": true,
+        "zones": 13
+      },
+      "modal": {
+        "maxOffset": 310,
+        "wheelOffset": 310,
+        "titleHeight": 108,
+        "bodyViewport": 310,
+        "closeCss": {
+          "type": 5,
+          "x": 145,
+          "y": 774,
+          "width": 320,
+          "height": 64
+        }
+      },
+      "fact": {
+        "productionMaxOffset": 59,
+        "wheelOffset": 59,
+        "syntheticMaxOffset": 450,
+        "ctaY": 1024
+      },
+      "result": "PASS"
+    }
+  ],
+  "production": {
+    "puzzles": [
+      {
+        "id": "tutorial_ru",
+        "mode": "definition",
+        "answers": 4,
+        "quoteCells": 11,
+        "factMaxOffset": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "nature-definition-01",
+        "mode": "definition",
+        "answers": 7,
+        "quoteCells": 34,
+        "factMaxOffset": 117.5,
+        "result": "PASS"
+      },
+      {
+        "id": "history-definition-01",
+        "mode": "definition",
+        "answers": 7,
+        "quoteCells": 39,
+        "factMaxOffset": 148.5,
+        "result": "PASS"
+      },
+      {
+        "id": "science-definition-01",
+        "mode": "definition",
+        "answers": 6,
+        "quoteCells": 35,
+        "factMaxOffset": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "science-definition-02",
+        "mode": "definition",
+        "answers": 6,
+        "quoteCells": 34,
+        "factMaxOffset": 24.5,
+        "result": "PASS"
+      },
+      {
+        "id": "nature-synonym-01",
+        "mode": "synonym",
+        "answers": 9,
+        "quoteCells": 36,
+        "factMaxOffset": 365.5,
+        "result": "PASS"
+      },
+      {
+        "id": "culture-synonym-01",
+        "mode": "synonym",
+        "answers": 8,
+        "quoteCells": 42,
+        "factMaxOffset": 272.5,
+        "result": "PASS"
+      },
+      {
+        "id": "history-synonym-01",
+        "mode": "synonym",
+        "answers": 8,
+        "quoteCells": 40,
+        "factMaxOffset": 303.5,
+        "result": "PASS"
+      },
+      {
+        "id": "nature-antonym-01",
+        "mode": "antonym",
+        "answers": 6,
+        "quoteCells": 30,
+        "factMaxOffset": 86.5,
+        "result": "PASS"
+      },
+      {
+        "id": "history-antonym-01",
+        "mode": "antonym",
+        "answers": 6,
+        "quoteCells": 34,
+        "factMaxOffset": 86.5,
+        "result": "PASS"
+      },
+      {
+        "id": "culture-antonym-01",
+        "mode": "antonym",
+        "answers": 6,
+        "quoteCells": 28,
+        "factMaxOffset": 55.5,
+        "result": "PASS"
+      },
+      {
+        "id": "science-compose-01",
+        "mode": "compose",
+        "answers": 6,
+        "quoteCells": 41,
+        "factMaxOffset": 55.5,
+        "result": "PASS"
+      },
+      {
+        "id": "culture-compose-01",
+        "mode": "compose",
+        "answers": 8,
+        "quoteCells": 38,
+        "factMaxOffset": 303.5,
+        "result": "PASS"
+      }
+    ],
+    "modes": [
+      "definition",
+      "synonym",
+      "antonym",
+      "compose"
+    ],
+    "totalAnswers": 87
+  },
+  "checks": [
+    "360x640: Home/clue/quote/answer/modal/Fact stress",
+    "390x844: Home/clue/quote/answer/modal/Fact stress",
+    "390x844-dpr2: Home/clue/quote/answer/modal/Fact stress",
+    "430x932: Home/clue/quote/answer/modal/Fact stress",
+    "596x1280: Home/clue/quote/answer/modal/Fact stress",
+    "1440x1000: Home/clue/quote/answer/modal/Fact stress",
+    "tutorial_ru: definition autoplay/Fact/no answer leak",
+    "nature-definition-01: definition autoplay/Fact/no answer leak",
+    "history-definition-01: definition autoplay/Fact/no answer leak",
+    "science-definition-01: 10-letter answer pager via real pointer, cell hit 44.1x44.1 CSS px",
+    "science-definition-01: definition autoplay/Fact/no answer leak",
+    "science-definition-02: definition autoplay/Fact/no answer leak",
+    "nature-synonym-01: synonym autoplay/Fact/no answer leak",
+    "culture-synonym-01: synonym autoplay/Fact/no answer leak",
+    "history-synonym-01: synonym autoplay/Fact/no answer leak",
+    "nature-antonym-01: antonym autoplay/Fact/no answer leak",
+    "history-antonym-01: antonym autoplay/Fact/no answer leak",
+    "culture-antonym-01: antonym autoplay/Fact/no answer leak",
+    "science-compose-01: compose autoplay/Fact/no answer leak",
+    "culture-compose-01: compose autoplay/Fact/no answer leak"
+  ],
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "externalRequests": []
+  },
+  "sourceHead": "abdcd9a38f508ba43085aa3c7be321c3f9692347",
+  "sourceState": "BP-07 working tree at evidence run (before final commit)"
+}

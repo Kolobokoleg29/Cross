@@ -13,6 +13,17 @@ export function wrapQuoteRowsForWidth(rows, maxWidth, metrics = {}) {
     for (const row of rows ?? []) {
         const words = [];
         let word = [];
+        const lineRows = [];
+        const pushLine = (cells) => {
+            if (!cells.length) return;
+            visualRows.push({
+                line: row.line,
+                visualLine: visualRows.length,
+                lineVisual: lineRows.length,
+                cells,
+            });
+            lineRows.push(cells);
+        };
         for (const cell of row.cells ?? []) {
             word.push(cell);
             if (cell.fixed && !String(cell.fixedValue ?? '').trim()) {
@@ -23,7 +34,7 @@ export function wrapQuoteRowsForWidth(rows, maxWidth, metrics = {}) {
         if (word.length) words.push(word);
         let lineCells = [];
         const flush = () => {
-            if (lineCells.length) visualRows.push({ line: row.line, visualLine: visualRows.length, cells: lineCells });
+            if (lineCells.length) pushLine(lineCells);
             lineCells = [];
         };
         for (const token of words) {
@@ -31,7 +42,7 @@ export function wrapQuoteRowsForWidth(rows, maxWidth, metrics = {}) {
                 flush();
                 let chunk = [];
                 for (const cell of token) {
-                    if (chunk.length && widthOf([...chunk, cell]) > maxWidth) { visualRows.push({ line: row.line, visualLine: visualRows.length, cells: chunk }); chunk = []; }
+                    if (chunk.length && widthOf([...chunk, cell]) > maxWidth) { pushLine(chunk); chunk = []; }
                     chunk.push(cell);
                 }
                 lineCells = chunk;

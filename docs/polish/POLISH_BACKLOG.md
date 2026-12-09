@@ -1,6 +1,6 @@
 # R8. Bounded polish backlog
 
-Дата: 09.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/05A/05B/06 IMPLEMENTED; BP-04B, BP-07 И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
+Дата: 09.12.2026. Reference baseline: `7282f33`. Статус: **BP-01/02/03/04A/05A/05B/06/07 IMPLEMENTED; BP-04B И BP-08 НЕ АВТОРИЗОВАНЫ**. Источник задач: `reference/gap-analysis.md`; критерии: `ACCEPTANCE.md`.
 
 ## 1. Рамка и оценка
 
@@ -392,3 +392,16 @@ docs/polish/evidence/
 - Focused analytics/scene/platform tests: **74/74 PASS**. `npm run verify`: **PASS** — 23 test files / 219 tests, 13 production + 10 dev = 23 valid puzzles, Web/VK/OK/Yandex builds и production scan PASS. Лог: `evidence/bp05b/verify.log`.
 - Web browser smoke Home → Game → hint → Fact → session_end: **PASS**, 13/13 checks, один start/complete/session_end, no abandon after complete, no browser errors/external requests (`evidence/bp05b/browser-smoke.json`).
 - Полный отчёт: `evidence/bp05b/implementation-report.md`. Следующий независимый кандидат: **BP-07**; финальный **BP-08** только после интеграции всех P0/P1. Worker evidence не заменяет независимый controller review.
+
+## 9. BP-07 implementation batch — Long-content/overflow hardening
+
+Авторизация владельца: «Давай заниматься потихоньку этим» после закрытия BP-05B. В scope входил только BP-07; BP-04B/08, payments, T-211/T-213 и deferred items не расширялись.
+
+- Runtime baseline: `abdcd9a` на `arena/ff832f70-cross`.
+- Добавлены test-only long-content fixtures: clue 344 символа, 6 semantic quote rows, answer 12 letters, long Fact/modal/Home title. Production JSON и validator semantics не менялись.
+- Expanded clue получил measured preview, masked scroll viewport, touch drag/wheel/scrollbar; полный текст доступен, `clue-expand` ≥44 CSS px. Quote wrapping сохраняет word boundaries/semantic `line`; pager не теряет и не дублирует cells.
+- Answer cell pager удерживает restored/keyboard-selected cell на видимой странице. Fact body скроллится внутри mask при фиксированной CTA; modal/mode-tutorial body скроллится вместо пяти строк, actions остаются снаружи. Long Home title измеряется и расширяет hero без пересечения utilities/list/primary.
+- Browser matrix 360×640/390×844 DPR1+DPR2/430×932/596×1280/1440×1000: **PASS**, включая реальные pointer/wheel/touch/keyboard, modal blocker и 13/13 production puzzles (87 answers, 4 modes), no answer leak/errors.
+- `npm run verify`: **PASS** — 24 test files / 227 tests, 13 production + 10 dev = 23 valid puzzles, Web/VK/OK/Yandex builds и production scan PASS. Лог: `evidence/bp07/verify.log`.
+- Before/after: `evidence/bp07/before/`, `browser-matrix.json`, stress screenshots. Полный отчёт: `evidence/bp07/implementation-report.md`.
+- BP-04B asset provenance и финальный BP-08 остаются отдельными задачами; live VK/OK analytics остаётся `BLOCKED`, real-device claims — `UNVERIFIED`. Worker evidence не заменяет независимый controller review.

@@ -26,12 +26,14 @@ import { cssFontSize, logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../
 import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
-import { addPill, addText, drawPanel, drawShellBackground } from './crosswordShellHelpers.js';
+import { addPill, addText, drawPanel, drawShellBackground, fitTextToHeight } from './crosswordShellHelpers.js';
 import { QuoteView } from '../components/crossword/QuoteView.js';
 import { AnswerRowsView } from '../components/crossword/AnswerRowsView.js';
 import { CluePanel } from '../components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../components/crossword/CyrillicKeyboard.js';
 import { ModeTutorialCard } from '../components/crossword/ModeTutorialCard.js';
+import { ScrollableTextRegion } from '../components/crossword/ScrollableTextRegion.js';
+import { modalTitleCapacity, planModalLayout } from '../game/crosswordModalLayout.js';
 import { getCrosswordAudio } from '../game/crosswordAudio.js';
 import { DailyLevelService } from '../game/DailyLevelService.js';
 import { ActivePlayClock } from '../game/ActivePlayClock.js';
@@ -488,40 +490,126 @@ export class CrosswordGameScene extends Phaser.Scene {
     showModal(title, text, { primary = null, onPrimary = null } = {}) {
         if (this.modalOpen) this.closeModal();
         this.pauseAttemptClock();
-        this.modalRestoreInputEnabled = this.inputEnabled; this.modalOpen = true; this.inputEnabled = false; this.renderFromModel();
-        const width = this.scale.gameSize.width, height = this.scale.gameSize.height, cx = width / 2, cy = height / 2;
-        const overlay = this.add.graphics().setDepth(1000); overlay.fillStyle(0x24364c, 0.35); overlay.fillRect(0, 0, width, height); this.modalObjects.push(overlay);
-        const panel = this.add.graphics().setDepth(1001); panel.fillStyle(0xffffff, 1); panel.fillRoundedRect(cx - 260, cy - 190, 520, 380, 28);
-        panel.lineStyle(2, SHELL_COLORS.outline, 1); panel.strokeRoundedRect(cx - 260, cy - 190, 520, 380, 28); this.modalObjects.push(panel);
-        this.modalObjects.push(this.add.text(cx, cy - 128, title, {
-            fontFamily: 'Crossword Sans, sans-serif', fontSize: '27px', fontStyle: 'bold', color: SHELL_COLORS.text,
-            align: 'center', wordWrap: { width: 450 },
-        }).setOrigin(0.5).setDepth(1002));
-        const body = this.add.text(cx, cy - 38, text, {
-            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', color: SHELL_COLORS.muted,
-            align: 'center', wordWrap: { width: 445 }, lineSpacing: 5,
-        }).setOrigin(0.5).setDepth(1002); body.setMaxLines(5); this.modalObjects.push(body);
-        if (primary) this.addModalButton(cx, cy + 52, primary, onPrimary, 1003);
-        this.addModalButton(cx, cy + (primary ? 145 : 105), 'Закрыть', () => { if (!this.helpBusy) this.closeModal(); }, 1003);
+        this.modalRestoreInputEnabled = this.inputEnabled;
+        this.modalOpen = true;
+        this.inputEnabled = false;
+        this.renderFromModel();
+        const width = this.scale.gameSize.width;
+        const height = this.scale.gameSize.height;
+        const cx = width / 2;
+        const cy = height / 2;
+        const target = logicalTouchTarget(this);
+        const overlay = this.add.graphics().setDepth(1000);
+        overlay.fillStyle(0x24364c, 0.35);
+        overlay.fillRect(0, 0, width, height);
+        this.modalObjects.push(overlay);
+
+        const titleWidth = Math.max(240, Math.min(540, width - 32)) - 48;
+        const titleText = this.add.text(cx, 0, title, {
+            fontFamily: 'Crossword Sans, sans-serif',
+            fontSize: cssFontSize(this, 20),
+            fontStyle: 'bold',
+            color: SHELL_COLORS.text,
+            align: 'center',
+            wordWrap: { width: titleWidth },
+        }).setOrigin(0.5).setDepth(1002);
+        titleText.setData?.('fullText', String(title));
+        const titleCapacity = modalTitleCapacity({
+            viewportHeight: height,
+            target,
+            hasPrimary: Boolean(primary),
+            maxHeight: 640,
+        });
+        fitTextToHeight(this, titleText, titleCapacity, { maxCss: 20, minCss: 14 });
+        this.modalObjects.push(titleText);
+
+        const bodyRegion = new ScrollableTextRegion(this, {
+            x: 0,
+            y: 0,
+            width: Math.max(240, Math.min(540, width - 32)) - 48,
+            height: 80,
+            text,
+            style: {
+                fontSize: cssFontSize(this, 16),
+                color: SHELL_COLORS.muted,
+                align: 'left',
+                lineSpacing: 4,
+            },
+            depth: 1002,
+            name: 'modal-body-scroll',
+            onScroll: (metrics) => this.updateModalScrollDiagnostics(metrics),
+        });
+        const layout = planModalLayout({
+            viewportWidth: width,
+            viewportHeight: height,
+            target,
+            titleHeight: titleText.height,
+            contentHeight: bodyRegion.contentHeight,
+            hasPrimary: Boolean(primary),
+            maxWidth: 540,
+        });
+        const { panel, body, buttons } = layout;
+        const panelGraphics = this.add.graphics().setDepth(1001);
+        panelGraphics.fillStyle(0xffffff, 1);
+        panelGraphics.fillRoundedRect(panel.x, panel.y, panel.width, panel.height, 28);
+        panelGraphics.lineStyle(2, SHELL_COLORS.outline, 1);
+        panelGraphics.strokeRoundedRect(panel.x, panel.y, panel.width, panel.height, 28);
+        this.modalObjects.push(panelGraphics);
+        titleText.setPosition?.(layout.title.x, layout.title.y);
+        titleText.setWordWrapWidth?.(layout.title.width, true);
+        if (layout.titleClipped) titleText.setData?.('truncated', true);
+        bodyRegion.setBounds(body);
+        this.modalObjects.push({ destroy: () => bodyRegion.destroy() });
+        this.updateModalScrollDiagnostics(bodyRegion.metrics);
+
+        if (primary) {
+            const primaryButton = buttons[0];
+            this.addModalButton(primaryButton.x, primaryButton.y, primary, onPrimary, 1003, primaryButton);
+        }
+        const closeButton = buttons[primary ? 1 : 0];
+        this.addModalButton(closeButton.x, closeButton.y, 'Закрыть', () => {
+            if (!this.helpBusy) this.closeModal();
+        }, 1003, closeButton);
         const blocker = this.add.zone(cx, cy, width, height).setInteractive().setDepth(999);
         blocker.on('pointerdown', (_pointer, _x, _y, event) => event?.stopPropagation?.());
-        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
+        blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.());
+        this.modalObjects.push(blocker);
     }
 
-    addModalButton(x, y, label, callback, depth) {
+    updateModalScrollDiagnostics(metrics) {
+        setShellDiagnostic({
+            scene: 'CrosswordGameScene',
+            modalBodyScroll: {
+                contentHeight: Math.round(metrics.contentHeight),
+                viewportHeight: Math.round(metrics.viewportHeight),
+                maxOffset: Math.round(metrics.maxOffset),
+                offset: Math.round(metrics.offset),
+                scrollable: metrics.scrollable,
+            },
+        });
+    }
+
+    addModalButton(x, y, label, callback, depth, size = null) {
         const target = logicalTouchTarget(this);
-        const buttonHeight = Math.max(72, target);
+        const buttonWidth = Math.max(160, size?.width ?? 280);
+        const buttonHeight = Math.max(44, size?.height ?? Math.max(72, target));
+        const radius = Math.min(20, buttonHeight / 2);
         const g = this.add.graphics().setDepth(depth);
         g.fillStyle(SHELL_COLORS.accent, 1);
-        g.fillRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
+        g.fillRoundedRect(x - buttonWidth / 2, y - buttonHeight / 2, buttonWidth, buttonHeight, radius);
         g.lineStyle(1, SHELL_COLORS.accentDark, 1);
-        g.strokeRoundedRect(x - 140, y - buttonHeight / 2, 280, buttonHeight, 20);
+        g.strokeRoundedRect(x - buttonWidth / 2, y - buttonHeight / 2, buttonWidth, buttonHeight, radius);
         this.modalObjects.push(g);
         const text = this.add.text(x, y, label, {
-            fontFamily: 'Crossword Sans, sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#ffffff',
+            fontFamily: 'Crossword Sans, sans-serif',
+            fontSize: cssFontSize(this, 16),
+            fontStyle: 'bold',
+            color: '#ffffff',
+            align: 'center',
+            wordWrap: { width: buttonWidth - 24 },
         }).setOrigin(0.5).setDepth(depth + 1);
         this.modalObjects.push(text);
-        const zone = this.add.zone(x, y, 280, buttonHeight).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
+        const zone = this.add.zone(x, y, buttonWidth, buttonHeight).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
         zone.on('pointerup', (_pointer, _x, _y, event) => {
             event?.stopPropagation?.();
             callback?.();

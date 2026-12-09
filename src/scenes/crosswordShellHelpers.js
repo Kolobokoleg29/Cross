@@ -32,6 +32,21 @@ export function fitTextToWidth(scene, text, maxWidth, { maxCss = 16, minCss = 12
     return text.width <= maxWidth;
 }
 
+/**
+ * Reduce a wrapped text block only until it fits the measured height.
+ * Returns false when even the minimum readable size needs more room.
+ */
+export function fitTextToHeight(scene, text, maxHeight, { maxCss = 20, minCss = 14 } = {}) {
+    if (!text) return true;
+    const limit = Math.max(1, Number(maxHeight) || 1);
+    const minimum = Math.min(maxCss, minCss);
+    for (let css = Math.max(maxCss, minCss); css >= minimum; css -= 1) {
+        text.setFontSize?.(`${logicalSizeForCss(scene, css)}px`);
+        if (text.height <= limit) return true;
+    }
+    return text.height <= limit;
+}
+
 /** Fit first, then trim with an ellipsis only as a last resort. */
 export function ellipsizeTextToWidth(scene, text, maxWidth, options = {}) {
     if (fitTextToWidth(scene, text, maxWidth, options)) return true;

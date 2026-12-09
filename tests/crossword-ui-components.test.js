@@ -3,10 +3,11 @@ import { AnswerRowsView, answerCellPageMetrics, nonCompactAnswerCellGeometry } f
 import { CluePanel } from '../src/components/crossword/CluePanel.js';
 import { CyrillicKeyboard } from '../src/components/crossword/CyrillicKeyboard.js';
 import { ModeTutorialCard } from '../src/components/crossword/ModeTutorialCard.js';
+import { ScrollableTextRegion } from '../src/components/crossword/ScrollableTextRegion.js';
 
 class MockDisplayObject {
     constructor(kind, x = 0, y = 0, width = 0, height = 0, text = '', style = {}) {
-        Object.assign(this, { kind, x, y, width, height, text, style, name: '', handlers: {}, destroyed: false });
+        Object.assign(this, { kind, x, y, width, height, text, style, name: '', handlers: {}, destroyed: false, depth: 0, visible: true });
     }
     fillStyle() { return this; }
     fillRoundedRect() { return this; }
@@ -18,6 +19,17 @@ class MockDisplayObject {
     strokeCircle() { return this; }
     setOrigin() { return this; }
     setMaxLines(value) { this.maxLines = value; return this; }
+    setDepth(value) { this.depth = value; return this; }
+    setPosition(x, y) { this.x = x; this.y = y; return this; }
+    setSize(width, height) { this.width = width; this.height = height; return this; }
+    setVisible(value) { this.visible = value; return this; }
+    setWordWrapWidth() { return this; }
+    setFontSize(value) { this.style.fontSize = value; return this; }
+    setText(value) { this.text = value; return this; }
+    getWrappedText() { return String(this.text ?? '').split('\n'); }
+    setMask() { return this; }
+    setData(key, value) { (this.data ??= {})[key] = value; return this; }
+    getData(key) { return this.data?.[key]; }
     setInteractive(options) { this.interactiveOptions = options; return this; }
     setName(name) { this.name = name; return this; }
     on(name, handler) { this.handlers[name] = handler; return this; }
@@ -85,6 +97,56 @@ describe('T-204 Phaser UI components', () => {
         expect(onClose).toHaveBeenCalledTimes(1);
         card.destroy();
         expect([...scene.graphics, ...scene.texts, ...scene.zones].every(({ destroyed }) => destroyed)).toBe(true);
+    });
+
+    it('keeps a long mode tutorial title and every tip above the panel and scrollable', () => {
+        const scene = createMockScene();
+        const title = 'Составьте длинное название режима, которое переносится на несколько строк';
+        const tips = [
+            'Найдите ответ из букв и не потеряйте ни одной подсказки.',
+            'Второй совет остаётся доступен через прокрутку, даже если текст очень длинный. '.repeat(4),
+            'Последний совет тоже доступен.',
+        ];
+        const card = new ModeTutorialCard(scene, { mode: 'compose', title, tips }, vi.fn());
+        const titleObject = scene.texts.find(({ name }) => name === 'mode-tutorial-title');
+        const body = scene.texts.find(({ name }) => name === 'mode-tutorial-scroll-text');
+        const panel = scene.graphics.find(({ depth }) => depth === 1);
+        expect(titleObject.text).toBe(title);
+        expect(titleObject.getData('fullText')).toBe(title);
+        expect(titleObject.depth).toBeGreaterThan(panel.depth);
+        expect(body.getData('fullText')).toBe(tips.join('\n\n'));
+        expect(body.depth).toBeGreaterThan(panel.depth);
+        expect(scene.zones.find(({ name }) => name === 'mode-tutorial-scroll')).toBeDefined();
+        expect(scene.zones.find(({ name }) => name === 'mode-tutorial-close').depth)
+            .toBeGreaterThan(scene.zones.find(({ name }) => name === 'mode-tutorial-scroll').depth);
+        card.destroy();
+        expect(body.destroyed).toBe(true);
+        expect(scene.zones.find(({ name }) => name === 'mode-tutorial-scroll').destroyed).toBe(true);
+    });
+
+    it('scrolls masked text regions to both ends without moving their fixed actions', () => {
+        const scene = createMockScene();
+        const region = new ScrollableTextRegion(scene, {
+            x: 20, y: 40, width: 240, height: 100,
+            text: 'Полный длинный текст', name: 'stress-scroll',
+        });
+        region.text.height = 500;
+        expect(region.setOffset(9999)).toBe(400);
+        expect(region.text.y).toBe(40 - 400);
+        expect(region.metrics).toMatchObject({ maxOffset: 400, offset: 400, scrollable: true, progress: 1 });
+        expect(region.setOffset(-10)).toBe(0);
+        expect(region.text.y).toBe(40);
+        region.setBounds({ x: 10, y: 20, width: 220, height: 120 });
+        expect(region.offset).toBe(0);
+        expect(region.metrics).toMatchObject({ viewportHeight: 120, maxOffset: 380 });
+        region.scrollBy(500);
+        expect(region.offset).toBe(380);
+        expect(region.text.y).toBe(20 - 380);
+        expect(region.zone.width).toBe(220);
+        expect(region.zone.height).toBe(120);
+        region.destroy();
+        expect(region.text.destroyed).toBe(true);
+        expect(region.zone.destroyed).toBe(true);
     });
 
     it('a keyboard tap invokes one letter callback on pointerup, not pointerdown', () => {
@@ -210,6 +272,8 @@ describe('T-204 Phaser UI components', () => {
         expect(cluePanel.expanded).toBe(true);
         cluePanel.render(longAnswer);
         expect(scene.texts.find(({ text }) => text === 'Свернуть')).toBeDefined();
+        const clue = scene.texts.find(({ name }) => name === 'clue-body');
+        expect(clue.getData('fullText')).toBe(longAnswer.clue);
         cluePanel.destroy();
         expect(cluePanel.objects).toHaveLength(0);
     });

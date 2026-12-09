@@ -49,8 +49,8 @@ export class QuoteView {
                 if (cell.fixed) {
                     if (String(cell.fixedValue ?? '').trim()) addText(this.scene, this.objects, x + width / 2, y, cell.fixedValue, {
                         fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
-                    });
-                } else drawQuoteCell(this.scene, this.objects, x + width / 2, y, width, renderedCellHeight, cell, numericFont, revealedFont);
+                    }).setName?.(`quote-fixed:${cell.index}:line-${row.line ?? 'none'}`);
+                } else drawQuoteCell(this.scene, this.objects, x + width / 2, y, width, renderedCellHeight, cell, numericFont, revealedFont, row.line);
                 x += width + gap;
             });
         });
@@ -63,7 +63,7 @@ export class QuoteView {
         const prevX = nextX - target - 8;
         addText(this.scene, this.objects, prevX - target / 2 - 6, y, `${this.page + 1}/${totalPages}`, {
             fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
-        }, 1, 0.5);
+        }, 1, 0.5).setName?.('quote-page-indicator');
         this.addPagerButton(prevX, y, '‹', this.page > 0, () => { this.page -= 1; this.render(this.currentDefinition, this.currentState); }, 'quote-page-prev', target);
         this.addPagerButton(nextX, y, '›', this.page + 1 < totalPages, () => { this.page += 1; this.render(this.currentDefinition, this.currentState); }, 'quote-page-next', target);
     }
@@ -94,7 +94,7 @@ function logicalCssFont(scene, cssPixels) {
     return Number.parseInt(cssFontSize(scene, cssPixels), 10);
 }
 
-function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, revealedFont) {
+function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, revealedFont, semanticLine = null) {
     const fill = cell.revealed ? 0xe2f3ed : 0xf0f5fa;
     const stroke = cell.revealed ? 0x52a88d : 0xc7d5e3;
     const image = scene.textures?.exists?.('cell_background') ? scene.add.image(x, y, 'cell_background').setDisplaySize(width, height).setTint(fill) : null;
@@ -110,7 +110,7 @@ function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, r
     addText(scene, objects, x, y, cell.revealed ? cell.value ?? '' : String(cell.symbol), {
         fontSize: `${cell.revealed ? revealedFont : numericFont}px`,
         fontStyle: 'bold', color: cell.revealed ? '#276f59' : SHELL_COLORS.muted,
-    });
+    }).setName?.(`quote-cell:${cell.index}:line-${semanticLine ?? 'none'}`);
 }
 
 function drawPanel(scene, objects, x, y, width, height) {

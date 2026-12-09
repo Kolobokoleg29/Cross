@@ -150,16 +150,35 @@ export function createHomePrimaryAction(puzzle, hasAttempt = false) {
     return Object.freeze({ action, context, label: `${action} · ${context}` });
 }
 
-export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount = 13, page = 0) {
+export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount = 13, page = 0, heroExtraHeight = 0) {
     const h = Math.max(1000, Number(height) || 1356);
     const target = Math.max(44, Math.ceil(Number(utilityTarget) || 44));
     const compact = h < 1160;
     const rowHeight = Math.max(compact ? 76 : 68, target);
     const pitch = Math.max(compact ? 78 : 70, rowHeight + 6);
-    const hero = Object.freeze({
+    const baseHero = Object.freeze({
         x: 305, y: 254, width: 550, height: 104,
         topicY: 218, titleY: 253, statusY: 287, labelY: 323,
         contentBottom: 336,
+    });
+    const baseToolsY = Math.ceil(baseHero.contentBottom + 8 + target / 2);
+    const baseListTop = Math.ceil(baseToolsY + target / 2 + rowHeight / 2 + 12);
+    // Long titles expand the hero, but never squeeze the list into the fixed
+    // primary action. One row/pager slot remains reserved at the bottom.
+    const maxHeroExtra = Math.max(0, h - 184 - pitch - baseListTop);
+    const extra = Math.min(Math.max(0, Number(heroExtraHeight) || 0), maxHeroExtra);
+    const hero = Object.freeze({
+        x: 305,
+        y: 254 + extra / 2,
+        width: 550,
+        height: 104 + extra,
+        topicY: 218,
+        titleY: 253 + extra / 2,
+        titleTop: 232,
+        statusY: 287 + extra,
+        labelY: 323 + extra,
+        contentBottom: 336 + extra,
+        extraHeight: extra,
     });
     // Secondary tools start below the hero copy, never over it. Their real
     // target height is reserved so larger touch targets push the list down.
@@ -176,6 +195,8 @@ export function createHomeLayout(height = 1356, utilityTarget = 44, puzzleCount 
         utilityCenters: Object.freeze([115, 305, 495]),
         utilityY: toolsY,
         hero,
+        heroExtraHeight: extra,
+        requestedHeroExtraHeight: Math.max(0, Number(heroExtraHeight) || 0),
         heroContentBottom: hero.contentBottom,
         listTop,
         pitch,

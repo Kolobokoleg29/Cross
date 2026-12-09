@@ -12,7 +12,7 @@ describe('ProgressionModel', () => {
             puzzles[1].id,
             puzzles[4].id, // A later marker cannot skip an incomplete puzzle.
         ));
-        expect(model.total).toBe(13);
+        expect(model.total).toBe(33);
         expect(model.solved).toBe(3);
         expect(model.puzzles.slice(0, 3).map(({ state }) => state)).toEqual(['completed', 'completed', 'current']);
         expect(model.puzzles[3].state).toBe('locked');
@@ -50,7 +50,7 @@ describe('ProgressionModel', () => {
         expect(fresh.puzzles[0].unlocked).toBe(true);
         const completeProfile = done(...puzzles.map(({ id }) => id));
         const complete = createProgressionModel(completeProfile);
-        expect(complete.solved).toBe(13);
+        expect(complete.solved).toBe(33);
         expect(complete.current).toBeNull();
         expect(complete.getNextPuzzle('tutorial_ru').id).toBe('nature-definition-01');
         expect(complete.getNextPuzzle(puzzles.at(-1).id)).toBeNull();

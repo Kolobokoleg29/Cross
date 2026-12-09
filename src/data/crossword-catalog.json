@@ -182,6 +182,286 @@
         "coins": 10
       },
       "livesMode": "off"
+    },
+    {
+      "id": "nature-definition-02",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "definition",
+      "title": "Таежная прохлада",
+      "order": 13,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-definition-02",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "definition",
+      "title": "Память летописи",
+      "order": 14,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-03",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Свет и притяжение",
+      "order": 15,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-definition-01",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "definition",
+      "title": "Сокровища музея",
+      "order": 16,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-synonym-02",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "synonym",
+      "title": "Шумный поток",
+      "order": 17,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-synonym-02",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "synonym",
+      "title": "Тайна старого замка",
+      "order": 18,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-synonym-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "synonym",
+      "title": "Точный прибор",
+      "order": 19,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-synonym-02",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "synonym",
+      "title": "Образ на холсте",
+      "order": 20,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-antonym-02",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "antonym",
+      "title": "Природные противоположности",
+      "order": 21,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-antonym-02",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "antonym",
+      "title": "Испытания народа",
+      "order": 22,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-antonym-01",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "antonym",
+      "title": "Точность исследования",
+      "order": 23,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-antonym-02",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "antonym",
+      "title": "Блеск и тишина",
+      "order": 24,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-definition-03",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "definition",
+      "title": "Труженики природы",
+      "order": 25,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-definition-03",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "definition",
+      "title": "Верная дорога",
+      "order": 26,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-definition-04",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "definition",
+      "title": "Молния и гром",
+      "order": 27,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-definition-02",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "definition",
+      "title": "Книги и читатели",
+      "order": 28,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "nature-compose-01",
+      "schemaVersion": 1,
+      "topicId": "nature",
+      "topicTitle": "Природа",
+      "mode": "compose",
+      "title": "Полярное небо",
+      "order": 29,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "history-compose-01",
+      "schemaVersion": 1,
+      "topicId": "history",
+      "topicTitle": "История",
+      "mode": "compose",
+      "title": "Находки археолога",
+      "order": 30,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "science-compose-02",
+      "schemaVersion": 1,
+      "topicId": "science",
+      "topicTitle": "Наука",
+      "mode": "compose",
+      "title": "Молекулы и кристаллы",
+      "order": 31,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
+    },
+    {
+      "id": "culture-compose-02",
+      "schemaVersion": 1,
+      "topicId": "culture",
+      "topicTitle": "Культура",
+      "mode": "compose",
+      "title": "Создание спектакля",
+      "order": 32,
+      "devOnly": false,
+      "reward": {
+        "coins": 10
+      },
+      "livesMode": "off"
     }
   ]
 }

@@ -1,0 +1,698 @@
+{
+  "generatedAt": "2026-12-09T14:41:30.826Z",
+  "result": "PASS",
+  "source": "real Vite browser; production static content; no runtime content generation",
+  "phases": [
+    "fresh sequential campaign through 33 levels"
+  ],
+  "viewports": {
+    "primary": [
+      390,
+      844
+    ],
+    "compact": [
+      360,
+      640
+    ]
+  },
+  "sequential": [
+    {
+      "puzzleId": "nature-definition-02",
+      "order": 13,
+      "screenshot": "level-start-13-nature-definition-02.png",
+      "title": "Таежная прохлада",
+      "badge": "ПРИРОДА",
+      "quoteCells": 34,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Тайга и ручей",
+      "factText": "В таежных лесах почва и растительность задерживают влагу, а ручьи переносят воду к более крупным рекам.",
+      "reward": 10,
+      "nextPuzzleId": "history-definition-02",
+      "factScreenshot": "level-fact-13-nature-definition-02.png"
+    },
+    {
+      "puzzleId": "history-definition-02",
+      "order": 14,
+      "screenshot": "level-start-14-history-definition-02.png",
+      "title": "Память летописи",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 40,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Строки летописи",
+      "factText": "Летописи соединяют сообщения о событиях, людях и датах. Историки сопоставляют разные списки, чтобы восстановить прошлое.",
+      "reward": 10,
+      "nextPuzzleId": "science-definition-03",
+      "factScreenshot": "level-fact-14-history-definition-02.png"
+    },
+    {
+      "puzzleId": "science-definition-03",
+      "order": 15,
+      "screenshot": "level-start-15-science-definition-03.png",
+      "title": "Свет и притяжение",
+      "badge": "НАУКА",
+      "quoteCells": 26,
+      "answerCells": 7,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Отражение и магнетизм",
+      "factText": "Зеркало меняет направление световых лучей, а магнит создает магнитное поле. Это разные физические явления.",
+      "reward": 10,
+      "nextPuzzleId": "culture-definition-01",
+      "factScreenshot": "level-fact-15-science-definition-03.png"
+    },
+    {
+      "puzzleId": "culture-definition-01",
+      "order": 16,
+      "screenshot": "level-start-16-culture-definition-01.png",
+      "title": "Сокровища музея",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 25,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Зачем нужен музей",
+      "factText": "Музейные собрания сохраняют предметы и произведения искусства, а описания и исследования помогают понять их историю.",
+      "reward": 10,
+      "nextPuzzleId": "nature-synonym-02",
+      "factScreenshot": "level-fact-16-culture-definition-01.png"
+    },
+    {
+      "puzzleId": "nature-synonym-02",
+      "order": 17,
+      "screenshot": "level-start-17-nature-synonym-02.png",
+      "title": "Шумный поток",
+      "badge": "ПРИРОДА",
+      "quoteCells": 31,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Горный поток",
+      "factText": "Горные потоки движутся по склонам и руслам, переносят частицы породы и формируют речные долины.",
+      "reward": 10,
+      "nextPuzzleId": "history-synonym-02",
+      "factScreenshot": "level-fact-17-nature-synonym-02.png"
+    },
+    {
+      "puzzleId": "history-synonym-02",
+      "order": 18,
+      "screenshot": "level-start-18-history-synonym-02.png",
+      "title": "Тайна старого замка",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 33,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Старые укрепления",
+      "factText": "Замки и крепости различаются назначением и устройством. Толщина стен, башни и расположение помогают исследователям изучать их историю.",
+      "reward": 10,
+      "nextPuzzleId": "science-synonym-01",
+      "factScreenshot": "level-fact-18-history-synonym-02.png"
+    },
+    {
+      "puzzleId": "science-synonym-01",
+      "order": 19,
+      "screenshot": "level-start-19-science-synonym-01.png",
+      "title": "Точный прибор",
+      "badge": "НАУКА",
+      "quoteCells": 39,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Зачем измеряют",
+      "factText": "Измерение позволяет сравнить величину с выбранной единицей. Точность результата зависит от прибора и способа измерения.",
+      "reward": 10,
+      "nextPuzzleId": "culture-synonym-02",
+      "factScreenshot": "level-fact-19-science-synonym-01.png"
+    },
+    {
+      "puzzleId": "culture-synonym-02",
+      "order": 20,
+      "screenshot": "level-start-20-culture-synonym-02.png",
+      "title": "Образ на холсте",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 37,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Художник и материал",
+      "factText": "Живописец работает не только с цветом, но и с фактурой основы, светом и композицией. Вместе они формируют художественный образ.",
+      "reward": 10,
+      "nextPuzzleId": "nature-antonym-02",
+      "factScreenshot": "level-fact-20-culture-synonym-02.png"
+    },
+    {
+      "puzzleId": "nature-antonym-02",
+      "order": 21,
+      "screenshot": "level-start-21-nature-antonym-02.png",
+      "title": "Природные противоположности",
+      "badge": "ПРИРОДА",
+      "quoteCells": 36,
+      "answerCells": 7,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Противоположные явления",
+      "factText": "Рассвет и закат связаны с вращением Земли, а приливы и отливы — прежде всего с притяжением Луны и Солнца.",
+      "reward": 10,
+      "nextPuzzleId": "history-antonym-02",
+      "factScreenshot": "level-fact-21-nature-antonym-02.png"
+    },
+    {
+      "puzzleId": "history-antonym-02",
+      "order": 22,
+      "screenshot": "level-start-22-history-antonym-02.png",
+      "title": "Испытания народа",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 27,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Память и забвение",
+      "factText": "Историческая память сохраняется в документах, памятниках, семейных рассказах и исследованиях. Утрата источников затрудняет изучение событий.",
+      "reward": 10,
+      "nextPuzzleId": "science-antonym-01",
+      "factScreenshot": "level-fact-22-history-antonym-02.png"
+    },
+    {
+      "puzzleId": "science-antonym-01",
+      "order": 23,
+      "screenshot": "level-start-23-science-antonym-01.png",
+      "title": "Точность исследования",
+      "badge": "НАУКА",
+      "quoteCells": 41,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Проверка результата",
+      "factText": "В науке результат проверяют повторными измерениями и сопоставлением с другими данными. Явная ошибка может указать путь к уточнению метода.",
+      "reward": 10,
+      "nextPuzzleId": "culture-antonym-02",
+      "factScreenshot": "level-fact-23-science-antonym-01.png"
+    },
+    {
+      "puzzleId": "culture-antonym-02",
+      "order": 24,
+      "screenshot": "level-start-24-culture-antonym-02.png",
+      "title": "Блеск и тишина",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 26,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Контраст в искусстве",
+      "factText": "Художники, музыканты и режиссеры используют контрасты света, звука и тишины, чтобы направлять внимание зрителя или слушателя.",
+      "reward": 10,
+      "nextPuzzleId": "nature-definition-03",
+      "factScreenshot": "level-fact-24-culture-antonym-02.png"
+    },
+    {
+      "puzzleId": "nature-definition-03",
+      "order": 25,
+      "screenshot": "level-start-25-nature-definition-03.png",
+      "title": "Труженики природы",
+      "badge": "ПРИРОДА",
+      "quoteCells": 30,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Животные меняют среду",
+      "factText": "Пчелы переносят пыльцу между цветами, а бобры задерживают воду плотинами. Деятельность животных влияет на местообитания.",
+      "reward": 10,
+      "nextPuzzleId": "history-definition-03",
+      "factScreenshot": "level-fact-25-nature-definition-03.png"
+    },
+    {
+      "puzzleId": "history-definition-03",
+      "order": 26,
+      "screenshot": "level-start-26-history-definition-03.png",
+      "title": "Верная дорога",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 32,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Стороны горизонта",
+      "factText": "Компас помогает ориентироваться по сторонам горизонта. Для определения своего положения путешественнику также нужны карта и наблюдения.",
+      "reward": 10,
+      "nextPuzzleId": "science-definition-04",
+      "factScreenshot": "level-fact-26-history-definition-03.png"
+    },
+    {
+      "puzzleId": "science-definition-04",
+      "order": 27,
+      "screenshot": "level-start-27-science-definition-04.png",
+      "title": "Молния и гром",
+      "badge": "НАУКА",
+      "quoteCells": 33,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Одна гроза — два явления",
+      "factText": "Молния нагревает воздух, его быстрое расширение порождает звуковую волну. Поэтому гром следует за видимой вспышкой.",
+      "reward": 10,
+      "nextPuzzleId": "culture-definition-02",
+      "factScreenshot": "level-fact-27-science-definition-04.png"
+    },
+    {
+      "puzzleId": "culture-definition-02",
+      "order": 28,
+      "screenshot": "level-start-28-culture-definition-02.png",
+      "title": "Книги и читатели",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 30,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Библиотека как источник знаний",
+      "factText": "Библиотеки хранят книги и другие материалы, помогают находить сведения и делают чтение доступным для многих людей.",
+      "reward": 10,
+      "nextPuzzleId": "nature-compose-01",
+      "factScreenshot": "level-fact-28-culture-definition-02.png"
+    },
+    {
+      "puzzleId": "nature-compose-01",
+      "order": 29,
+      "screenshot": "level-start-29-nature-compose-01.png",
+      "title": "Полярное небо",
+      "badge": "ПРИРОДА",
+      "quoteCells": 34,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Полярное сияние",
+      "factText": "Полярное сияние возникает при взаимодействии заряженных частиц с верхними слоями атмосферы и может окрашивать ночное небо.",
+      "reward": 10,
+      "nextPuzzleId": "history-compose-01",
+      "factScreenshot": "level-fact-29-nature-compose-01.png"
+    },
+    {
+      "puzzleId": "history-compose-01",
+      "order": 30,
+      "screenshot": "level-start-30-history-compose-01.png",
+      "title": "Находки археолога",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 38,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Что рассказывают находки",
+      "factText": "Археологи изучают не только отдельные предметы, но и их расположение в слоях. Контекст находки помогает понять ее возраст и назначение.",
+      "reward": 10,
+      "nextPuzzleId": "science-compose-02",
+      "factScreenshot": "level-fact-30-history-compose-01.png"
+    },
+    {
+      "puzzleId": "science-compose-02",
+      "order": 31,
+      "screenshot": "level-start-31-science-compose-02.png",
+      "title": "Молекулы и кристаллы",
+      "badge": "НАУКА",
+      "quoteCells": 39,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Порядок в кристалле",
+      "factText": "В кристаллах частицы расположены упорядоченно. Такая структура влияет на форму, прочность и другие свойства материала.",
+      "reward": 10,
+      "nextPuzzleId": "culture-compose-02",
+      "factScreenshot": "level-fact-31-science-compose-02.png"
+    },
+    {
+      "puzzleId": "culture-compose-02",
+      "order": 32,
+      "screenshot": "level-start-32-culture-compose-02.png",
+      "title": "Создание спектакля",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 35,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1320
+      ],
+      "logical": [
+        610,
+        1320
+      ],
+      "factTitle": "Работа над спектаклем",
+      "factText": "Режиссер объединяет работу актеров, художника и других участников постановки. Актер раскрывает роль через речь, движение и взаимодействие.",
+      "reward": 10,
+      "nextPuzzleId": null,
+      "factScreenshot": "level-fact-32-culture-compose-02.png"
+    }
+  ],
+  "progression": {
+    "solved": 33,
+    "total": 33,
+    "current": null,
+    "selected": "tutorial_ru",
+    "coins": 320,
+    "completed": 33
+  },
+  "helpAndResume": {
+    "helped": {
+      "puzzleId": "nature-definition-02",
+      "hints": 2,
+      "revealed": 1,
+      "saveStatus": "saved"
+    },
+    "helpTargetCss": {
+      "width": 117.63934426229508,
+      "height": 44.11409801136364
+    },
+    "typed": {
+      "answerId": "a1",
+      "index": 1,
+      "entered": "А",
+      "errors": [],
+      "levelComplete": false
+    },
+    "beforeReload": {
+      "saveStatus": "saved",
+      "hasSnapshot": true,
+      "typedCell": {
+        "entered": "А",
+        "revealed": false,
+        "locked": false
+      }
+    },
+    "restored": {
+      "puzzleId": "nature-definition-02",
+      "hints": 2,
+      "entered": 2,
+      "revealed": 1,
+      "elapsedMs": 0
+    }
+  },
+  "compact": [
+    {
+      "puzzleId": "nature-definition-02",
+      "order": 13,
+      "screenshot": "compact-360x640-13-nature-definition-02.png",
+      "title": "Таежная прохлада",
+      "badge": "ПРИРОДА",
+      "quoteCells": 22,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": true
+    },
+    {
+      "puzzleId": "science-definition-04",
+      "order": 27,
+      "screenshot": "compact-360x640-27-science-definition-04.png",
+      "title": "Молния и гром",
+      "badge": "НАУКА",
+      "quoteCells": 22,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": false
+    },
+    {
+      "puzzleId": "history-synonym-02",
+      "order": 18,
+      "screenshot": "compact-360x640-18-history-synonym-02.png",
+      "title": "Тайна старого замка",
+      "badge": "ИСТОРИЯ",
+      "quoteCells": 19,
+      "answerCells": 6,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": true
+    },
+    {
+      "puzzleId": "nature-antonym-02",
+      "order": 21,
+      "screenshot": "compact-360x640-21-nature-antonym-02.png",
+      "title": "Природные противоположности",
+      "badge": "ПРИРОДА",
+      "quoteCells": 24,
+      "answerCells": 7,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": true
+    },
+    {
+      "puzzleId": "science-compose-02",
+      "order": 31,
+      "screenshot": "compact-360x640-31-science-compose-02.png",
+      "title": "Молекулы и кристаллы",
+      "badge": "НАУКА",
+      "quoteCells": 25,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": true
+    },
+    {
+      "puzzleId": "culture-compose-02",
+      "order": 32,
+      "screenshot": "compact-360x640-32-culture-compose-02.png",
+      "title": "Создание спектакля",
+      "badge": "КУЛЬТУРА",
+      "quoteCells": 23,
+      "answerCells": 5,
+      "inputEnabled": true,
+      "modeTutorial": false,
+      "completedAnswers": 0,
+      "canvas": [
+        610,
+        1084
+      ],
+      "logical": [
+        610,
+        1084
+      ],
+      "tutorialShown": false
+    }
+  ],
+  "errors": [],
+  "browserLogs": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "externalRequests": []
+  }
+}

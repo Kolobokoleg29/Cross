@@ -354,27 +354,27 @@ async function transitionAndStabilitySmoke(port) {
     let first = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene').selectedPuzzleId);
     if (first !== 'tutorial_ru') first = 'tutorial_ru';
     await openGame(page, first);
-    for (let i = 0; i < 20; i += 1) {
+    for (let i = 0; i < puzzles.length; i += 1) {
         const state = await solveInRealScene(page, first);
         completed.push(state); counts.gameToFact += 1;
         perFlowMetrics.push({ transition: i + 1, puzzleId: state.id, ...(await measurePage(page)) });
         await fs.mkdir(outDir, { recursive: true });
-        if ([0, 12, 19].includes(i)) await page.screenshot({ path: path.join(outDir, `transition-${String(i + 1).padStart(2, '0')}-fact.png`) });
-        if (i === 12) {
+        if ([0, 12, puzzles.length - 1].includes(i)) await page.screenshot({ path: path.join(outDir, `transition-${String(i + 1).padStart(2, '0')}-fact.png`) });
+        if (i === puzzles.length - 1) {
             await clickFactNext(page); counts.factToHome += 1;
             if (await page.evaluate(() => window.__WORD_CROSS_DIAGNOSTICS__.scene) !== 'CrosswordHomeScene') throw new Error('Final all-completed Fact did not return Home');
             const finalCta = await page.evaluate(() => {
                 const h = window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene');
                 return { solved: h.progression.solved, current: h.progression.current, selected: h.selectedPuzzleId };
             });
-            if (finalCta.solved !== 13 || finalCta.current !== null) throw new Error(`All-completed replay state mismatch ${JSON.stringify(finalCta)}`);
+            if (finalCta.solved !== puzzles.length || finalCta.current !== null) throw new Error(`All-completed replay state mismatch ${JSON.stringify(finalCta)}`);
             await openGame(page, 'tutorial_ru');
             first = 'tutorial_ru';
         } else {
             await clickFactNext(page);
             const sceneKey = await page.evaluate(() => window.__WORD_CROSS_DIAGNOSTICS__.scene);
             if (sceneKey === 'CrosswordGameScene') counts.factToGame += 1;
-            if (sceneKey === 'CrosswordHomeScene' && i < 19) {
+            if (sceneKey === 'CrosswordHomeScene' && i < puzzles.length - 1) {
                 await openGame(page, 'tutorial_ru'); first = 'tutorial_ru';
             } else {
                 first = await page.evaluate(() => window.__WORD_CROSS_DIAGNOSTICS__.puzzleId);
@@ -391,7 +391,7 @@ async function transitionAndStabilitySmoke(port) {
     }
     const after20 = await measurePage(page); const afterFrames = await sampleFrames(page, 1800);
     const profile = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene').repository.getProfile());
-    const performanceResult = { result: 'PASS', transitionFlows: 20, completedPuzzles: completed.map(({ id, mode, answerCount, locks }) => ({ id, mode, answerCount, locks })),
+    const performanceResult = { result: 'PASS', transitionFlows: puzzles.length, completedPuzzles: completed.map(({ id, mode, answerCount, locks }) => ({ id, mode, answerCount, locks })),
         sceneTransitions: counts, warmup, perFlowMetrics, after20, objectDelta: Object.fromEntries(['CrosswordBootScene', 'CrosswordPreloadScene', 'CrosswordHomeScene', 'CrosswordGameScene', 'CrosswordFactScene'].map((key) => {
             const a = warmup.scenes.find((scene) => scene.key === key)?.displayObjects ?? 0;
             const b = after20.scenes.find((scene) => scene.key === key)?.displayObjects ?? 0;
@@ -399,7 +399,7 @@ async function transitionAndStabilitySmoke(port) {
         })), frameSamples: { warmup: frameStats(warmupFrames), after20: frameStats(afterFrames) },
         profile: { solved: Object.keys(profile.completed).length, coins: profile.coins, stats: profile.stats },
         browserErrors: { page: logs.pageErrors, console: logs.consoleErrors, failedRequests: logs.failedRequests, external: logs.externalRequests } };
-    if (performanceResult.profile.solved !== 13 || performanceResult.profile.coins !== 120) throw new Error(`Progression/reward mismatch after stability run ${JSON.stringify(performanceResult.profile)}`);
+    if (performanceResult.profile.solved !== puzzles.length || performanceResult.profile.coins !== (puzzles.length - 1) * 10) throw new Error(`Progression/reward mismatch after stability run ${JSON.stringify(performanceResult.profile)}`);
     if (logs.pageErrors.length || logs.consoleErrors.length || logs.failedRequests.length) throw new Error(`Unexpected stability browser errors ${JSON.stringify(logs)}`);
     await fs.writeFile(path.join(outDir, 'performance-20-transitions.json'), `${JSON.stringify(performanceResult, null, 2)}\n`);
     evidence.transitions = performanceResult; captures.push(logs); await context.close();

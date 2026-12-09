@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium as playwrightChromium } from 'playwright';
 import content from '../src/data/crossword-content.json' with { type: 'json' };
 
+const productionPuzzles = content.puzzles.filter(({ devOnly }) => devOnly !== true);
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const evidence = path.join(root, 'docs/review/t208/evidence');
 const tmpVideoDir = path.join(evidence, '.video-tmp');
@@ -197,7 +199,7 @@ try {
     while (expectedId) {
         const completion = await solveOnController(expectedId);
         const definitionIndex = content.puzzles.findIndex(({ id }) => id === expectedId);
-        const expectedNext = content.puzzles.filter(({ devOnly }) => devOnly !== true)[definitionIndex + 1]?.id ?? null;
+        const expectedNext = productionPuzzles[definitionIndex + 1]?.id ?? null;
         if (completion.nextPuzzleId !== expectedNext) throw new Error(`Wrong next route after ${expectedId}: ${completion.nextPuzzleId} !== ${expectedNext}`);
         expectedId = expectedNext;
         if (expectedId) {
@@ -211,7 +213,7 @@ try {
     await clickLogical(305, 1290);
     await waitScene('CrosswordHomeScene');
     const finalProfile = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordHomeScene').repository.getProfile());
-    if (Object.keys(finalProfile.completed).length !== 13 || finalProfile.coins !== 120 || finalProfile.stats.levelsCompleted !== 13) {
+    if (Object.keys(finalProfile.completed).length !== productionPuzzles.length || finalProfile.coins !== (productionPuzzles.length - 1) * 10 || finalProfile.stats.levelsCompleted !== productionPuzzles.length) {
         throw new Error(`Final profile mismatch: completed=${Object.keys(finalProfile.completed).length}; coins=${finalProfile.coins}; levels=${finalProfile.stats.levelsCompleted}`);
     }
     await page.screenshot({ path: path.join(evidence, 'home-complete-390x844.png') });
@@ -238,7 +240,7 @@ try {
     }
     await page.screenshot({ path: path.join(evidence, 'fact-replay-all-completed-next-order1-390x844.png') });
     const postReplayProfile = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordFactScene').repository.getProfile());
-    if (postReplayProfile.coins !== 120 || Object.keys(postReplayProfile.completed).length !== 13) {
+    if (postReplayProfile.coins !== (productionPuzzles.length - 1) * 10 || Object.keys(postReplayProfile.completed).length !== productionPuzzles.length) {
         throw new Error('Fully-completed replay modified completion or reward state');
     }
 

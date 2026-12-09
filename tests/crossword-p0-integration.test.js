@@ -37,11 +37,11 @@ afterEach(() => {
 globalThis.localStorage = localStorageMock;
 
 describe('T-212 P0 integration against accepted content/model/repository', () => {
-    it('validates and completes tutorial plus all 13 production puzzles through runtime loader, real model and durable progression', async () => {
+    it('validates and completes tutorial plus all 33 production puzzles through runtime loader, real model and durable progression', async () => {
         expect(validateContent(content).ok).toBe(true);
         const puzzles = getOrderedPuzzles();
-        expect(puzzles).toHaveLength(13);
-        expect(puzzles.reduce((total, puzzle) => total + puzzle.answers.length, 0)).toBe(87);
+        expect(puzzles).toHaveLength(33);
+        expect(puzzles.reduce((total, puzzle) => total + puzzle.answers.length, 0)).toBe(208);
         expect(new Set(puzzles.map(({ mode }) => mode))).toEqual(new Set(['definition', 'synonym', 'antonym', 'compose']));
         let repo = makeRepo();
         expect(repo.getProfile().inventory).toEqual({ hints: 3, reviews: 1, fiftyFifty: 0 });
@@ -89,9 +89,9 @@ describe('T-212 P0 integration against accepted content/model/repository', () =>
             expect(repo.getAttempt(puzzle.id)).toBeNull();
             results.push({ id: puzzle.id, mode: puzzle.mode, answers: puzzle.answers.length, reward, completion: completion.code });
         }
-        expect(results).toHaveLength(13);
-        expect(repo.getProfile().stats.levelsCompleted).toBe(13);
-        expect(repo.getProfile().coins).toBe(120);
+        expect(results).toHaveLength(33);
+        expect(repo.getProfile().stats.levelsCompleted).toBe(33);
+        expect(repo.getProfile().coins).toBe(320);
         expect(createProgressionModel(repo.getProfile()).current).toBeNull();
         // Tutorial replay must stay zero-reward after refresh/replay.
         expect(repo.completePuzzle('tutorial_ru', { reward: 999, operationId: 't212:tutorial-replay' })).toMatchObject({ reward: 0, code: 'already-completed' });

@@ -1,0 +1,2548 @@
+{
+  "schemaVersion": 1,
+  "packId": "pilot-20",
+  "generatedAt": "2026-12-09",
+  "source": "content-src/pilot-20.json",
+  "runtimeGeneration": false,
+  "sourcePolicy": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations",
+  "newPuzzles": 20,
+  "orders": [
+    13,
+    32
+  ],
+  "topicCounts": {
+    "nature": 5,
+    "history": 5,
+    "science": 5,
+    "culture": 5
+  },
+  "modeCounts": {
+    "definition": 8,
+    "synonym": 4,
+    "antonym": 4,
+    "compose": 4
+  },
+  "totalProductionPuzzles": 33,
+  "totalAnswers": 208,
+  "validation": {
+    "ok": true,
+    "stats": {
+      "puzzles": 33,
+      "answers": 208,
+      "symbols": 581,
+      "byMode": {
+        "definition": 13,
+        "synonym": 7,
+        "antonym": 7,
+        "compose": 6
+      },
+      "byTopic": {
+        "tutorial": 1,
+        "nature": 8,
+        "history": 8,
+        "science": 8,
+        "culture": 8
+      }
+    },
+    "warnings": []
+  },
+  "puzzles": [
+    {
+      "id": "nature-definition-02",
+      "order": 13,
+      "topicId": "nature",
+      "mode": "definition",
+      "title": "Таежная прохлада",
+      "quote": "ТАЙГА СОХРАНЯЕТ ПРОХЛАДУ, А РУЧЕЙ БЕЖИТ К РЕКЕ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ТАЙГА",
+          "clue": "Хвойный лес северных широт.",
+          "symbols": [
+            8,
+            6,
+            12,
+            17,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "СОХРАНЯЕТ",
+          "clue": "Бережет, удерживает; в тексте — что делает тайга.",
+          "symbols": [
+            20,
+            4,
+            11,
+            9,
+            6,
+            1,
+            16,
+            2,
+            8
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "ПРОХЛАДУ",
+          "clue": "Умеренную свежесть; форма слова после «сохраняет».",
+          "symbols": [
+            14,
+            9,
+            4,
+            11,
+            7,
+            6,
+            10,
+            19
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "РУЧЕЙ",
+          "clue": "Небольшой водный поток.",
+          "symbols": [
+            9,
+            19,
+            3,
+            2,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "БЕЖИТ",
+          "clue": "Быстро движется; в тексте — что делает ручей.",
+          "symbols": [
+            13,
+            2,
+            15,
+            18,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "РЕКЕ",
+          "clue": "Природному водному потоку; форма слова после «к».",
+          "symbols": [
+            9,
+            2,
+            5,
+            2
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Тайга и ручей",
+        "text": "В таежных лесах почва и растительность задерживают влагу, а ручьи переносят воду к более крупным рекам.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Таежный лес и ручей связаны общим движением воды.",
+      "difficulty": {
+        "target": 12,
+        "answerCount": 6,
+        "uniqueSymbols": 20,
+        "quoteLetters": 38,
+        "answerLetters": 36,
+        "averageAnswerLength": 6,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.4,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "history-definition-02",
+      "order": 14,
+      "topicId": "history",
+      "mode": "definition",
+      "title": "Память летописи",
+      "quote": "ЛЕТОПИСЬ ПЕРЕДАЕТ СВЕДЕНИЯ О ДРЕВНИХ СОБЫТИЯХ И ГЕРОЯХ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ЛЕТОПИСЬ",
+          "clue": "Памятник письменности, в котором события записаны по годам.",
+          "symbols": [
+            13,
+            1,
+            10,
+            4,
+            15,
+            6,
+            11,
+            17
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ПЕРЕДАЕТ",
+          "clue": "Сообщает, доносит; в тексте — что делает летопись.",
+          "symbols": [
+            15,
+            1,
+            14,
+            1,
+            3,
+            2,
+            1,
+            10
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "СВЕДЕНИЯ",
+          "clue": "Сообщения, знания о чем-либо; форма слова после «передает».",
+          "symbols": [
+            11,
+            12,
+            1,
+            3,
+            1,
+            5,
+            6,
+            16
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "ДРЕВНИХ",
+          "clue": "Относящихся к далекому прошлому; форма слова после «о».",
+          "symbols": [
+            3,
+            14,
+            1,
+            12,
+            5,
+            6,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СОБЫТИЯХ",
+          "clue": "О том, что произошло; форма слова после «о».",
+          "symbols": [
+            11,
+            4,
+            18,
+            9,
+            10,
+            6,
+            16,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ГЕРОЯХ",
+          "clue": "О людях, совершивших выдающиеся поступки; форма слова после «о».",
+          "symbols": [
+            8,
+            1,
+            14,
+            4,
+            16,
+            7
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Строки летописи",
+        "text": "Летописи соединяют сообщения о событиях, людях и датах. Историки сопоставляют разные списки, чтобы восстановить прошлое.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Записанное слово помогает сохранить память о событиях и людях.",
+      "difficulty": {
+        "target": 14,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 47,
+        "answerLetters": 45,
+        "averageAnswerLength": 7.5,
+        "maxAnswerLength": 8,
+        "sharedCodeRatio": 0.667,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "science-definition-03",
+      "order": 15,
+      "topicId": "science",
+      "mode": "definition",
+      "title": "Свет и притяжение",
+      "quote": "ЗЕРКАЛО ОТРАЖАЕТ ЛУЧИ, А МАГНИТ ПРИТЯГИВАЕТ ЖЕЛЕЗО.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ЗЕРКАЛО",
+          "clue": "Гладкая поверхность, которая отражает свет и дает изображение.",
+          "symbols": [
+            5,
+            2,
+            9,
+            11,
+            17,
+            10,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ОТРАЖАЕТ",
+          "clue": "Возвращает свет или звук; в тексте — что делает зеркало.",
+          "symbols": [
+            12,
+            16,
+            9,
+            17,
+            14,
+            17,
+            2,
+            16
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "ЛУЧИ",
+          "clue": "Направленные потоки света; форма слова после «отражает».",
+          "symbols": [
+            10,
+            18,
+            6,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "МАГНИТ",
+          "clue": "Тело, которое притягивает железо и некоторые другие материалы.",
+          "symbols": [
+            7,
+            17,
+            15,
+            13,
+            4,
+            16
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ПРИТЯГИВАЕТ",
+          "clue": "Тянет к себе; в тексте — что делает магнит.",
+          "symbols": [
+            1,
+            9,
+            4,
+            16,
+            3,
+            15,
+            4,
+            8,
+            17,
+            2,
+            16
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ЖЕЛЕЗО",
+          "clue": "Металл, который притягивается магнитом.",
+          "symbols": [
+            14,
+            2,
+            10,
+            2,
+            5,
+            12
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Отражение и магнетизм",
+        "text": "Зеркало меняет направление световых лучей, а магнит создает магнитное поле. Это разные физические явления.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Свет и магнитное поле подчиняются разным, но познаваемым законам.",
+      "difficulty": {
+        "target": 13,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 43,
+        "answerLetters": 42,
+        "averageAnswerLength": 7,
+        "maxAnswerLength": 11,
+        "sharedCodeRatio": 0.556,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "culture-definition-01",
+      "order": 16,
+      "topicId": "culture",
+      "mode": "definition",
+      "title": "Сокровища музея",
+      "quote": "МУЗЕЙ ДЕМОНСТРИРУЕТ КАРТИНЫ, СКУЛЬПТУРЫ И СТАРИННЫЕ РУКОПИСИ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "МУЗЕЙ",
+          "clue": "Учреждение, которое собирает, хранит и показывает предметы культуры.",
+          "symbols": [
+            5,
+            6,
+            1,
+            8,
+            3
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ДЕМОНСТРИРУЕТ",
+          "clue": "Показывает, представляет для осмотра; в тексте — что делает музей.",
+          "symbols": [
+            18,
+            8,
+            5,
+            10,
+            12,
+            2,
+            13,
+            15,
+            4,
+            15,
+            6,
+            8,
+            13
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "КАРТИНЫ",
+          "clue": "Произведения живописи в рамах или на отдельных основах.",
+          "symbols": [
+            16,
+            11,
+            15,
+            13,
+            4,
+            12,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "СКУЛЬПТУРЫ",
+          "clue": "Объемные произведения искусства из камня, металла, дерева или других материалов.",
+          "symbols": [
+            2,
+            16,
+            6,
+            9,
+            17,
+            14,
+            13,
+            6,
+            15,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СТАРИННЫЕ",
+          "clue": "Созданные давно; форма слова при описании рукописей.",
+          "symbols": [
+            2,
+            13,
+            11,
+            15,
+            4,
+            12,
+            12,
+            7,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "РУКОПИСИ",
+          "clue": "Тексты, написанные или переписанные от руки.",
+          "symbols": [
+            15,
+            6,
+            16,
+            10,
+            14,
+            4,
+            2,
+            4
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Зачем нужен музей",
+        "text": "Музейные собрания сохраняют предметы и произведения искусства, а описания и исследования помогают понять их историю.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Музей соединяет бережное хранение с возможностью узнать новое.",
+      "difficulty": {
+        "target": 15,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 53,
+        "answerLetters": 52,
+        "averageAnswerLength": 8.67,
+        "maxAnswerLength": 13,
+        "sharedCodeRatio": 0.722,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "nature-synonym-02",
+      "order": 17,
+      "topicId": "nature",
+      "mode": "synonym",
+      "title": "Шумный поток",
+      "quote": "ШУМНЫЙ ПОТОК СТРЕМИТСЯ МЕЖДУ КАМНЕЙ УЗКОГО УЩЕЛЬЯ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ШУМНЫЙ",
+          "clue": "Бурный, громкий; в тексте — о потоке.",
+          "symbols": [
+            22,
+            9,
+            16,
+            17,
+            15,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ПОТОК",
+          "clue": "Стремительное движение воды; ручей или река.",
+          "symbols": [
+            6,
+            3,
+            10,
+            3,
+            23
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "СТРЕМИТСЯ",
+          "clue": "Быстро движется, устремляется; в тексте — о потоке.",
+          "symbols": [
+            8,
+            10,
+            13,
+            18,
+            16,
+            7,
+            10,
+            8,
+            20
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "МЕЖДУ",
+          "clue": "Среди; предлог при описании положения.",
+          "symbols": [
+            16,
+            18,
+            21,
+            1,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "КАМНЕЙ",
+          "clue": "Твердых обломков горной породы; форма слова после «между».",
+          "symbols": [
+            23,
+            2,
+            16,
+            17,
+            18,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "УЗКОГО",
+          "clue": "Тесного, небольшого по ширине; форма слова при описании ущелья.",
+          "symbols": [
+            9,
+            11,
+            23,
+            3,
+            19,
+            3
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "answer": "УЩЕЛЬЯ",
+          "clue": "Глубокой горной расселины; форма слова после «узкого».",
+          "symbols": [
+            9,
+            12,
+            18,
+            4,
+            14,
+            20
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Горный поток",
+        "text": "Горные потоки движутся по склонам и руслам, переносят частицы породы и формируют речные долины.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Шумный поток и узкое ущелье показывают силу движущейся воды.",
+      "difficulty": {
+        "target": 16,
+        "answerCount": 7,
+        "uniqueSymbols": 23,
+        "quoteLetters": 43,
+        "answerLetters": 43,
+        "averageAnswerLength": 6.14,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.391,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "history-synonym-02",
+      "order": 18,
+      "topicId": "history",
+      "mode": "synonym",
+      "title": "Тайна старого замка",
+      "quote": "СТАРЫЙ ЗАМОК УКРЫВАЕТ ТАЙНУ СТАРИННЫХ СТЕН.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "СТАРЫЙ",
+          "clue": "Ветхий, существующий много лет; в тексте — о замке.",
+          "symbols": [
+            3,
+            6,
+            16,
+            5,
+            13,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ЗАМОК",
+          "clue": "Твердыня, крепость; укрепленное сооружение прошлых веков.",
+          "symbols": [
+            14,
+            16,
+            11,
+            1,
+            9
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "УКРЫВАЕТ",
+          "clue": "Прячет, защищает; в тексте — что делает замок с тайной.",
+          "symbols": [
+            10,
+            9,
+            5,
+            13,
+            12,
+            16,
+            2,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "ТАЙНУ",
+          "clue": "Секрет, загадку; то, что скрывают старинные стены.",
+          "symbols": [
+            6,
+            16,
+            8,
+            7,
+            10
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СТАРИННЫХ",
+          "clue": "Давних, древних; форма слова при описании стен.",
+          "symbols": [
+            3,
+            6,
+            16,
+            5,
+            4,
+            7,
+            7,
+            13,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "СТЕН",
+          "clue": "Перегородок, оград; форма слова после «старинных».",
+          "symbols": [
+            3,
+            6,
+            2,
+            7
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Старые укрепления",
+        "text": "Замки и крепости различаются назначением и устройством. Толщина стен, башни и расположение помогают исследователям изучать их историю.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Старинные стены сохраняют сведения о людях и событиях прошлого.",
+      "difficulty": {
+        "target": 18,
+        "answerCount": 6,
+        "uniqueSymbols": 16,
+        "quoteLetters": 37,
+        "answerLetters": 37,
+        "averageAnswerLength": 6.17,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.625,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "science-synonym-01",
+      "order": 19,
+      "topicId": "science",
+      "mode": "synonym",
+      "title": "Точный прибор",
+      "quote": "ТОЧНЫЙ ПРИБОР ИЗМЕРЯЕТ ВЕЛИЧИНУ И ПОКАЗЫВАЕТ РЕЗУЛЬТАТ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ТОЧНЫЙ",
+          "clue": "Верный, безошибочный; в тексте — о приборе.",
+          "symbols": [
+            20,
+            15,
+            2,
+            12,
+            1,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ПРИБОР",
+          "clue": "Аппарат, устройство; инструмент для наблюдений или измерений.",
+          "symbols": [
+            16,
+            7,
+            18,
+            14,
+            15,
+            7
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "ИЗМЕРЯЕТ",
+          "clue": "Определяет размер или значение; в тексте — что делает прибор.",
+          "symbols": [
+            18,
+            3,
+            5,
+            8,
+            7,
+            17,
+            8,
+            20
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "ВЕЛИЧИНУ",
+          "clue": "Размер, значение; то, что определяют при измерении.",
+          "symbols": [
+            19,
+            8,
+            10,
+            18,
+            2,
+            18,
+            12,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ПОКАЗЫВАЕТ",
+          "clue": "Демонстрирует, отображает; в тексте — что прибор делает с результатом.",
+          "symbols": [
+            16,
+            15,
+            13,
+            4,
+            3,
+            1,
+            19,
+            4,
+            8,
+            20
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "РЕЗУЛЬТАТ",
+          "clue": "Итог, ответ; то, что показывает прибор.",
+          "symbols": [
+            7,
+            8,
+            3,
+            9,
+            10,
+            11,
+            20,
+            4,
+            20
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Зачем измеряют",
+        "text": "Измерение позволяет сравнить величину с выбранной единицей. Точность результата зависит от прибора и способа измерения.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Прибор помогает выразить свойства предметов через измеримые величины.",
+      "difficulty": {
+        "target": 17,
+        "answerCount": 6,
+        "uniqueSymbols": 20,
+        "quoteLetters": 48,
+        "answerLetters": 47,
+        "averageAnswerLength": 7.83,
+        "maxAnswerLength": 10,
+        "sharedCodeRatio": 0.7,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "culture-synonym-02",
+      "order": 20,
+      "topicId": "culture",
+      "mode": "synonym",
+      "title": "Образ на холсте",
+      "quote": "ТАЛАНТЛИВЫЙ ХУДОЖНИК РИСУЕТ ЯРКИЙ ОБРАЗ НА ХОЛСТЕ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ТАЛАНТЛИВЫЙ",
+          "clue": "Одаренный, способный; в тексте — о художнике.",
+          "symbols": [
+            13,
+            14,
+            8,
+            14,
+            11,
+            13,
+            8,
+            19,
+            4,
+            2,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ХУДОЖНИК",
+          "clue": "Живописец, мастер кисти; человек, создающий изображения.",
+          "symbols": [
+            20,
+            6,
+            1,
+            10,
+            5,
+            11,
+            19,
+            16
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "РИСУЕТ",
+          "clue": "Пишет красками, создает изображение; в тексте — действие художника.",
+          "symbols": [
+            9,
+            19,
+            3,
+            6,
+            17,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "ЯРКИЙ",
+          "clue": "Выразительный, насыщенный; в тексте — об образе.",
+          "symbols": [
+            18,
+            9,
+            16,
+            19,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ОБРАЗ",
+          "clue": "Облик, художественное представление; то, что создает художник.",
+          "symbols": [
+            10,
+            12,
+            9,
+            14,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ХОЛСТЕ",
+          "clue": "Полотне, основе для живописи; форма слова после «на».",
+          "symbols": [
+            20,
+            10,
+            8,
+            3,
+            13,
+            17
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Художник и материал",
+        "text": "Живописец работает не только с цветом, но и с фактурой основы, светом и композицией. Вместе они формируют художественный образ.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Талант, материал и замысел соединяются в произведении художника.",
+      "difficulty": {
+        "target": 19,
+        "answerCount": 6,
+        "uniqueSymbols": 20,
+        "quoteLetters": 43,
+        "answerLetters": 41,
+        "averageAnswerLength": 6.83,
+        "maxAnswerLength": 11,
+        "sharedCodeRatio": 0.65,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "nature-antonym-02",
+      "order": 21,
+      "topicId": "nature",
+      "mode": "antonym",
+      "title": "Природные противоположности",
+      "quote": "РАССВЕТ И ЗАКАТ, ПОДЪЕМ И СПАД, ПРИЛИВ И ОТЛИВ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "РАССВЕТ",
+          "clue": "Противоположность закату; начало светлой части дня.",
+          "symbols": [
+            5,
+            13,
+            14,
+            14,
+            7,
+            2,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ЗАКАТ",
+          "clue": "Противоположность рассвету; вечернее угасание солнечного света.",
+          "symbols": [
+            11,
+            13,
+            1,
+            13,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "ПОДЪЕМ",
+          "clue": "Противоположность спаду; движение или изменение вверх.",
+          "symbols": [
+            10,
+            3,
+            12,
+            6,
+            2,
+            4
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "СПАД",
+          "clue": "Противоположность подъему; движение или изменение вниз.",
+          "symbols": [
+            14,
+            10,
+            13,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ПРИЛИВ",
+          "clue": "Противоположность отливу; повышение уровня моря.",
+          "symbols": [
+            10,
+            5,
+            9,
+            8,
+            9,
+            7
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ОТЛИВ",
+          "clue": "Противоположность приливу; понижение уровня моря.",
+          "symbols": [
+            3,
+            15,
+            8,
+            9,
+            7
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Противоположные явления",
+        "text": "Рассвет и закат связаны с вращением Земли, а приливы и отливы — прежде всего с притяжением Луны и Солнца.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "В природе противоположные состояния часто сменяют друг друга.",
+      "difficulty": {
+        "target": 20,
+        "answerCount": 6,
+        "uniqueSymbols": 15,
+        "quoteLetters": 36,
+        "answerLetters": 33,
+        "averageAnswerLength": 5.5,
+        "maxAnswerLength": 7,
+        "sharedCodeRatio": 0.733,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "history-antonym-02",
+      "order": 22,
+      "topicId": "history",
+      "mode": "antonym",
+      "title": "Испытания народа",
+      "quote": "ПОБЕДА И ПОРАЖЕНИЕ, СОЮЗ И РАЗРЫВ, СЛАВА И ЗАБВЕНИЕ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ПОБЕДА",
+          "clue": "Противоположность поражению; успех в борьбе или состязании.",
+          "symbols": [
+            3,
+            7,
+            1,
+            11,
+            2,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ПОРАЖЕНИЕ",
+          "clue": "Противоположность победе; неудача в борьбе или состязании.",
+          "symbols": [
+            3,
+            7,
+            12,
+            14,
+            15,
+            11,
+            4,
+            8,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "СОЮЗ",
+          "clue": "Противоположность разрыву; объединение ради общей цели.",
+          "symbols": [
+            10,
+            7,
+            9,
+            16
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "РАЗРЫВ",
+          "clue": "Противоположность союзу; прекращение связи или отношений.",
+          "symbols": [
+            12,
+            14,
+            16,
+            12,
+            5,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СЛАВА",
+          "clue": "Противоположность забвению; широкая известность.",
+          "symbols": [
+            10,
+            6,
+            14,
+            13,
+            14
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ЗАБВЕНИЕ",
+          "clue": "Противоположность славе; состояние, когда о ком-то не помнят.",
+          "symbols": [
+            16,
+            14,
+            1,
+            13,
+            11,
+            4,
+            8,
+            11
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Память и забвение",
+        "text": "Историческая память сохраняется в документах, памятниках, семейных рассказах и исследованиях. Утрата источников затрудняет изучение событий.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Прошлое сохраняется благодаря источникам и работе памяти.",
+      "difficulty": {
+        "target": 22,
+        "answerCount": 6,
+        "uniqueSymbols": 16,
+        "quoteLetters": 41,
+        "answerLetters": 38,
+        "averageAnswerLength": 6.33,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.688,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "science-antonym-01",
+      "order": 23,
+      "topicId": "science",
+      "mode": "antonym",
+      "title": "Точность исследования",
+      "quote": "ТОЧНОСТЬ И ОШИБКА, ЯВНОЕ И СКРЫТОЕ, ВЕРНОЕ И ЛОЖНОЕ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ТОЧНОСТЬ",
+          "clue": "Противоположность ошибке; близость результата к истинному значению.",
+          "symbols": [
+            4,
+            14,
+            9,
+            12,
+            14,
+            5,
+            4,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ОШИБКА",
+          "clue": "Противоположность точности; отклонение или неверный результат.",
+          "symbols": [
+            14,
+            7,
+            16,
+            8,
+            11,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "ЯВНОЕ",
+          "clue": "Противоположность скрытому; то, что легко обнаружить.",
+          "symbols": [
+            10,
+            1,
+            12,
+            14,
+            18
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "СКРЫТОЕ",
+          "clue": "Противоположность явному; то, что не видно или не выражено прямо.",
+          "symbols": [
+            5,
+            11,
+            2,
+            17,
+            4,
+            14,
+            18
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ВЕРНОЕ",
+          "clue": "Противоположность ложному; соответствующее действительности.",
+          "symbols": [
+            1,
+            18,
+            2,
+            12,
+            14,
+            18
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ЛОЖНОЕ",
+          "clue": "Противоположность верному; не соответствующее действительности.",
+          "symbols": [
+            3,
+            14,
+            15,
+            12,
+            14,
+            18
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Проверка результата",
+        "text": "В науке результат проверяют повторными измерениями и сопоставлением с другими данными. Явная ошибка может указать путь к уточнению метода.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Точность рождается из проверки, а не из уверенности в первой догадке.",
+      "difficulty": {
+        "target": 21,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 41,
+        "answerLetters": 38,
+        "averageAnswerLength": 6.33,
+        "maxAnswerLength": 8,
+        "sharedCodeRatio": 0.444,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "culture-antonym-02",
+      "order": 24,
+      "topicId": "culture",
+      "mode": "antonym",
+      "title": "Блеск и тишина",
+      "quote": "БЛЕСК И МРАК, ГРОМКОСТЬ И ТИШИНА, ЗВОН И МОЛЧАНИЕ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "БЛЕСК",
+          "clue": "Противоположность мраку; яркое сверкание.",
+          "symbols": [
+            2,
+            4,
+            8,
+            12,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "МРАК",
+          "clue": "Противоположность блеску; глубокая темнота.",
+          "symbols": [
+            5,
+            1,
+            10,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "ГРОМКОСТЬ",
+          "clue": "Противоположность тишине; сила звучания.",
+          "symbols": [
+            16,
+            1,
+            14,
+            5,
+            13,
+            14,
+            12,
+            6,
+            17
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "ТИШИНА",
+          "clue": "Противоположность громкости; отсутствие слышимых звуков.",
+          "symbols": [
+            6,
+            7,
+            9,
+            7,
+            15,
+            10
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ЗВОН",
+          "clue": "Противоположность молчанию; звучание колокола.",
+          "symbols": [
+            18,
+            11,
+            14,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "МОЛЧАНИЕ",
+          "clue": "Противоположность звону; отсутствие речи или звуков.",
+          "symbols": [
+            5,
+            14,
+            4,
+            3,
+            10,
+            15,
+            7,
+            8
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Контраст в искусстве",
+        "text": "Художники, музыканты и режиссеры используют контрасты света, звука и тишины, чтобы направлять внимание зрителя или слушателя.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Блеск и мрак, громкость и тишина создают выразительный художественный контраст.",
+      "difficulty": {
+        "target": 23,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 39,
+        "answerLetters": 36,
+        "averageAnswerLength": 6,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.611,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "nature-definition-03",
+      "order": 25,
+      "topicId": "nature",
+      "mode": "definition",
+      "title": "Труженики природы",
+      "quote": "ПЧЕЛА ДОБЫВАЕТ НЕКТАР, А БОБР СТРОИТ ПЛОТИНУ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ПЧЕЛА",
+          "clue": "Летающее насекомое, которое собирает нектар и опыляет растения.",
+          "symbols": [
+            4,
+            5,
+            13,
+            9,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ДОБЫВАЕТ",
+          "clue": "Получает, извлекает; в тексте — что пчела делает с нектаром.",
+          "symbols": [
+            8,
+            14,
+            17,
+            2,
+            16,
+            15,
+            13,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "НЕКТАР",
+          "clue": "Сладкая жидкость цветов, которую собирают пчелы.",
+          "symbols": [
+            6,
+            13,
+            1,
+            11,
+            15,
+            3
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "БОБР",
+          "clue": "Грызун, живущий у воды и строящий плотины.",
+          "symbols": [
+            17,
+            14,
+            17,
+            3
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СТРОИТ",
+          "clue": "Возводит, сооружает; в тексте — что делает бобр.",
+          "symbols": [
+            7,
+            11,
+            3,
+            14,
+            12,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ПЛОТИНУ",
+          "clue": "Сооружение, задерживающее воду; форма слова после «строит».",
+          "symbols": [
+            4,
+            9,
+            14,
+            11,
+            12,
+            6,
+            10
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Животные меняют среду",
+        "text": "Пчелы переносят пыльцу между цветами, а бобры задерживают воду плотинами. Деятельность животных влияет на местообитания.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Пчелы и бобры по-разному участвуют в жизни природных сообществ.",
+      "difficulty": {
+        "target": 24,
+        "answerCount": 6,
+        "uniqueSymbols": 17,
+        "quoteLetters": 37,
+        "answerLetters": 36,
+        "averageAnswerLength": 6,
+        "maxAnswerLength": 8,
+        "sharedCodeRatio": 0.588,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "history-definition-03",
+      "order": 26,
+      "topicId": "history",
+      "mode": "definition",
+      "title": "Верная дорога",
+      "quote": "КОМПАС ПОМОГАЕТ ПУТНИКУ НАЙТИ СЕВЕР И ВЕРНУЮ ДОРОГУ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "КОМПАС",
+          "clue": "Прибор, помогающий определять стороны горизонта.",
+          "symbols": [
+            17,
+            5,
+            14,
+            1,
+            12,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ПОМОГАЕТ",
+          "clue": "Облегчает задачу, оказывает поддержку; в тексте — что делает компас.",
+          "symbols": [
+            1,
+            5,
+            14,
+            5,
+            11,
+            12,
+            2,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "ПУТНИКУ",
+          "clue": "Человеку, который идет или едет по дороге; форма слова после «помогает».",
+          "symbols": [
+            1,
+            3,
+            8,
+            10,
+            4,
+            17,
+            3
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "НАЙТИ",
+          "clue": "Обнаружить, определить место; в тексте — что путник делает с севером.",
+          "symbols": [
+            10,
+            12,
+            16,
+            8,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "СЕВЕР",
+          "clue": "Сторона света, противоположная югу.",
+          "symbols": [
+            9,
+            2,
+            7,
+            2,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ВЕРНУЮ",
+          "clue": "Правильную, точную; форма слова при описании дороги.",
+          "symbols": [
+            7,
+            2,
+            15,
+            10,
+            3,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a7",
+          "answer": "ДОРОГУ",
+          "clue": "Путь для движения; форма слова после «верную».",
+          "symbols": [
+            13,
+            5,
+            15,
+            5,
+            11,
+            3
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Стороны горизонта",
+        "text": "Компас помогает ориентироваться по сторонам горизонта. Для определения своего положения путешественнику также нужны карта и наблюдения.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Компас, карта и внимательность помогают выбрать верную дорогу.",
+      "difficulty": {
+        "target": 26,
+        "answerCount": 7,
+        "uniqueSymbols": 17,
+        "quoteLetters": 44,
+        "answerLetters": 43,
+        "averageAnswerLength": 6.14,
+        "maxAnswerLength": 8,
+        "sharedCodeRatio": 0.824,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "science-definition-04",
+      "order": 27,
+      "topicId": "science",
+      "mode": "definition",
+      "title": "Молния и гром",
+      "quote": "МОЛНИЯ ЯВЛЯЕТСЯ РАЗРЯДОМ, А ГРОМ — ЗВУКОМ ЯВЛЕНИЯ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "МОЛНИЯ",
+          "clue": "Электрический разряд в атмосфере, видимый как яркая вспышка.",
+          "symbols": [
+            17,
+            6,
+            11,
+            5,
+            2,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ЯВЛЯЕТСЯ",
+          "clue": "Представляет собой; в тексте связывает молнию и разряд.",
+          "symbols": [
+            9,
+            15,
+            11,
+            9,
+            4,
+            10,
+            3,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "РАЗРЯДОМ",
+          "clue": "Процессом прохождения электрического заряда; форма слова после «является».",
+          "symbols": [
+            8,
+            14,
+            12,
+            8,
+            9,
+            7,
+            6,
+            17
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "ГРОМ",
+          "clue": "Раскатистый звук, который слышен во время грозы.",
+          "symbols": [
+            16,
+            8,
+            6,
+            17
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ЗВУКОМ",
+          "clue": "Тем, что воспринимается слухом; форма слова после «гром —».",
+          "symbols": [
+            12,
+            15,
+            13,
+            1,
+            6,
+            17
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ЯВЛЕНИЯ",
+          "clue": "Процесса, события; форма слова после «звук».",
+          "symbols": [
+            9,
+            15,
+            11,
+            4,
+            5,
+            2,
+            9
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Одна гроза — два явления",
+        "text": "Молния нагревает воздух, его быстрое расширение порождает звуковую волну. Поэтому гром следует за видимой вспышкой.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Вспышка и звук грозы связаны с одними физическими процессами.",
+      "difficulty": {
+        "target": 25,
+        "answerCount": 6,
+        "uniqueSymbols": 17,
+        "quoteLetters": 40,
+        "answerLetters": 39,
+        "averageAnswerLength": 6.5,
+        "maxAnswerLength": 8,
+        "sharedCodeRatio": 0.588,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "culture-definition-02",
+      "order": 28,
+      "topicId": "culture",
+      "mode": "definition",
+      "title": "Книги и читатели",
+      "quote": "БИБЛИОТЕКА ВЫДАЕТ КНИГИ, А ЧИТАТЕЛЬ ПОЛУЧАЕТ ЗНАНИЯ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "БИБЛИОТЕКА",
+          "clue": "Учреждение, где собирают книги и выдают их читателям.",
+          "symbols": [
+            3,
+            17,
+            3,
+            10,
+            17,
+            15,
+            19,
+            7,
+            8,
+            12
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ВЫДАЕТ",
+          "clue": "Дает на время; в тексте — что библиотека делает с книгами.",
+          "symbols": [
+            4,
+            11,
+            14,
+            12,
+            7,
+            19
+          ],
+          "locks": []
+        },
+        {
+          "id": "a3",
+          "answer": "КНИГИ",
+          "clue": "Печатные или рукописные издания для чтения.",
+          "symbols": [
+            8,
+            1,
+            17,
+            6,
+            17
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "double"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "answer": "ЧИТАТЕЛЬ",
+          "clue": "Человек, который читает книгу или другое издание.",
+          "symbols": [
+            5,
+            17,
+            19,
+            12,
+            19,
+            7,
+            10,
+            9
+          ],
+          "locks": []
+        },
+        {
+          "id": "a5",
+          "answer": "ПОЛУЧАЕТ",
+          "clue": "Приобретает, узнает; в тексте — что читатель делает со знаниями.",
+          "symbols": [
+            18,
+            15,
+            10,
+            16,
+            5,
+            12,
+            7,
+            19
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ЗНАНИЯ",
+          "clue": "Сведения и понимание, полученные в учении и опыте.",
+          "symbols": [
+            2,
+            1,
+            12,
+            1,
+            17,
+            13
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Библиотека как источник знаний",
+        "text": "Библиотеки хранят книги и другие материалы, помогают находить сведения и делают чтение доступным для многих людей.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Книга и читатель встречаются там, где знание становится доступным.",
+      "difficulty": {
+        "target": 27,
+        "answerCount": 6,
+        "uniqueSymbols": 19,
+        "quoteLetters": 44,
+        "answerLetters": 43,
+        "averageAnswerLength": 7.17,
+        "maxAnswerLength": 10,
+        "sharedCodeRatio": 0.474,
+        "locks": 1
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "nature-compose-01",
+      "order": 29,
+      "topicId": "nature",
+      "mode": "compose",
+      "title": "Полярное небо",
+      "quote": "ПОЛЯРНОЕ СИЯНИЕ ОКРАШИВАЕТ НОЧНОЕ НЕБО.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "ПОЛЯРНОЕ",
+          "clue": "Относящееся к полярной области; в тексте — о сиянии.",
+          "symbols": [
+            16,
+            14,
+            9,
+            3,
+            12,
+            6,
+            14,
+            5
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "СИЯНИЕ",
+          "clue": "Свечение, блеск; атмосферное явление в полярных широтах.",
+          "symbols": [
+            11,
+            2,
+            3,
+            6,
+            2,
+            5
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "ОКРАШИВАЕТ",
+          "clue": "Придает цвет; в тексте — что сияние делает с небом.",
+          "symbols": [
+            14,
+            1,
+            12,
+            13,
+            10,
+            2,
+            7,
+            13,
+            5,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "НОЧНОЕ",
+          "clue": "Относящееся к ночи; форма слова при описании неба.",
+          "symbols": [
+            6,
+            14,
+            8,
+            6,
+            14,
+            5
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "answer": "НЕБО",
+          "clue": "Воздушное пространство над Землей; форма слова после «ночное».",
+          "symbols": [
+            6,
+            5,
+            4,
+            14
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Полярное сияние",
+        "text": "Полярное сияние возникает при взаимодействии заряженных частиц с верхними слоями атмосферы и может окрашивать ночное небо.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Полярное сияние превращает ночное небо в движущуюся световую картину.",
+      "difficulty": {
+        "target": 29,
+        "answerCount": 5,
+        "uniqueSymbols": 16,
+        "quoteLetters": 34,
+        "answerLetters": 34,
+        "averageAnswerLength": 6.8,
+        "maxAnswerLength": 10,
+        "sharedCodeRatio": 0.375,
+        "locks": 2
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "history-compose-01",
+      "order": 30,
+      "topicId": "history",
+      "mode": "compose",
+      "title": "Находки археолога",
+      "quote": "АРХЕОЛОГ ИССЛЕДУЕТ ЧЕРЕПКИ И МОНЕТЫ СТАРОГО ГОРОДА.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "АРХЕОЛОГ",
+          "clue": "Соберите специалиста, изучающего прошлое по материальным находкам.",
+          "symbols": [
+            15,
+            3,
+            18,
+            2,
+            8,
+            12,
+            8,
+            4
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ИССЛЕДУЕТ",
+          "clue": "Соберите действие: изучает предмет или явление.",
+          "symbols": [
+            11,
+            9,
+            9,
+            12,
+            2,
+            5,
+            13,
+            2,
+            16
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "ЧЕРЕПКИ",
+          "clue": "Соберите обломки глиняной посуды.",
+          "symbols": [
+            6,
+            2,
+            3,
+            2,
+            14,
+            17,
+            11
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "МОНЕТЫ",
+          "clue": "Соберите металлические денежные знаки прошлых эпох.",
+          "symbols": [
+            10,
+            8,
+            1,
+            2,
+            16,
+            7
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "answer": "СТАРОГО",
+          "clue": "Соберите характеристику древнего города; форма слова перед «города».",
+          "symbols": [
+            9,
+            16,
+            15,
+            3,
+            8,
+            4,
+            8
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "ГОРОДА",
+          "clue": "Соберите крупное поселение; форма слова после «старого».",
+          "symbols": [
+            4,
+            8,
+            3,
+            8,
+            5,
+            15
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Что рассказывают находки",
+        "text": "Археологи изучают не только отдельные предметы, но и их расположение в слоях. Контекст находки помогает понять ее возраст и назначение.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Черепки и монеты становятся историческими свидетельствами в руках исследователя.",
+      "difficulty": {
+        "target": 31,
+        "answerCount": 6,
+        "uniqueSymbols": 18,
+        "quoteLetters": 44,
+        "answerLetters": 43,
+        "averageAnswerLength": 7.17,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.556,
+        "locks": 2
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "science-compose-02",
+      "order": 31,
+      "topicId": "science",
+      "mode": "compose",
+      "title": "Молекулы и кристаллы",
+      "quote": "МОЛЕКУЛА ОБЛАДАЕТ СТРОЕНИЕМ, А КРИСТАЛЛ ИМЕЕТ РЕШЕТКУ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "МОЛЕКУЛА",
+          "clue": "Соберите мельчайшую частицу вещества, сохраняющую его свойства.",
+          "symbols": [
+            2,
+            14,
+            8,
+            10,
+            6,
+            12,
+            8,
+            15
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "ОБЛАДАЕТ",
+          "clue": "Соберите глагол: имеет что-либо.",
+          "symbols": [
+            14,
+            4,
+            8,
+            15,
+            9,
+            15,
+            10,
+            13
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "СТРОЕНИЕМ",
+          "clue": "Соберите внутренней организацией молекулы.",
+          "symbols": [
+            5,
+            13,
+            1,
+            14,
+            10,
+            3,
+            11,
+            10,
+            2
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "КРИСТАЛЛ",
+          "clue": "Соберите тело с упорядоченной внутренней структурой.",
+          "symbols": [
+            6,
+            1,
+            11,
+            5,
+            13,
+            15,
+            8,
+            8
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "answer": "ИМЕЕТ",
+          "clue": "Соберите глагол: обладает чем-либо.",
+          "symbols": [
+            11,
+            2,
+            10,
+            10,
+            13
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "РЕШЕТКУ",
+          "clue": "Соберите упорядоченную структуру кристалла; форма слова после «имеет».",
+          "symbols": [
+            1,
+            10,
+            7,
+            10,
+            13,
+            6,
+            12
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Порядок в кристалле",
+        "text": "В кристаллах частицы расположены упорядоченно. Такая структура влияет на форму, прочность и другие свойства материала.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Молекулы и кристаллические решетки показывают разные уровни строения вещества.",
+      "difficulty": {
+        "target": 30,
+        "answerCount": 6,
+        "uniqueSymbols": 15,
+        "quoteLetters": 46,
+        "answerLetters": 45,
+        "averageAnswerLength": 7.5,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.733,
+        "locks": 2
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    },
+    {
+      "id": "culture-compose-02",
+      "order": 32,
+      "topicId": "culture",
+      "mode": "compose",
+      "title": "Создание спектакля",
+      "quote": "РЕЖИССЕР СТАВИТ СПЕКТАКЛЬ, А АКТЕР ИГРАЕТ РОЛЬ.",
+      "answers": [
+        {
+          "id": "a1",
+          "answer": "РЕЖИССЕР",
+          "clue": "Соберите руководителя постановки спектакля или фильма.",
+          "symbols": [
+            6,
+            7,
+            9,
+            11,
+            13,
+            13,
+            7,
+            6
+          ],
+          "locks": []
+        },
+        {
+          "id": "a2",
+          "answer": "СТАВИТ",
+          "clue": "Соберите действие: готовит сценическую постановку.",
+          "symbols": [
+            13,
+            1,
+            12,
+            8,
+            11,
+            1
+          ],
+          "locks": [
+            {
+              "letterIndex": 2,
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "answer": "СПЕКТАКЛЬ",
+          "clue": "Соберите театральное представление.",
+          "symbols": [
+            13,
+            5,
+            7,
+            3,
+            1,
+            12,
+            3,
+            10,
+            2
+          ],
+          "locks": []
+        },
+        {
+          "id": "a4",
+          "answer": "АКТЕР",
+          "clue": "Соберите исполнителя роли на сцене или в кино.",
+          "symbols": [
+            12,
+            3,
+            1,
+            7,
+            6
+          ],
+          "locks": [
+            {
+              "letterIndex": 1,
+              "kind": "single"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "answer": "ИГРАЕТ",
+          "clue": "Соберите действие: исполняет роль.",
+          "symbols": [
+            11,
+            4,
+            6,
+            12,
+            7,
+            1
+          ],
+          "locks": []
+        },
+        {
+          "id": "a6",
+          "answer": "РОЛЬ",
+          "clue": "Соберите образ, который актер воплощает в спектакле.",
+          "symbols": [
+            6,
+            14,
+            10,
+            2
+          ],
+          "locks": []
+        }
+      ],
+      "fact": {
+        "title": "Работа над спектаклем",
+        "text": "Режиссер объединяет работу актеров, художника и других участников постановки. Актер раскрывает роль через речь, движение и взаимодействие.",
+        "source": "project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations"
+      },
+      "completionText": "Режиссер и актеры создают спектакль как общее сценическое произведение.",
+      "difficulty": {
+        "target": 32,
+        "answerCount": 6,
+        "uniqueSymbols": 14,
+        "quoteLetters": 39,
+        "answerLetters": 38,
+        "averageAnswerLength": 6.33,
+        "maxAnswerLength": 9,
+        "sharedCodeRatio": 0.643,
+        "locks": 2
+      },
+      "validator": "pass",
+      "autoSolve": "pass",
+      "modelAutoplay": "pass"
+    }
+  ]
+}

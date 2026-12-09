@@ -10,7 +10,7 @@ import { buildQuoteRows, wrapQuoteRowsForWidth, quotePresentationRowWidth, build
 
 const puzzles = getOrderedPuzzles();
 
-describe('T-209 responsive presentation layout', () => {
+describe('T-208 responsive presentation layout', () => {
     it('wraps every production quote without dropping or reordering fixed cells, symbols, or reveal state', () => {
         const revealedValue = 'А';
         for (const puzzle of puzzles) {
@@ -28,7 +28,7 @@ describe('T-209 responsive presentation layout', () => {
         expect(puzzles.map(({ id }) => id)).toContain('nature-synonym-01');
     });
 
-    it('paginates every one of the 87 production answer rows and auto-shows selected answers', () => {
+    it('paginates every one of the 208 production answer rows and auto-shows selected answers', () => {
         let total = 0;
         for (const puzzle of puzzles) {
             const rows = buildAnswerRowsViewModel(puzzle, { selectedAnswerId: puzzle.answers.at(-1).id, entries: {}, completedAnswers: [] });
@@ -41,7 +41,7 @@ describe('T-209 responsive presentation layout', () => {
                 expect(visited, `${puzzle.id}, pageSize=${pageSize}`).toEqual(puzzle.answers.map(({ id }) => id));
             }
         }
-        expect(total).toBe(87);
+        expect(total).toBe(208);
     });
 
     it.each([[360, 640], [390, 844], [596, 1280], [1440, 1000]])('keeps gameplay panels inside the logical viewport at %ix%i', (vw, vh) => {

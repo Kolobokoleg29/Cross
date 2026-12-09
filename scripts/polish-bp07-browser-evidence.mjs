@@ -788,10 +788,10 @@ async function runProductionAutoplay() {
         });
         checks.push(`${puzzle.id}: ${puzzle.mode} autoplay/Fact/no answer leak`);
     }
-    check(productionResults.length === 13 && new Set(productionResults.map(({ id }) => id)).size === 13,
-        'Not all 13 production puzzles completed');
+    check(productionResults.length === content.puzzles.length && new Set(productionResults.map(({ id }) => id)).size === content.puzzles.length,
+        `Not all ${content.puzzles.length} production puzzles completed`);
     check(seenModes.size === 4, `Not all four modes exercised: ${[...seenModes].join(',')}`);
-    await screenshot(page, 'production-all-13-final-fact-390x844.png');
+    await screenshot(page, `production-all-${content.puzzles.length}-final-fact-390x844.png`);
     await context.close();
 }
 

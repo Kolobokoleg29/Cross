@@ -428,9 +428,9 @@ try {
         await clickLogical(page, 305, h - 60); expectedIndex += 1; await waitPuzzle(page, orderedProduction[expectedIndex].id);
     }
     const finalProfile = await page.evaluate(() => window.__WORD_CROSS_GAME__.scene.getScene('CrosswordFactScene').repository.getProfile());
-    if (Object.keys(finalProfile.completed).length !== 13 || finalProfile.coins !== 120 || finalProfile.stats.levelsCompleted !== 13) throw new Error('Final 13-level economy/progression state mismatch');
+    if (Object.keys(finalProfile.completed).length !== orderedProduction.length || finalProfile.coins !== (orderedProduction.length - 1) * 10 || finalProfile.stats.levelsCompleted !== orderedProduction.length) throw new Error(`Final ${orderedProduction.length}-level economy/progression state mismatch`);
     await clickLogical(page, 305, h - 60); await waitScene(page, 'CrosswordHomeScene');
-    await screenshot(page, 'home-complete-390x844.png', { state: 'all 13 completed' });
+    await screenshot(page, 'home-complete-390x844.png', { state: `all ${orderedProduction.length} completed` });
 
     // Replay tutorial after all completions: immediate next is still order 1, reward remains zero.
     await tapNamed(page, 'home-level:tutorial_ru', 'CrosswordHomeScene'); await clickLogical(page, 305, h - 76); await waitPuzzle(page, 'tutorial_ru');

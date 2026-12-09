@@ -41,9 +41,9 @@ describe('QuoteContentValidator: tutorial content', () => {
         expect(result.ok, JSON.stringify(result.errors, null, 2)).toBe(true);
         expect(result.errors).toEqual([]);
         expect(result.stats).toMatchObject({
-            puzzles: 13, answers: 87, symbols: 228,
-            byMode: { definition: 5, synonym: 3, antonym: 3, compose: 2 },
-            byTopic: { tutorial: 1, nature: 3, history: 3, science: 3, culture: 3 },
+            puzzles: 33, answers: 208, symbols: 581,
+            byMode: { definition: 13, synonym: 7, antonym: 7, compose: 6 },
+            byTopic: { tutorial: 1, nature: 8, history: 8, science: 8, culture: 8 },
         });
 
         const puzzle = content.puzzles[0];
@@ -103,7 +103,7 @@ describe('QuoteContentValidator: dev fixtures', () => {
         expect(getPuzzleById('tutorial_ru', mixed)?.id).toBe('tutorial_ru');
         expect(getPuzzleById(devFixture.id, mixed)).toBeNull();
         expect(getOrderedPuzzles(mixed).map((puzzle) => puzzle.id)).toEqual(content.puzzles.map((puzzle) => puzzle.id));
-        expect(getRuntimeStats(mixed).puzzles).toBe(13);
+        expect(getRuntimeStats(mixed).puzzles).toBe(33);
         expect(content.puzzles.every((puzzle) => puzzle.devOnly !== true)).toBe(true);
     });
 });
@@ -151,11 +151,11 @@ describe('content loader and asset contract', () => {
     it('reports counts without mutating production data', async () => {
         const contentData = await productionContentPromise;
         expect(getContentStats(contentData)).toEqual({
-            puzzles: 13,
-            answers: 87,
-            symbols: 228,
-            byMode: { definition: 5, synonym: 3, antonym: 3, compose: 2 },
-            byTopic: { tutorial: 1, nature: 3, history: 3, science: 3, culture: 3 },
+            puzzles: 33,
+            answers: 208,
+            symbols: 581,
+            byMode: { definition: 13, synonym: 7, antonym: 7, compose: 6 },
+            byTopic: { tutorial: 1, nature: 8, history: 8, science: 8, culture: 8 },
         });
     });
 

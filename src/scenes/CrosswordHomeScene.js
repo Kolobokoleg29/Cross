@@ -88,12 +88,12 @@ export class CrosswordHomeScene extends Phaser.Scene {
     drawBrand() {
         const y = 54;
         this.uiObjects.push(this.homeText(148, y, PRODUCT_NAME, 20, { fontStyle: 'bold', letterSpacing: 0.4, color: '#285b94' }));
-        if (this.textures.exists('logo')) this.uiObjects.push(this.add.image(230, y, 'logo').setDisplaySize(32, 28).setTint(0xe0a33b));
+        if (this.textures.exists('logo')) this.uiObjects.push(this.add.image(230, y, 'logo').setDisplaySize(32, 32));
         const profile = this.repository.getProfile();
         if (this.textures.exists('Coin')) this.uiObjects.push(this.add.image(428, y, 'Coin').setDisplaySize(27, 27));
         this.uiObjects.push(this.homeText(456, y, String(profile.coins), 16, { fontStyle: 'bold', color: '#9a6a12' }));
         let icon;
-        if (this.textures.exists('settings_button_icon')) icon = this.add.image(548, y, 'settings_button_icon').setDisplaySize(34, 34).setTint(0x496780);
+        if (this.textures.exists('settings_button_icon')) icon = this.add.image(548, y, 'settings_button_icon').setDisplaySize(34, 34);
         else {
             icon = this.add.graphics(); icon.lineStyle(2, 0x496780, 1); icon.strokeCircle(548, y, 8); icon.strokeCircle(548, y, 3);
             for (let i = 0; i < 8; i += 1) { const a = i * Math.PI / 4; icon.lineBetween(548 + Math.cos(a) * 10, y + Math.sin(a) * 10, 548 + Math.cos(a) * 14, y + Math.sin(a) * 14); }
@@ -174,9 +174,9 @@ export class CrosswordHomeScene extends Phaser.Scene {
     drawDailyTools() {
         const daily = this.dailyService.getToday();
         const controls = [
-            { label: daily.completed ? 'ДЕНЬ ✓' : 'ДЕНЬ', name: 'daily', press: () => this.openDaily() },
-            { label: 'СТАТИСТИКА', name: 'stats', press: () => this.openStatistics() },
-            { label: 'МАГАЗИН', name: 'shop', press: () => this.openShop() },
+            { label: daily.completed ? 'ДЕНЬ ✓' : 'ДЕНЬ', name: 'daily', icon: 'daily_card', press: () => this.openDaily() },
+            { label: 'СТАТИСТИКА', name: 'stats', icon: 'StatisticButtonIcon', press: () => this.openStatistics() },
+            { label: 'МАГАЗИН', name: 'shop', icon: 'shop', press: () => this.openShop() },
         ];
         const layout = this.homeLayout ?? createHomeLayout(
             this.sceneHeight,
@@ -185,14 +185,19 @@ export class CrosswordHomeScene extends Phaser.Scene {
             this.listPage ?? 0,
             this.heroExtraHeight ?? 0,
         );
-        controls.forEach(({ label, name, press }, index) => {
+        controls.forEach(({ label, name, icon: iconKey, press }, index) => {
             const x = layout.utilityCenters[index], y = layout.utilityY, target = layout.utilityTarget;
             const panel = drawPanel(this, x, y, 168, target, { fill: 0xf8fafc, radius: 16, strokeColor: SHELL_COLORS.outline, strokeAlpha: 1 });
+            const icon = this.textures.exists(iconKey) ? this.add.image(x - 57, y, iconKey) : null;
+            if (icon && name === 'daily') icon.setDisplaySize(38, 29);
+            else if (icon) icon.setDisplaySize(30, 30);
             const text = this.homeText(x, y, label, 12, { fontStyle: 'bold', color: '#315f92' });
+            if (icon) text.setX?.(x + 10);
             const zone = this.add.zone(x, y, 168, target).setInteractive({ useHandCursor: true });
             zone.setName?.(`home-${name}`);
             zone.on('pointerup', press);
             this.selectionObjects.push(panel, text, zone);
+            if (icon) this.selectionObjects.push(icon);
         });
     }
 
@@ -232,8 +237,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
             const detailY = y + layout.rowHeight * 0.24;
             const hasLock = puzzle.locked && this.textures.exists('Lock');
             const hasCheck = !selected && puzzle.completed && this.textures.exists('checkmark');
-            if (hasLock) this.uiObjects.push(this.add.image(43, y, 'Lock').setDisplaySize(22, 24).setTint(0x5b6d82));
-            else if (hasCheck) this.uiObjects.push(this.add.image(43, y, 'checkmark').setDisplaySize(22, 22).setTint(0x276754));
+            if (hasLock) this.uiObjects.push(this.add.image(43, y, 'Lock').setDisplaySize(22, 22));
+            else if (hasCheck) this.uiObjects.push(this.add.image(43, y, 'checkmark').setDisplaySize(22, 22));
             else {
                 const marker = selected ? '▶' : (puzzle.completed ? '✓' : (puzzle.current ? '●' : (puzzle.locked ? '×' : '○')));
                 this.uiObjects.push(this.homeText(43, titleY, marker, 14, { fontStyle: 'bold', color }));
@@ -276,7 +281,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         const layout = this.homeLayout ?? createHomeLayout(this.sceneHeight, logicalTouchTarget(this), this.progression.puzzles.length, this.listPage ?? 0);
         const button = drawButton(this, {
             ...layout.primary, label: action.label, fontSize: this.homeFont(18),
-            onPress: () => this.openGame(),
+            iconKey: 'play', onPress: () => this.openGame(),
         });
         button.text.setName?.('home-cta');
         if (!fitTextToWidth(this, button.text, layout.primary.width - 48, { maxCss: 18, minCss: 16 }) && action.context) {
@@ -286,6 +291,8 @@ export class CrosswordHomeScene extends Phaser.Scene {
         button.zone.setName?.('home-primary');
         this.selectionObjects.push(button.graphics, button.text, button.zone);
         if (button.sprite) this.selectionObjects.push(button.sprite);
+        if (button.iconBacking) this.selectionObjects.push(button.iconBacking);
+        if (button.icon) this.selectionObjects.push(button.icon);
     }
 
     drawFooter() {
@@ -339,7 +346,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         });
         const close = drawButton(this, { x: cx, y: cy + 164, width: 280, height: Math.max(72, logicalTouchTarget(this)), label: 'Закрыть', secondary: true, fontSize: this.homeFont(18), onPress: () => this.closeSettings() });
         close.graphics.setDepth(1002); close.sprite?.setDepth(1002); close.text.setDepth(1003); close.zone.setDepth(1004);
-        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite); if (close.iconBacking) this.modalObjects.push(close.iconBacking); if (close.icon) this.modalObjects.push(close.icon);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
         blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
     }
@@ -379,7 +386,7 @@ export class CrosswordHomeScene extends Phaser.Scene {
         lines.forEach((line, index) => this.modalObjects.push(this.homeText(100, cy - 135 + index * 45, line, 16, { color: SHELL_COLORS.text }, 0, 0.5)));
         const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: logicalTouchTarget(this), label: 'Закрыть', secondary: true, fontSize: this.homeFont(18), onPress: () => this.closeUtilityModal() });
         close.zone.setName?.('utility-close');
-        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite); if (close.iconBacking) this.modalObjects.push(close.iconBacking); if (close.icon) this.modalObjects.push(close.icon);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
         blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
         this.modalObjects.filter((object) => object !== blocker).forEach((object) => object.setDepth?.(1000));
@@ -402,14 +409,14 @@ export class CrosswordHomeScene extends Phaser.Scene {
             this.modalObjects.push(this.homeText(120, y, `${offer.label} · ${offer.unitPrice} монет`, 16, { color: SHELL_COLORS.text }, 0, 0.5));
             const buy = drawButton(this, { x: 475, y, width: 145, height: logicalTouchTarget(this), label: 'Купить', fontSize: this.homeFont(16), onPress: () => this.buyShopOffer(offer.item) });
             buy.zone.setName?.(`shop-buy:${offer.item}`);
-            this.modalObjects.push(buy.graphics, buy.text, buy.zone); if (buy.sprite) this.modalObjects.push(buy.sprite);
+            this.modalObjects.push(buy.graphics, buy.text, buy.zone); if (buy.sprite) this.modalObjects.push(buy.sprite); if (buy.iconBacking) this.modalObjects.push(buy.iconBacking); if (buy.icon) this.modalObjects.push(buy.icon);
         });
         this.modalObjects.push(this.homeText(cx, cy + 145, message ?? `Баланс: ${this.repository.getProfile().coins} монет`, 14, {
             color: message ? '#bd4e4e' : '#9a6a12',
         }));
         const close = drawButton(this, { x: cx, y: cy + 210, width: 300, height: logicalTouchTarget(this), label: 'Закрыть', secondary: true, fontSize: this.homeFont(18), onPress: () => this.closeUtilityModal() });
         close.zone.setName?.('utility-close');
-        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite);
+        this.modalObjects.push(close.graphics, close.text, close.zone); if (close.sprite) this.modalObjects.push(close.sprite); if (close.iconBacking) this.modalObjects.push(close.iconBacking); if (close.icon) this.modalObjects.push(close.icon);
         const blocker = this.add.zone(cx, cy, 610, this.sceneHeight).setInteractive().setDepth(999);
         blocker.on('pointerup', (_pointer, _x, _y, event) => event?.stopPropagation?.()); this.modalObjects.push(blocker);
         this.modalObjects.filter((object) => object !== blocker).forEach((object) => object.setDepth?.(1000));

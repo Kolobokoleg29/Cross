@@ -80,3 +80,11 @@
 - **Порядок:** сначала заполнить R1–R9 и сформировать bounded backlog, затем отдельно согласовать реализацию. План: `docs/polish/REFERENCE_STUDY_PLAN.md`; критерии: `docs/polish/ACCEPTANCE.md`.
 - **Статус:** принято; reference-анализ разрешён, реализация polish пока не разрешена.
 - **Результат research/plan 08.12.2026:** R1–R9, gap analysis и bounded backlog подготовлены; controller-style validation `203/203 PASS`. Ревью: `docs/polish/reference/reference-plan-review.md`. Runtime/gameplay/content/assets не изменены; extracted PNG/atlas caches исключены из Git. Для реализации требуется отдельное назначение.
+
+## 09.12.2026 — Собственная SVG-графика в runtime
+
+- **Решение:** вариант 1 внедрён. Все 18 прежних reference-only runtime PNG заменены прозрачными PNG, сгенерированными из оригинальных SVG; дополнительно подключены `play`, `shop`, `daily_card` и `trophy`.
+- **Provenance:** `public/assets/crossword/manifest.json` переведён на `schemaVersion: 2`, `licenseStatus: project-created`, SHA-256 исходников и runtime PNG. Источники находятся только в `art-src/`, генератор — `npm run art:export`.
+- **Проверка:** SVG-холсты не содержат фонового прямоугольника или встроенных растровых изображений; все runtime PNG имеют RGBA и `alpha=0` в углах. Точных бинарных совпадений с 1 331 reference raster image не найдено.
+- **Runtime:** иконки и иллюстрации используются на Home/Game/Fact; широкие панели и кнопки рендерятся через 9-slice, чтобы не растягивать скругления. Reference-каталог остаётся evidence и не входит в production allowlist/build.
+- **Статус:** принято.

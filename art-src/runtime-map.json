@@ -1,0 +1,90 @@
+{
+  "cell_background": {
+    "source": "art-src/runtime/cell-background.svg",
+    "width": 132
+  },
+  "cell_frame": {
+    "source": "art-src/runtime/cell-frame.svg",
+    "width": 132
+  },
+  "phrase_bg": {
+    "source": "art-src/runtime/phrase-bg.svg",
+    "width": 384
+  },
+  "keyboard_button_T": {
+    "source": "art-src/runtime/keyboard-key.svg",
+    "width": 96
+  },
+  "keyboard_button_M": {
+    "source": "art-src/runtime/keyboard-key.svg",
+    "width": 96
+  },
+  "Hint": {
+    "source": "art-src/icons/hint.svg",
+    "width": 128
+  },
+  "checkmark": {
+    "source": "art-src/icons/check.svg",
+    "width": 128
+  },
+  "question": {
+    "source": "art-src/runtime/question.svg",
+    "width": 96
+  },
+  "question_orange": {
+    "source": "art-src/runtime/question-orange.svg",
+    "width": 96
+  },
+  "Lock": {
+    "source": "art-src/icons/lock.svg",
+    "width": 128
+  },
+  "FiftyFifty": {
+    "source": "art-src/icons/fifty-fifty.svg",
+    "width": 128
+  },
+  "Coin": {
+    "source": "art-src/icons/coin.svg",
+    "width": 128
+  },
+  "Button_Small": {
+    "source": "art-src/runtime/button-primary.svg",
+    "width": 192
+  },
+  "Button_Small_Secondary": {
+    "source": "art-src/runtime/button-secondary.svg",
+    "width": 192
+  },
+  "BackButtonIcon": {
+    "source": "art-src/icons/back.svg",
+    "width": 128
+  },
+  "StatisticButtonIcon": {
+    "source": "art-src/icons/review.svg",
+    "width": 128
+  },
+  "settings_button_icon": {
+    "source": "art-src/icons/settings.svg",
+    "width": 128
+  },
+  "logo": {
+    "source": "art-src/runtime/logo.svg",
+    "width": 128
+  },
+  "play": {
+    "source": "art-src/icons/play.svg",
+    "width": 128
+  },
+  "shop": {
+    "source": "art-src/icons/shop.svg",
+    "width": 128
+  },
+  "daily_card": {
+    "source": "art-src/illustrations/daily-card.svg",
+    "width": 320
+  },
+  "trophy": {
+    "source": "art-src/illustrations/trophy.svg",
+    "width": 320
+  }
+}

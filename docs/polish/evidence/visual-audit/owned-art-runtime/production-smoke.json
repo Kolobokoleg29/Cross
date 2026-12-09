@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-09T14:03:42.807Z",
+  "baseUrl": "http://127.0.0.1:4185",
+  "build": "dist-web",
+  "result": "PASS",
+  "errors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "externalRequests": [],
+  "captures": [
+    "home-production-web-390x844.png",
+    "game-production-web-390x844.png"
+  ]
+}

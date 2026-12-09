@@ -30,7 +30,8 @@
     "prebuild:all": "npm run catalog:generate",
     "build:all": "npm run build:yandex && npm run build:vk && npm run build:ok && npm run build:web",
     "preview": "vite preview",
-    "art:export": "node scripts/export-owned-art.mjs"
+    "art:export": "node scripts/export-owned-art.mjs",
+    "art:runtime-evidence": "node scripts/owned-art-runtime-evidence.mjs"
   },
   "dependencies": {
     "@vkontakte/vk-bridge": "^3.1.0",

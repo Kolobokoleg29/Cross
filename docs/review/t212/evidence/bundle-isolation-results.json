@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:43:28.593Z",
+  "generatedAt": "2026-12-09T14:04:30.108Z",
   "result": "PASS",
   "fixtureIds": [
     "dev-allow-unused",
@@ -16,16 +16,16 @@
   "builds": [
     {
       "name": "dist-web",
-      "fileCount": 33,
-      "totalBytes": 6949867,
-      "imageBytes": 102590,
+      "fileCount": 36,
+      "totalBytes": 6919377,
+      "imageBytes": 84206,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1745788,
-      "initialGraphJsCssBytes": 1716470,
+      "totalJsCssBytes": 1733950,
+      "initialGraphJsCssBytes": 1690036,
       "initialGraphFiles": [
         {
-          "path": "assets/index-BLnQX0gU.js",
-          "bytes": 1716470
+          "path": "assets/index-oBp2B37D.js",
+          "bytes": 1690036
         }
       ],
       "budgets": {
@@ -40,8 +40,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-BLnQX0gU.js",
-          "bytes": 1716470
+          "path": "assets/index-oBp2B37D.js",
+          "bytes": 1690036
         },
         {
           "path": "assets/audio/victory.wav",
@@ -68,119 +68,131 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword/logo.png",
-          "bytes": 42457
+          "path": "assets/crossword-content-DrP-HQxX.js",
+          "bytes": 39578
         },
         {
-          "path": "assets/218-BjHD8SPm.js",
-          "bytes": 17274
+          "path": "assets/crossword/daily_card.png",
+          "bytes": 8427
+        },
+        {
+          "path": "assets/crossword/trophy.png",
+          "bytes": 7987
         },
         {
           "path": "assets/crossword/Coin.png",
-          "bytes": 13895
-        },
-        {
-          "path": "assets/crossword/Hint.png",
-          "bytes": 11414
+          "bytes": 7493
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
-          "bytes": 10054
+          "bytes": 5728
         },
         {
-          "path": "assets/index-D83aiznt.js",
-          "bytes": 7708
+          "path": "assets/crossword/phrase_bg.png",
+          "bytes": 5410
         },
         {
-          "path": "assets/crossword/Button_Small_Secondary.png",
-          "bytes": 5906
+          "path": "assets/crossword/question_orange.png",
+          "bytes": 4805
         },
         {
-          "path": "assets/crossword/Button_Small.png",
-          "bytes": 5125
+          "path": "assets/crossword/question.png",
+          "bytes": 4753
         },
         {
           "path": "assets/audio/tile_select.wav",
           "bytes": 4710
+        },
+        {
+          "path": "assets/crossword/Hint.png",
+          "bytes": 4454
         },
         {
           "path": "sw.js",
           "bytes": 4336
         },
         {
-          "path": "assets/crossword/phrase_bg.png",
-          "bytes": 4249
+          "path": "assets/crossword/shop.png",
+          "bytes": 4232
+        },
+        {
+          "path": "assets/crossword/StatisticButtonIcon.png",
+          "bytes": 4084
         },
         {
           "path": "assets/fonts/DEJAVU-LICENSE.txt",
           "bytes": 3857
         },
         {
+          "path": "assets/crossword/Lock.png",
+          "bytes": 3626
+        },
+        {
+          "path": "assets/crossword/checkmark.png",
+          "bytes": 3536
+        },
+        {
+          "path": "assets/crossword/Button_Small_Secondary.png",
+          "bytes": 3461
+        },
+        {
+          "path": "assets/crossword/logo.png",
+          "bytes": 3060
+        },
+        {
+          "path": "assets/crossword/play.png",
+          "bytes": 2914
+        },
+        {
+          "path": "assets/crossword/settings_button_icon.png",
+          "bytes": 2119
+        },
+        {
+          "path": "assets/crossword/Button_Small.png",
+          "bytes": 2014
+        },
+        {
           "path": "index.html",
           "bytes": 1959
         },
         {
-          "path": "assets/crossword/BackButtonIcon.png",
-          "bytes": 1421
-        },
-        {
-          "path": "assets/crossword/question.png",
-          "bytes": 1337
-        },
-        {
-          "path": "assets/crossword/keyboard_button_T.png",
-          "bytes": 1283
-        },
-        {
-          "path": "assets/crossword/StatisticButtonIcon.png",
-          "bytes": 1165
-        },
-        {
-          "path": "assets/crossword/question_orange.png",
-          "bytes": 788
-        },
-        {
           "path": "assets/crossword/cell_frame.png",
-          "bytes": 785
+          "bytes": 1621
         },
         {
-          "path": "assets/crossword/Lock.png",
-          "bytes": 717
-        },
-        {
-          "path": ".vite/manifest.json",
-          "bytes": 709
+          "path": "assets/crossword/BackButtonIcon.png",
+          "bytes": 1459
         },
         {
           "path": "assets/crossword/cell_background.png",
-          "bytes": 615
+          "bytes": 1161
         },
         {
           "path": "assets/crossword/keyboard_button_M.png",
-          "bytes": 544
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/checkmark.png",
-          "bytes": 495
+          "path": "assets/crossword/keyboard_button_T.png",
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/settings_button_icon.png",
-          "bytes": 340
+          "path": ".vite/manifest.json",
+          "bytes": 441
         }
       ]
     },
     {
       "name": "dist-vk",
-      "fileCount": 32,
-      "totalBytes": 6944372,
-      "imageBytes": 102590,
+      "fileCount": 37,
+      "totalBytes": 6942421,
+      "imageBytes": 84206,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1740293,
-      "initialGraphJsCssBytes": 1715311,
+      "totalJsCssBytes": 1756446,
+      "initialGraphJsCssBytes": 1691886,
       "initialGraphFiles": [
         {
-          "path": "assets/index-FCJLTyEq.js",
-          "bytes": 1715311
+          "path": "assets/index-DQ0V2U7T.js",
+          "bytes": 1691886
         }
       ],
       "budgets": {
@@ -195,8 +207,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-FCJLTyEq.js",
-          "bytes": 1715311
+          "path": "assets/index-DQ0V2U7T.js",
+          "bytes": 1691886
         },
         {
           "path": "assets/audio/victory.wav",
@@ -223,115 +235,135 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword/logo.png",
-          "bytes": 42457
+          "path": "assets/crossword-content-Bn5HwDLS.js",
+          "bytes": 39578
         },
         {
-          "path": "assets/218-Dr-vPUw6.js",
+          "path": "assets/218-CeHBdeYx.js",
           "bytes": 17274
         },
         {
-          "path": "assets/crossword/Coin.png",
-          "bytes": 13895
+          "path": "assets/crossword/daily_card.png",
+          "bytes": 8427
         },
         {
-          "path": "assets/crossword/Hint.png",
-          "bytes": 11414
+          "path": "assets/crossword/trophy.png",
+          "bytes": 7987
         },
         {
-          "path": "assets/crossword/FiftyFifty.png",
-          "bytes": 10054
-        },
-        {
-          "path": "assets/index-yMz2uml7.js",
+          "path": "assets/index-CYC3xNsd.js",
           "bytes": 7708
         },
         {
-          "path": "assets/crossword/Button_Small_Secondary.png",
-          "bytes": 5906
+          "path": "assets/crossword/Coin.png",
+          "bytes": 7493
         },
         {
-          "path": "assets/crossword/Button_Small.png",
-          "bytes": 5125
+          "path": "assets/crossword/FiftyFifty.png",
+          "bytes": 5728
+        },
+        {
+          "path": "assets/crossword/phrase_bg.png",
+          "bytes": 5410
+        },
+        {
+          "path": "assets/crossword/question_orange.png",
+          "bytes": 4805
+        },
+        {
+          "path": "assets/crossword/question.png",
+          "bytes": 4753
         },
         {
           "path": "assets/audio/tile_select.wav",
           "bytes": 4710
         },
         {
-          "path": "assets/crossword/phrase_bg.png",
-          "bytes": 4249
+          "path": "assets/crossword/Hint.png",
+          "bytes": 4454
+        },
+        {
+          "path": "assets/crossword/shop.png",
+          "bytes": 4232
+        },
+        {
+          "path": "assets/crossword/StatisticButtonIcon.png",
+          "bytes": 4084
         },
         {
           "path": "assets/fonts/DEJAVU-LICENSE.txt",
           "bytes": 3857
         },
         {
+          "path": "assets/crossword/Lock.png",
+          "bytes": 3626
+        },
+        {
+          "path": "assets/crossword/checkmark.png",
+          "bytes": 3536
+        },
+        {
+          "path": "assets/crossword/Button_Small_Secondary.png",
+          "bytes": 3461
+        },
+        {
+          "path": "assets/crossword/logo.png",
+          "bytes": 3060
+        },
+        {
+          "path": "assets/crossword/play.png",
+          "bytes": 2914
+        },
+        {
+          "path": "assets/crossword/settings_button_icon.png",
+          "bytes": 2119
+        },
+        {
+          "path": "assets/crossword/Button_Small.png",
+          "bytes": 2014
+        },
+        {
           "path": "index.html",
           "bytes": 1959
         },
         {
-          "path": "assets/crossword/BackButtonIcon.png",
-          "bytes": 1421
-        },
-        {
-          "path": "assets/crossword/question.png",
-          "bytes": 1337
-        },
-        {
-          "path": "assets/crossword/keyboard_button_T.png",
-          "bytes": 1283
-        },
-        {
-          "path": "assets/crossword/StatisticButtonIcon.png",
-          "bytes": 1165
-        },
-        {
-          "path": "assets/crossword/question_orange.png",
-          "bytes": 788
-        },
-        {
           "path": "assets/crossword/cell_frame.png",
-          "bytes": 785
+          "bytes": 1621
         },
         {
-          "path": "assets/crossword/Lock.png",
-          "bytes": 717
-        },
-        {
-          "path": ".vite/manifest.json",
-          "bytes": 709
+          "path": "assets/crossword/BackButtonIcon.png",
+          "bytes": 1459
         },
         {
           "path": "assets/crossword/cell_background.png",
-          "bytes": 615
+          "bytes": 1161
+        },
+        {
+          "path": ".vite/manifest.json",
+          "bytes": 989
         },
         {
           "path": "assets/crossword/keyboard_button_M.png",
-          "bytes": 544
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/checkmark.png",
-          "bytes": 495
-        },
-        {
-          "path": "assets/crossword/settings_button_icon.png",
-          "bytes": 340
+          "path": "assets/crossword/keyboard_button_T.png",
+          "bytes": 931
         }
       ]
     },
     {
       "name": "dist-ok",
-      "fileCount": 32,
-      "totalBytes": 6945025,
-      "imageBytes": 102590,
+      "fileCount": 35,
+      "totalBytes": 6917043,
+      "imageBytes": 84206,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1740946,
-      "initialGraphJsCssBytes": 1715964,
+      "totalJsCssBytes": 1731616,
+      "initialGraphJsCssBytes": 1692038,
       "initialGraphFiles": [
         {
-          "path": "assets/index-CXqiq_7N.js",
-          "bytes": 1715964
+          "path": "assets/index-BA3bXRDl.js",
+          "bytes": 1692038
         }
       ],
       "budgets": {
@@ -346,8 +378,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-CXqiq_7N.js",
-          "bytes": 1715964
+          "path": "assets/index-BA3bXRDl.js",
+          "bytes": 1692038
         },
         {
           "path": "assets/audio/victory.wav",
@@ -374,115 +406,127 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword/logo.png",
-          "bytes": 42457
+          "path": "assets/crossword-content-DFLnBwbH.js",
+          "bytes": 39578
         },
         {
-          "path": "assets/218-BjQ8QT9J.js",
-          "bytes": 17274
+          "path": "assets/crossword/daily_card.png",
+          "bytes": 8427
+        },
+        {
+          "path": "assets/crossword/trophy.png",
+          "bytes": 7987
         },
         {
           "path": "assets/crossword/Coin.png",
-          "bytes": 13895
-        },
-        {
-          "path": "assets/crossword/Hint.png",
-          "bytes": 11414
+          "bytes": 7493
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
-          "bytes": 10054
+          "bytes": 5728
         },
         {
-          "path": "assets/index-xQBKNf_I.js",
-          "bytes": 7708
+          "path": "assets/crossword/phrase_bg.png",
+          "bytes": 5410
         },
         {
-          "path": "assets/crossword/Button_Small_Secondary.png",
-          "bytes": 5906
+          "path": "assets/crossword/question_orange.png",
+          "bytes": 4805
         },
         {
-          "path": "assets/crossword/Button_Small.png",
-          "bytes": 5125
+          "path": "assets/crossword/question.png",
+          "bytes": 4753
         },
         {
           "path": "assets/audio/tile_select.wav",
           "bytes": 4710
         },
         {
-          "path": "assets/crossword/phrase_bg.png",
-          "bytes": 4249
+          "path": "assets/crossword/Hint.png",
+          "bytes": 4454
+        },
+        {
+          "path": "assets/crossword/shop.png",
+          "bytes": 4232
+        },
+        {
+          "path": "assets/crossword/StatisticButtonIcon.png",
+          "bytes": 4084
         },
         {
           "path": "assets/fonts/DEJAVU-LICENSE.txt",
           "bytes": 3857
         },
         {
+          "path": "assets/crossword/Lock.png",
+          "bytes": 3626
+        },
+        {
+          "path": "assets/crossword/checkmark.png",
+          "bytes": 3536
+        },
+        {
+          "path": "assets/crossword/Button_Small_Secondary.png",
+          "bytes": 3461
+        },
+        {
+          "path": "assets/crossword/logo.png",
+          "bytes": 3060
+        },
+        {
+          "path": "assets/crossword/play.png",
+          "bytes": 2914
+        },
+        {
+          "path": "assets/crossword/settings_button_icon.png",
+          "bytes": 2119
+        },
+        {
+          "path": "assets/crossword/Button_Small.png",
+          "bytes": 2014
+        },
+        {
           "path": "index.html",
           "bytes": 1959
         },
         {
-          "path": "assets/crossword/BackButtonIcon.png",
-          "bytes": 1421
-        },
-        {
-          "path": "assets/crossword/question.png",
-          "bytes": 1337
-        },
-        {
-          "path": "assets/crossword/keyboard_button_T.png",
-          "bytes": 1283
-        },
-        {
-          "path": "assets/crossword/StatisticButtonIcon.png",
-          "bytes": 1165
-        },
-        {
-          "path": "assets/crossword/question_orange.png",
-          "bytes": 788
-        },
-        {
           "path": "assets/crossword/cell_frame.png",
-          "bytes": 785
+          "bytes": 1621
         },
         {
-          "path": "assets/crossword/Lock.png",
-          "bytes": 717
-        },
-        {
-          "path": ".vite/manifest.json",
-          "bytes": 709
+          "path": "assets/crossword/BackButtonIcon.png",
+          "bytes": 1459
         },
         {
           "path": "assets/crossword/cell_background.png",
-          "bytes": 615
+          "bytes": 1161
         },
         {
           "path": "assets/crossword/keyboard_button_M.png",
-          "bytes": 544
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/checkmark.png",
-          "bytes": 495
+          "path": "assets/crossword/keyboard_button_T.png",
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/settings_button_icon.png",
-          "bytes": 340
+          "path": ".vite/manifest.json",
+          "bytes": 441
         }
       ]
     },
     {
       "name": "dist-yandex",
-      "fileCount": 32,
-      "totalBytes": 6945568,
-      "imageBytes": 102590,
+      "fileCount": 35,
+      "totalBytes": 6924782,
+      "imageBytes": 84206,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1741489,
-      "initialGraphJsCssBytes": 1716507,
+      "totalJsCssBytes": 1739355,
+      "initialGraphJsCssBytes": 1699777,
       "initialGraphFiles": [
         {
-          "path": "assets/index-s8JzfWt_.js",
-          "bytes": 1716507
+          "path": "assets/index-CNzDfW80.js",
+          "bytes": 1699777
         }
       ],
       "budgets": {
@@ -497,8 +541,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-s8JzfWt_.js",
-          "bytes": 1716507
+          "path": "assets/index-CNzDfW80.js",
+          "bytes": 1699777
         },
         {
           "path": "assets/audio/victory.wav",
@@ -525,100 +569,112 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword/logo.png",
-          "bytes": 42457
+          "path": "assets/crossword-content-BYCFPrcb.js",
+          "bytes": 39578
         },
         {
-          "path": "assets/218-B5t_HPPW.js",
-          "bytes": 17274
+          "path": "assets/crossword/daily_card.png",
+          "bytes": 8427
+        },
+        {
+          "path": "assets/crossword/trophy.png",
+          "bytes": 7987
         },
         {
           "path": "assets/crossword/Coin.png",
-          "bytes": 13895
-        },
-        {
-          "path": "assets/crossword/Hint.png",
-          "bytes": 11414
+          "bytes": 7493
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
-          "bytes": 10054
+          "bytes": 5728
         },
         {
-          "path": "assets/index-BdlSkJml.js",
-          "bytes": 7708
+          "path": "assets/crossword/phrase_bg.png",
+          "bytes": 5410
         },
         {
-          "path": "assets/crossword/Button_Small_Secondary.png",
-          "bytes": 5906
+          "path": "assets/crossword/question_orange.png",
+          "bytes": 4805
         },
         {
-          "path": "assets/crossword/Button_Small.png",
-          "bytes": 5125
+          "path": "assets/crossword/question.png",
+          "bytes": 4753
         },
         {
           "path": "assets/audio/tile_select.wav",
           "bytes": 4710
         },
         {
-          "path": "assets/crossword/phrase_bg.png",
-          "bytes": 4249
+          "path": "assets/crossword/Hint.png",
+          "bytes": 4454
+        },
+        {
+          "path": "assets/crossword/shop.png",
+          "bytes": 4232
+        },
+        {
+          "path": "assets/crossword/StatisticButtonIcon.png",
+          "bytes": 4084
         },
         {
           "path": "assets/fonts/DEJAVU-LICENSE.txt",
           "bytes": 3857
         },
         {
+          "path": "assets/crossword/Lock.png",
+          "bytes": 3626
+        },
+        {
+          "path": "assets/crossword/checkmark.png",
+          "bytes": 3536
+        },
+        {
+          "path": "assets/crossword/Button_Small_Secondary.png",
+          "bytes": 3461
+        },
+        {
+          "path": "assets/crossword/logo.png",
+          "bytes": 3060
+        },
+        {
+          "path": "assets/crossword/play.png",
+          "bytes": 2914
+        },
+        {
+          "path": "assets/crossword/settings_button_icon.png",
+          "bytes": 2119
+        },
+        {
+          "path": "assets/crossword/Button_Small.png",
+          "bytes": 2014
+        },
+        {
           "path": "index.html",
           "bytes": 1959
         },
         {
-          "path": "assets/crossword/BackButtonIcon.png",
-          "bytes": 1421
-        },
-        {
-          "path": "assets/crossword/question.png",
-          "bytes": 1337
-        },
-        {
-          "path": "assets/crossword/keyboard_button_T.png",
-          "bytes": 1283
-        },
-        {
-          "path": "assets/crossword/StatisticButtonIcon.png",
-          "bytes": 1165
-        },
-        {
-          "path": "assets/crossword/question_orange.png",
-          "bytes": 788
-        },
-        {
           "path": "assets/crossword/cell_frame.png",
-          "bytes": 785
+          "bytes": 1621
         },
         {
-          "path": "assets/crossword/Lock.png",
-          "bytes": 717
-        },
-        {
-          "path": ".vite/manifest.json",
-          "bytes": 709
+          "path": "assets/crossword/BackButtonIcon.png",
+          "bytes": 1459
         },
         {
           "path": "assets/crossword/cell_background.png",
-          "bytes": 615
+          "bytes": 1161
         },
         {
           "path": "assets/crossword/keyboard_button_M.png",
-          "bytes": 544
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/checkmark.png",
-          "bytes": 495
+          "path": "assets/crossword/keyboard_button_T.png",
+          "bytes": 931
         },
         {
-          "path": "assets/crossword/settings_button_icon.png",
-          "bytes": 340
+          "path": ".vite/manifest.json",
+          "bytes": 441
         }
       ]
     }

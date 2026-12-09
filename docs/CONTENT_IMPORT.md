@@ -23,7 +23,7 @@ All new quote texts are locally authored short original lines or paired contrast
 ## Earlier import and asset record
 
 - The locally researched XAPK did not provide a production level catalog or full server fact set. T-206B did not treat OCR, APK text, or development fixtures as production content sources.
-- `public/assets/crossword/manifest.json` contains reference-derived prototype image assets with status `reference-only-unverified`. That unresolved asset license status is separate from the text provenance of the new T-206B content. Replace those assets with owned/licensed material or receive permission before public release.
+- `public/assets/crossword/manifest.json` now records project-created runtime art only (`schemaVersion: 2`, `licenseStatus: project-created`). All 18 former reference-only runtime PNGs were replaced by transparent PNGs exported from original SVG sources in `art-src/`; `play`, `shop`, `daily_card`, and `trophy` were added. Source and runtime SHA-256 values are recorded per asset. Reference files remain evidence only and are not part of the runtime allowlist.
 
 ## Format and checks
 
@@ -38,4 +38,4 @@ All new quote texts are locally authored short original lines or paired contrast
 
 - The 12-puzzle pack is an authored foundation, not a full commercial catalog or progression path. Production puzzle navigation remains out of scope until T-208.
 - The fact panels are original summaries of general knowledge and have project-authored source records; no external citations were added because no external quotation or specialized claim was used.
-- Prototype art in the old asset manifest still has unresolved public-release licensing, as noted above.
+- Runtime art is generated from project-created SVG sources. The earlier reference-only prototype rasters were replaced on 2026-12-09; the remaining reference catalog is evidence, not a production dependency.

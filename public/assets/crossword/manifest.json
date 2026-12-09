@@ -1,131 +1,249 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "provenance": "project-created-original-svg",
+  "generatedBy": "scripts/export-owned-art.mjs",
   "assets": [
     {
       "key": "cell_background",
       "path": "assets/crossword/cell_background.png",
-      "source": "reference/apk/selected-assets/cell_background.png",
-      "sha256": "ad0c98f2b369a7fe7065fe8f2c87a00b587e1a13f3107a876bca6d4fa4aeeab7",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/cell-background.svg",
+      "sourceSha256": "f4fd01816b2ebd09cb4ef89e4fb6e745602cf45b0c70ffae612511fcd15c4712",
+      "sha256": "d78f3f44a23553522fcde64a5eaa6e530b86f4029cdfaf3e555d4e8353366a58",
+      "licenseStatus": "project-created",
+      "width": 132,
+      "height": 144,
+      "transparentBackground": true
     },
     {
       "key": "cell_frame",
       "path": "assets/crossword/cell_frame.png",
-      "source": "reference/apk/selected-assets/cell_frame.png",
-      "sha256": "36467e00db6c64668636657362aa71c2d16bda575ed4ca9721e67b131654fdd5",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/cell-frame.svg",
+      "sourceSha256": "003a9de3790002066a52dc770096e32bca063ba68373e668d9d6d1cce56cdab5",
+      "sha256": "2815de7587223974e7518ad6b7e622d924a8a069643511b1fd4c3cdf1edefc46",
+      "licenseStatus": "project-created",
+      "width": 132,
+      "height": 144,
+      "transparentBackground": true
     },
     {
       "key": "phrase_bg",
       "path": "assets/crossword/phrase_bg.png",
-      "source": "reference/apk/selected-assets/phrase_bg.png",
-      "sha256": "d410c48d58b352e318a2eab4ce6d4dcf2e895aa0c695e63e02263d0d591c636e",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/phrase-bg.svg",
+      "sourceSha256": "acd48798ed2f7feffc9c51bd0d6b218609ecbea1d9a1380d149bc565a5943c63",
+      "sha256": "275d7a23eae3e9fc85e218b07363d3be2f123122bdaf9d8ca9fb9f0b7f6a30ec",
+      "licenseStatus": "project-created",
+      "width": 384,
+      "height": 288,
+      "transparentBackground": true
     },
     {
       "key": "keyboard_button_T",
       "path": "assets/crossword/keyboard_button_T.png",
-      "source": "reference/apk/selected-assets/keyboard_button_T.png",
-      "sha256": "6c9aa1c2c85e776255a5dacf86b9a6ed94baa72a157031a64c8ccb20966c7d66",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/keyboard-key.svg",
+      "sourceSha256": "b9c4b7ea74139b26a8d57e618a9e057f60b2da5c8b2791a9c31815051923821f",
+      "sha256": "265ae347dfef4146dd04fb464743993b9d7329ed60be75710fd181ee1304df33",
+      "licenseStatus": "project-created",
+      "width": 96,
+      "height": 96,
+      "transparentBackground": true
     },
     {
       "key": "keyboard_button_M",
       "path": "assets/crossword/keyboard_button_M.png",
-      "source": "reference/apk/selected-assets/keyboard_button_M.png",
-      "sha256": "af313c74bf0e77e28dd4fca4735f5c20a8d0ec75264f3d3e15f12a99aa719b4a",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/keyboard-key.svg",
+      "sourceSha256": "b9c4b7ea74139b26a8d57e618a9e057f60b2da5c8b2791a9c31815051923821f",
+      "sha256": "265ae347dfef4146dd04fb464743993b9d7329ed60be75710fd181ee1304df33",
+      "licenseStatus": "project-created",
+      "width": 96,
+      "height": 96,
+      "transparentBackground": true
     },
     {
       "key": "Hint",
       "path": "assets/crossword/Hint.png",
-      "source": "reference/apk/selected-assets/Hint.png",
-      "sha256": "d2048fd8fbc44855ea9b137298b169ee93663666a7ea4ec17d13366aaca54a49",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/hint.svg",
+      "sourceSha256": "469183d4898cbc9c3ec03f3fe0477f707be4a46cce3bb0cb578a62236fa77dc8",
+      "sha256": "fec623a2958d86d39fa64a51ef7477496dd8ac394765e3868d7bfcf5f467c4ba",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "checkmark",
       "path": "assets/crossword/checkmark.png",
-      "source": "reference/apk/selected-assets/checkmark.png",
-      "sha256": "8869c8bd47aeca0ff1806ced2650008e6fd9872fb6956619a1463805b0b78240",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/check.svg",
+      "sourceSha256": "ff271d5935f0bc9fec396ea52c331c2083401c3bef326efd33ec3ba600496e8a",
+      "sha256": "726bb1eca405441ff07ab80fc4d6f5a8123255d0804c27d315d3cab3b33b1e3d",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "question",
       "path": "assets/crossword/question.png",
-      "source": "reference/apk/selected-assets/question.png",
-      "sha256": "87a0787916ff6c624573f765cf464e526b8e9812765336c7908fc11e1ba94f35",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/question.svg",
+      "sourceSha256": "9190ef81ef5f613ec78cfe7f5bc406729a95ec13948dda9923b2a13d5a50ab4a",
+      "sha256": "2ef79b642e6896de6a2113cd17f0c3a2c94d10a4f763ae547efb664b7fa08e75",
+      "licenseStatus": "project-created",
+      "width": 96,
+      "height": 120,
+      "transparentBackground": true
     },
     {
       "key": "question_orange",
       "path": "assets/crossword/question_orange.png",
-      "source": "reference/apk/selected-assets/question_orange.png",
-      "sha256": "f9a1c731484f1c0d919a8958a7df34381d6d3b46f16eaa9cc7554213626866cc",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/question-orange.svg",
+      "sourceSha256": "f81fe6587578a48711d4a5f9fddd42869a25375cd2f0c6d1107d48ff7881f9d8",
+      "sha256": "798c565bfb2246ba44b67c52c414156572f37535f63ab8e14a74546ed6c70602",
+      "licenseStatus": "project-created",
+      "width": 96,
+      "height": 120,
+      "transparentBackground": true
     },
     {
       "key": "Lock",
       "path": "assets/crossword/Lock.png",
-      "source": "reference/apk/selected-assets/Lock.png",
-      "sha256": "c79762cab3c931d7c09a788fb4b54a275ab332dbd5515ac471030679e8e69ebd",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/lock.svg",
+      "sourceSha256": "b459a4a6b67ae04d0af5104496938133cd36a6a8b47b5204b9ea96e15ac32895",
+      "sha256": "0f4b93539bf0e36e7e0445da84e6a71e7b7c74cd15190a15bcf7a23f0db551a4",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "FiftyFifty",
       "path": "assets/crossword/FiftyFifty.png",
-      "source": "reference/apk/selected-assets/FiftyFifty.png",
-      "sha256": "128bfee8fe3c5ee5bfcc59a2340badde251dab716c3169c4dade1dc3081f0572",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/fifty-fifty.svg",
+      "sourceSha256": "87eec40258038889247e413190ca9cc76c7bd7a2d475695746c3977fc9ab84c0",
+      "sha256": "1ee39c6dbfedcb2192e9e0aabc450fd6f9c3df1b0fe0275a4e1a3032f3e5cc11",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "Coin",
       "path": "assets/crossword/Coin.png",
-      "source": "reference/apk/selected-assets/Coin.png",
-      "sha256": "4973e7f8198758b6b2bc4eabc159942482444beb3b581de1d83655bc8b53866b",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/coin.svg",
+      "sourceSha256": "3c37fdde82b062b0e1ef8b2bf4bc3b896985bf8e124f8d84ac015bf911ff7b99",
+      "sha256": "cb2375e09cf28087638ee2a67fe95d71046e406f71d9b9436095bfdaae6ba40d",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "Button_Small",
       "path": "assets/crossword/Button_Small.png",
-      "source": "reference/apk/selected-assets/Button_Small.png",
-      "sha256": "f96757f96e07fed6257ae1457aac443b0f1562dbfcfadd164a9d9355e8d38b7d",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/button-primary.svg",
+      "sourceSha256": "f11f0817f142a8cc74d853878628f0b5cc4465e150379f99115d9d264ec0256a",
+      "sha256": "5c69392d74997abbc2bf68b862017a9089e57426dfa1d1b108fc2d488ba13041",
+      "licenseStatus": "project-created",
+      "width": 192,
+      "height": 168,
+      "transparentBackground": true
     },
     {
       "key": "Button_Small_Secondary",
       "path": "assets/crossword/Button_Small_Secondary.png",
-      "source": "reference/apk/selected-assets/Button_Small_Secondary.png",
-      "sha256": "fb77b367729c697881407787130ea4638ffa6e304ad0e175b2d961af1253425c",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/button-secondary.svg",
+      "sourceSha256": "b7855b0e59a8ad2c66d75b32595a16095be905d8db7dcc73312889dc9131d041",
+      "sha256": "98ff2208f55df64c8568a52f8dfe2c80df1bc3f0328b950085670050543e9dc7",
+      "licenseStatus": "project-created",
+      "width": 192,
+      "height": 168,
+      "transparentBackground": true
     },
     {
       "key": "BackButtonIcon",
       "path": "assets/crossword/BackButtonIcon.png",
-      "source": "reference/apk/selected-assets/BackButtonIcon.png",
-      "sha256": "267102fd9d07243664b2d09be8ad22991bd7369bda14b51a64d0daa7f7139de2",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/back.svg",
+      "sourceSha256": "50e04ead07ec3f37153985da662cb3946e7549d705cc94c726263a5e32a8d92c",
+      "sha256": "cd7c4b2ec083d33c4c72b341892fbf0ac3f29f18989787229c65884ee996bc95",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "StatisticButtonIcon",
       "path": "assets/crossword/StatisticButtonIcon.png",
-      "source": "reference/apk/selected-assets/StatisticButtonIcon.png",
-      "sha256": "0c6a172409c4237d6a6c4e52a2932ef006038c908f18fc259992676c7e8e63c9",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/review.svg",
+      "sourceSha256": "121c92ecab0ad30cd25857bc551c52d08947c7a3974a542158badc7ef0d34944",
+      "sha256": "0613626d08d3d550da83d9d015edb99d56c5bda4095db561552ab9391245ecaa",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "settings_button_icon",
       "path": "assets/crossword/settings_button_icon.png",
-      "source": "reference/apk/selected-assets/settings_button_icon.png",
-      "sha256": "7eb067822662670c6f60253af9e37c4c8e83d0697300ef6a156435791a838df8",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/icons/settings.svg",
+      "sourceSha256": "c0dd59f4e5d39cf1ef7edfc3e1ca638ee271e580e3694549dc8be49981e17e27",
+      "sha256": "2eb7b1d6ab81cffc351e427dcb6abe7856f5fffac2762ae155c6e846f3001d09",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
     },
     {
       "key": "logo",
       "path": "assets/crossword/logo.png",
-      "source": "reference/apk/selected-assets/logo.png",
-      "sha256": "c7b2cdc9cd751c451ffdeefd3e7fdcc85f8fbb6947f428938e4a7a3748797551",
-      "licenseStatus": "reference-only-unverified"
+      "source": "art-src/runtime/logo.svg",
+      "sourceSha256": "88bcc11c42390bedeefbebfaecc911d2308b7e9e40732d18c9b510a2dd11cad3",
+      "sha256": "eb244eb4ed303ac724508e96cdecf57523eebebbf1be48372273bd49a1b6fa6e",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
+    },
+    {
+      "key": "play",
+      "path": "assets/crossword/play.png",
+      "source": "art-src/icons/play.svg",
+      "sourceSha256": "fbc38e3dba7e3c0f8fb84e31934753847fc2686dad90fb0c3f3552806942754b",
+      "sha256": "1f28311fd087e47561c31d9c3afdceb4a0c5dddbf5babaf60a2db01441a86473",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
+    },
+    {
+      "key": "shop",
+      "path": "assets/crossword/shop.png",
+      "source": "art-src/icons/shop.svg",
+      "sourceSha256": "878655527deaa7dc5fd8e19813c5746762359e395f0aa3ad3679deb5dcea52d3",
+      "sha256": "a413b094a07cf4750e13fe6b473c48ca78feef9b0439a571bbe085830202bd8b",
+      "licenseStatus": "project-created",
+      "width": 128,
+      "height": 128,
+      "transparentBackground": true
+    },
+    {
+      "key": "daily_card",
+      "path": "assets/crossword/daily_card.png",
+      "source": "art-src/illustrations/daily-card.svg",
+      "sourceSha256": "aed080038ae5efcabe1fb8d25fc1182b5e8c4ee81f9261004d870c3872e5da1e",
+      "sha256": "c987207ab961d3e0af4acb8e4114d98a1c1098a88cd6fef3ee9627f9b20f789e",
+      "licenseStatus": "project-created",
+      "width": 320,
+      "height": 240,
+      "transparentBackground": true
+    },
+    {
+      "key": "trophy",
+      "path": "assets/crossword/trophy.png",
+      "source": "art-src/illustrations/trophy.svg",
+      "sourceSha256": "7976e39db889a3a3503ca0abc25a18ace5555a24a32650ef06a8bf8f6701d8b8",
+      "sha256": "e754f09755419362c5c48c81e750c17ea9374d1b61179dfdac843c05802dce11",
+      "licenseStatus": "project-created",
+      "width": 320,
+      "height": 240,
+      "transparentBackground": true
     }
   ]
 }

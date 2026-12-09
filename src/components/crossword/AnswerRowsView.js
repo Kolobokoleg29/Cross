@@ -1,6 +1,7 @@
 import { cssFontSize, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { buildAnswerRowsViewModel, paginateAnswerRows } from '../../game/crosswordUiViewModels.js';
 import { pageForIndex } from '../../game/crosswordLongContent.js';
+import { addOwnedImage } from '../../scenes/crosswordShellHelpers.js';
 
 export const ANSWER_PAGE_SIZE = 2;
 const NON_COMPACT_CELL_AREA = Object.freeze({ left: 218, right: 570, gap: 3 });
@@ -246,7 +247,7 @@ function drawAnswerCell(scene, objects, cell, x, y, width, height, onSelectCell,
                 : cell.correct ? [0xe4f4ed, 0x65aa8f, '#276c54']
                     : [0xffffff, cell.caret ? 0x4682c8 : 0xc2cfdd, '#203b58'];
     const [fill, border, letterColor] = palette;
-    const sprite = scene.textures?.exists?.('cell_background') ? scene.add.image(x, y, 'cell_background').setDisplaySize(width, height).setTint(fill) : null;
+    const sprite = addOwnedImage(scene, 'cell_background', x, y, width, height, { slice: [14, 14, 14, 14], tint: fill });
     if (sprite) objects.push(sprite);
     const graphics = scene.add.graphics();
     if (!sprite) { graphics.fillStyle(fill, 1); graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, 7); }
@@ -273,13 +274,13 @@ function drawAnswerCell(scene, objects, cell, x, y, width, height, onSelectCell,
 function drawLock(scene, objects, x, y, kind) {
     if (kind === 'question' || kind === 'doubleQuestion') {
         const key = kind === 'doubleQuestion' ? 'question_orange' : 'question';
-        if (scene.textures?.exists?.(key)) objects.push(scene.add.image(x, y, key).setDisplaySize(15, 15));
+        if (scene.textures?.exists?.(key)) objects.push(scene.add.image(x, y, key).setDisplaySize(15, 19));
         else { const q = scene.add.text(x, y, kind === 'doubleQuestion' ? '??' : '?', { fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(scene, 12), fontStyle: 'bold', color: '#76879a' }).setOrigin(0.5); objects.push(q); }
         return;
     }
     if (scene.textures?.exists?.('Lock')) {
-        if (kind === 'double') { objects.push(scene.add.image(x - 4, y, 'Lock').setDisplaySize(12, 15)); objects.push(scene.add.image(x + 4, y, 'Lock').setDisplaySize(12, 15)); }
-        else objects.push(scene.add.image(x, y - 1, 'Lock').setDisplaySize(15, 18));
+        if (kind === 'double') { objects.push(scene.add.image(x - 5, y, 'Lock').setDisplaySize(13, 13)); objects.push(scene.add.image(x + 5, y, 'Lock').setDisplaySize(13, 13)); }
+        else objects.push(scene.add.image(x, y - 1, 'Lock').setDisplaySize(17, 17));
         return;
     }
     const g = scene.add.graphics(); g.lineStyle(1.5, 0x718096, 1); g.strokeRoundedRect(x - 5, y - 3, 10, 9, 2); g.strokeCircle(x, y - 4, 4);

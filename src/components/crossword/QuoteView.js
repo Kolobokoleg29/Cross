@@ -1,5 +1,6 @@
 import { cssFontSize, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { buildQuoteRows, wrapQuoteRowsForWidth } from '../../game/crosswordUiViewModels.js';
+import { addOwnedImage } from '../../scenes/crosswordShellHelpers.js';
 
 export function buildQuotePresentation(definition, state, maxWidth = 528) {
     const semanticRows = buildQuoteRows(definition, state, 12);
@@ -97,9 +98,9 @@ function logicalCssFont(scene, cssPixels) {
 function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, revealedFont, semanticLine = null) {
     const fill = cell.revealed ? 0xe2f3ed : 0xf0f5fa;
     const stroke = cell.revealed ? 0x52a88d : 0xc7d5e3;
-    const image = scene.textures?.exists?.('cell_background') ? scene.add.image(x, y, 'cell_background').setDisplaySize(width, height).setTint(fill) : null;
+    const image = addOwnedImage(scene, 'cell_background', x, y, width, height, { slice: [14, 14, 14, 14], tint: fill });
     if (image) objects.push(image);
-    const frame = scene.textures?.exists?.('cell_frame') ? scene.add.image(x, y, 'cell_frame').setDisplaySize(width + 2, height + 2).setTint(stroke) : null;
+    const frame = addOwnedImage(scene, 'cell_frame', x, y, width + 2, height + 2, { slice: [14, 14, 14, 14], tint: stroke });
     if (frame) objects.push(frame);
     if (!image || !frame) {
         const graphics = scene.add.graphics();
@@ -114,7 +115,8 @@ function drawQuoteCell(scene, objects, x, y, width, height, cell, numericFont, r
 }
 
 function drawPanel(scene, objects, x, y, width, height) {
-    if (scene.textures?.exists?.('phrase_bg')) { objects.push(scene.add.image(x, y, 'phrase_bg').setDisplaySize(width, height)); return; }
+    const panel = addOwnedImage(scene, 'phrase_bg', x, y, width, height, { slice: [34, 34, 34, 34] });
+    if (panel) { objects.push(panel); return; }
     const g = scene.add.graphics(); g.fillStyle(0xffffff, 1); g.fillRoundedRect(x - width / 2, y - height / 2, width, height, 22);
     g.lineStyle(1.5, SHELL_COLORS.outline, 1); g.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 22); objects.push(g);
 }

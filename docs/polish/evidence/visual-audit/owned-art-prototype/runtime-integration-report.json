@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "runtimeAssetCount": 22,
+  "referenceBinaryCheck": {
+    "referenceAvailable": true,
+    "referenceImageCount": 1331,
+    "matches": []
+  },
+  "assets": [
+    {
+      "key": "cell_background",
+      "source": "art-src/runtime/cell-background.svg",
+      "output": "art-export/runtime/cell_background.png",
+      "runtimePath": "public/assets/crossword/cell_background.png",
+      "width": 132,
+      "height": 144,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 1454,
+      "nonTransparentPixels": 17554,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "cell_frame",
+      "source": "art-src/runtime/cell-frame.svg",
+      "output": "art-export/runtime/cell_frame.png",
+      "runtimePath": "public/assets/crossword/cell_frame.png",
+      "width": 132,
+      "height": 144,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 15906,
+      "nonTransparentPixels": 3102,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "phrase_bg",
+      "source": "art-src/runtime/phrase-bg.svg",
+      "output": "art-export/runtime/phrase_bg.png",
+      "runtimePath": "public/assets/crossword/phrase_bg.png",
+      "width": 384,
+      "height": 288,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 8282,
+      "nonTransparentPixels": 102310,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "keyboard_button_T",
+      "source": "art-src/runtime/keyboard-key.svg",
+      "output": "art-export/runtime/keyboard_button_T.png",
+      "runtimePath": "public/assets/crossword/keyboard_button_T.png",
+      "width": 96,
+      "height": 96,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 662,
+      "nonTransparentPixels": 8554,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "keyboard_button_M",
+      "source": "art-src/runtime/keyboard-key.svg",
+      "output": "art-export/runtime/keyboard_button_M.png",
+      "runtimePath": "public/assets/crossword/keyboard_button_M.png",
+      "width": 96,
+      "height": 96,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 662,
+      "nonTransparentPixels": 8554,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "Hint",
+      "source": "art-src/icons/hint.svg",
+      "output": "art-export/runtime/Hint.png",
+      "runtimePath": "public/assets/crossword/Hint.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 10178,
+      "nonTransparentPixels": 6206,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "checkmark",
+      "source": "art-src/icons/check.svg",
+      "output": "art-export/runtime/checkmark.png",
+      "runtimePath": "public/assets/crossword/checkmark.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 8370,
+      "nonTransparentPixels": 8014,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "question",
+      "source": "art-src/runtime/question.svg",
+      "output": "art-export/runtime/question.png",
+      "runtimePath": "public/assets/crossword/question.png",
+      "width": 96,
+      "height": 120,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 6340,
+      "nonTransparentPixels": 5180,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "question_orange",
+      "source": "art-src/runtime/question-orange.svg",
+      "output": "art-export/runtime/question_orange.png",
+      "runtimePath": "public/assets/crossword/question_orange.png",
+      "width": 96,
+      "height": 120,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 6340,
+      "nonTransparentPixels": 5180,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "Lock",
+      "source": "art-src/icons/lock.svg",
+      "output": "art-export/runtime/Lock.png",
+      "runtimePath": "public/assets/crossword/Lock.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 9515,
+      "nonTransparentPixels": 6869,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "FiftyFifty",
+      "source": "art-src/icons/fifty-fifty.svg",
+      "output": "art-export/runtime/FiftyFifty.png",
+      "runtimePath": "public/assets/crossword/FiftyFifty.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 7335,
+      "nonTransparentPixels": 9049,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "Coin",
+      "source": "art-src/icons/coin.svg",
+      "output": "art-export/runtime/Coin.png",
+      "runtimePath": "public/assets/crossword/Coin.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 6347,
+      "nonTransparentPixels": 10037,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "Button_Small",
+      "source": "art-src/runtime/button-primary.svg",
+      "output": "art-export/runtime/Button_Small.png",
+      "runtimePath": "public/assets/crossword/Button_Small.png",
+      "width": 192,
+      "height": 168,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 4017,
+      "nonTransparentPixels": 28239,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "Button_Small_Secondary",
+      "source": "art-src/runtime/button-secondary.svg",
+      "output": "art-export/runtime/Button_Small_Secondary.png",
+      "runtimePath": "public/assets/crossword/Button_Small_Secondary.png",
+      "width": 192,
+      "height": 168,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 2174,
+      "nonTransparentPixels": 30082,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "BackButtonIcon",
+      "source": "art-src/icons/back.svg",
+      "output": "art-export/runtime/BackButtonIcon.png",
+      "runtimePath": "public/assets/crossword/BackButtonIcon.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 13316,
+      "nonTransparentPixels": 3068,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "StatisticButtonIcon",
+      "source": "art-src/icons/review.svg",
+      "output": "art-export/runtime/StatisticButtonIcon.png",
+      "runtimePath": "public/assets/crossword/StatisticButtonIcon.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 10948,
+      "nonTransparentPixels": 5436,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "settings_button_icon",
+      "source": "art-src/icons/settings.svg",
+      "output": "art-export/runtime/settings_button_icon.png",
+      "runtimePath": "public/assets/crossword/settings_button_icon.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 11524,
+      "nonTransparentPixels": 4860,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "logo",
+      "source": "art-src/runtime/logo.svg",
+      "output": "art-export/runtime/logo.png",
+      "runtimePath": "public/assets/crossword/logo.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 5038,
+      "nonTransparentPixels": 11346,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "play",
+      "source": "art-src/icons/play.svg",
+      "output": "art-export/runtime/play.png",
+      "runtimePath": "public/assets/crossword/play.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 11132,
+      "nonTransparentPixels": 5252,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "shop",
+      "source": "art-src/icons/shop.svg",
+      "output": "art-export/runtime/shop.png",
+      "runtimePath": "public/assets/crossword/shop.png",
+      "width": 128,
+      "height": 128,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 9921,
+      "nonTransparentPixels": 6463,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "daily_card",
+      "source": "art-src/illustrations/daily-card.svg",
+      "output": "art-export/runtime/daily_card.png",
+      "runtimePath": "public/assets/crossword/daily_card.png",
+      "width": 320,
+      "height": 240,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 35667,
+      "nonTransparentPixels": 41133,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    },
+    {
+      "key": "trophy",
+      "source": "art-src/illustrations/trophy.svg",
+      "output": "art-export/runtime/trophy.png",
+      "runtimePath": "public/assets/crossword/trophy.png",
+      "width": 320,
+      "height": 240,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparentPixels": 51165,
+      "nonTransparentPixels": 25635,
+      "status": "TRANSPARENT_BACKGROUND_PASS"
+    }
+  ]
+}

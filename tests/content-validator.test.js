@@ -159,11 +159,12 @@ describe('content loader and asset contract', () => {
         });
     });
 
-    it('keeps the asset whitelist, runtime files, source provenance and SHA-256 in sync', async () => {
+    it('keeps the asset whitelist, runtime files, owned SVG provenance and SHA-256 in sync', async () => {
         const manifest = await readJson('public/assets/crossword/manifest.json');
-        expect(manifest.schemaVersion).toBe(1);
+        expect(manifest.schemaVersion).toBe(2);
+        expect(manifest.provenance).toBe('project-created-original-svg');
         expect(manifest.assets.length).toBeGreaterThan(0);
-        expect(manifest.assets.every((asset) => asset.licenseStatus === 'reference-only-unverified')).toBe(true);
+        expect(manifest.assets.every((asset) => asset.licenseStatus === 'project-created')).toBe(true);
         expect(Object.keys(CROSSWORD_ASSETS).sort()).toEqual(manifest.assets.map((asset) => asset.key).sort());
 
         let totalBytes = 0;
@@ -174,8 +175,10 @@ describe('content loader and asset contract', () => {
             const sourceBytes = await readFile(sourcePath);
             totalBytes += bytes.byteLength;
             expect(getCrosswordAssetPath(asset.key)).toBe(asset.path);
+            expect(asset.source).toMatch(/^art-src\/.+\.svg$/u);
+            expect(asset.transparentBackground).toBe(true);
             expect(makeHash('sha256').update(bytes).digest('hex')).toBe(asset.sha256);
-            expect(makeHash('sha256').update(sourceBytes).digest('hex')).toBe(asset.sha256);
+            expect(makeHash('sha256').update(sourceBytes).digest('hex')).toBe(asset.sourceSha256);
             expect(asset.path).not.toContain('reference/');
         }
         expect(totalBytes).toBeLessThan(15 * 1024 * 1024);

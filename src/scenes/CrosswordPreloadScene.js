@@ -12,7 +12,7 @@ import {
     trackGameRecovered,
 } from '../analytics/index.js';
 
-const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo']);
+const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'checkmark', 'question', 'question_orange', 'StatisticButtonIcon', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo', 'play', 'shop', 'daily_card', 'trophy']);
 const AUDIO_ASSETS = Object.freeze(['tile_select', 'word_success', 'error', 'victory', 'coin']);
 const PRELOAD_FALLBACK_MS = 3500;
 

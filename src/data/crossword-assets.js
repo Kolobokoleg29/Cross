@@ -1,4 +1,5 @@
-// Small, explicit allowlist. Keep copyrighted reference files replaceable before public release.
+// Small, explicit allowlist of project-created SVG-derived runtime images.
+// Provenance and hashes are recorded in public/assets/crossword/manifest.json.
 export const CROSSWORD_ASSETS = Object.freeze({
     "cell_background": "assets/crossword/cell_background.png",
     "cell_frame": "assets/crossword/cell_frame.png",
@@ -18,6 +19,10 @@ export const CROSSWORD_ASSETS = Object.freeze({
     "StatisticButtonIcon": "assets/crossword/StatisticButtonIcon.png",
     "settings_button_icon": "assets/crossword/settings_button_icon.png",
     "logo": "assets/crossword/logo.png",
+    "play": "assets/crossword/play.png",
+    "shop": "assets/crossword/shop.png",
+    "daily_card": "assets/crossword/daily_card.png",
+    "trophy": "assets/crossword/trophy.png",
 });
 
 export function getCrosswordAssetPath(key) {

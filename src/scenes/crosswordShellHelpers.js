@@ -69,6 +69,19 @@ export function ellipsizeTextToWidth(scene, text, maxWidth, options = {}) {
     return false;
 }
 
+/**
+ * Add a project-created raster. Wide panels/buttons use 9-slice so their
+ * rounded corners keep the same shape at every logical size.
+ */
+export function addOwnedImage(scene, key, x, y, width, height, { slice = null, tint = null } = {}) {
+    if (!scene.textures?.exists?.(key)) return null;
+    const object = slice && scene.add.nineslice
+        ? scene.add.nineslice(x, y, key, undefined, width, height, ...slice)
+        : scene.add.image(x, y, key).setDisplaySize(width, height);
+    if (tint !== null) object.setTint?.(tint);
+    return object;
+}
+
 export function drawPanel(scene, x, y, width, height, options = {}) {
     const graphics = scene.add.graphics();
     graphics.fillStyle(options.fill ?? SHELL_COLORS.panel, options.alpha ?? 1);
@@ -80,7 +93,7 @@ export function drawPanel(scene, x, y, width, height, options = {}) {
     return graphics;
 }
 
-export function drawButton(scene, { x, y, width, height, label, secondary = false, fontSize = null, onPress }) {
+export function drawButton(scene, { x, y, width, height, label, secondary = false, fontSize = null, iconKey = null, onPress }) {
     const touchTarget = logicalTouchTarget(scene);
     width = Math.max(width, touchTarget);
     height = Math.max(height, touchTarget);
@@ -89,11 +102,22 @@ export function drawButton(scene, { x, y, width, height, label, secondary = fals
     const textColor = secondary ? SHELL_COLORS.text : SHELL_COLORS.ink;
     const radius = Math.min(28, height / 2);
     const spriteKey = secondary ? 'Button_Small_Secondary' : 'Button_Small';
-    const sprite = scene.textures?.exists?.(spriteKey) ? scene.add.image(x, y, spriteKey).setDisplaySize(width, height).setTint(fill) : null;
+    const sprite = addOwnedImage(scene, spriteKey, x, y, width, height, { slice: [24, 24, 22, 22], tint: fill });
+    const iconSize = Math.min(30, Math.max(22, height - 30));
+    const iconX = x - width / 2 + Math.max(34, height * 0.5);
+    const iconBacking = iconKey && scene.textures?.exists?.(iconKey) ? scene.add.graphics() : null;
+    const icon = iconBacking ? scene.add.image(iconX, y, iconKey).setDisplaySize(iconSize, iconSize) : null;
     const paint = (hovered = false, pressed = false) => {
         graphics.clear();
         graphics.fillStyle(secondary ? 0x718096 : SHELL_COLORS.accentDark, secondary ? 0.1 : 0.2);
         graphics.fillRoundedRect(x - width / 2, y - height / 2 + 6, width, height, radius);
+        const iconY = y + (pressed ? 3 : 0);
+        if (icon) {
+            iconBacking.clear();
+            iconBacking.fillStyle(0xffffff, 1);
+            iconBacking.fillCircle(iconX, iconY, iconSize * 0.72);
+            icon.setY(iconY);
+        }
         if (sprite) sprite.setTint(hovered && !secondary ? 0x356aa7 : fill).setY(y + (pressed ? 3 : 0));
         else {
             graphics.fillStyle(hovered && !secondary ? 0x356aa7 : fill, 1);
@@ -102,14 +126,14 @@ export function drawButton(scene, { x, y, width, height, label, secondary = fals
         }
     };
     paint();
-    const text = addText(scene, x, y - 1, label, { color: textColor, fontSize: fontSize ?? (secondary ? '23px' : '29px'), fontStyle: 'bold' });
+    const text = addText(scene, x + (icon ? iconSize * 0.35 : 0), y - 1, label, { color: textColor, fontSize: fontSize ?? (secondary ? '23px' : '29px'), fontStyle: 'bold' });
     const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: true });
     zone.setName?.(`shell-action:${label}`);
     let transitioning = false;
     zone.on('pointerover', () => paint(true)); zone.on('pointerout', () => paint()); zone.on('pointerdown', () => paint(true, true));
     zone.on('pointerup', () => { paint(true); if (transitioning) return; transitioning = true; onPress?.(); });
     zone.on('pointerupoutside', () => paint());
-    return { graphics, sprite, text, zone };
+    return { graphics, sprite, iconBacking, icon, text, zone };
 }
 
 export function addPill(scene, x, y, label, options = {}) {

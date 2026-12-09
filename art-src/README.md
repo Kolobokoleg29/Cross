@@ -17,15 +17,21 @@
 
 ```bash
 npm run art:export
+# При запущенном dev-сервере (по умолчанию http://127.0.0.1:3009):
+npm run art:runtime-evidence
 ```
 
 Скрипт растеризует SVG через Chromium canvas без заливки фона, экспортирует
 PNG 128/256 для иконок и 320 px для иллюстраций, проверяет alpha=0 в углах и
 создаёт контактный лист на белом, тёмном, синем и checkerboard-фонах.
 
-- `art-export/` — собственные PNG с alpha, пока не подключены к runtime;
-- `docs/polish/evidence/visual-audit/owned-art-prototype/` — проверка;
-- при переносе в `public/assets/crossword/` обновить allowlist/manifest:
-  `source=art-src/...`, `licenseStatus=project-created`, SHA-256;
-- панели, фоны, клетки и keycaps предпочтительно рисовать Phaser Graphics или
-  собственным 9-slice, а не растягивать обычный PNG.
+- `art-export/` — собственные PNG с alpha, включая `art-export/runtime/`;
+- `art-src/runtime-map.json` — соответствие runtime key → SVG source и ширина;
+- `public/assets/crossword/` — 22 runtime PNG; `manifest.json` содержит
+  `licenseStatus=project-created`, размеры, SHA-256 исходника и PNG;
+- `docs/polish/evidence/visual-audit/owned-art-prototype/` — прозрачность и
+  отсутствие бинарных совпадений с reference;
+- `docs/polish/evidence/visual-audit/owned-art-runtime/` — браузерные
+  скриншоты Home/Game/Fact и проверка загрузки всех runtime keys.
+
+Широкие панели и кнопки используют 9-slice, а не растянутый обычный PNG.

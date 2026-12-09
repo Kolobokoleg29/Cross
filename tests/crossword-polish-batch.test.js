@@ -37,14 +37,14 @@ describe('bounded polish BP-03/BP-04A', () => {
     it('removes exactly the approved unused reference keys and keeps runtime/manifest/files aligned', () => {
         const manifest = JSON.parse(fs.readFileSync(path.join(root, 'public/assets/crossword/manifest.json'), 'utf8'));
         const manifestKeys = manifest.assets.map(({ key }) => key);
-        expect(manifestKeys).toHaveLength(18);
-        expect(Object.keys(CROSSWORD_ASSETS)).toHaveLength(18);
+        expect(manifestKeys).toHaveLength(22);
+        expect(Object.keys(CROSSWORD_ASSETS)).toHaveLength(22);
         expect(new Set(manifestKeys)).toEqual(new Set(Object.keys(CROSSWORD_ASSETS)));
         for (const key of removedReferenceKeys) {
             expect(CROSSWORD_ASSETS, key).not.toHaveProperty(key);
             expect(manifestKeys, key).not.toContain(key);
         }
-        for (const key of ['question', 'question_orange', 'checkmark', 'StatisticButtonIcon']) {
+        for (const key of ['question', 'question_orange', 'checkmark', 'StatisticButtonIcon', 'play', 'shop', 'daily_card', 'trophy']) {
             expect(CROSSWORD_ASSETS, key).toHaveProperty(key);
         }
         const actualFiles = fs.readdirSync(path.join(root, 'public/assets/crossword'))

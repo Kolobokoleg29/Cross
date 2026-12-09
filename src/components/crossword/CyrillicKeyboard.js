@@ -1,5 +1,6 @@
 import { cssFontSize, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { CYRILLIC_KEY_ROWS } from '../../game/crosswordUiViewModels.js';
+import { addOwnedImage } from '../../scenes/crosswordShellHelpers.js';
 
 export const COMPACT_CYRILLIC_KEY_ROWS = Object.freeze(['ЙЦУКЕНГ', 'ШЩЗХЪФЫ', 'ВАПРОЛД', 'ЖЭЯЧСМИ', 'ТЬБЮ']);
 
@@ -134,17 +135,18 @@ function addKey(scene, objects, x, y, width, height, letter, state, enabled, onP
     const [fill, stroke, color] = colors[state] ?? colors.normal;
     const graphics = scene.add.graphics();
     const spriteKey = letter === 'Й' ? 'keyboard_button_T' : 'keyboard_button_M';
-    const sprite = scene.textures?.exists?.(spriteKey) ? scene.add.image(x, y, spriteKey).setDisplaySize(width, height) : null;
+    const sprite = addOwnedImage(scene, spriteKey, x, y, width, height, { slice: [12, 12, 12, 12] });
     const paint = (pressed = false) => {
         graphics.clear();
+        const drawY = y + (pressed ? 2 : 0);
         if (!sprite) {
             graphics.fillStyle(enabled ? fill : colors.disabled[0], 1);
-            graphics.fillRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 8);
-            graphics.lineStyle(1.2, enabled ? stroke : colors.disabled[1], 1);
-            graphics.strokeRoundedRect(x - width / 2, y - height / 2 + (pressed ? 2 : 0), width, height, 8);
+            graphics.fillRoundedRect(x - width / 2, drawY - height / 2, width, height, 8);
         } else {
-            sprite.setTint(enabled ? fill : colors.disabled[0]).setY(y + (pressed ? 2 : 0));
+            sprite.setTint(enabled ? fill : colors.disabled[0]).setY(drawY);
         }
+        graphics.lineStyle(1.2, enabled ? stroke : colors.disabled[1], 1);
+        graphics.strokeRoundedRect(x - width / 2, drawY - height / 2, width, height, 8);
     };
     paint();
     objects.push(graphics);

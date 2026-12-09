@@ -80,6 +80,11 @@ export class CrosswordFactScene extends Phaser.Scene {
         addText(this, 305, 48, 'Поздравляем!', {
             fontSize: cssFontSize(this, 24), fontStyle: 'bold', color: '#2869ae',
         });
+        if (this.textures.exists('trophy')) {
+            const trophy = this.add.image(82, 48, 'trophy').setDisplaySize(56, 42);
+            trophy.setName?.('fact-trophy');
+            this.objects.push(trophy);
+        }
         const puzzleTitle = addText(this, 305, 80, puzzle.title, {
             fontSize: cssFontSize(this, 18), fontStyle: 'bold', color: SHELL_COLORS.text,
             wordWrap: { width: 510 },
@@ -152,9 +157,12 @@ export class CrosswordFactScene extends Phaser.Scene {
         this.scrollZone.setDepth(2);
         const label = !this.nextPuzzle ? 'К списку пазлов' : (this.nextPuzzle.topicId === puzzle.topicId ? 'Далее' : 'Следующая тема');
         const cta = drawButton(this, {
-            x: 305, y: ctaY, width: 550, height: ctaHeight, label, onPress: () => this.continueProgression(),
+            x: 305, y: ctaY, width: 550, height: ctaHeight, label,
+            iconKey: 'play', onPress: () => this.continueProgression(),
         });
         cta.zone.setName?.('fact-next');
+        if (cta.iconBacking) this.objects.push(cta.iconBacking);
+        if (cta.icon) this.objects.push(cta.icon);
         this.setScrollOffset(0);
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
             this.bodyMask?.destroy();

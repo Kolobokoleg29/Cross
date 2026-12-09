@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-09T14:01:58.312Z",
+  "baseUrl": "http://127.0.0.1:3009",
+  "result": "PASS",
+  "runtimeAssetCount": 22,
+  "captures": [
+    {
+      "name": "home-390x844.png",
+      "state": "Home with owned runtime icons/illustrations"
+    },
+    {
+      "name": "settings-390x844.png",
+      "state": "Settings modal on owned 9-slice buttons"
+    },
+    {
+      "name": "game-390x844.png",
+      "state": "Game cells, keyboard, help icons and back icon"
+    },
+    {
+      "name": "fact-390x844.png",
+      "state": "Fact with trophy illustration and owned CTA"
+    },
+    {
+      "name": "home-360x640.png",
+      "state": "Home with owned runtime icons/illustrations"
+    },
+    {
+      "name": "home-desktop-1440x1000.png",
+      "state": "Home with owned runtime icons/illustrations"
+    },
+    {
+      "name": "game-locks-390x844.png",
+      "state": "Question-lock markers from owned SVG"
+    }
+  ],
+  "textureUsage": {
+    "CrosswordHomeScene": [
+      "Button_Small",
+      "Coin",
+      "Lock",
+      "StatisticButtonIcon",
+      "daily_card",
+      "logo",
+      "play",
+      "settings_button_icon",
+      "shop"
+    ],
+    "CrosswordGameScene": [
+      "BackButtonIcon",
+      "FiftyFifty",
+      "Hint",
+      "StatisticButtonIcon",
+      "cell_background",
+      "cell_frame",
+      "keyboard_button_M",
+      "keyboard_button_T",
+      "phrase_bg"
+    ],
+    "CrosswordFactScene": [
+      "Button_Small",
+      "play",
+      "trophy"
+    ],
+    "CrosswordLockedGameScene": [
+      "BackButtonIcon",
+      "FiftyFifty",
+      "Hint",
+      "StatisticButtonIcon",
+      "cell_background",
+      "cell_frame",
+      "keyboard_button_M",
+      "keyboard_button_T",
+      "phrase_bg",
+      "question_orange"
+    ]
+  },
+  "missingTextures": [],
+  "errors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "externalRequests": []
+}

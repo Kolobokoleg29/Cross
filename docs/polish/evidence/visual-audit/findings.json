@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "baseline": "72eba5e",
+  "runtime": {
+    "profiles": [
+      "360x640",
+      "390x844",
+      "430x932",
+      "596x1280",
+      "1440x1000"
+    ],
+    "inventoryStates": 23,
+    "screenshots": 17,
+    "observedRasterKeys": 14,
+    "errors": 0
+  },
+  "assets": {
+    "publicRasterFiles": 66,
+    "runtimeCrosswordPng": 18,
+    "runtimeCrosswordBytes": 102590,
+    "legacyUiRasterFiles": 48,
+    "legacyUiBytes": 6006421,
+    "preloadedKeys": 14,
+    "allowlistedNotPreloaded": [
+      "question",
+      "question_orange",
+      "checkmark",
+      "StatisticButtonIcon"
+    ]
+  },
+  "findings": [
+    {
+      "id": "REL-01",
+      "severity": "P0",
+      "area": "provenance",
+      "summary": "All 18 runtime crossword PNG remain reference-only-unverified; six audio origins UNKNOWN.",
+      "evidence": "public/assets/crossword/manifest.json"
+    },
+    {
+      "id": "V-01",
+      "severity": "P1",
+      "area": "desktop-keyboard",
+      "summary": "Hidden keyboard Show action is clipped below canvas.",
+      "metrics": {
+        "zoneBottomOverflowLogical": 22,
+        "zoneBottomOverflowCss": 20.29,
+        "visibleZoneCss": 23.99,
+        "requiredZoneCss": 44.28,
+        "textBottomOverflowCss": 7.38
+      },
+      "surface": "game-keyboard-hidden-desktop-1440x1000"
+    },
+    {
+      "id": "V-02",
+      "severity": "P1",
+      "area": "shop",
+      "summary": "First buy button overlaps offer label.",
+      "metrics": {
+        "overlapLogical": 13.5,
+        "overlapCss": 8.64
+      },
+      "surface": "home-shop-390x844"
+    },
+    {
+      "id": "V-03",
+      "severity": "P1",
+      "area": "statistics",
+      "summary": "Long time rows extend beyond panel.",
+      "metrics": {
+        "panelRightLogical": 575,
+        "worstTextRightLogical": 589,
+        "overflowCss": 8.95
+      },
+      "surface": "home-statistics-390x844"
+    },
+    {
+      "id": "V-04",
+      "severity": "P1",
+      "area": "fact",
+      "summary": "Replay metadata is wider than canvas at 360x640.",
+      "metrics": {
+        "canvasWidthLogical": 610,
+        "textXLogical": -2.5,
+        "textWidthLogical": 615,
+        "approxOverflowCssEachSide": 1.48
+      },
+      "surface": "fact-360x640"
+    },
+    {
+      "id": "V-05",
+      "severity": "P1",
+      "area": "contrast",
+      "summary": "Dark keyboard action text on accent fill fails WCAG normal-text contrast.",
+      "metrics": {
+        "foreground": "#172538",
+        "background": "#2d68b7",
+        "ratio": 2.78
+      },
+      "where": [
+        "keyboard-next",
+        "keyboard-hide"
+      ]
+    },
+    {
+      "id": "V-06",
+      "severity": "P1",
+      "area": "state-contrast",
+      "summary": "White game Lock and question fallback have insufficient contrast on locked cell fill.",
+      "metrics": {
+        "lockApproxRatio": 1.13,
+        "questionRatio": 3.13,
+        "cellFill": "#e8edf3"
+      },
+      "where": [
+        "AnswerRowsView.drawLock"
+      ]
+    },
+    {
+      "id": "V-07",
+      "severity": "P1",
+      "area": "contrast",
+      "summary": "Settings toggle labels fail normal-text contrast.",
+      "metrics": [
+        {
+          "foreground": "#ffffff",
+          "background": "#3b9b7a",
+          "ratio": 3.41
+        },
+        {
+          "foreground": "#62758b",
+          "background": "#e1e7ee",
+          "ratio": 3.8
+        }
+      ]
+    },
+    {
+      "id": "V-08",
+      "severity": "P1",
+      "area": "asset-geometry",
+      "summary": "Multiple raster assets are non-proportionally stretched; sliced assets use simple scaling.",
+      "metrics": {
+        "phraseBgAspectRatioDistortion": [
+          1.796,
+          2.85
+        ],
+        "buttonSmallAspectRatioDistortion": [
+          1.839,
+          6.975
+        ],
+        "settingsIconAspectRatioDistortion": 0.222,
+        "backIconAspectRatioDistortion": 1.371,
+        "cellAspectRatioDistortion": 1.091
+      }
+    },
+    {
+      "id": "V-09",
+      "severity": "P2",
+      "area": "brand",
+      "summary": "Home wordmark and logo bounding boxes overlap.",
+      "metrics": {
+        "overlapLogical": 16,
+        "overlapCss": 10.23
+      },
+      "surface": "home-initial-390x844"
+    },
+    {
+      "id": "V-10",
+      "severity": "P2",
+      "area": "help-icon",
+      "summary": "Review icon is absent because StatisticButtonIcon is allowlisted/copied but not preloaded."
+    },
+    {
+      "id": "V-11",
+      "severity": "P2",
+      "area": "fallback-parity",
+      "summary": "Raster and vector fallback paths produce different visual styles for secondary buttons and keyboard keys."
+    },
+    {
+      "id": "V-12",
+      "severity": "P2",
+      "area": "fact-layout",
+      "summary": "Reward Coin uses fixed x=112 instead of measured metadata bounds.",
+      "metrics": {
+        "gapFromRewardTextLogical": 60.5
+      },
+      "surface": "fact-390x844"
+    },
+    {
+      "id": "V-13",
+      "severity": "P2",
+      "area": "typography",
+      "summary": "Keyboard letters are below 16 CSS px on 360 and 390 profiles.",
+      "metrics": {
+        "360x640": 14.75,
+        "390x844": 15.98
+      }
+    },
+    {
+      "id": "V-14",
+      "severity": "P2",
+      "area": "design-system",
+      "summary": "Runtime text uses 24 colors and several parallel success/accent/muted scales instead of semantic aliases."
+    }
+  ],
+  "passChecks": [
+    "No page/console/request errors",
+    "No raster image outside canvas",
+    "No named game-zone overlap",
+    "All named button zones >=44 CSS px in captured states",
+    "Fact CTA >=44 CSS px and fixed outside scroll",
+    "Correct/wrong/revealed/50-50 states have non-color cues",
+    "14/14 preloaded raster keys observed"
+  ],
+  "report": "visual-audit-report.md",
+  "inventory": "runtime-inventory.json"
+}

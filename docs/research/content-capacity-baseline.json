@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "research: 200-level content capacity",
+  "runtimeChanges": false,
+  "source": {
+    "content": "src/data/crossword-content.json",
+    "catalog": "src/data/crossword-catalog.json",
+    "note": "Current production content is static quote-decoding JSON. No scanword grid or crossing-word occupancy exists."
+  },
+  "current": {
+    "puzzles": 13,
+    "tutorialPuzzles": 1,
+    "newPuzzles": 12,
+    "answers": 87,
+    "uniqueSymbolsAcrossPuzzles": 228,
+    "quoteLetters": 531,
+    "answerLetters": 514,
+    "contentBytes": 90775,
+    "catalogBytes": 4289,
+    "byMode": {
+      "definition": 5,
+      "synonym": 3,
+      "antonym": 3,
+      "compose": 2
+    },
+    "byTopic": {
+      "tutorial": 1,
+      "nature": 3,
+      "history": 3,
+      "science": 3,
+      "culture": 3
+    }
+  },
+  "nonTutorialAverages": {
+    "answers": 6.92,
+    "uniqueSymbols": 18.33,
+    "quoteLetters": 43.33,
+    "answerLetters": 41.33,
+    "minimumQuoteTokenCover": 5.67
+  },
+  "projection200AfterTutorial": {
+    "totalPuzzlesIncludingTutorial": 201,
+    "newPuzzles": 200,
+    "answersEstimate": 1384,
+    "quoteLettersEstimate": 8666,
+    "answerLettersEstimate": 8266,
+    "contentBytesEstimate": 1496110,
+    "catalogBytesEstimate": 66315,
+    "note": "Linear estimate only; actual source metadata, longer quotes, difficulty fields and pretty-printing change size. Full payload remains lazy-loaded in the current architecture."
+  },
+  "structuralExperiment": {
+    "method": "For each existing authored quote, compute the minimum number of its own normalized word tokens whose union covers every quote letter. This tests the 4–10 answer budget only; it does not assess clue quality, antonym/synonym suitability, licenses, facts, or editorial acceptance.",
+    "nonTutorialMinimumCoverRange": [
+      5,
+      7
+    ],
+    "allCurrentQuotesFit4To10WithTheirOwnWords": true
+  },
+  "puzzles": [
+    {
+      "id": "tutorial_ru",
+      "order": 0,
+      "mode": "definition",
+      "topicId": "tutorial",
+      "answers": 4,
+      "uniqueSymbols": 8,
+      "quoteLetters": 11,
+      "quoteWords": 2,
+      "minimumQuoteTokenCover": 2,
+      "minimumQuoteTokenCoverWords": [
+        "ПРАВИЛА",
+        "ИГРЫ"
+      ],
+      "answerLetters": 18,
+      "answerLengthMin": 4,
+      "answerLengthMax": 5,
+      "locks": 0
+    },
+    {
+      "id": "nature-definition-01",
+      "order": 1,
+      "mode": "definition",
+      "topicId": "nature",
+      "answers": 7,
+      "uniqueSymbols": 16,
+      "quoteLetters": 40,
+      "quoteWords": 9,
+      "minimumQuoteTokenCover": 5,
+      "minimumQuoteTokenCoverWords": [
+        "РАСТЕТ",
+        "КОГДА",
+        "ВЛАГА",
+        "ХРАНИТ",
+        "ТИШИНУ"
+      ],
+      "answerLetters": 32,
+      "answerLengthMin": 3,
+      "answerLengthMax": 6,
+      "locks": 1
+    },
+    {
+      "id": "history-definition-01",
+      "order": 2,
+      "mode": "definition",
+      "topicId": "history",
+      "answers": 7,
+      "uniqueSymbols": 17,
+      "quoteLetters": 44,
+      "quoteWords": 9,
+      "minimumQuoteTokenCover": 5,
+      "minimumQuoteTokenCoverWords": [
+        "ХРАНИТ",
+        "ПИСЬМА",
+        "ВРЕМЯ",
+        "БЕРЕЖЕТ",
+        "СМЫСЛ"
+      ],
+      "answerLetters": 41,
+      "answerLengthMin": 5,
+      "answerLengthMax": 7,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-01",
+      "order": 3,
+      "mode": "definition",
+      "topicId": "science",
+      "answers": 6,
+      "uniqueSymbols": 20,
+      "quoteLetters": 41,
+      "quoteWords": 7,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "ЗВУК",
+        "ДВИЖЕТСЯ",
+        "ВОЛНАМИ",
+        "ПАУЗА",
+        "ВОЗВРАЩАЕТ",
+        "ТИШИНУ"
+      ],
+      "answerLetters": 40,
+      "answerLengthMin": 4,
+      "answerLengthMax": 10,
+      "locks": 1
+    },
+    {
+      "id": "science-definition-02",
+      "order": 4,
+      "mode": "definition",
+      "topicId": "science",
+      "answers": 6,
+      "uniqueSymbols": 18,
+      "quoteLetters": 42,
+      "quoteWords": 7,
+      "minimumQuoteTokenCover": 5,
+      "minimumQuoteTokenCoverWords": [
+        "ЧАСТИЦЫ",
+        "ДВИЖУТСЯ",
+        "МЕНЯЯ",
+        "СВОЙСТВА",
+        "ВЕЩЕСТВА"
+      ],
+      "answerLetters": 41,
+      "answerLengthMin": 5,
+      "answerLengthMax": 8,
+      "locks": 1
+    },
+    {
+      "id": "nature-synonym-01",
+      "order": 5,
+      "mode": "synonym",
+      "topicId": "nature",
+      "answers": 9,
+      "uniqueSymbols": 20,
+      "quoteLetters": 48,
+      "quoteWords": 10,
+      "minimumQuoteTokenCover": 7,
+      "minimumQuoteTokenCoverWords": [
+        "ТИХИЙ",
+        "РОДНИК",
+        "ДАРИТ",
+        "СВЕЖУЮ",
+        "ЯСНЫЙ",
+        "ДЕНЬ",
+        "ДОЛИНЕ"
+      ],
+      "answerLetters": 47,
+      "answerLengthMin": 4,
+      "answerLengthMax": 6,
+      "locks": 1
+    },
+    {
+      "id": "culture-synonym-01",
+      "order": 6,
+      "mode": "synonym",
+      "topicId": "culture",
+      "answers": 8,
+      "uniqueSymbols": 23,
+      "quoteLetters": 60,
+      "quoteWords": 11,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "ПРЕКРАСНЫЙ",
+        "БЕРЕЖНЫЙ",
+        "ВЗГЛЯД",
+        "НАХОДИТ",
+        "НЕМ",
+        "КРАСОТУ"
+      ],
+      "answerLetters": 55,
+      "answerLengthMin": 4,
+      "answerLengthMax": 10,
+      "locks": 1
+    },
+    {
+      "id": "history-synonym-01",
+      "order": 7,
+      "mode": "synonym",
+      "topicId": "history",
+      "answers": 8,
+      "uniqueSymbols": 18,
+      "quoteLetters": 50,
+      "quoteWords": 9,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "СМЕЛЫЙ",
+        "ХРАБРЫЙ",
+        "ХРАНИТ",
+        "ДРЕВНИЙ",
+        "РАССКАЗ",
+        "РОДНОМ"
+      ],
+      "answerLetters": 49,
+      "answerLengthMin": 4,
+      "answerLengthMax": 7,
+      "locks": 1
+    },
+    {
+      "id": "nature-antonym-01",
+      "order": 8,
+      "mode": "antonym",
+      "topicId": "nature",
+      "answers": 6,
+      "uniqueSymbols": 14,
+      "quoteLetters": 30,
+      "quoteWords": 6,
+      "minimumQuoteTokenCover": 5,
+      "minimumQuoteTokenCoverWords": [
+        "ТЬМА",
+        "ТЕПЛО",
+        "ХОЛОД",
+        "СУХОСТЬ",
+        "ВЛАГА"
+      ],
+      "answerLetters": 30,
+      "answerLengthMin": 4,
+      "answerLengthMax": 7,
+      "locks": 1
+    },
+    {
+      "id": "history-antonym-01",
+      "order": 9,
+      "mode": "antonym",
+      "topicId": "history",
+      "answers": 6,
+      "uniqueSymbols": 17,
+      "quoteLetters": 34,
+      "quoteWords": 6,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "МИР",
+        "ВОЙНА",
+        "СОГЛАСИЕ",
+        "РАЗДОР",
+        "ПОКОЙ",
+        "ТРЕВОГА"
+      ],
+      "answerLetters": 34,
+      "answerLengthMin": 3,
+      "answerLengthMax": 8,
+      "locks": 1
+    },
+    {
+      "id": "culture-antonym-01",
+      "order": 10,
+      "mode": "antonym",
+      "topicId": "culture",
+      "answers": 6,
+      "uniqueSymbols": 17,
+      "quoteLetters": 37,
+      "quoteWords": 6,
+      "minimumQuoteTokenCover": 5,
+      "minimumQuoteTokenCoverWords": [
+        "СМЕХ",
+        "ПЛАЧ",
+        "РАДОСТЬ",
+        "ГРУСТЬ",
+        "ЯРКОСТЬ"
+      ],
+      "answerLetters": 37,
+      "answerLengthMin": 4,
+      "answerLengthMax": 9,
+      "locks": 1
+    },
+    {
+      "id": "science-compose-01",
+      "order": 11,
+      "mode": "compose",
+      "topicId": "science",
+      "answers": 6,
+      "uniqueSymbols": 20,
+      "quoteLetters": 41,
+      "quoteWords": 8,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "РАДУГА",
+        "СОЕДИНЯЕТ",
+        "ДОЖДЬ",
+        "СОЛНЦЕ",
+        "ТИХОЙ",
+        "ЗЕМЛЕЙ"
+      ],
+      "answerLetters": 37,
+      "answerLengthMin": 5,
+      "answerLengthMax": 9,
+      "locks": 1
+    },
+    {
+      "id": "culture-compose-01",
+      "order": 12,
+      "mode": "compose",
+      "topicId": "culture",
+      "answers": 8,
+      "uniqueSymbols": 20,
+      "quoteLetters": 53,
+      "quoteWords": 8,
+      "minimumQuoteTokenCover": 6,
+      "minimumQuoteTokenCoverWords": [
+        "ПРЕМЬЕРА",
+        "СОБИРАЕТ",
+        "ЗРИТЕЛЕЙ",
+        "НАПОЛНЯЕТ",
+        "ЖИВЫМ",
+        "ГОЛОСОМ"
+      ],
+      "answerLetters": 53,
+      "answerLengthMin": 3,
+      "answerLengthMax": 9,
+      "locks": 1
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "reference-proverbs",
+  "schemaVersion": 1,
+  "topicId": "reference-proverbs-topic",
+  "topicTitle": "Пословицы",
+  "mode": "definition",
+  "title": "Пословицы",
+  "order": 1,
+  "devOnly": true,
+  "answers": [
+    {
+      "id": "p1",
+      "type": "definition",
+      "clue": "Символ кухни Средней Азии",
+      "answer": "ПЛОВ",
+      "symbols": [
+        6,
+        7,
+        1,
+        5
+      ],
+      "locks": []
+    },
+    {
+      "id": "p2",
+      "type": "definition",
+      "clue": "Столица Великобритании",
+      "answer": "ЛОНДОН",
+      "symbols": [
+        7,
+        1,
+        4,
+        2,
+        1,
+        4
+      ],
+      "locks": []
+    },
+    {
+      "id": "p3",
+      "type": "definition",
+      "clue": "__  из ларца, одинаковых с лица",
+      "answer": "ДВОЕ",
+      "symbols": [
+        2,
+        5,
+        1,
+        8
+      ],
+      "locks": []
+    },
+    {
+      "id": "p4",
+      "type": "definition",
+      "clue": "То, что остаётся после огня",
+      "answer": "ПЕПЕЛ",
+      "symbols": [
+        6,
+        8,
+        6,
+        8,
+        7
+      ],
+      "locks": [
+        {
+          "letterIndex": 0,
+          "kind": "question"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "definition",
+      "clue": "Ролик для Youtube",
+      "answer": "ВИДЕО",
+      "symbols": [
+        5,
+        3,
+        2,
+        8,
+        1
+      ],
+      "locks": []
+    }
+  ],
+  "quoteCells": [
+    {
+      "symbol": 1,
+      "line": 0
+    },
+    {
+      "symbol": 2,
+      "line": 0
+    },
+    {
+      "symbol": 3,
+      "line": 0
+    },
+    {
+      "symbol": 4,
+      "line": 0
+    },
+    {
+      "fixed": " ",
+      "line": 0
+    },
+    {
+      "symbol": 5,
+      "line": 0
+    },
+    {
+      "fixed": " ",
+      "line": 0
+    },
+    {
+      "symbol": 6,
+      "line": 0
+    },
+    {
+      "symbol": 1,
+      "line": 0
+    },
+    {
+      "symbol": 7,
+      "line": 0
+    },
+    {
+      "symbol": 8,
+      "line": 0
+    },
+    {
+      "fixed": " ",
+      "line": 0
+    },
+    {
+      "symbol": 4,
+      "line": 0
+    },
+    {
+      "symbol": 8,
+      "line": 0
+    },
+    {
+      "symbol": 5,
+      "line": 1
+    },
+    {
+      "symbol": 1,
+      "line": 1
+    },
+    {
+      "symbol": 3,
+      "line": 1
+    },
+    {
+      "symbol": 4,
+      "line": 1
+    }
+  ],
+  "fact": {
+    "title": "Один в поле не воин",
+    "text": "Пословица о взаимной поддержке.",
+    "source": "Народная пословица"
+  },
+  "reward": {
+    "coins": 0
+  },
+  "allowUnusedSymbols": true
+}

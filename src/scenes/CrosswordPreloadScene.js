@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { CROSSWORD_CANVAS, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
 import { getCrosswordAssetPath } from '../data/crossword-assets.js';
+import { getReferenceAssetPath } from '../data/reference-assets.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { addText } from './crosswordShellHelpers.js';
 import { PRODUCT_NAME } from '../game/crosswordBrand.js';
@@ -12,7 +13,7 @@ import {
     trackGameRecovered,
 } from '../analytics/index.js';
 
-const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'checkmark', 'question', 'question_orange', 'StatisticButtonIcon', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo', 'play', 'shop', 'daily_card', 'trophy']);
+const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'ExitGameIcon', 'ReferenceBackIcon', 'ReferenceCoin', 'ReferenceHelpLeft', 'ReferenceHelpRight', 'ReferenceHelpButtonLeft', 'ReferenceHelpButtonRight', 'ReferenceHintMarker', 'ReferenceLockCell', 'ReferenceQuestionLock', 'ReferenceStatusBar', 'ReferenceFooter', 'gameplay_background', 'backspace_icon', 'cell_background', 'cell_frame', 'phrase_bg', 'keyboard_button_T', 'keyboard_button_M', 'Hint', 'checkmark', 'question', 'question_orange', 'StatisticButtonIcon', 'FiftyFifty', 'Coin', 'Lock', 'Button_Small', 'Button_Small_Secondary', 'settings_button_icon', 'logo', 'play', 'shop', 'daily_card', 'trophy']);
 const AUDIO_ASSETS = Object.freeze(['tile_select', 'word_success', 'error', 'victory', 'coin']);
 const PRELOAD_FALLBACK_MS = 3500;
 
@@ -24,6 +25,13 @@ export class CrosswordPreloadScene extends Phaser.Scene {
 
     preload() {
         configureCrosswordCamera(this);
+        this.fontReady = globalThis.document?.fonts?.load
+            ? Promise.all([
+                globalThis.document.fonts.load('600 20px "Crossword UI"'),
+                globalThis.document.fonts.load('700 13px "Crossword UI"'),
+                globalThis.document.fonts.load('400 25px "Crossword Keyboard"'),
+            ]).catch(() => [])
+            : Promise.resolve([]);
         setShellDiagnostic({ scene: 'CrosswordPreloadScene' });
         this.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
         this.add.graphics().fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1)
@@ -62,7 +70,7 @@ export class CrosswordPreloadScene extends Phaser.Scene {
 
         const assetBase = import.meta.env.BASE_URL || '/';
         for (const key of OPTIONAL_ASSETS) {
-            const path = getCrosswordAssetPath(key);
+            const path = getCrosswordAssetPath(key) ?? getReferenceAssetPath(key);
             if (path) this.load.image(key, `${assetBase}${path}`);
         }
         const audioBase = `${assetBase}assets/audio/`;

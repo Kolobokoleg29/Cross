@@ -1,4 +1,4 @@
-import { cssFontSize, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
+import { GAMEPLAY_REFERENCE_METRICS, cssFontSize, cssFontSizeExact, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
 import { buildAnswerRowsViewModel, paginateAnswerRows } from '../../game/crosswordUiViewModels.js';
 import { pageForIndex } from '../../game/crosswordLongContent.js';
 import { addOwnedImage } from '../../scenes/crosswordShellHelpers.js';
@@ -16,9 +16,9 @@ export class AnswerRowsView {
         this.clear();
         const zone = SHELL_LAYOUT.game.answers;
         const compact = SHELL_LAYOUT.game.compactTouch;
-        const pageSize = compact ? 1 : ANSWER_PAGE_SIZE;
+        const pageSize = compact ? 5 : ANSWER_PAGE_SIZE;
         const target = logicalTouchTarget(this.scene);
-        drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
+        if (!compact) drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
         const rows = buildAnswerRowsViewModel(definition, state);
         const selectionChanged = this.lastSelectedAnswerId !== state.selectedAnswerId;
         const selectedAnswerRow = rows.find(({ id }) => id === state.selectedAnswerId);
@@ -34,48 +34,41 @@ export class AnswerRowsView {
                 pageForIndex(selectedCellIndex, selectedPaging.pageSize, selectedPaging.totalPages));
         }
         this.lastSelectedCellIndex = selectedCellIndex;
-        addText(this.scene, this.objects, zone.x - zone.width / 2 + 22, zone.y - zone.height / 2 + 20, 'ОТВЕТЫ', {
-            fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.subtle,
-        }, 0, 0.5);
-        const count = rows.length;
-        const selectedRowForRange = rows.find(({ id }) => id === state.selectedAnswerId);
-        const selectedLetterPage = selectedRowForRange ? (this.cellPageByAnswer.get(selectedRowForRange.id) ?? 0) : 0;
-        const selectedRange = selectedRowForRange
-            ? answerCellPageMetrics(selectedRowForRange.cells.length, target, { compact })
-            : null;
-        const firstCell = selectedRange ? selectedLetterPage * selectedRange.pageSize + 1 : 0;
-        const lastCell = selectedRange
-            ? Math.min((selectedLetterPage + 1) * selectedRange.pageSize, selectedRowForRange.cells.length)
-            : 0;
-        const cellRange = selectedRange?.totalPages > 1 ? ` · ${firstCell}–${lastCell}/${selectedRowForRange.cells.length}` : '';
-        addText(this.scene, this.objects, zone.x - zone.width / 2 + 132, zone.y - zone.height / 2 + 20,
-            `${count ? pageState.start + 1 : 0}–${pageState.end} / ${count}${cellRange}`, {
-                fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
+        if (!compact) {
+            addText(this.scene, this.objects, zone.x - zone.width / 2 + 22, zone.y - zone.height / 2 + 20, 'ОТВЕТЫ', {
+                fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.subtle,
             }, 0, 0.5);
-        const prevX = zone.x + zone.width / 2 - target * 1.6;
-        const nextX = zone.x + zone.width / 2 - target / 2;
-        const pagerY = zone.y - zone.height / 2 + target / 2 + 1;
-        const browsePage = (direction) => {
-            if (compact) {
-                const nextPage = Math.max(0, Math.min(pageState.totalPages - 1, pageState.page + direction));
-                const nextRow = rows[nextPage * pageSize];
-                if (nextRow) this.onSelectAnswer?.(nextRow.id);
-            } else {
+            const count = rows.length;
+            const selectedRowForRange = rows.find(({ id }) => id === state.selectedAnswerId);
+            const selectedLetterPage = selectedRowForRange ? (this.cellPageByAnswer.get(selectedRowForRange.id) ?? 0) : 0;
+            const selectedRange = selectedRowForRange
+                ? answerCellPageMetrics(selectedRowForRange.cells.length, target, { compact })
+                : null;
+            const firstCell = selectedRange ? selectedLetterPage * selectedRange.pageSize + 1 : 0;
+            const lastCell = selectedRange
+                ? Math.min((selectedLetterPage + 1) * selectedRange.pageSize, selectedRowForRange.cells.length)
+                : 0;
+            const cellRange = selectedRange?.totalPages > 1 ? ` · ${firstCell}–${lastCell}/${selectedRowForRange.cells.length}` : '';
+            addText(this.scene, this.objects, zone.x - zone.width / 2 + 132, zone.y - zone.height / 2 + 20,
+                `${count ? pageState.start + 1 : 0}–${pageState.end} / ${count}${cellRange}`, {
+                    fontSize: cssFontSize(this.scene, 12), fontStyle: 'bold', color: SHELL_COLORS.muted,
+                }, 0, 0.5);
+            const prevX = zone.x + zone.width / 2 - target * 1.6;
+            const nextX = zone.x + zone.width / 2 - target / 2;
+            const pagerY = zone.y - zone.height / 2 + target / 2 + 1;
+            const browsePage = (direction) => {
                 this.page = Math.max(0, Math.min(pageState.totalPages - 1, this.page + direction));
                 this.render(definition, state);
-            }
-        };
-        this.addPageButton(prevX, pagerY, '‹', this.page > 0, () => browsePage(-1), 'answer-page-prev');
-        this.addPageButton(nextX, pagerY, '›', this.page + 1 < pageState.totalPages, () => browsePage(1), 'answer-page-next');
+            };
+            this.addPageButton(prevX, pagerY, '‹', this.page > 0, () => browsePage(-1), 'answer-page-prev');
+            this.addPageButton(nextX, pagerY, '›', this.page + 1 < pageState.totalPages, () => browsePage(1), 'answer-page-next');
+        }
 
         if (compact) {
-            const top = zone.y - zone.height / 2 + target + 5;
-            const rowHeight = Math.max(1, zone.height - target - 5);
-            pageState.rows.forEach((row) => {
-                const cellPage = this.cellPageByAnswer.get(row.id) ?? 0;
-                drawCompactAnswerRow(this.scene, this.objects, row, top, rowHeight, target, cellPage, this.onSelectCell,
-                    (id, page) => { this.cellPageByAnswer.set(id, page); this.render(definition, state); });
-            });
+            drawReferenceAnswerGrid(this.scene, this.objects, definition, state, zone, pageState.rows,
+                this.cellPageByAnswer, this.onSelectAnswer, this.onSelectCell,
+                (id, page) => { this.cellPageByAnswer.set(id, page); this.render(definition, state); });
+            if (pageState.totalPages > 1) this.drawReferencePager(zone, pageState.totalPages);
         } else {
             const rowHeight = Math.min(82, Math.max(68, (zone.height - 78) / ANSWER_PAGE_SIZE));
             const hitHeight = Math.max(target, Math.min(rowHeight, target + 12));
@@ -102,6 +95,18 @@ export class AnswerRowsView {
         zone.setName?.(name);
         if (enabled) zone.on('pointerup', callback);
         this.objects.push(zone);
+    }
+
+    drawReferencePager(zone, totalPages) {
+        const target = logicalTouchTarget(this.scene);
+        const y = zone.top + target / 2;
+        const nextX = 586 - target / 2;
+        const prevX = nextX - target - 6;
+        addText(this.scene, this.objects, prevX - target / 2 - 4, y, `${this.page + 1}/${totalPages}`, {
+            fontSize: cssFontSize(this.scene, 11), fontStyle: 'bold', color: SHELL_COLORS.muted,
+        }, 1, 0.5).setName?.('answer-page-indicator');
+        this.addPageButton(prevX, y, '‹', this.page > 0, () => { this.page -= 1; this.render(this.currentDefinition, this.currentState); }, 'answer-page-prev');
+        this.addPageButton(nextX, y, '›', this.page + 1 < totalPages, () => { this.page += 1; this.render(this.currentDefinition, this.currentState); }, 'answer-page-next');
     }
 
     clear() { for (const object of this.objects.splice(0)) object.destroy?.(); }
@@ -165,6 +170,141 @@ export function nonCompactAnswerCellGeometry(cellCount, target, page = 0) {
         { name: 'next', x: right - target / 2, y: 0, width: target, height: target },
     ] : [];
     return { ...metrics, page: currentPage, first, cells, pagers, area: { left, right } };
+}
+
+export function selectedAnswerSymbol(definition, state) {
+    const answer = definition?.answers?.find(({ id }) => id === state?.selectedAnswerId);
+    return answer?.symbols?.[state?.selectedLetterIndex] ?? null;
+}
+
+function drawReferenceAnswerGrid(scene, objects, definition, state, zone, rows, cellPages, onSelectAnswer, onSelectCell, onCellPage) {
+    const scale = zone.height / GAMEPLAY_REFERENCE_METRICS.answers.height;
+    const selectedSymbol = selectedAnswerSymbol(definition, state);
+    const rowTops = zone.rowTops?.length
+        ? zone.rowTops
+        : Array.from({ length: 5 }, (_, index) => zone.top + index * zone.height / 5);
+    const bottom = zone.bottom ?? zone.y + zone.height / 2;
+    for (let index = 0; index < rowTops.length; index += 1) {
+        const top = rowTops[index];
+        const nextTop = index + 1 < rowTops.length ? rowTops[index + 1] : bottom;
+        const rowHeight = Math.max(1, nextTop - top);
+        const row = rows[index];
+        if (row?.selected) {
+            const selection = scene.add.graphics();
+            selection.fillStyle(0xffffff, 1);
+            selection.fillRect(0, top, 610, rowHeight);
+            objects.push(selection);
+        }
+        const line = scene.add.graphics();
+        line.lineStyle(Math.max(1, 1.4 * scale), 0xdde5ef, 1);
+        line.lineBetween(0, top, 610, top);
+        objects.push(line);
+        if (!row) continue;
+        const clueOffset = GAMEPLAY_REFERENCE_METRICS.answerClueOffsets[index] ?? 0;
+        const clue = scene.add.text(25, top + (24 + clueOffset) * scale, row.clue, {
+            fontFamily: 'Crossword UI, Crossword Sans, sans-serif', fontSize: cssFontSizeExact(scene, 20),
+            fontStyle: index === 0 ? '600' : 'bold', color: '#435772', wordWrap: { width: 260 }, lineSpacing: 5, maxLines: 2,
+        }).setOrigin(0, 0).setResolution(scene.scale.displayScale?.x || 1);
+        clue.setName?.(`answer-clue:${row.id}`);
+        clue.setData?.('fullText', row.clue);
+        objects.push(clue);
+        const rowZone = scene.add.zone(142, top + rowHeight / 2, 250, rowHeight).setInteractive({ useHandCursor: true });
+        rowZone.setName?.(`answer-row:${row.id}`);
+        rowZone.on('pointerup', () => onSelectAnswer?.(row.id));
+        objects.push(rowZone);
+        const pageSize = referenceCellPageSize();
+        const totalPages = Math.max(1, Math.ceil(row.cells.length / pageSize));
+        const currentPage = Math.min(totalPages - 1, Math.max(0, cellPages.get(row.id) ?? 0));
+        const first = currentPage * pageSize;
+        const visible = row.cells.slice(first, first + pageSize);
+        const cellWidth = GAMEPLAY_REFERENCE_METRICS.answerCell.width;
+        const pitch = GAMEPLAY_REFERENCE_METRICS.answerCell.pitch;
+        const cellHeight = GAMEPLAY_REFERENCE_METRICS.answerCell.height * scale;
+        const cellY = (GAMEPLAY_REFERENCE_METRICS.answerCellCenters[index]
+            ?? (top + rowHeight / 2)) * scale;
+        visible.forEach((cell, cellIndex) => {
+            const x = GAMEPLAY_REFERENCE_METRICS.answerCell.firstX + cellIndex * pitch;
+            drawReferenceAnswerCell(scene, objects, cell, x, cellY, cellWidth, cellHeight,
+                selectedSymbol, onSelectCell, `answer-cell:${row.id}:${first + cellIndex}`, row.selected === true);
+        });
+        if (totalPages > 1) {
+            const y = top + rowHeight / 2;
+            drawCellPager(scene, objects, 568, y, logicalTouchTarget(scene), currentPage > 0, '‹',
+                () => onCellPage(row.id, currentPage - 1), `answer-cell-prev:${row.id}`);
+            drawCellPager(scene, objects, 596, y, logicalTouchTarget(scene), currentPage + 1 < totalPages,
+                '›', () => onCellPage(row.id, currentPage + 1), `answer-cell-next:${row.id}`);
+        }
+    }
+}
+
+function referenceCellPageSize() {
+    const first = GAMEPLAY_REFERENCE_METRICS.answerCell.firstX;
+    const pitch = GAMEPLAY_REFERENCE_METRICS.answerCell.pitch;
+    const right = 580;
+    return Math.max(1, Math.floor((right - first) / pitch) + 1);
+}
+
+export function drawReferenceAnswerCell(scene, objects, cell, x, y, width, height, selectedSymbol, onSelectCell, name, rowSelected = false) {
+    const selected = selectedSymbol !== null && cell.symbol === selectedSymbol && !cell.revealed;
+    const cellInk = '#23395e';
+    const palette = cell.locked ? [0x6b6e72, '#ffffff']
+        : cell.wrong ? [0xffe9e8, '#a63d3d']
+            : selected ? [SHELL_COLORS.referenceYellow, cellInk]
+                : cell.revealed ? [SHELL_COLORS.selection, cellInk]
+                    : [0xffffff, cellInk];
+    const [fill, letterColor] = palette;
+    const unit = height / 60;
+    const drawWidth = selected ? width + 5 : width;
+    // Match the reference: the coloured/rounded part is the 36-unit letter
+    // tile at the top of the cell. The lower symbol strip stays white.
+    const tileHeight = Math.min(height, 36 * unit);
+    const tileY = y - height / 2 + tileHeight / 2;
+    const questionLock = cell.locked && (cell.lockKind === 'question' || cell.lockKind === 'doubleQuestion');
+    const referenceQuestionLock = questionLock && scene.textures?.exists?.('ReferenceQuestionLock');
+    const referenceLock = questionLock && scene.textures?.exists?.('ReferenceLockCell');
+    if (referenceQuestionLock) {
+        // The reference question lock is a composed sprite: a small lock on
+        // the left and the covered letter cell on the right. Its crop is
+        // 58x60 reference px and is offset from the logical cell centre.
+        scene.textures.get('ReferenceQuestionLock').setFilter(1);
+        const sprite = scene.add.image(x - width * 0.382, y - height * 0.041, 'ReferenceQuestionLock')
+            .setDisplaySize(width * 2.335, height * 1.247)
+            .setName?.(`answer-lock:${name}`);
+        objects.push(sprite);
+    } else if (referenceLock) {
+        const sprite = scene.add.image(x, y, 'ReferenceLockCell')
+            .setDisplaySize(width * 1.32, height * 1.2)
+            .setName?.(`answer-lock:${name}`);
+        objects.push(sprite);
+    } else {
+        const graphics = scene.add.graphics();
+        const splitTile = (selected || cell.revealed) && !cell.locked && !cell.wrong;
+        if (splitTile) {
+            graphics.fillStyle(0xffffff, 1);
+            graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, 4);
+            graphics.fillStyle(fill, 1);
+            graphics.fillRoundedRect(x - drawWidth / 2, tileY - tileHeight / 2, drawWidth, tileHeight, 4);
+        } else {
+            graphics.fillStyle(fill, 1);
+            graphics.fillRoundedRect(x - drawWidth / 2, y - height / 2, drawWidth, height, 4);
+        }
+        objects.push(graphics);
+    }
+    if (cell.locked && !referenceLock) drawLock(scene, objects, x, y, cell.lockKind);
+    else if (cell.entered !== null) addText(scene, objects, x, y - 13 * height / 70, cell.entered, {
+        fontFamily: 'Crossword UI, Crossword Sans, sans-serif', fontSize: cssFontSizeExact(scene, 22), fontStyle: 'bold', color: letterColor,
+    });
+    if (!cell.locked && cell.wrong && cell.entered !== null) addText(scene, objects, x - width / 2 + 3, y - height / 2 + 2, '!', {
+        fontSize: cssFontSize(scene, 11), fontStyle: 'bold', color: letterColor,
+    }, 0, 0);
+    if (!cell.locked && !cell.revealed && cell.symbol !== null) addText(scene, objects, x, y + 19 * height / 70, String(cell.symbol), {
+        fontFamily: 'Crossword UI, Crossword Sans, sans-serif', fontSize: cssFontSizeExact(scene, 13), fontStyle: 'bold', color: '#5b6d82',
+    }, 0.5, 0.5);
+    const minHit = logicalSizeForCss(scene, 44);
+    const cellZone = scene.add.zone(x, y, Math.max(minHit, width), Math.max(minHit, height)).setInteractive({ useHandCursor: !cell.locked && !cell.revealed });
+    cellZone.setName?.(name);
+    if (!cell.locked && !cell.revealed) cellZone.on('pointerup', () => onSelectCell?.(cell.answerId, cell.letterIndex));
+    objects.push(cellZone);
 }
 
 function drawCompactAnswerRow(scene, objects, row, top, rowHeight, target, page, onSelectCell, onCellPage) {

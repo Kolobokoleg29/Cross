@@ -2,7 +2,8 @@ import { cssFontSize, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../
 import { CYRILLIC_KEY_ROWS } from '../../game/crosswordUiViewModels.js';
 import { addOwnedImage } from '../../scenes/crosswordShellHelpers.js';
 
-export const COMPACT_CYRILLIC_KEY_ROWS = Object.freeze(['ЙЦУКЕНГ', 'ШЩЗХЪФЫ', 'ВАПРОЛД', 'ЖЭЯЧСМИ', 'ТЬБЮ']);
+export const COMPACT_CYRILLIC_KEY_ROWS = Object.freeze(['ЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮЪ']);
+const COMPACT_OPTIONAL_KEYS = Object.freeze(['Ъ']);
 
 export class CyrillicKeyboard {
     constructor(scene, { onLetter, onBackspace, onEnter, onToggleVisibility }) {
@@ -16,14 +17,15 @@ export class CyrillicKeyboard {
         this.objects = [];
     }
 
-    render(state, { visible = this.visible, enabled = this.enabled, keyStates = {}, disabledLetters = [] } = {}) {
+    render(state, { visible = this.visible, enabled = this.enabled, keyStates = {}, disabledLetters = [], requiredLetters = null } = {}) {
         this.clear();
         this.visible = visible;
         this.enabled = enabled;
         const zone = SHELL_LAYOUT.game.keyboard;
-        drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
         const target = logicalTouchTarget(this.scene);
         const compact = SHELL_LAYOUT.game.compactTouch;
+        if (compact) drawReferenceKeyboardBackground(this.scene, this.objects, zone);
+        else drawPanel(this.scene, this.objects, zone.x, zone.y, zone.width, zone.height);
         if (!compact) addText(this.scene, this.objects, zone.x - 255, zone.y - zone.height / 2 + 21, 'БУКВЫ', {
             fontSize: '13px', fontStyle: 'bold', color: SHELL_COLORS.subtle,
         }, 0, 0.5);
@@ -41,28 +43,30 @@ export class CyrillicKeyboard {
         const keyHeight = target;
         const keyGap = compact ? 3 : 4;
         if (compact) {
-            const { top, rowGap } = SHELL_LAYOUT.game.keyGrid;
-            COMPACT_CYRILLIC_KEY_ROWS.forEach((letters, rowIndex) => {
-                const totalWidth = letters.length * keyWidth + (letters.length - 1) * keyGap;
-                const startX = zone.x - totalWidth / 2 + keyWidth / 2;
-                [...letters].forEach((letter, columnIndex) => {
-                    const x = startX + columnIndex * (keyWidth + keyGap);
-                    const y = top + rowIndex * rowGap;
+            const layout = compactKeyboardLayout(SHELL_LAYOUT.game.keyGrid, target, requiredLetters);
+            layout.rows.forEach((letters, rowIndex) => {
+                const startColumn = layout.rowStartColumns[rowIndex] ?? 0;
+                letters.forEach((letter, columnIndex) => {
+                    const x = layout.startX + (startColumn + columnIndex) * layout.pitch;
+                    const y = layout.top + rowIndex * layout.rowGap;
                     const style = keyState.get(letter) ?? 'normal';
-                    addKey(this.scene, this.objects, x, y, keyWidth, keyHeight, letter, style, enabled, () => {
+                    addReferenceKey(this.scene, this.objects, x, y, layout.keyWidth, layout.keyHeight, letter, style, enabled, target, () => {
                         if (enabled && style !== 'disabled') this.onLetter?.(letter);
                     });
                 });
             });
-            const actionWidth = Math.max(130, target * 2);
-            const actions = [
-                { x: 135, label: 'Удалить', name: 'keyboard-delete', enabled, callback: () => this.onBackspace?.() },
-                { x: 305, label: 'Дальше', name: 'keyboard-next', enabled, callback: () => this.onEnter?.() },
-                { x: 475, label: 'Скрыть', name: 'keyboard-hide', enabled: true, callback: () => this.onToggleVisibility?.(false) },
-            ];
-            for (const action of actions) addButton(this.scene, this.objects, action.x, SHELL_LAYOUT.game.actions.y, actionWidth, target, action.label, {
-                enabled: action.enabled, onPress: action.callback, name: action.name,
-            });
+            if (layout.trailingAction) {
+                const lastRow = layout.rows.length - 1;
+                const lastStart = layout.rowStartColumns[lastRow] ?? 0;
+                const actionIndex = lastStart + layout.rows[lastRow].length;
+                const y = layout.top + lastRow * layout.rowGap;
+                addReferenceActionKey(this.scene, this.objects, layout.startX + actionIndex * layout.pitch, y,
+                    layout.keyWidth, layout.keyHeight, '⌫', enabled, target,
+                    () => this.onBackspace?.(), 'keyboard-delete');
+            }
+            // The reference keyboard has no utility-button strip below the
+            // third row. Answer selection is done by tapping the answer row;
+            // physical Enter/Escape remain available through the scene.
             return;
         }
 
@@ -122,6 +126,124 @@ function collectKeyState(state, overrides = {}) {
         }
     }
     return result;
+}
+
+function compactKeyboardLayout(keyGrid, target, requiredLetters = null) {
+    const reference = target <= 59 && keyGrid.keyWidth > 0;
+    if (reference) {
+        const rows = COMPACT_CYRILLIC_KEY_ROWS.map((row) => [...row]);
+        if (requiredLetters) {
+            for (const optional of COMPACT_OPTIONAL_KEYS) {
+                if (requiredLetters.has(optional)) continue;
+                for (const row of rows) {
+                    const index = row.indexOf(optional);
+                    if (index >= 0) row.splice(index, 1);
+                }
+            }
+        }
+        const needsWideRow = rows.some((row, index) => row.length + (index === rows.length - 1 ? 1 : 0) > 11);
+        const pitch = needsWideRow ? Math.min(keyGrid.pitch, 49.6) : keyGrid.pitch;
+        return {
+            rows,
+            keyWidth: keyGrid.keyWidth,
+            keyHeight: keyGrid.keyHeight,
+            rowGap: keyGrid.rowGap,
+            pitch,
+            startX: keyGrid.firstX,
+            top: keyGrid.top,
+            rowStartColumns: [0, 0, 1],
+            trailingAction: true,
+        };
+    }
+    const letters = [...CYRILLIC_KEY_ROWS.flat()];
+    const columns = target > 84 ? 7 : 8;
+    const rows = [];
+    for (let index = 0; index < letters.length; index += columns) rows.push(letters.slice(index, index + columns));
+    const keyGap = 3;
+    const keyWidth = Math.min(keyGrid.keyWidth || 47, (598 - (columns - 1) * keyGap) / columns);
+    const pitch = (598 - keyWidth) / Math.max(1, columns - 1);
+    return {
+        rows,
+        keyWidth,
+        keyHeight: keyGrid.keyHeight || 59,
+        rowGap: Math.max(keyGrid.rowGap || 77, target + 3),
+        pitch,
+        startX: 6 + keyWidth / 2,
+        top: keyGrid.top,
+        rowStartColumns: [0, 0, 0],
+        trailingAction: false,
+    };
+}
+
+function drawReferenceKeyboardBackground(scene, objects, zone) {
+    const graphics = scene.add.graphics();
+    graphics.fillStyle(SHELL_COLORS.referenceKeyboard, 1);
+    graphics.fillRect(0, zone.top, 610, Math.max(0, scene.scale.gameSize.height - zone.top));
+    objects.push(graphics);
+}
+
+function addReferenceKey(scene, objects, x, y, width, height, letter, state, enabled, target, onPress) {
+    const fill = state === 'disabled' ? 0xf1f4f7 : 0xffffff;
+    const color = '#000000';
+    const graphics = scene.add.graphics();
+    const paint = (pressed = false) => {
+        graphics.clear();
+        const drawY = y - height / 2 + (pressed ? 2 : 0);
+        if (!pressed) {
+            graphics.fillStyle(0xbcbcbc, 1);
+            graphics.fillRoundedRect(x - width / 2, drawY + 2.5, width, height, 5);
+        }
+        graphics.fillStyle(pressed ? 0xd0d0d0 : (enabled ? fill : 0xf1f4f7), 1);
+        graphics.fillRoundedRect(x - width / 2, drawY, width, height, 5);
+    };
+    paint();
+    objects.push(graphics);
+    const text = scene.add.text(x + 0.6, y + 0.8, letter, {
+        fontFamily: 'Crossword Keyboard, Crossword Sans, sans-serif', fontSize: cssFontSize(scene, 25),
+        color: enabled ? color : '#5b6d82',
+    }).setOrigin(0.5);
+    objects.push(text);
+    const zone = scene.add.zone(x, y, Math.max(target, width), Math.max(target, height)).setInteractive({ useHandCursor: enabled });
+    zone.setName?.(`keyboard-key:${letter}`);
+    zone.on('pointerdown', () => paint(true));
+    zone.on('pointerout', () => paint(false));
+    zone.on('pointerup', () => { paint(false); if (enabled) onPress?.(); });
+    objects.push(zone);
+}
+
+function addReferenceActionKey(scene, objects, x, y, width, height, label, enabled, target, onPress, name) {
+    const graphics = scene.add.graphics();
+    graphics.fillStyle(0xd0d0d0, 1);
+    graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, 5);
+    objects.push(graphics);
+    if (name === 'keyboard-delete' && scene.textures?.exists?.('backspace_icon')) {
+        const icon = scene.add.image(x, y, 'backspace_icon').setDisplaySize(39, 30).setTintFill(0x000000);
+        objects.push(icon);
+    } else {
+        const text = scene.add.text(x, y - 1, label, {
+            fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(scene, 18), fontStyle: 'bold', color: '#000000',
+        }).setOrigin(0.5);
+        objects.push(text);
+    }
+    const zone = scene.add.zone(x, y, Math.max(target, width), Math.max(target, height)).setInteractive({ useHandCursor: enabled });
+    zone.setName?.(name);
+    zone.on('pointerup', () => { if (enabled) onPress?.(); });
+    objects.push(zone);
+}
+
+function addReferenceActionButton(scene, objects, x, y, width, height, label, { enabled, onPress, name }) {
+    const graphics = scene.add.graphics();
+    graphics.fillStyle(enabled ? 0xf7f7f7 : 0xededed, 1);
+    graphics.fillRoundedRect(x - width / 2, y - height / 2, width, height, 5);
+    objects.push(graphics);
+    const text = scene.add.text(x, y, label, {
+        fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(scene, 12), fontStyle: 'bold', color: '#4a4a4a',
+    }).setOrigin(0.5);
+    objects.push(text);
+    const zone = scene.add.zone(x, y, width, height).setInteractive({ useHandCursor: enabled });
+    zone.setName?.(name);
+    zone.on('pointerup', () => { if (enabled) onPress?.(); });
+    objects.push(zone);
 }
 
 function addKey(scene, objects, x, y, width, height, letter, state, enabled, onPress) {

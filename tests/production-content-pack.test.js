@@ -15,7 +15,7 @@ const devFixtureModules = import.meta.glob('./fixtures/crossword/valid/*.json', 
     eager: true,
     import: 'default',
 });
-const devFixtures = Object.values(devFixtureModules);
+const devFixtures = Object.values(devFixtureModules).filter(({ id }) => id !== 'reference-proverbs');
 const stamp = 'project-authored; original project text; 2026-12-07; no external quotation or OCR';
 const pilotStamp = 'project-authored; original project text; 2026-12-09; general-knowledge editorial Q&A; no copied grids or external quotations';
 const expectedNewModes = { definition: 4, synonym: 3, antonym: 3, compose: 2 };

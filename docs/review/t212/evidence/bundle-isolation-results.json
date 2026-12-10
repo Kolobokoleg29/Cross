@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T14:04:30.108Z",
+  "generatedAt": "2026-12-10T13:16:49.150Z",
   "result": "PASS",
   "fixtureIds": [
     "dev-allow-unused",
@@ -9,6 +9,7 @@
     "dev-compose-02",
     "dev-definition-01",
     "dev-definition-02",
+    "reference-proverbs",
     "dev-synonym-01",
     "dev-synonym-02",
     "dev-yo-normalization"
@@ -16,16 +17,16 @@
   "builds": [
     {
       "name": "dist-web",
-      "fileCount": 36,
-      "totalBytes": 6919377,
-      "imageBytes": 84206,
+      "fileCount": 55,
+      "totalBytes": 8051271,
+      "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1733950,
-      "initialGraphJsCssBytes": 1690036,
+      "totalJsCssBytes": 1818983,
+      "initialGraphJsCssBytes": 1713286,
       "initialGraphFiles": [
         {
-          "path": "assets/index-oBp2B37D.js",
-          "bytes": 1690036
+          "path": "assets/index-Dpm2XpiD.js",
+          "bytes": 1713286
         }
       ],
       "budgets": {
@@ -40,8 +41,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-oBp2B37D.js",
-          "bytes": 1690036
+          "path": "assets/index-Dpm2XpiD.js",
+          "bytes": 1713286
         },
         {
           "path": "assets/audio/victory.wav",
@@ -56,20 +57,44 @@
           "bytes": 708920
         },
         {
+          "path": "assets/fonts/Roboto-Regular.ttf",
+          "bytes": 515100
+        },
+        {
           "path": "assets/audio/error.wav",
           "bytes": 176356
+        },
+        {
+          "path": "assets/reference-ui/gameplay_background.png",
+          "bytes": 174331
         },
         {
           "path": "assets/audio/word_success.wav",
           "bytes": 153288
         },
         {
+          "path": "assets/fonts/OpenSans-SemiBold.ttf",
+          "bytes": 150592
+        },
+        {
+          "path": "assets/fonts/OpenSans-Bold.ttf",
+          "bytes": 147264
+        },
+        {
           "path": "assets/audio/coin.wav",
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-DrP-HQxX.js",
-          "bytes": 39578
+          "path": "assets/crossword-content-CNvTvgDG.js",
+          "bytes": 101361
+        },
+        {
+          "path": "assets/reference-ui/ReferenceFooter.png",
+          "bytes": 13018
+        },
+        {
+          "path": "assets/fonts/ROBOTO-LICENSE.txt",
+          "bytes": 11357
         },
         {
           "path": "assets/crossword/daily_card.png",
@@ -82,6 +107,18 @@
         {
           "path": "assets/crossword/Coin.png",
           "bytes": 7493
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonLeft.png",
+          "bytes": 6892
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonRight.png",
+          "bytes": 6578
+        },
+        {
+          "path": "assets/reference-ui/ReferenceStatusBar.png",
+          "bytes": 6105
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
@@ -108,12 +145,20 @@
           "bytes": 4454
         },
         {
+          "path": "assets/reference-ui/ReferenceQuestionLock.png",
+          "bytes": 4380
+        },
+        {
           "path": "sw.js",
           "bytes": 4336
         },
         {
           "path": "assets/crossword/shop.png",
           "bytes": 4232
+        },
+        {
+          "path": "assets/fonts/OPENSANS-LICENSE.txt",
+          "bytes": 4216
         },
         {
           "path": "assets/crossword/StatisticButtonIcon.png",
@@ -144,6 +189,14 @@
           "bytes": 2914
         },
         {
+          "path": "assets/reference-ui/ReferenceLockCell.png",
+          "bytes": 2474
+        },
+        {
+          "path": "index.html",
+          "bytes": 2435
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -152,8 +205,8 @@
           "bytes": 2014
         },
         {
-          "path": "index.html",
-          "bytes": 1959
+          "path": "assets/reference-ui/ExitGameIcon.png",
+          "bytes": 1670
         },
         {
           "path": "assets/crossword/cell_frame.png",
@@ -168,6 +221,10 @@
           "bytes": 1161
         },
         {
+          "path": "assets/reference-ui/backspace_icon.png",
+          "bytes": 958
+        },
+        {
           "path": "assets/crossword/keyboard_button_M.png",
           "bytes": 931
         },
@@ -176,23 +233,43 @@
           "bytes": 931
         },
         {
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
+        },
+        {
           "path": ".vite/manifest.json",
           "bytes": 441
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpLeft.png",
+          "bytes": 319
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpRight.png",
+          "bytes": 281
+        },
+        {
+          "path": "assets/reference-ui/ReferenceCoin.png",
+          "bytes": 198
+        },
+        {
+          "path": "assets/reference-ui/ReferenceBackIcon.png",
+          "bytes": 189
         }
       ]
     },
     {
       "name": "dist-vk",
-      "fileCount": 37,
-      "totalBytes": 6942421,
-      "imageBytes": 84206,
+      "fileCount": 56,
+      "totalBytes": 8074315,
+      "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1756446,
-      "initialGraphJsCssBytes": 1691886,
+      "totalJsCssBytes": 1841479,
+      "initialGraphJsCssBytes": 1715136,
       "initialGraphFiles": [
         {
-          "path": "assets/index-DQ0V2U7T.js",
-          "bytes": 1691886
+          "path": "assets/index-EPdcOXQM.js",
+          "bytes": 1715136
         }
       ],
       "budgets": {
@@ -207,8 +284,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-DQ0V2U7T.js",
-          "bytes": 1691886
+          "path": "assets/index-EPdcOXQM.js",
+          "bytes": 1715136
         },
         {
           "path": "assets/audio/victory.wav",
@@ -223,24 +300,48 @@
           "bytes": 708920
         },
         {
+          "path": "assets/fonts/Roboto-Regular.ttf",
+          "bytes": 515100
+        },
+        {
           "path": "assets/audio/error.wav",
           "bytes": 176356
+        },
+        {
+          "path": "assets/reference-ui/gameplay_background.png",
+          "bytes": 174331
         },
         {
           "path": "assets/audio/word_success.wav",
           "bytes": 153288
         },
         {
+          "path": "assets/fonts/OpenSans-SemiBold.ttf",
+          "bytes": 150592
+        },
+        {
+          "path": "assets/fonts/OpenSans-Bold.ttf",
+          "bytes": 147264
+        },
+        {
           "path": "assets/audio/coin.wav",
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-Bn5HwDLS.js",
-          "bytes": 39578
+          "path": "assets/crossword-content-CDw3ezDK.js",
+          "bytes": 101361
         },
         {
-          "path": "assets/218-CeHBdeYx.js",
+          "path": "assets/218-BXnOmIGW.js",
           "bytes": 17274
+        },
+        {
+          "path": "assets/reference-ui/ReferenceFooter.png",
+          "bytes": 13018
+        },
+        {
+          "path": "assets/fonts/ROBOTO-LICENSE.txt",
+          "bytes": 11357
         },
         {
           "path": "assets/crossword/daily_card.png",
@@ -251,12 +352,24 @@
           "bytes": 7987
         },
         {
-          "path": "assets/index-CYC3xNsd.js",
+          "path": "assets/index-D2i7L0he.js",
           "bytes": 7708
         },
         {
           "path": "assets/crossword/Coin.png",
           "bytes": 7493
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonLeft.png",
+          "bytes": 6892
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonRight.png",
+          "bytes": 6578
+        },
+        {
+          "path": "assets/reference-ui/ReferenceStatusBar.png",
+          "bytes": 6105
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
@@ -283,8 +396,16 @@
           "bytes": 4454
         },
         {
+          "path": "assets/reference-ui/ReferenceQuestionLock.png",
+          "bytes": 4380
+        },
+        {
           "path": "assets/crossword/shop.png",
           "bytes": 4232
+        },
+        {
+          "path": "assets/fonts/OPENSANS-LICENSE.txt",
+          "bytes": 4216
         },
         {
           "path": "assets/crossword/StatisticButtonIcon.png",
@@ -315,6 +436,14 @@
           "bytes": 2914
         },
         {
+          "path": "assets/reference-ui/ReferenceLockCell.png",
+          "bytes": 2474
+        },
+        {
+          "path": "index.html",
+          "bytes": 2435
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -323,8 +452,8 @@
           "bytes": 2014
         },
         {
-          "path": "index.html",
-          "bytes": 1959
+          "path": "assets/reference-ui/ExitGameIcon.png",
+          "bytes": 1670
         },
         {
           "path": "assets/crossword/cell_frame.png",
@@ -343,27 +472,51 @@
           "bytes": 989
         },
         {
+          "path": "assets/reference-ui/backspace_icon.png",
+          "bytes": 958
+        },
+        {
           "path": "assets/crossword/keyboard_button_M.png",
           "bytes": 931
         },
         {
           "path": "assets/crossword/keyboard_button_T.png",
           "bytes": 931
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpLeft.png",
+          "bytes": 319
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpRight.png",
+          "bytes": 281
+        },
+        {
+          "path": "assets/reference-ui/ReferenceCoin.png",
+          "bytes": 198
+        },
+        {
+          "path": "assets/reference-ui/ReferenceBackIcon.png",
+          "bytes": 189
         }
       ]
     },
     {
       "name": "dist-ok",
-      "fileCount": 35,
-      "totalBytes": 6917043,
-      "imageBytes": 84206,
+      "fileCount": 54,
+      "totalBytes": 8048937,
+      "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1731616,
-      "initialGraphJsCssBytes": 1692038,
+      "totalJsCssBytes": 1816649,
+      "initialGraphJsCssBytes": 1715288,
       "initialGraphFiles": [
         {
-          "path": "assets/index-BA3bXRDl.js",
-          "bytes": 1692038
+          "path": "assets/index-C85BNeIk.js",
+          "bytes": 1715288
         }
       ],
       "budgets": {
@@ -378,8 +531,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-BA3bXRDl.js",
-          "bytes": 1692038
+          "path": "assets/index-C85BNeIk.js",
+          "bytes": 1715288
         },
         {
           "path": "assets/audio/victory.wav",
@@ -394,20 +547,44 @@
           "bytes": 708920
         },
         {
+          "path": "assets/fonts/Roboto-Regular.ttf",
+          "bytes": 515100
+        },
+        {
           "path": "assets/audio/error.wav",
           "bytes": 176356
+        },
+        {
+          "path": "assets/reference-ui/gameplay_background.png",
+          "bytes": 174331
         },
         {
           "path": "assets/audio/word_success.wav",
           "bytes": 153288
         },
         {
+          "path": "assets/fonts/OpenSans-SemiBold.ttf",
+          "bytes": 150592
+        },
+        {
+          "path": "assets/fonts/OpenSans-Bold.ttf",
+          "bytes": 147264
+        },
+        {
           "path": "assets/audio/coin.wav",
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-DFLnBwbH.js",
-          "bytes": 39578
+          "path": "assets/crossword-content-BIcvv2Ct.js",
+          "bytes": 101361
+        },
+        {
+          "path": "assets/reference-ui/ReferenceFooter.png",
+          "bytes": 13018
+        },
+        {
+          "path": "assets/fonts/ROBOTO-LICENSE.txt",
+          "bytes": 11357
         },
         {
           "path": "assets/crossword/daily_card.png",
@@ -420,6 +597,18 @@
         {
           "path": "assets/crossword/Coin.png",
           "bytes": 7493
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonLeft.png",
+          "bytes": 6892
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonRight.png",
+          "bytes": 6578
+        },
+        {
+          "path": "assets/reference-ui/ReferenceStatusBar.png",
+          "bytes": 6105
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
@@ -446,8 +635,16 @@
           "bytes": 4454
         },
         {
+          "path": "assets/reference-ui/ReferenceQuestionLock.png",
+          "bytes": 4380
+        },
+        {
           "path": "assets/crossword/shop.png",
           "bytes": 4232
+        },
+        {
+          "path": "assets/fonts/OPENSANS-LICENSE.txt",
+          "bytes": 4216
         },
         {
           "path": "assets/crossword/StatisticButtonIcon.png",
@@ -478,6 +675,14 @@
           "bytes": 2914
         },
         {
+          "path": "assets/reference-ui/ReferenceLockCell.png",
+          "bytes": 2474
+        },
+        {
+          "path": "index.html",
+          "bytes": 2435
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -486,8 +691,8 @@
           "bytes": 2014
         },
         {
-          "path": "index.html",
-          "bytes": 1959
+          "path": "assets/reference-ui/ExitGameIcon.png",
+          "bytes": 1670
         },
         {
           "path": "assets/crossword/cell_frame.png",
@@ -502,6 +707,10 @@
           "bytes": 1161
         },
         {
+          "path": "assets/reference-ui/backspace_icon.png",
+          "bytes": 958
+        },
+        {
           "path": "assets/crossword/keyboard_button_M.png",
           "bytes": 931
         },
@@ -510,23 +719,43 @@
           "bytes": 931
         },
         {
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
+        },
+        {
           "path": ".vite/manifest.json",
           "bytes": 441
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpLeft.png",
+          "bytes": 319
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpRight.png",
+          "bytes": 281
+        },
+        {
+          "path": "assets/reference-ui/ReferenceCoin.png",
+          "bytes": 198
+        },
+        {
+          "path": "assets/reference-ui/ReferenceBackIcon.png",
+          "bytes": 189
         }
       ]
     },
     {
       "name": "dist-yandex",
-      "fileCount": 35,
-      "totalBytes": 6924782,
-      "imageBytes": 84206,
+      "fileCount": 54,
+      "totalBytes": 8056676,
+      "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1739355,
-      "initialGraphJsCssBytes": 1699777,
+      "totalJsCssBytes": 1824388,
+      "initialGraphJsCssBytes": 1723027,
       "initialGraphFiles": [
         {
-          "path": "assets/index-CNzDfW80.js",
-          "bytes": 1699777
+          "path": "assets/index-C9EimaBg.js",
+          "bytes": 1723027
         }
       ],
       "budgets": {
@@ -541,8 +770,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-CNzDfW80.js",
-          "bytes": 1699777
+          "path": "assets/index-C9EimaBg.js",
+          "bytes": 1723027
         },
         {
           "path": "assets/audio/victory.wav",
@@ -557,20 +786,44 @@
           "bytes": 708920
         },
         {
+          "path": "assets/fonts/Roboto-Regular.ttf",
+          "bytes": 515100
+        },
+        {
           "path": "assets/audio/error.wav",
           "bytes": 176356
+        },
+        {
+          "path": "assets/reference-ui/gameplay_background.png",
+          "bytes": 174331
         },
         {
           "path": "assets/audio/word_success.wav",
           "bytes": 153288
         },
         {
+          "path": "assets/fonts/OpenSans-SemiBold.ttf",
+          "bytes": 150592
+        },
+        {
+          "path": "assets/fonts/OpenSans-Bold.ttf",
+          "bytes": 147264
+        },
+        {
           "path": "assets/audio/coin.wav",
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-BYCFPrcb.js",
-          "bytes": 39578
+          "path": "assets/crossword-content-S2rePbat.js",
+          "bytes": 101361
+        },
+        {
+          "path": "assets/reference-ui/ReferenceFooter.png",
+          "bytes": 13018
+        },
+        {
+          "path": "assets/fonts/ROBOTO-LICENSE.txt",
+          "bytes": 11357
         },
         {
           "path": "assets/crossword/daily_card.png",
@@ -583,6 +836,18 @@
         {
           "path": "assets/crossword/Coin.png",
           "bytes": 7493
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonLeft.png",
+          "bytes": 6892
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpButtonRight.png",
+          "bytes": 6578
+        },
+        {
+          "path": "assets/reference-ui/ReferenceStatusBar.png",
+          "bytes": 6105
         },
         {
           "path": "assets/crossword/FiftyFifty.png",
@@ -609,8 +874,16 @@
           "bytes": 4454
         },
         {
+          "path": "assets/reference-ui/ReferenceQuestionLock.png",
+          "bytes": 4380
+        },
+        {
           "path": "assets/crossword/shop.png",
           "bytes": 4232
+        },
+        {
+          "path": "assets/fonts/OPENSANS-LICENSE.txt",
+          "bytes": 4216
         },
         {
           "path": "assets/crossword/StatisticButtonIcon.png",
@@ -641,6 +914,14 @@
           "bytes": 2914
         },
         {
+          "path": "assets/reference-ui/ReferenceLockCell.png",
+          "bytes": 2474
+        },
+        {
+          "path": "index.html",
+          "bytes": 2435
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -649,8 +930,8 @@
           "bytes": 2014
         },
         {
-          "path": "index.html",
-          "bytes": 1959
+          "path": "assets/reference-ui/ExitGameIcon.png",
+          "bytes": 1670
         },
         {
           "path": "assets/crossword/cell_frame.png",
@@ -665,6 +946,10 @@
           "bytes": 1161
         },
         {
+          "path": "assets/reference-ui/backspace_icon.png",
+          "bytes": 958
+        },
+        {
           "path": "assets/crossword/keyboard_button_M.png",
           "bytes": 931
         },
@@ -673,8 +958,28 @@
           "bytes": 931
         },
         {
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
+        },
+        {
           "path": ".vite/manifest.json",
           "bytes": 441
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpLeft.png",
+          "bytes": 319
+        },
+        {
+          "path": "assets/reference-ui/ReferenceHelpRight.png",
+          "bytes": 281
+        },
+        {
+          "path": "assets/reference-ui/ReferenceCoin.png",
+          "bytes": 198
+        },
+        {
+          "path": "assets/reference-ui/ReferenceBackIcon.png",
+          "bytes": 189
         }
       ]
     }

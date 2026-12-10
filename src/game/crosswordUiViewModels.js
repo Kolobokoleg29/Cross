@@ -81,6 +81,7 @@ export function buildQuoteRows(definition, state, maxCellsPerRow = DEFAULT_QUOTE
             symbol: fixed ? null : meta.symbol,
             value: fixed ? meta.fixed : (revealed ? runtime.value ?? null : null),
             revealed,
+            hinted: !fixed && runtime.hinted === true,
             locked: fixed ? false : runtime.locked !== false,
         };
     });

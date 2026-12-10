@@ -22,7 +22,7 @@ import {
     trackControlledError,
     trackGameRecovered,
 } from '../analytics/index.js';
-import { cssFontSize, logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { cssFontSize, cssFontSizeExact, GAMEPLAY_REFERENCE_METRICS, logicalTouchTarget, SHELL_LAYOUT, SHELL_COLORS } from '../game/crosswordShellLayout.js';
 import { mapPhysicalKey } from '../game/crosswordUiViewModels.js';
 import { setShellDiagnostic } from '../game/crosswordRuntime.js';
 import { configureCrosswordCamera } from '../game/crosswordDpi.js';
@@ -62,6 +62,7 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.pendingRestoreRecovery = null;
         configureCrosswordCamera(this);
         drawShellBackground(this);
+        this.drawReferenceFrame();
         this.drawTopBar();
 
         const devPuzzleId = import.meta.env.DEV
@@ -119,9 +120,14 @@ export class CrosswordGameScene extends Phaser.Scene {
         this.isDevFixture = loaded.isDevFixture;
         this.dailyAttemptId = this.isDailyRun ? `daily:${this.dailyDateKey}` : null;
         this.#puzzleDefinition = this.isDailyRun ? { ...loaded.puzzle, id: this.dailyAttemptId } : loaded.puzzle;
-        this.gameTitleText?.setText(this.#puzzleDefinition.title);
+        this.gameTitleText?.setText(SHELL_LAYOUT.game.compactTouch
+            ? (this.#puzzleDefinition.topicTitle ?? this.#puzzleDefinition.title)
+            : this.#puzzleDefinition.title);
         this.gameBadgeText?.setText(this.#puzzleDefinition.topicTitle?.toUpperCase() ?? 'ПАЗЛ');
         this.model = new QuotePuzzleModel(this.#puzzleDefinition);
+        this.requiredKeyboardLetters = new Set(
+            (this.#puzzleDefinition.answers ?? []).flatMap(({ answer }) => [...String(answer ?? '').toUpperCase()]),
+        );
         this.model.selectAnswer(this.#puzzleDefinition.answers[0].id);
         this.economyService = new EconomyService(this.progressRepository);
         this.audioController = getCrosswordAudio(this, this.progressRepository.getSettings());
@@ -330,7 +336,10 @@ export class CrosswordGameScene extends Phaser.Scene {
             onSelectAnswer: (answerId) => this.selectAnswer(answerId),
             onSelectCell: (answerId, letterIndex) => this.selectCell(answerId, letterIndex),
         });
-        this.cluePanel = new CluePanel(this, { onChange: () => this.renderFromModel() });
+        this.cluePanel = new CluePanel(this, {
+            onChange: () => this.renderFromModel(),
+            onSelectCell: (answerId, letterIndex) => this.selectCell(answerId, letterIndex),
+        });
         this.keyboard = new CyrillicKeyboard(this, {
             onLetter: (letter) => this.enterLetter(letter),
             onBackspace: () => this.backspace(),
@@ -346,13 +355,14 @@ export class CrosswordGameScene extends Phaser.Scene {
             ?? this.#puzzleDefinition.answers[0];
         this.quoteView?.render(this.#puzzleDefinition, state);
         this.answerRowsView?.render(this.#puzzleDefinition, state);
-        this.cluePanel?.render(selectedAnswer);
+        this.cluePanel?.render(selectedAnswer, state, this.#puzzleDefinition);
         const selectedAnswerId = state.selectedAnswerId;
         const disabledLetters = this.model.getFiftyFiftyDisabledLetters(selectedAnswerId);
         this.keyboard?.render(state, {
             visible: this.keyboardVisible,
             enabled: this.inputEnabled && !this.modalOpen && !state.levelComplete,
             disabledLetters,
+            requiredLetters: this.requiredKeyboardLetters,
         });
         this.statusText?.destroy();
         this.statusText = null;
@@ -380,10 +390,96 @@ export class CrosswordGameScene extends Phaser.Scene {
         const state = this.model.getState();
         const disabled = !this.inputEnabled || this.modalOpen || state.levelComplete || this.helpBusy;
         const controls = [
-            { label: `Подсказка · ${counts.hints}`, action: 'hint', icon: 'Hint' },
-            { label: `Проверка · ${counts.reviews}`, action: 'review', icon: 'StatisticButtonIcon' },
-            { label: `50/50 · ${counts.fiftyFifty}`, action: 'fiftyFifty', icon: 'FiftyFifty' },
+            { label: `Подсказка · ${counts.hints}`, short: String(counts.hints), action: 'hint', icon: 'Hint' },
+            { label: `Проверка · ${counts.reviews}`, short: String(counts.reviews), action: 'review', icon: 'StatisticButtonIcon' },
+            { label: `50/50 · ${counts.fiftyFifty}`, short: String(counts.fiftyFifty), action: 'fiftyFifty', icon: 'FiftyFifty' },
         ];
+        if (SHELL_LAYOUT.game.compactTouch) {
+            controls.forEach((control, index) => {
+                const x = zone.centers[index];
+                const diameter = zone.diameter;
+                const hiddenCenter = index === 1;
+                let paint = () => {};
+                if (!hiddenCenter) {
+                    const buttonSpec = index === 0
+                        ? { key: 'ReferenceHelpButtonLeft', metrics: zone.buttons?.left }
+                        : { key: 'ReferenceHelpButtonRight', metrics: zone.buttons?.right };
+                    if (buttonSpec.metrics && this.textures.exists(buttonSpec.key)) {
+                        this.textures.get(buttonSpec.key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+                        // Reference buttons are complete raster assets: the
+                        // white rim, shaded fill and icon are already composed
+                        // on the same pixel grid as the target frame. This
+                        // avoids the faint alpha fringe caused by drawing a
+                        // small white mask over a saturated orange fill.
+                        const button = this.add.image(
+                            buttonSpec.metrics.x,
+                            buttonSpec.metrics.y,
+                            buttonSpec.key,
+                        ).setOrigin(0)
+                            .setDisplaySize(buttonSpec.metrics.width, buttonSpec.metrics.height)
+                            .setDepth(2)
+                            .setName(`help-reference:${control.action}`);
+                        paint = (pressed = false) => {
+                            button.setPosition(
+                                buttonSpec.metrics.x,
+                                buttonSpec.metrics.y + (pressed ? 1.25 : 0),
+                            ).setAlpha(disabled ? 0.55 : 1);
+                        };
+                        paint();
+                        this.helpObjects.push(button);
+                    } else {
+                        const g = this.add.graphics();
+                        const baseFill = index === 0 ? SHELL_COLORS.referenceOrange : SHELL_COLORS.referenceAmber;
+                        paint = (pressed = false) => {
+                            g.clear();
+                            const cy = zone.y + (pressed ? 2 : 0);
+                            g.fillStyle(0xffffff, 1);
+                            g.fillCircle(x, cy + 1.5, diameter / 2 - 2);
+                            g.fillStyle(pressed ? 0xf2a33c : baseFill, 1);
+                            g.fillCircle(x, cy + 1, diameter / 2 - 6);
+                        };
+                        paint();
+                        this.helpObjects.push(g);
+                        const referenceIcon = index === 0 ? 'ReferenceHelpLeft' : 'ReferenceHelpRight';
+                        if (this.textures.exists(referenceIcon)) {
+                            this.textures.get(referenceIcon).setFilter(Phaser.Textures.FilterMode.NEAREST);
+                            const icon = this.add.image(
+                                x + (index === 0 ? 3.75 : 6.85),
+                                zone.y - (index === 0 ? 3.1 : 3.75),
+                                referenceIcon,
+                            ).setDisplaySize(index === 0 ? 46.2 : 39.9, index === 0 ? 44.9 : 43.7)
+                                .setDepth(1)
+                                .setTintFill(0xffffff)
+                                .setAlpha(disabled ? 0.55 : 1);
+                            this.helpObjects.push(icon);
+                        } else if (this.textures.exists(control.icon)) {
+                            const iconSize = index === 2 ? 34 : 42;
+                            const icon = this.add.image(x, zone.y - 2, control.icon)
+                                .setDisplaySize(iconSize, iconSize)
+                                .setTintFill(0xffffff)
+                                .setAlpha(disabled ? 0.55 : 1);
+                            this.helpObjects.push(icon);
+                        }
+                    }
+                }
+                // Keep counters available to diagnostics/accessibility without
+                // painting the extra badges absent from the reference frame.
+                const count = this.add.text(x, zone.y, control.short, {
+                    fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(this, 11), fontStyle: 'bold',
+                    color: '#4a6584',
+                }).setOrigin(0.5).setName(`help-count:${control.action}`).setVisible(false);
+                count.setData?.('fullText', control.label);
+                this.helpObjects.push(count);
+                const hit = Math.max(target, diameter);
+                const buttonZone = this.add.zone(x, zone.y, hit, hit).setInteractive({ useHandCursor: !disabled }).setName(`help:${control.action}`);
+                buttonZone.on('pointerdown', () => { if (!disabled) paint(true); });
+                buttonZone.on('pointerout', () => paint(false));
+                buttonZone.on('pointerup', () => { paint(false); if (!disabled) this.performHelp(control.action); });
+                buttonZone.on('pointerupoutside', () => paint(false));
+                this.helpObjects.push(buttonZone);
+            });
+            return;
+        }
         const centers = [zone.x - zone.width / 3, zone.x, zone.x + zone.width / 3];
         const buttonWidth = Math.min(184, Math.floor(zone.width / 3) - 6);
         controls.forEach((control, index) => {
@@ -627,27 +723,97 @@ export class CrosswordGameScene extends Phaser.Scene {
         if (this.keyboard) this.renderFromModel();
     }
 
+    drawReferenceFrame() {
+        if (!SHELL_LAYOUT.game.compactTouch) return;
+        const scale = this.scale.gameSize.height / GAMEPLAY_REFERENCE_METRICS.logicalHeight;
+        const horizontalScale = 610 / GAMEPLAY_REFERENCE_METRICS.frameWidth;
+        for (const key of ['ReferenceStatusBar', 'ReferenceFooter']) {
+            if (this.textures.exists(key)) this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+        }
+        const stripScale = horizontalScale * scale;
+        const borderWidth = 3 * horizontalScale;
+        if (this.textures.exists('ReferenceStatusBar')) {
+            this.add.image(0, 0, 'ReferenceStatusBar')
+                .setOrigin(0)
+                .setDisplaySize(610, 45 * stripScale)
+                .setDepth(5)
+                .setName('reference-status-bar');
+        }
+        if (this.textures.exists('ReferenceFooter')) {
+            const height = 60 * stripScale;
+            this.add.image(0, this.scale.gameSize.height - height, 'ReferenceFooter')
+                .setOrigin(0)
+                .setDisplaySize(610, height)
+                .setDepth(5)
+                .setName('reference-footer');
+        }
+        const border = this.add.graphics().setDepth(6);
+        border.fillStyle(0x000000, 1);
+        border.fillRect(610 - borderWidth, 0, borderWidth, this.scale.gameSize.height);
+        border.setName?.('reference-frame-border');
+    }
+
     drawTopBar() {
         const { x, y, radius } = SHELL_LAYOUT.game.back;
+        const compact = SHELL_LAYOUT.game.compactTouch;
         const g = this.add.graphics();
-        g.fillStyle(SHELL_COLORS.panel, 1);
-        g.fillCircle(x, y, radius);
-        g.lineStyle(2, SHELL_COLORS.outline, 0.75);
-        g.strokeCircle(x, y, radius);
-        if (this.textures.exists('BackButtonIcon')) {
-            this.add.image(x, y, 'BackButtonIcon').setDisplaySize(29, 29).setAlpha(0.96);
+        if (!compact) {
+            g.fillStyle(SHELL_COLORS.panel, 1);
+            g.fillCircle(x, y, radius);
+            g.lineStyle(2, SHELL_COLORS.outline, 0.75);
+            g.strokeCircle(x, y, radius);
+        }
+        if (compact && this.textures.exists('ReferenceBackIcon')) {
+            this.add.image(x, y, 'ReferenceBackIcon').setDisplaySize(30, 32.5).setTintFill(0x4a6584).setAlpha(1);
+        } else if (compact && this.textures.exists('ExitGameIcon')) {
+            this.add.image(x, y, 'ExitGameIcon').setDisplaySize(30, 34).setTintFill(0x4a6584).setAlpha(1);
+        } else if (this.textures.exists('BackButtonIcon')) {
+            this.add.image(x, y, 'BackButtonIcon').setDisplaySize(compact ? 44 : 29, compact ? 44 : 29).setAlpha(0.96);
+        } else if (!compact) {
+            addText(this, x, y - 3, '‹', {
+                fontSize: '44px', fontStyle: 'bold', color: SHELL_COLORS.text,
+            });
         } else {
-            addText(this, x, y - 3, '‹', { fontSize: '44px', fontStyle: 'bold', color: SHELL_COLORS.text });
+            addText(this, x, y - 3, '‹', {
+                fontSize: '39px', fontStyle: 'bold', color: SHELL_COLORS.text,
+            });
         }
         const backZone = this.add.zone(x, y, radius * 2 + 14, radius * 2 + 14).setInteractive({ useHandCursor: true }).setName('game-back');
         backZone.on('pointerup', () => this.returnHome());
 
         this.gameTitleText = addText(this, SHELL_LAYOUT.game.title.x, SHELL_LAYOUT.game.title.y, 'Загрузка пазла…', {
-            fontSize: cssFontSize(this, SHELL_LAYOUT.game.compactTouch ? 14 : 18), fontStyle: 'bold', color: SHELL_COLORS.text, wordWrap: { width: 360 },
+            fontFamily: compact ? 'Crossword UI, Crossword Sans, sans-serif' : 'Crossword Sans, sans-serif',
+            fontSize: compact ? cssFontSizeExact(this, 19.3) : cssFontSize(this, 18),
+            fontStyle: compact ? 'bold' : 'normal',
+            color: compact ? '#82a3c9' : SHELL_COLORS.text,
+            wordWrap: { width: compact ? 360 : 360 }, align: 'center',
         });
-        this.gameBadgeText = addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
-            width: 150, height: 31, fontSize: cssFontSize(this, 12), color: '#f6d98d', fill: 0x36445d,
-        });
+        if (compact) {
+            this.gameTitleText.setText(this.#puzzleDefinition?.topicTitle ?? 'Пазл');
+        }
+        if (compact) {
+            // The reference header keeps the topic title and a plain coin
+            // balance: no badge plate and no circular coin backing.
+            this.gameBadgeText = addText(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
+                fontSize: cssFontSize(this, 12), fontStyle: 'bold', color: '#f6d98d',
+            }).setVisible(false);
+            const coins = Math.max(0, Math.floor(Number(this.progressRepository?.getProfile?.().coins) || 0));
+            const coinX = 551.25;
+            const coinY = SHELL_LAYOUT.game.title.y - 2.5;
+            const coinWidth = 31.2 + Math.max(0, String(coins).length - 1) * 9;
+            const coinKey = this.textures.exists('ReferenceCoin') ? 'ReferenceCoin' : 'Coin';
+            if (this.textures.exists(coinKey)) {
+                this.add.image(coinX, coinY, coinKey).setDisplaySize(coinWidth, 33.7).setTintFill(0x4a6584);
+            }
+            this.add.text(coinX, coinY, String(coins), {
+                fontFamily: 'Crossword UI, Crossword Sans, sans-serif', fontSize: cssFontSize(this, 12),
+                fontStyle: 'bold', color: '#ffffff',
+            }).setOrigin(0.5).setName('game-coins');
+        } else {
+            this.gameBadgeText = addPill(this, SHELL_LAYOUT.game.badge.x, SHELL_LAYOUT.game.badge.y, 'ПАЗЛ', {
+                width: 150, height: 31, fontSize: cssFontSize(this, 12), color: '#f6d98d', fill: 0x36445d,
+            });
+        }
     }
 
     selectAnswer(answerId) {

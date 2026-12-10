@@ -2,12 +2,18 @@ import { defineConfig, loadEnv } from 'vite';
 import { copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { CROSSWORD_ASSETS } from './src/data/crossword-assets.js';
+import { REFERENCE_ASSETS } from './src/data/reference-assets.js';
 
 const RUNTIME_PUBLIC_FILES = Object.freeze([
-    ...new Set(Object.values(CROSSWORD_ASSETS)),
+    ...new Set([...Object.values(CROSSWORD_ASSETS), ...Object.values(REFERENCE_ASSETS)]),
     'assets/fonts/DejaVuSans.ttf',
     'assets/fonts/DejaVuSans-Bold.ttf',
     'assets/fonts/DEJAVU-LICENSE.txt',
+    'assets/fonts/OpenSans-SemiBold.ttf',
+    'assets/fonts/OpenSans-Bold.ttf',
+    'assets/fonts/OPENSANS-LICENSE.txt',
+    'assets/fonts/Roboto-Regular.ttf',
+    'assets/fonts/ROBOTO-LICENSE.txt',
     'assets/audio/tile_select.wav',
     'assets/audio/word_success.wav',
     'assets/audio/error.wav',

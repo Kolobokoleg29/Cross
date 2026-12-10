@@ -1,11 +1,13 @@
-import { cssFontSize, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
-import { buildClueViewModel } from '../../game/crosswordUiViewModels.js';
+import { GAMEPLAY_REFERENCE_METRICS, cssFontSize, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../../game/crosswordShellLayout.js';
+import { buildAnswerRowsViewModel, buildClueViewModel } from '../../game/crosswordUiViewModels.js';
+import { drawReferenceAnswerCell, selectedAnswerSymbol } from './AnswerRowsView.js';
 import { measuredLineHeight, scrollMetrics, wrappedTextLines } from '../../game/crosswordLongContent.js';
 
 export class CluePanel {
-    constructor(scene, { onChange = () => {} } = {}) {
+    constructor(scene, { onChange = () => {}, onSelectCell = () => {} } = {}) {
         this.scene = scene;
         this.onChange = onChange;
+        this.onSelectCell = onSelectCell;
         this.expanded = false;
         this.objects = [];
         this.warnedModes = new Set();
@@ -17,8 +19,15 @@ export class CluePanel {
         this.dragMoved = false;
     }
 
-    render(answer) {
+    render(answer, state = null, definition = null) {
         this.clear();
+        // The reference phone layout keeps the clue and answer cells together
+        // in each answer row. A second standalone clue card would duplicate the
+        // selected row and shift the keyboard away from the reference geometry.
+        if (SHELL_LAYOUT.game.compactTouch) {
+            this.lastAnswerId = answer?.id ?? null;
+            return;
+        }
         const answerId = answer?.id ?? null;
         if (answerId !== this.lastAnswerId) {
             this.scrollOffset = 0;
@@ -33,20 +42,22 @@ export class CluePanel {
         const panel = this.scene.add.graphics();
         panel.fillStyle(0xffffff, 1);
         panel.fillRoundedRect(x - width / 2, y - height / 2, width, height, 17);
-        panel.lineStyle(1.5, SHELL_COLORS.outline, 1);
-        panel.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 17);
-        this.objects.push(panel);
         const compact = SHELL_LAYOUT.game.compactTouch;
+        if (!compact) {
+            panel.lineStyle(1.5, SHELL_COLORS.outline, 1);
+            panel.strokeRoundedRect(x - width / 2, y - height / 2, width, height, 17);
+        }
+        this.objects.push(panel);
         const target = logicalTouchTarget(this.scene);
         const top = y - height / 2;
-        const labelY = top + (compact ? 15 : 18);
-        const clueY = top + (compact ? 34 : 37);
-        const bodyX = x - width / 2 + 18;
-        const bodyBottom = y + height / 2 - (compact ? 7 : 8);
+        const labelY = top + (compact ? 12 : 18);
+        const clueY = top + (compact ? 22 : 37);
+        const bodyX = compact ? 25 : x - width / 2 + 18;
+        const bodyBottom = y + height / 2 - (compact ? 9 : 8);
         const bodyHeight = Math.max(1, bodyBottom - clueY);
         const gutter = 12;
-        const bodyWidth = Math.max(40, width - 36 - gutter);
-        this.objects.push(this.scene.add.text(bodyX, labelY, view.label, {
+        const bodyWidth = compact ? 250 : Math.max(40, width - 36 - gutter);
+        this.objects.push(this.scene.add.text(bodyX, labelY, compact ? '' : view.label, {
             fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(this.scene, 12),
             fontStyle: 'bold', color: '#2f6697',
         }).setOrigin(0, 0.5));
@@ -66,7 +77,7 @@ export class CluePanel {
         }
         const clue = this.scene.add.text(bodyX, clueY, view.clue, {
             fontFamily: 'Crossword Sans, sans-serif',
-            fontSize: compact ? cssFontSize(this.scene, 14) : `${Math.max(20, logicalSizeForCss(this.scene, 14))}px`,
+            fontSize: compact ? cssFontSize(this.scene, 16) : `${Math.max(20, logicalSizeForCss(this.scene, 14))}px`,
             color: SHELL_COLORS.text,
             wordWrap: { width: bodyWidth },
             lineSpacing: compact ? 0 : 2,
@@ -77,7 +88,7 @@ export class CluePanel {
 
         const composeLines = compose ? wrappedTextLines(compose) : [];
         const clueLines = wrappedTextLines(clue);
-        const fallbackLineHeight = compact ? logicalSizeForCss(this.scene, 14) : Math.max(20, logicalSizeForCss(this.scene, 14));
+        const fallbackLineHeight = compact ? logicalSizeForCss(this.scene, 16) : Math.max(20, logicalSizeForCss(this.scene, 14));
         const lineHeight = measuredLineHeight(clue, fallbackLineHeight);
         const measuredCapacity = Math.max(1, Math.floor(bodyHeight / Math.max(1, lineHeight)));
         // The collapsed panel is a measured preview. Expanded mode keeps the
@@ -97,7 +108,7 @@ export class CluePanel {
         }
 
         if (canExpand) {
-            const affordance = this.scene.add.text(x + width / 2 - 18, labelY, this.expanded ? 'Свернуть' : 'Читать дальше', {
+            const affordance = this.scene.add.text(compact ? bodyX + bodyWidth : x + width / 2 - 18, labelY, this.expanded ? 'Свернуть' : 'Читать дальше', {
                 fontFamily: 'Crossword Sans, sans-serif', fontSize: cssFontSize(this.scene, 12),
                 fontStyle: 'bold', color: '#2f6697',
             }).setOrigin(1, 0.5);
@@ -138,6 +149,26 @@ export class CluePanel {
             this.scrollOffset = 0;
             this.scrollMetrics = scrollMetrics(0, bodyHeight, 0);
         }
+        if (compact && definition && state) this.renderReferenceCells(answer, state, definition, SHELL_LAYOUT.game.clue);
+    }
+
+    renderReferenceCells(answer, state, definition, zone) {
+        const scale = zone.height / GAMEPLAY_REFERENCE_METRICS.clue.height;
+        const row = buildAnswerRowsViewModel(definition, state).find(({ id }) => id === answer?.id);
+        if (!row) return;
+        const selectedSymbol = selectedAnswerSymbol(definition, state);
+        const pageSize = Math.max(1, Math.floor((548 - GAMEPLAY_REFERENCE_METRICS.answerCell.firstX)
+            / GAMEPLAY_REFERENCE_METRICS.answerCell.pitch) + 1);
+        const page = Math.max(0, Math.min(Math.ceil(row.cells.length / pageSize) - 1,
+            Math.floor((state.selectedLetterIndex ?? 0) / pageSize)));
+        const first = page * pageSize;
+        const cellHeight = 70 * scale;
+        const cellY = zone.y - 3 * scale;
+        row.cells.slice(first, first + pageSize).forEach((cell, index) => {
+            const x = GAMEPLAY_REFERENCE_METRICS.answerCell.firstX + index * GAMEPLAY_REFERENCE_METRICS.answerCell.pitch;
+            drawReferenceAnswerCell(this.scene, this.objects, cell, x, cellY, 31, cellHeight,
+                selectedSymbol, this.onSelectCell, `clue-cell:${row.id}:${first + index}`);
+        });
     }
 
     layoutPreview({ compose, clue, composePreview, cluePreview, clueY, bodyHeight }) {

@@ -1,13 +1,38 @@
-import { logicalSizeForCss, logicalTouchTarget, SHELL_COLORS } from '../game/crosswordShellLayout.js';
+import { GAMEPLAY_REFERENCE_METRICS, logicalSizeForCss, logicalTouchTarget, SHELL_COLORS, SHELL_LAYOUT } from '../game/crosswordShellLayout.js';
 
 export function drawShellBackground(scene) {
     const height = scene.scale?.gameSize?.height ?? 1356;
-    scene.cameras.main.setBackgroundColor(SHELL_COLORS.backgroundDeep);
+    const compact = SHELL_LAYOUT.game.compactTouch;
+    scene.cameras.main.setBackgroundColor(compact ? SHELL_COLORS.referenceBlue : SHELL_COLORS.backgroundDeep);
     const graphics = scene.add.graphics();
-    graphics.fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1);
-    graphics.fillRect(0, 0, 610, height);
-    graphics.fillStyle(0xdce8f6, 0.42); graphics.fillCircle(535, 190, 220);
-    graphics.fillStyle(0xe0eee9, 0.48); graphics.fillCircle(55, height * 0.76, 250);
+    if (compact) {
+        if (scene.textures?.exists?.('gameplay_background')) {
+            graphics.destroy();
+            // The captured plate is already authored at the reference frame's
+            // native 489x1060 resolution. The logical canvas is 610 units wide,
+            // so nearest-neighbour sampling keeps the subsequent 1:1 viewport
+            // blit from softening every background pixel.
+            scene.textures.get('gameplay_background').setFilter(Phaser.Textures.FilterMode.NEAREST);
+            const background = scene.add.image(305, height / 2, 'gameplay_background')
+                .setDisplaySize(610, height)
+                .setDepth(-10);
+            return background;
+        }
+        const scale = height / GAMEPLAY_REFERENCE_METRICS.logicalHeight;
+        const topBand = 287 * scale;
+        const keyboardTop = SHELL_LAYOUT.game.keyboard.top ?? height;
+        graphics.fillStyle(0xffffff, 1);
+        graphics.fillRect(0, 0, 610, topBand);
+        graphics.fillStyle(SHELL_COLORS.referenceBlue, 1);
+        graphics.fillRect(0, topBand, 610, Math.max(0, keyboardTop - topBand));
+        graphics.fillStyle(SHELL_COLORS.referenceKeyboard, 1);
+        graphics.fillRect(0, keyboardTop, 610, Math.max(0, height - keyboardTop));
+    } else {
+        graphics.fillGradientStyle(0xf8fafc, 0xf8fafc, 0xe8eff7, 0xe8eff7, 1);
+        graphics.fillRect(0, 0, 610, height);
+        graphics.fillStyle(0xdce8f6, 0.42); graphics.fillCircle(535, 190, 220);
+        graphics.fillStyle(0xe0eee9, 0.48); graphics.fillCircle(55, height * 0.76, 250);
+    }
     graphics.setDepth(-10); return graphics;
 }
 

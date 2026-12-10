@@ -133,12 +133,12 @@ export class QuotePuzzleModel {
                 if (typeof source.fixed !== 'string' || source.fixed.length === 0) {
                     throw new QuotePuzzleModelError(`Quote cell ${index} has an invalid fixed value.`, 'INVALID_QUOTE_CELL');
                 }
-                return { index, symbol: null, fixedValue: source.fixed, value: source.fixed, fixed: true, revealed: true, locked: false };
+                return { index, symbol: null, fixedValue: source.fixed, value: source.fixed, fixed: true, revealed: true, hinted: false, locked: false };
             }
             if (!Number.isInteger(source.symbol) || !this.#codeToLetter.has(source.symbol)) {
                 throw new QuotePuzzleModelError(`Quote cell ${index} references an unknown symbol.`, 'UNKNOWN_QUOTE_SYMBOL');
             }
-            return { index, symbol: source.symbol, fixedValue: null, value: null, fixed: false, revealed: false, locked: true };
+            return { index, symbol: source.symbol, fixedValue: null, value: null, fixed: false, revealed: false, hinted: false, locked: true };
         });
         this.#refreshQuoteCells();
     }
@@ -549,6 +549,7 @@ export class QuotePuzzleModel {
             value: cell.value,
             fixed: cell.fixed,
             revealed: cell.revealed,
+            hinted: cell.hinted === true,
             locked: cell.locked,
         };
     }
@@ -618,13 +619,19 @@ export class QuotePuzzleModel {
     #refreshQuoteCells() {
         for (const quoteCell of this.#quoteCells) {
             if (quoteCell.fixed) continue;
-            const revealed = this.#answerOrder.some((answerId) => {
+            let revealed = false;
+            let hinted = false;
+            for (const answerId of this.#answerOrder) {
                 const answer = this.#answers.get(answerId);
-                return answer.symbols.some((symbol, index) => (
-                    symbol === quoteCell.symbol && this.#isCorrect(this.#entries.get(answerId)[index])
-                ));
-            });
+                answer.symbols.forEach((symbol, index) => {
+                    if (symbol !== quoteCell.symbol) return;
+                    const cell = this.#entries.get(answerId)[index];
+                    if (this.#isCorrect(cell)) revealed = true;
+                    if (cell.revealed) hinted = true;
+                });
+            }
             quoteCell.revealed = revealed;
+            quoteCell.hinted = hinted;
             quoteCell.locked = !revealed;
             quoteCell.value = revealed ? this.#codeToLetter.get(quoteCell.symbol) : null;
         }

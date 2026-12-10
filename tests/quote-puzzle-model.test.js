@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QuotePuzzleModel, QuotePuzzleModelError } from '../src/game/QuotePuzzleModel.js';
+import { normalizeAnswer } from '../src/game/QuoteContentValidator.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async (relativePath) => JSON.parse(await readFile(path.join(root, relativePath), 'utf8'));
@@ -345,7 +346,19 @@ describe('QuotePuzzleModel validation and import boundaries', () => {
         for (const file of files) {
             const definition = await readJson(path.relative(root, path.join(validFixtureDirectory, file)));
             const model = new QuotePuzzleModel(definition);
-            for (const answer of definition.answers) enterAnswer(model, answer.id, answer.answer);
+            // Reference-proverbs includes a question lock. Fill every currently
+            // editable cell, then revisit cells unlocked by correct neighbours.
+            for (let pass = 0; pass < 20 && !model.getState().levelComplete; pass += 1) {
+                for (const answer of definition.answers) {
+                    for (let index = 0; index < answer.answer.length; index += 1) {
+                        if (model.getState().entries[answer.id][index].locked) continue;
+                        if (model.getState().entries[answer.id][index].correct) continue;
+                        const selected = model.selectCell(answer.id, index);
+                        expect(selected.errors.filter(({ code }) => code !== 'WRONG_LETTER')).toEqual([]);
+                        model.inputLetter(normalizeAnswer(answer.answer)[index]);
+                    }
+                }
+            }
             expect(model.getState().levelComplete, file).toBe(true);
         }
     });

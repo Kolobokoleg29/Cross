@@ -5,7 +5,8 @@ import { QuotePuzzleModel } from '../src/game/QuotePuzzleModel.js';
 import { normalizeAnswer, validatePuzzle } from '../src/game/QuoteContentValidator.js';
 
 const fixtureModules = import.meta.glob('./fixtures/crossword/valid/*.json', { eager: true, import: 'default' });
-const fixtures = Object.values(fixtureModules);
+const fixtures = Object.values(fixtureModules).filter(({ id }) => id !== 'reference-proverbs');
+const referenceFixture = Object.values(fixtureModules).find(({ id }) => id === 'reference-proverbs');
 
 describe('crossword runtime content isolation and normalization', () => {
     it('normalizes modes without mutating the source and warns once per legacy/unknown value in development', () => {
@@ -49,7 +50,14 @@ describe('crossword runtime content isolation and normalization', () => {
         }
     });
 
-    it('loads all ten fixtures only through DEV loader, validates and completes them with the accepted model', async () => {
+    it('loads the reference-proverbs fixture explicitly in DEV mode', async () => {
+        expect(referenceFixture).toBeTruthy();
+        const result = await loadRuntimePuzzle({ puzzleId: referenceFixture.id, dev: true, warn: vi.fn() });
+        expect(result).toMatchObject({ puzzle: { id: 'reference-proverbs' }, isDevFixture: true });
+        expect(validatePuzzle(result.puzzle, { allowDevFixtures: true }).ok).toBe(true);
+    });
+
+    it('loads all ten original fixtures only through DEV loader, validates and completes them with the accepted model', async () => {
         expect(fixtures).toHaveLength(10);
         const loadedIds = [];
         for (const fixture of fixtures) {

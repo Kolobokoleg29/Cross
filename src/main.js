@@ -8,6 +8,7 @@ import { CrosswordPreloadScene } from './scenes/CrosswordPreloadScene.js';
 import { CrosswordHomeScene } from './scenes/CrosswordHomeScene.js';
 import { CrosswordGameScene } from './scenes/CrosswordGameScene.js';
 import { CrosswordFactScene } from './scenes/CrosswordFactScene.js';
+import { ReferenceUiLabScene } from './scenes/ReferenceUiLabScene.js';
 
 const config = {
     type: Phaser.AUTO,
@@ -26,6 +27,7 @@ const config = {
         CrosswordHomeScene,
         CrosswordGameScene,
         CrosswordFactScene,
+        ReferenceUiLabScene,
     ],
     callbacks: {
         preBoot(game) {
@@ -55,6 +57,7 @@ setShellDiagnostic({
         'CrosswordHomeScene',
         'CrosswordGameScene',
         'CrosswordFactScene',
+        'ReferenceUiLabScene',
     ],
     notifyReadyCount: 0,
 });

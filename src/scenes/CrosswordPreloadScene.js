@@ -17,6 +17,12 @@ const OPTIONAL_ASSETS = Object.freeze(['BackButtonIcon', 'ExitGameIcon', 'Refere
 const AUDIO_ASSETS = Object.freeze(['tile_select', 'word_success', 'error', 'victory', 'coin']);
 const PRELOAD_FALLBACK_MS = 3500;
 
+function isReferenceUiLabRequested() {
+    if (!import.meta.env.DEV) return false;
+    const search = globalThis.location?.search ?? '';
+    return new URLSearchParams(search).get('uiLab') === '1';
+}
+
 export class CrosswordPreloadScene extends Phaser.Scene {
     constructor() {
         super({ key: 'CrosswordPreloadScene' });
@@ -127,6 +133,11 @@ export class CrosswordPreloadScene extends Phaser.Scene {
                 action: 'fallback',
                 fingerprint,
             });
+        }
+        if (isReferenceUiLabRequested()) {
+            setShellDiagnostic({ scene: 'ReferenceUiLabScene', preload: 'complete' });
+            this.scene.start('ReferenceUiLabScene');
+            return;
         }
         setShellDiagnostic({ scene: 'CrosswordHomeScene', preload: 'complete' });
         this.scene.start('CrosswordHomeScene');

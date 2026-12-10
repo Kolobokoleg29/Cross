@@ -27,6 +27,10 @@ npm run build:all
 
 Build folders are `dist-web/`, `dist-vk/`, `dist-ok/`, and `dist-yandex/`. The build copies only the explicit runtime asset allowlist, not the historical `public/assets` tree. The production scan records file and bundle sizes, checks the image/audio budgets, and rejects development fixtures, legacy-flow symbols/assets, credentials-like patterns, source paths and reference package strings.
 
+### Development reference UI lab
+
+`http://localhost:3000/?uiLab=1` opens a development-only catalogue of 77 non-advertising sprites extracted from the supplied reference APK. Advertising images and the bottom banner area are excluded. The lab supports category filters, scrolling and per-asset source dimensions; it is not enabled in production builds and does not change the production asset allowlist. See `docs/review/reference-ui/README.md`.
+
 `npm run test:e2e:t209` and `npm run test:e2e:t212` run browser evidence probes. They require Playwright and an installed Chromium; set `CHROMIUM_EXECUTABLE_PATH` only if Chromium is not at Playwright's default path. T-212 takes at least five minutes for its timed session; for focused reproduction set `T212_ONLY` to one of `platforms`, `offline`, `transitions`, or `session` before running the same command. The T-212 script writes JSON, logs and screenshots under `docs/review/t212/evidence/`. For a local live preview, bind Vite to `0.0.0.0`. E2E results include requested browser viewports, error/request logs and screenshots; a mocked SDK response is not a live-platform pass.
 
 ## Web offline behavior

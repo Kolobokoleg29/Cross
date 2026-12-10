@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:16:49.150Z",
+  "generatedAt": "2026-12-10T14:30:22.623Z",
   "result": "PASS",
   "fixtureIds": [
     "dev-allow-unused",
@@ -17,16 +17,16 @@
   "builds": [
     {
       "name": "dist-web",
-      "fileCount": 55,
-      "totalBytes": 8051271,
+      "fileCount": 56,
+      "totalBytes": 8061601,
       "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1818983,
-      "initialGraphJsCssBytes": 1713286,
+      "totalJsCssBytes": 1829081,
+      "initialGraphJsCssBytes": 1721060,
       "initialGraphFiles": [
         {
-          "path": "assets/index-Dpm2XpiD.js",
-          "bytes": 1713286
+          "path": "assets/index-CYu6WmnV.js",
+          "bytes": 1721060
         }
       ],
       "budgets": {
@@ -41,8 +41,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-Dpm2XpiD.js",
-          "bytes": 1713286
+          "path": "assets/index-CYu6WmnV.js",
+          "bytes": 1721060
         },
         {
           "path": "assets/audio/victory.wav",
@@ -85,7 +85,7 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-CNvTvgDG.js",
+          "path": "assets/crossword-content-CfyLE_Xx.js",
           "bytes": 101361
         },
         {
@@ -197,6 +197,10 @@
           "bytes": 2435
         },
         {
+          "path": "assets/reference-ui-lab-l57NGqo1.js",
+          "bytes": 2324
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -233,12 +237,12 @@
           "bytes": 931
         },
         {
-          "path": "assets/reference-ui/ReferenceHintMarker.png",
-          "bytes": 463
+          "path": ".vite/manifest.json",
+          "bytes": 673
         },
         {
-          "path": ".vite/manifest.json",
-          "bytes": 441
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
         },
         {
           "path": "assets/reference-ui/ReferenceHelpLeft.png",
@@ -260,16 +264,16 @@
     },
     {
       "name": "dist-vk",
-      "fileCount": 56,
-      "totalBytes": 8074315,
+      "fileCount": 57,
+      "totalBytes": 8084645,
       "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1841479,
-      "initialGraphJsCssBytes": 1715136,
+      "totalJsCssBytes": 1851577,
+      "initialGraphJsCssBytes": 1722910,
       "initialGraphFiles": [
         {
-          "path": "assets/index-EPdcOXQM.js",
-          "bytes": 1715136
+          "path": "assets/index-KdXdXIOY.js",
+          "bytes": 1722910
         }
       ],
       "budgets": {
@@ -284,8 +288,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-EPdcOXQM.js",
-          "bytes": 1715136
+          "path": "assets/index-KdXdXIOY.js",
+          "bytes": 1722910
         },
         {
           "path": "assets/audio/victory.wav",
@@ -328,11 +332,11 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-CDw3ezDK.js",
+          "path": "assets/crossword-content-B8MWoiJZ.js",
           "bytes": 101361
         },
         {
-          "path": "assets/218-BXnOmIGW.js",
+          "path": "assets/218-DXXx58LQ.js",
           "bytes": 17274
         },
         {
@@ -352,7 +356,7 @@
           "bytes": 7987
         },
         {
-          "path": "assets/index-D2i7L0he.js",
+          "path": "assets/index--IkNX1Y9.js",
           "bytes": 7708
         },
         {
@@ -444,6 +448,10 @@
           "bytes": 2435
         },
         {
+          "path": "assets/reference-ui-lab-l57NGqo1.js",
+          "bytes": 2324
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -464,12 +472,12 @@
           "bytes": 1459
         },
         {
-          "path": "assets/crossword/cell_background.png",
-          "bytes": 1161
+          "path": ".vite/manifest.json",
+          "bytes": 1221
         },
         {
-          "path": ".vite/manifest.json",
-          "bytes": 989
+          "path": "assets/crossword/cell_background.png",
+          "bytes": 1161
         },
         {
           "path": "assets/reference-ui/backspace_icon.png",
@@ -507,16 +515,16 @@
     },
     {
       "name": "dist-ok",
-      "fileCount": 54,
-      "totalBytes": 8048937,
+      "fileCount": 55,
+      "totalBytes": 8059267,
       "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1816649,
-      "initialGraphJsCssBytes": 1715288,
+      "totalJsCssBytes": 1826747,
+      "initialGraphJsCssBytes": 1723062,
       "initialGraphFiles": [
         {
-          "path": "assets/index-C85BNeIk.js",
-          "bytes": 1715288
+          "path": "assets/index-D2Wi5s1R.js",
+          "bytes": 1723062
         }
       ],
       "budgets": {
@@ -531,8 +539,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-C85BNeIk.js",
-          "bytes": 1715288
+          "path": "assets/index-D2Wi5s1R.js",
+          "bytes": 1723062
         },
         {
           "path": "assets/audio/victory.wav",
@@ -575,7 +583,7 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-BIcvv2Ct.js",
+          "path": "assets/crossword-content-B4SvRExf.js",
           "bytes": 101361
         },
         {
@@ -683,6 +691,10 @@
           "bytes": 2435
         },
         {
+          "path": "assets/reference-ui-lab-l57NGqo1.js",
+          "bytes": 2324
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -719,12 +731,12 @@
           "bytes": 931
         },
         {
-          "path": "assets/reference-ui/ReferenceHintMarker.png",
-          "bytes": 463
+          "path": ".vite/manifest.json",
+          "bytes": 673
         },
         {
-          "path": ".vite/manifest.json",
-          "bytes": 441
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
         },
         {
           "path": "assets/reference-ui/ReferenceHelpLeft.png",
@@ -746,16 +758,16 @@
     },
     {
       "name": "dist-yandex",
-      "fileCount": 54,
-      "totalBytes": 8056676,
+      "fileCount": 55,
+      "totalBytes": 8067006,
       "imageBytes": 302062,
       "audioBytes": 3626324,
-      "totalJsCssBytes": 1824388,
-      "initialGraphJsCssBytes": 1723027,
+      "totalJsCssBytes": 1834486,
+      "initialGraphJsCssBytes": 1730801,
       "initialGraphFiles": [
         {
-          "path": "assets/index-C9EimaBg.js",
-          "bytes": 1723027
+          "path": "assets/index-Cx39R2q2.js",
+          "bytes": 1730801
         }
       ],
       "budgets": {
@@ -770,8 +782,8 @@
           "bytes": 2151314
         },
         {
-          "path": "assets/index-C9EimaBg.js",
-          "bytes": 1723027
+          "path": "assets/index-Cx39R2q2.js",
+          "bytes": 1730801
         },
         {
           "path": "assets/audio/victory.wav",
@@ -814,7 +826,7 @@
           "bytes": 139094
         },
         {
-          "path": "assets/crossword-content-S2rePbat.js",
+          "path": "assets/crossword-content-BVautNjd.js",
           "bytes": 101361
         },
         {
@@ -922,6 +934,10 @@
           "bytes": 2435
         },
         {
+          "path": "assets/reference-ui-lab-l57NGqo1.js",
+          "bytes": 2324
+        },
+        {
           "path": "assets/crossword/settings_button_icon.png",
           "bytes": 2119
         },
@@ -958,12 +974,12 @@
           "bytes": 931
         },
         {
-          "path": "assets/reference-ui/ReferenceHintMarker.png",
-          "bytes": 463
+          "path": ".vite/manifest.json",
+          "bytes": 673
         },
         {
-          "path": ".vite/manifest.json",
-          "bytes": 441
+          "path": "assets/reference-ui/ReferenceHintMarker.png",
+          "bytes": 463
         },
         {
           "path": "assets/reference-ui/ReferenceHelpLeft.png",
